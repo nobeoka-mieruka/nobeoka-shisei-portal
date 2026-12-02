@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-01T09:38:38.679Z",
+  "generatedAt": "2026-12-02T16:29:30.349Z",
   "note": "一般質問「予定」レコードに対する公式会議録の公開監視。src/data配下への書き込みは行わない（検出のみ）。新しい質問レコードは作らず、既存IDへの紐付け候補だけを報告する。",
   "overallOutcome": "NO_CHANGE",
   "dataChangeCount": 0,
   "summary": {
-    "pendingSessionCount": 1,
-    "pendingQuestionCount": 13,
+    "pendingSessionCount": 2,
+    "pendingQuestionCount": 29,
     "transcriptAvailableSessionCount": 0,
     "transcriptAvailableQuestionCount": 0,
-    "waitingSessionCount": 1,
-    "waitingQuestionCount": 13,
+    "waitingSessionCount": 2,
+    "waitingQuestionCount": 29,
     "newQuestionRecordsCreated": 0,
     "duplicateRecordsCreated": 0
   },
@@ -36,6 +36,30 @@
         "2026-09-08",
         "2026-09-09",
         "2026-09-10"
+      ],
+      "updateCandidates": []
+    },
+    {
+      "sessionId": "2026-12",
+      "sessionName": "令和8年12月定例会",
+      "registeredInCollectionStatus": false,
+      "questionCount": 16,
+      "questionDates": [
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10"
+      ],
+      "state": "WAITING_FOR_OFFICIAL_RECORD",
+      "minutesSessionLabels": [
+        "令和 8年 第24回定例会",
+        "令和 8年 第25回臨時会",
+        "令和 8年 第26回定例会"
+      ],
+      "matchedMeetingDays": [],
+      "unmatchedQuestionDates": [
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10"
       ],
       "updateCandidates": []
     }
