@@ -107,7 +107,7 @@ export function FinancePage() {
 
   const perCapita = useMemo(() => {
     const budgetTotal = yenPerPerson(data.generalAccount.totalThousandYen, data.populationTrend.latest.population);
-    const fundReferenceYear = data.populationTrend.trend.find((p) => p.year === "令和7年");
+    const fundReferenceYear = data.populationTrend.trend.find((p) => p.year === "令和8年");
     const fundTotal = fundReferenceYear
       ? yenPerPerson(data.fundBalance.totalFunds.total, fundReferenceYear.population)
       : null;
@@ -267,7 +267,7 @@ export function FinancePage() {
       <SectionCard title="財源調整用基金の推移">
         <GlossaryNote term="基金" definition={FINANCE_GLOSSARY["基金"]} className="mb-3" />
         <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
-          縦軸：億円／横軸：年度末・単位：千円（グラフは億円換算）。令和7年度は決算額ではなく見込額のため「令和7年度末見込」と表示し、他の年度と区別しています。財政調整基金・減債基金など基金種別ごとの複数年度推移は、公式資料で確認でき次第追加します（現時点では合算値のみ掲載）。
+          縦軸：億円／横軸：年度末・単位：千円（グラフは億円換算）。令和7年度末も決算額です（令和7年度決算審査意見書による。以前は見込額を表示していました）。財政調整基金・減債基金など基金種別ごとの複数年度推移は、公式資料で確認でき次第追加します（現時点では合算値のみ掲載）。
         </p>
         <FinanceLineChart
           points={data.fundBalance.fiscalAdjustmentFunds.map((f) => ({

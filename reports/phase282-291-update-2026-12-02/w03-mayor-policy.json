@@ -1,0 +1,71 @@
+{
+  "worker": "W03",
+  "phase": "Phase284",
+  "scope": "市長・政策・公約",
+  "baseDate": "2026-12-02",
+  "checkedAt": "2026-12-02",
+  "checkedSources": [
+    { "title": "令和8年11月20日市長定例記者会見", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53234.html", "pageUpdatedAt": "2026-11-20", "result": "市長定例記者会見のページ（公約進捗資料ではない）。12月補正予算の概要＋発表事項3件。新規登録" },
+    { "title": "令和8年10月23日市長定例記者会見", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52730.html", "pageUpdatedAt": "2026-10-23", "result": "発表事項6件。新規登録" },
+    { "title": "令和8年9月29日市長定例記者会見", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52268.html", "pageUpdatedAt": "2026-09-29", "result": "公式ページの題名が「令和9年」→「令和8年」に修正されていたため題名・注記を更新" },
+    { "title": "市長室トップ／新着情報一覧", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/index-2.html", "result": "9/29以降の新着は10/23・11/20の記者会見2件のみ" },
+    { "title": "市民の皆さまへのメッセージ（一覧）", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/list25-146.html", "result": "掲載は記者会見ページのみ。新しいメッセージ文書なし" },
+    { "title": "市長公約の進捗状況", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/51666.html", "pageUpdatedAt": "2026-08-25", "result": "更新なし。添付28743.pdf（令和8年7月31日現在、Last-Modified 2026-08-26）も前回取込みと同一" },
+    { "title": "施政方針", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/51665.html", "pageUpdatedAt": "2026-04-01", "result": "更新なし（28740.pdf）" },
+    { "title": "みんなとみうらのタウンミーティング", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/45791.html", "pageUpdatedAt": "2026-06-05", "result": "更新なし" },
+    { "title": "三浦市長が伺います！～出前市長室～", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/43942.html", "pageUpdatedAt": "2026-04-01", "result": "更新なし" },
+    { "title": "お知らせ", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/list25-312.html", "result": "令和8年度9月補正（2次分）予算（2026-09-04）のみ。新規なし" },
+    { "title": "市長の活動", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53113.html", "result": "市長室メニューからリンクされているが「お探しのページを見つけることができませんでした」（404相当）。登録なし" },
+    { "title": "市長の交際費等", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/49506.html", "pageUpdatedAt": "2026-11-12", "result": "10月分（29729.pdf、189,605円）を新規公表。9月分は29728.pdf（49,712円）に差し替え。11月分は未公表（要綱上の公表期限は翌月15日）" },
+    { "title": "延岡市長交際費の公表について（令和8年9月分）差し替え後", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29728.pdf", "result": "2件・合計49,712円・累計363,204円" },
+    { "title": "延岡市長交際費の公表について（令和8年9月分）旧", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29347.pdf", "result": "HTTP 404（差し替えにより削除）" },
+    { "title": "延岡市長交際費の公表について（令和8年10月分）", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29729.pdf", "result": "10件・合計189,605円・累計552,809円" },
+    { "title": "市長の資産などの公開", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/2791.html", "pageUpdatedAt": "2026-05-15", "result": "更新なし" },
+    { "title": "市長プロフィール", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/43566.html", "pageUpdatedAt": "2025-07-20", "result": "更新なし" },
+    { "title": "三浦久知 公式サイト", "url": "https://hisatomo-m.jp/", "result": "トップに掲載のPDFは前回取込み済みの2026年7月版のみ。新しい政策進捗資料なし" }
+  ],
+  "changes": [
+    { "file": "src/data/mayorPressConferences.ts", "recordId": "2026-09-29", "field": "title", "before": "令和9年9月29日市長定例記者会見", "after": "令和8年9月29日市長定例記者会見", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52268.html", "evidence": "公式ページの<title>・<h1>・市長室新着一覧の表記が「令和8年9月29日市長定例記者会見」に修正されている（ページ更新日は2026年9月29日のまま）" },
+    { "file": "src/data/mayorPressConferences.ts", "recordId": "2026-09-29", "field": "sourceNotice", "before": "公式題名が「令和9年」と表示されている旨の注記", "after": "10/1確認時は「令和9年」表記だったが12/2確認時点で「令和8年」に修正されている旨の注記", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52268.html", "evidence": "同上" },
+    { "file": "src/data/mayorPressConferences.ts", "recordId": "2026-09-29", "field": "verifiedAt", "before": "2026-10-01", "after": "2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52268.html", "evidence": "再確認" },
+    { "file": "src/data/mayorEntertainmentExpenses.json", "recordId": "2026-09-30 渉外費 7,200円（令和8年度延岡水郷鮎やなオープン式典・試食会　贈酒）", "field": "(record)", "before": "9月分として登録（出典29347.pdf）", "after": "削除（同一内容が10月分29729.pdfに「令和8年10月14日」支出として掲載されており、10月分レコードとして登録）", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29728.pdf", "evidence": "旧9月分PDF 29347.pdfは404。差し替え後の9月分29728.pdfは9/2・9/3の2件のみで合計49,712円、累計363,204円（4〜9月の月合計5,000+39,300+163,399+83,453+22,340+49,712と一致）。10月分PDFに同じ鮎やな贈酒7,200円が10/14付で掲載。二重計上を避けるため削除" },
+    { "file": "src/data/mayorEntertainmentExpenses.json", "recordId": "2026-09-02 / 2026-09-03", "field": "sourceUrl, lastVerified", "before": "29347.pdf / 2026-10-20", "after": "29728.pdf / 2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29728.pdf", "evidence": "公式「市長の交際費等」ページの9月欄リンク先が29728.pdfに変更。金額・内容は同一" },
+    { "file": "src/data/mayorEntertainmentExpenses.json", "recordId": "(top)", "field": "referenceDate, lastVerified, unconfirmedMonths", "before": "2026-09-30 / 2026-10-20 / 2026-10〜2027-03", "after": "2026-10-31 / 2026-12-02 / 2026-11〜2027-03", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/49506.html", "evidence": "10月分公表済み（ページ更新日2026-11-12）" },
+    { "file": "src/data/mayorPromises.json", "recordId": "(top)", "field": "lastVerified", "before": "2026-09-05", "after": "2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/51666.html", "evidence": "公約進捗ページ・28743.pdfとも更新なしを確認" },
+    { "file": "src/data/mayorPolicyProgress.json", "recordId": "(top)", "field": "lastVerified", "before": "2026-09-05", "after": "2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/51666.html", "evidence": "同上" },
+    { "file": "src/data/mayor.json", "recordId": "(top)", "field": "verifiedAt", "before": "2026-09-05", "after": "2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/43566.html", "evidence": "プロフィール・資産公開・施政方針・公約進捗の各出典ページに更新なし（updatedAtは据え置き）" },
+    { "file": "src/data/mayorAssetDisclosures.json", "recordId": "(top)", "field": "lastVerified", "before": "2026-09-05", "after": "2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/2791.html", "evidence": "ページ更新日2026-05-15のまま" }
+  ],
+  "newRecords": [
+    { "file": "src/data/mayorPressConferences.ts", "recordId": "2026-10-23", "count": 6, "ids": ["2026-10-23-1", "2026-10-23-2", "2026-10-23-3", "2026-10-23-4", "2026-10-23-5", "2026-10-23-6"], "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52730.html", "titles": ["令和8年度宮崎県総合防災訓練の開催について", "延岡市車中泊避難訓練（内閣府モデル事業）の開催について", "医療的ケア児（者）と家族を対象とした避難訓練の実施について", "延岡城・内藤記念博物館 特別展「描く人、安彦良和」の開催について", "のべおかCOINチャージキャンペーン第二弾の開催について", "「B.LEAGUEクラブ創設機運醸成トークセッション」開催のお知らせ"] },
+    { "file": "src/data/mayorPressConferences.ts", "recordId": "2026-11-20", "count": 4, "ids": ["2026-11-20-1", "2026-11-20-2", "2026-11-20-3", "2026-11-20-4"], "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53234.html", "titles": ["令和8年度12月議会に提案する補正予算案（令和8年度12月補正予算の概要）", "祝子川温泉美人の湯へのアクセス方法", "国立大学法人宮崎大学と延岡商工会議所及び延岡市との包括連携協定の締結について", "ふるさと納税を活用した延岡市の応援のご協力について"] },
+    { "file": "src/data/mayorEntertainmentExpenses.json", "recordId": "2026-10", "count": 10, "total": 189605, "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29729.pdf" }
+  ],
+  "parentRequests": [
+    { "target": "src/data/updateHistory.json", "request": "更新履歴に追加：(1) 10月23日・11月20日の市長定例記者会見（発表事項計10件）を掲載。(2) 9月29日の記者会見の題名を、公式ページの修正に合わせて「令和8年9月29日」に更新。(3) 市長交際費に令和8年10月分（10件・189,605円）を追加。9月分は市の公表資料が差し替えられ（2件・49,712円）、旧9月分に含まれていた鮎やな贈酒7,200円は10月分（10月14日支出）として掲載されたため、当サイトも9月分から10月分へ移しました。令和8年度累計552,809円（10月分まで）。" },
+    { "target": "生成物（searchIndex.json、siteUpdate、civicEventTimeline、dataQualitySummary、sitemap等）", "request": "mayorPressConferences.ts（新ルート /mayor/press-conferences/2026-10-23 と /mayor/press-conferences/2026-11-20）と mayorEntertainmentExpenses.json の変更を反映するため generate:* を再実行。searchIndex等に旧29347.pdfや旧題名「令和9年9月29日」が残っていれば再生成で解消されることを確認" },
+    { "target": "財政担当worker（予算・補正予算データ）", "request": "令和8年度12月補正予算案（議案第56〜61号、29847.pdf、令和8年11月20日記者会見で公表）：一般会計 補正前71,011,749千円・補正額2,140,150千円・補正後73,151,899千円。特別会計計 補正額470,706千円、企業会計計 補正額26,983千円。財政データ側に置き場がある場合は反映を検討（記者会見データには概要のみ登録済み）" },
+    { "target": "議員担当worker（members等）", "request": "市長交際費10月分29729.pdfに「松田　満男（市議）葬儀香典」（10/14）・「同 葬儀生花」（10/30）の記載あり。在職議員の死去の可能性があるため、議会公式資料（議員名簿・欠員・議長報告等）で確認のうえ議員データの在職状態を確認してほしい（交際費PDFのみを根拠に議員データを変更しないこと）" },
+    { "target": "公共交通・行政サービス担当（該当データがあれば）", "request": "祝子川温泉美人の湯への六首線＋予約型乗合タクシー乗継（11月から、祝子川地区外居住者も利用者登録可、1乗車100円）。10/7開始の乗合タクシー実証運行2件は前回登録済み" },
+    { "target": "TASKS.md / PROJECT_PLAN.md", "request": "Phase284（W03 市長・政策・公約）完了記録。公約進捗の一次資料（28743.pdf、令和8年7月31日現在）に更新なしのため公約データは確認日のみ更新" }
+  ],
+  "unresolved": [
+    { "item": "市長交際費 令和8年11月分", "reason": "2026-12-02時点で未公表（要綱上の公表期限は12月15日）。unconfirmedMonthsに2026-11を残置" },
+    { "item": "市長の活動ページ（/site/mayor/53113.html）", "reason": "市長室メニューにリンクがあるが、ページは「見つかりません」表示。公開再開後に内容確認が必要（当サイトのデータには未使用）" },
+    { "item": "10/23記者会見 チラシ（29490.png）", "reason": "画像ファイルのため内容を読み取っておらず、リンクのみ登録" },
+    { "item": "12月補正予算の「主な事業」", "reason": "29847.pdfの表は抽出テキストで列の対応が崩れるため、事業別金額は登録せず会計別合計（検算一致）のみ登録" }
+  ],
+  "noChange": [
+    "市長公約（mayorPromises.json）：一次資料28743.pdf（令和8年7月31日現在）に更新なし。promiseText・progressHistoryとも変更なし",
+    "公約個別施策（mayorPromiseMeasures.json）：同上、変更なし",
+    "政策進捗（mayorPolicyProgress.json）：currentStatus変更なし",
+    "施政方針（28740.pdf）：更新なし",
+    "タウンミーティング・出前市長室：ページ更新なし（担当ファイルにデータ構造なし）",
+    "市長プロフィール・資産公開：更新なし"
+  ],
+  "validation": {
+    "validate:data": "errors=0 warnings=21（市長関連の警告は archiveMayorTerms の既存の空白期間のみ。担当ファイル起因の警告なし）",
+    "typecheck": "成功",
+    "test-mayor-promise-*.mjs": "data-quality 21/21、indicators 26/26、protection 4/4、tracking 27/27 すべて成功"
+  }
+}

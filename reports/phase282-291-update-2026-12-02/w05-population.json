@@ -1,0 +1,351 @@
+{
+  "worker": "w05-population",
+  "phase": "Phase286",
+  "referenceDate": "2026-12-02",
+  "generatedAt": "2026-12-02",
+  "summary": "現住人口は令和8年11月1日現在版（attachment/29751.xls、2026-11-13掲載）が最新。12月1日現在版は未掲載。11月1日値はユーザー提示値と10項目すべて一致。旧29305.xlsは404。既存30年度分の1月1日値・市長就任時人口7件は新版と全件一致（改定なし）。令和7年国勢調査の確定値（人口等基本集計、総務省2026-09-29公表）が出ており、延岡市109,504人（速報109,589人から-85人）。現住人口の令和7年10月1日値109,504人と同値。",
+  "checkedSources": [
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/1364.html",
+      "title": "延岡市の統計",
+      "status": 200,
+      "pageUpdated": "2026-11-13",
+      "accessedAt": "2026-12-02",
+      "finding": "現住人口系列の最新は「令和8年11月1日現在 現住人口・世帯数の推移」attachment/29751.xls。住基 町丁目別(29750)・年齢別(29752)・延岡市主要指標(29753)も11月1日現在版に差し替え。12月1日現在版は未掲載。"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "title": "令和8年11月1日現在 現住人口・世帯数の推移",
+      "status": 200,
+      "lastModified": "2026-11-13T08:00:17Z",
+      "sha256": "28024f8efbb11f58c09b76d827b1f815d5891fe9e55618624426a5479aa1e20d",
+      "accessedAt": "2026-12-02",
+      "finding": "シート「現住人口（H.９～）」359か月分（1997-01-01〜2026-11-01）。11月1日行：人口107,496（前月比-118）男51,097 女56,399 世帯49,962（前月比-60）社会動態-11（転入169＝県内69/県外100/他0、転出180＝県内62/県外113/他5）自然動態-107（出生56＝男30/女26、死亡163＝男69/女94）。12月1日行以降は0のプレースホルダー。"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29305.xls",
+      "title": "令和8年10月1日現在版（旧）",
+      "status": 404,
+      "accessedAt": "2026-12-02",
+      "finding": "添付ID 29305→29751 に変更、旧URLは404"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29753.xls",
+      "title": "延岡市主要指標",
+      "status": 200,
+      "lastModified": "2026-11-13T08:00:17Z",
+      "accessedAt": "2026-12-02",
+      "finding": "サイト内に収録欄なし（未使用）"
+    },
+    {
+      "url": "https://www.stat.go.jp/data/kokusei/2025/kekka.html",
+      "title": "総務省統計局 令和7年国勢調査 調査の結果",
+      "status": 200,
+      "accessedAt": "2026-12-02",
+      "finding": "人口等基本集計 公表 令和8年9月29日。移動人口の男女・年齢等集計 令和8年12月18日予定。"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/tokeichosa/kense/toke/kokuse2025/jinko-kihon.html",
+      "title": "宮崎県 令和7年国勢調査(人口等基本集計結果)について",
+      "status": 200,
+      "pageUpdated": "2026-10-16",
+      "accessedAt": "2026-12-02",
+      "finding": "表4・表5 xlsx を取得"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144118-1.xlsx",
+      "title": "宮崎県 表4 市町村別人口（令和2年、令和7年）",
+      "status": 200,
+      "accessedAt": "2026-12-02",
+      "finding": "延岡市 令和2年118,394 令和7年109,504 増減-8,890 増減率-7.508826%"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144157-1.xlsx",
+      "title": "宮崎県 表5 市町村別年齢3区分別人口及び割合（令和7年）",
+      "status": 200,
+      "accessedAt": "2026-12-02",
+      "finding": "延岡市 総数109,504 15歳未満12,549 15-64歳57,246 65歳以上39,709（うち75歳以上22,854）割合11.45986/52.27754/36.2626/20.87047%。注）不詳補完値による。"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/tokeichosa/kense/toke/kokuse2025/jinko-kihon-gaiyo.html",
+      "title": "宮崎県 令和7年国勢調査（人口等基本集計結果）（9月29日）",
+      "status": 200,
+      "pageUpdated": "2026-09-29",
+      "accessedAt": "2026-12-02",
+      "finding": "表_市町村別人口の推移xlsx（112414_20260924155325-1.xlsx）も延岡市109,504で表4と同値"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261009170022-1.pdf",
+      "title": "宮崎県 人口等基本集計結果の概要（PDF）",
+      "status": 200,
+      "accessedAt": "2026-12-02",
+      "finding": "テキスト抽出不可（フォント埋め込み）。延岡市の確定世帯数・男女別は本PDF・xlsxからは取得できず未確認。"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/tokeichosa/kense/toke/kenjinko/202604suikeijinko.html",
+      "title": "宮崎県の推計人口と世帯数（令和8年11月1日現在、11月25日掲載）",
+      "status": "listed",
+      "accessedAt": "2026-12-02",
+      "finding": "サイト内で宮崎県推計人口を使う収録欄なし。中身は未取得。"
+    }
+  ],
+  "proposedChanges": [
+    {
+      "file": "src/data/financeDashboard.json",
+      "jsonPath": "populationTrend.latest",
+      "before": {
+        "referenceDate": "2026-10-01",
+        "population": 107614
+      },
+      "after": {
+        "referenceDate": "2026-11-01",
+        "population": 107496
+      },
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-11-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "29751.xls 行363（令和8年11月1日）col3=107496。FinancePage の1人あたり予算（generalAccount.totalThousandYen÷人口）とダッシュボードの人口表示も連動して変わる。"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "jsonPath": "sources[section=population].title",
+      "before": "延岡市「現住人口及び世帯数の推移」（令和8年10月1日現在）",
+      "after": "延岡市「現住人口及び世帯数の推移」（令和8年11月1日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-11-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "1364.htmlのリンクラベル"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "jsonPath": "sources[section=population].referenceDate",
+      "before": "2026-10-01",
+      "after": "2026-11-01",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-11-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "同上"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "jsonPath": "sources[section=population].confirmedDate",
+      "before": "2026-10-20",
+      "after": "2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-11-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "本日取得・照合"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "jsonPath": "sources[section=population].url",
+      "before": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29305.xls",
+      "after": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-11-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "旧URLは404"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "jsonPath": "[*].population.sourceRefs[*].sourceUrl（29305.xlsを指す30件、FY1997〜FY2026）",
+      "before": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29305.xls",
+      "after": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "各年1月1日",
+      "publishedDate": "2026-11-13",
+      "evidence": "30年度分の population・households を新版の各年1月1日行と照合し全件一致（差異0）。値の変更は不要、URLのみ差し替え。FY2026のnotes内の「attachment/29305.xls」記述は経緯記録なので残す（sourceUrlフィールドのみ置換）。"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "jsonPath": "[fiscalYear=2026].population.sourceRefs[0].sourceTitle",
+      "before": "延岡市「現住人口及び世帯数の推移」（令和8年10月1日現在までを収録）",
+      "after": "延岡市「現住人口及び世帯数の推移」（令和8年11月1日現在までを収録）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-01-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "値109,181人・50,215世帯は新版でも同じ"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "jsonPath": "[fiscalYear=2026].population.sourceRefs[0].sourcePublishedDate",
+      "before": "2026-10-01",
+      "after": "2026-11-13",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-01-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "旧値2026-10-01は資料の基準日で公表日ではなかった（10月版の掲載は2026-10-13）。新版の公表日は統計ページ更新日・ファイルLast-Modifiedとも2026-11-13。"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "jsonPath": "[fiscalYear=2026].population.sourceRefs[0].accessedAt",
+      "before": "2026-10-20",
+      "after": "2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-01-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "本日照合。notes末尾に「【2026-12-02】令和8年11月1日現在版（attachment/29751.xls、2026-11-13掲載）でも令和8年1月1日の値が同じであることを確認した」の追記を推奨。同オブジェクトに extractionMethod キーが重複している（JSON上は後勝ちで実害なし）ので統合時に1つへ整理推奨。"
+    },
+    {
+      "file": "src/data/archiveCrawlerTargets.json",
+      "jsonPath": "[id=population].url",
+      "before": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29305.xls",
+      "after": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-11-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "notes末尾に「2026-12-02、29305が404になったため統計ページ掲載の最新版29751へ更新（令和8年11月1日現在）」を追記"
+    },
+    {
+      "file": "src/data/municipalityComparison.json",
+      "jsonPath": "[id=muni-nobeoka].sourceRefs[0]",
+      "before": {
+        "label": "延岡市「現住人口及び世帯数の推移」（令和8年10月1日現在版）",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29305.xls"
+      },
+      "after": {
+        "label": "延岡市「現住人口及び世帯数の推移」（令和8年11月1日現在版）",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls"
+      },
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "referenceDate": "2026-07-01",
+      "publishedDate": "2026-11-13",
+      "evidence": "population.value 107,959（2026-07-01）は新版の令和8年7月1日行と一致するため値・基準日は据え置き（都城市・小林市も2026-07-01で比較しており、延岡だけ11月に進めると比較時点がずれる。従来方針どおりURLのみ更新）。"
+    },
+    {
+      "file": "src/data/nobeokaCensusPopulation.json",
+      "jsonPath": "series（末尾に追加）",
+      "before": null,
+      "after": {
+        "referenceDate": "2025-10-01",
+        "eraLabel": "令和7年",
+        "reconstructedCurrentBoundaryPopulation": 109504,
+        "observedPopulation": 109504,
+        "observedPopulationSource": "宮崎県総合政策部統計調査課「令和7年国勢調査（人口等基本集計結果）」表4 市町村別人口（令和2年、令和7年）、延岡市の行（https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144118-1.xlsx、2026-10-16掲載）。総務省統計局 人口等基本集計（2026-09-29公表）の確定値。令和7年時点の市域は現行市域と同じため組替え不要。",
+        "disputedNoteResolved": null
+      },
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144118-1.xlsx",
+      "referenceDate": "2025-10-01",
+      "publishedDate": "2026-09-29",
+      "evidence": "表4 延岡市 令和7年 109,504（令和2年118,394、-8,890、-7.51%）。県資料「表_市町村別人口の推移」(112414_20260924155325-1.xlsx、2026-09-29掲載)でも同値。型注釈「確定値で改定されうるため、推移（series）には加えない」は速報についての記述で、確定値が出たので加えてよい。primarySource（延岡市統計書）には2025年が無いので、出典は observedPopulationSource に記載する案（親判断で別フィールド化も可）。"
+    },
+    {
+      "file": "src/data/nobeokaCensusPopulation.json",
+      "jsonPath": "ageGroups3（末尾に追加）",
+      "before": null,
+      "after": {
+        "censusYear": 2025,
+        "referenceDate": "2025-10-01",
+        "sourceType": "census",
+        "valueType": "unknownImputed",
+        "unit": "人",
+        "total": 109504,
+        "age0to14": 12549,
+        "age15to64": 57246,
+        "age65plus": 39709,
+        "ageUnknown": 0,
+        "method": "延岡市（現行市域）の公表値そのまま",
+        "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144157-1.xlsx",
+        "sourceTitle": "宮崎県総合政策部統計調査課「令和7年国勢調査（人口等基本集計結果）」表5 市町村別年齢3区分別人口及び割合（令和7年）",
+        "sourceOrganization": "宮崎県",
+        "notes": "表注「不詳補完値による」。3区分の合計は総数109,504と一致。同表に75歳以上22,854人、割合（15歳未満11.46%・15〜64歳52.28%・65歳以上36.26%・75歳以上20.87%）も記載。原数値（年齢不詳を含む）は県資料に無く未確認。",
+        "accessedAt": "2026-12-02"
+      },
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144157-1.xlsx",
+      "referenceDate": "2025-10-01",
+      "publishedDate": "2026-10-16",
+      "evidence": "HistoryPageの表は valueType が original のものだけ表示するため、この追加だけでは画面に出ない（原数値は未取得）。"
+    },
+    {
+      "file": "src/data/nobeokaCensusPopulation.json",
+      "jsonPath": "census2025Preliminary.caution",
+      "before": "速報値。確定値（人口等基本集計）の公表で改定されうるため、上の推移（確定値）には加えていない。現住人口・住民基本台帳人口とは別の系列。",
+      "after": "速報値。確定値（人口等基本集計、令和8年9月29日公表）では109,504人（速報値から85人減）となり、上の推移には確定値を加えた。確定値の世帯数は確認中。現住人口・住民基本台帳人口とは別の系列。",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144118-1.xlsx",
+      "referenceDate": "2025-10-01",
+      "publishedDate": "2026-09-29",
+      "evidence": "速報109,589→確定109,504（-85）。画面の見出しは「令和7年国勢調査（速報値）」でハードコードされているので、文言は速報値の説明として残す形にした。series追加を見送る場合は「確定値は109,504人（令和8年9月29日公表）。」だけ追記する。"
+    },
+    {
+      "file": "src/data/nobeokaCensusPopulation.json",
+      "jsonPath": "census2025Preliminary.ageGroupsNote",
+      "before": "人口速報集計（要計表による集計）は男女別人口・世帯数のみ。年齢3区分は人口等基本集計（確定）の公表待ち。",
+      "after": "人口速報集計（要計表による集計）は男女別人口・世帯数のみ。年齢3区分は人口等基本集計（確定、令和8年9月29日公表）で公表済み（不詳補完値をageGroups3に登録）。",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/111799/111799_20261008144157-1.xlsx",
+      "referenceDate": "2025-10-01",
+      "publishedDate": "2026-10-16",
+      "evidence": "表5"
+    }
+  ],
+  "parentRequests": [
+    {
+      "to": "Worker 10（自動更新スクリプト）",
+      "file": "scripts/auto-update/population/resolve-population-source.mjs",
+      "request": "PINNED_POPULATION_XLS_URL を 29305.xls → 29751.xls に更新。冒頭コメントのID履歴「27980 → 28569 → 28990 → 29305」に「→ 29751」を追記。解決ロジック自体は本日の統計ページで正しく29751（labelReferenceDate 2026-11-01）を選び、住基4件・主要指標・国勢調査4件を除外することをpure関数（extractExcelLinks/pickPopulationLink/classifyBuffer）で確認済み（ロジック修正は不要）。"
+    },
+    {
+      "to": "Worker 10（自動更新スクリプト）",
+      "file": "scripts/auto-update/population/update-population.mjs",
+      "request": "【不具合】loadProductionBaseline() は archiveFiscalYears.json の最大referenceDateを既存最新値としているが、2026-10-20 以降 FY2026 は1月1日値（2026-01-01）に統一され、最新月は financeDashboard.json の populationTrend.latest にのみある。このため毎回『2026-01-01 より新しい』＝outcome:new と判定され、反映済みでも new が出続け、unchanged/updated 判定・逆戻り検出が実質機能しない。baseline を financeDashboard.populationTrend.latest（無ければ archiveFiscalYears の最大）にする修正を推奨。latest には households が無いので比較は人口のみ・households は null 許容に。xls列位置（col3人口/col4男/col6女/col9世帯）は新版でも同じで修正不要。"
+    },
+    {
+      "to": "Worker 10（自動更新スクリプト）",
+      "file": "scripts/test-population-source-resolution.mjs",
+      "request": "29305 を固定値として参照している箇所があれば、PINNED変更に合わせて期待値を更新（本workerは未実行・未確認）。"
+    },
+    {
+      "to": "親（UI担当）",
+      "file": "src/pages/HistoryPage.tsx",
+      "request": "nobeokaCensusPopulation.series に2025年を加えた場合、FinanceLineChart の ariaLabel「1920年〜2020年」を「〜2025年」へ。速報段落の見出し「令和7年国勢調査（速報値）」は維持可（cautionを更新すれば整合）。年齢3区分表は original のみ表示なので2025年は出ない。不詳補完値も出すかは別判断。src/types/index.ts の census2025Preliminary の注釈「推移（series）には加えない」も「確定値はseriesに登録」に。"
+    },
+    {
+      "to": "親（更新履歴）",
+      "file": "src/data/updateHistory.json",
+      "request": "新規エントリ案：『人口を令和8年11月1日現在の値に更新しました』— 延岡市の統計（2026年11月13日更新）掲載の「令和8年11月1日現在 現住人口・世帯数の推移」で最新の人口を107,496人（前月比118人減、世帯数49,962）に更新。各年1月1日の値は前回資料と同じ。sourcePublishedDate 2026-11-13、targetPages 延岡市の財政／財政の年度別記録／他市との比較（出典URLのみ）、linkUrl /finance。国勢調査確定値を反映する場合は別エントリ『令和7年国勢調査の確定値（109,504人）を延岡市のあゆみの人口推移に追加』（sourcePublishedDate 2026-09-29）。"
+    }
+  ],
+  "unresolved": [
+    {
+      "item": "令和8年12月1日現在の現住人口",
+      "status": "未公表",
+      "detail": "2026-12-02時点で統計ページ（更新日2026-11-13）に未掲載。例年中旬掲載（10月版10/13、11月版11/13）。"
+    },
+    {
+      "item": "令和7年国勢調査 確定値の延岡市世帯数・男女別人口",
+      "status": "確認中",
+      "detail": "県の表4/5は人口・年齢のみ。県の概要PDFは文字抽出不可。e-Stat 第1-1表等で確認が必要。census2025Preliminary.households(50,351)の確定値置き換えは未実施。"
+    },
+    {
+      "item": "令和7年国勢調査 年齢3区分の原数値（年齢不詳を含む）",
+      "status": "確認中",
+      "detail": "県資料は不詳補完値のみ。HistoryPageの表（原数値のみ表示）に2025年を出すにはe-Statの原数値表が必要。"
+    },
+    {
+      "item": "現住人口 令和7年10月1日行の調整136人",
+      "status": "資料上の説明なし",
+      "detail": "新版でも令和7年10月1日の『確認欄』に136。同日の現住人口109,504人は令和7年国勢調査確定人口109,504人と一致しており、国勢調査確定値への補正と見られるが、資料に明記がないため理由としては掲載しない（一致の事実のみ記録可）。"
+    }
+  ],
+  "noChange": [
+    {
+      "item": "archiveFiscalYears 30年度分の population/households（各年1月1日）",
+      "detail": "新版と全件一致"
+    },
+    {
+      "item": "archiveMayorTerms populationAtStart 7件（111150,121517,130680,128120,122242,116566,124563）",
+      "detail": "新版の各1月1日値と一致。出典URLは統計ページ（1364.html）で固定URLのため変更不要"
+    },
+    {
+      "item": "financeDashboard populationTrend.trend 7件・decreaseCount 9,983・decreaseRatePercent 8.4",
+      "detail": "1月1日同士の比較で変化なし"
+    },
+    {
+      "item": "municipalityComparison muni-nobeoka.population 107,959（2026-07-01）",
+      "detail": "新版でも同値。比較時点をそろえるため据え置き"
+    },
+    {
+      "item": "収録欄なし（新設しない）",
+      "detail": "町丁目別人口（住基29750）・年齢別人口（住基29752）・延岡市主要指標（29753）・自然増減/社会増減の月次・高齢化率・三北地区（北方・北川・北浦）人口・宮崎県推計人口：いずれもsrc/data・src/pagesに収録欄なし。有用性：自然/社会増減は既存xlsの同一行にあり追加コスト小・説明力大（11月は自然-107、社会-11で減少の約9割が自然減）で優先度高。高齢化率は国勢調査確定（36.26%、不詳補完）で根拠が明確。三北地区・町丁目別は住基系列で現住人口と別系列のため、導入時は系列を明示する必要あり。"
+    }
+  ]
+}

@@ -272,6 +272,23 @@ export function HistoryPage() {
               ）。{nobeokaCensusPopulation.census2025Preliminary.caution}
             </p>
           )}
+          {nobeokaCensusPopulation.census2025Preliminary?.confirmed && (
+            <p>
+              <strong className="font-semibold text-on-surface">令和7年国勢調査（確定値）：</strong>
+              {formatJapaneseDate(nobeokaCensusPopulation.census2025Preliminary.referenceDate)}現在の人口
+              {nobeokaCensusPopulation.census2025Preliminary.confirmed.population.toLocaleString("ja-JP")}人（
+              {formatJapaneseDate(nobeokaCensusPopulation.census2025Preliminary.confirmed.publishedDate)}公表、
+              <a
+                href={nobeokaCensusPopulation.census2025Preliminary.confirmed.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={`text-primary underline ${linkClass}`}
+              >
+                {nobeokaCensusPopulation.census2025Preliminary.confirmed.sourceTitle}
+              </a>
+              ）。{nobeokaCensusPopulation.census2025Preliminary.confirmed.note}
+            </p>
+          )}
           <p>
             出典：
             <a

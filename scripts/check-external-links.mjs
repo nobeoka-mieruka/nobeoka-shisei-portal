@@ -15,9 +15,11 @@
  *   node scripts/check-external-links.mjs             会議録検索システム（kensakusystem.jp）以外の全URLを検査
  *   node scripts/check-external-links.mjs --sample-kensakusystem=50  kensakusystem.jpからも指定件数だけ無作為抽出して検査
  *   node scripts/check-external-links.mjs --force     キャッシュを無視して再検査
+ *   node scripts/check-external-links.mjs --out=<path> 結果を指定パスへ書き出す（reports/external-link-check.json は
+ *                                                      キャッシュとして読むだけで書き換えない。並行作業中の確認用）
  */
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -26,6 +28,9 @@ const dataDir = join(root, "src", "data");
 const reportPath = join(root, "reports", "external-link-check.json");
 
 const args = process.argv.slice(2);
+const outArg = args.find((a) => a.startsWith("--out="));
+// --out指定時は、キャッシュの読み込み元（reportPath）はそのままに、書き出し先だけを差し替える。
+const outputPath = outArg ? resolve(outArg.slice("--out=".length)) : reportPath;
 const force = args.includes("--force");
 const sampleArg = args.find((a) => a.startsWith("--sample-kensakusystem="));
 const sampleKensakusystemCount = sampleArg ? Number(sampleArg.split("=")[1]) : 0;
@@ -232,11 +237,11 @@ async function main() {
     results: [...results.values()].sort((a, b) => a.url.localeCompare(b.url)),
   };
 
-  mkdirSync(dirname(reportPath), { recursive: true });
-  writeFileSync(reportPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+  mkdirSync(dirname(outputPath), { recursive: true });
+  writeFileSync(outputPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 
   console.log("[check-external-links] 分類結果:", JSON.stringify(summary, null, 2));
-  console.log(`[check-external-links] レポート: ${reportPath}`);
+  console.log(`[check-external-links] レポート: ${outputPath}`);
 }
 
 main().catch((err) => {

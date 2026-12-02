@@ -1,0 +1,97 @@
+{
+  "worker": "w06-audit",
+  "phase": 287,
+  "baseDate": "2026-12-02",
+  "checkedAt": "2026-12-02",
+  "dataFilesEdited": [],
+  "checkedSources": [
+    { "label": "監査委員事務局トップ", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/", "status": 200, "pageUpdatedAt": "2026-04-28", "newSince20261020": false },
+    { "label": "監査委員事務局RSS", "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/soshiki-12-78.xml", "status": 200, "pageUpdatedAt": "2026-04-28", "newSince20261020": false },
+    { "label": "監査の種類と監査結果", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1213.html", "status": 200, "pageUpdatedAt": "2024-04-01", "newSince20261020": false, "note": "2026-10-20は404、同URLで再掲載" },
+    { "label": "決算審査意見書・基金運用状況審査意見書の公表について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html", "status": 200, "pageUpdatedAt": "2025-10-09", "newSince20261020": false, "note": "表示の更新日は2025-10-09だが令和7年度分（29429・29430）を掲載。PDFはすべてLast-Modified 2026-10-21" },
+    { "label": "定期監査報告書の公表について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html", "status": 200, "pageUpdatedAt": "2026-04-28", "newSince20261020": false },
+    { "label": "財政援助団体等監査報告書の公表について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1208.html", "status": 200, "pageUpdatedAt": "2026-03-13", "newSince20261020": false },
+    { "label": "健全化判断比率等審査意見書の公表について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1209.html", "status": 200, "pageUpdatedAt": "2025-10-09", "newSince20261020": false },
+    { "label": "住民監査請求監査結果の公表について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1211.html", "status": 200, "pageUpdatedAt": "2021-08-01", "newSince20261020": false, "note": "公表する報告書なし" },
+    { "label": "行政監査報告書の公表について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1205.html", "status": 200, "pageUpdatedAt": "2022-03-11", "newSince20261020": false, "note": "公表する報告書なし" },
+    { "label": "監査委員制度の概要", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1207.html", "status": 200, "pageUpdatedAt": "2025-05-09", "newSince20261020": false },
+    { "label": "決算審査意見書PDF 令和5〜7年度", "urls": [
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20032.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20033.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24565.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24566.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29430.pdf"
+      ], "status": 200, "lastModified": "2026-10-21T00:00:19Z" },
+    { "label": "健全化判断比率等審査意見書PDF 令和5〜7年度", "urls": [
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20034.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24567.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29431.pdf"
+      ], "status": 200, "lastModified": "2026-10-21T00:00:19Z" },
+    { "label": "令和4年度決算審査意見書PDF", "urls": [
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/15731.pdf",
+        "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/15733.pdf"
+      ], "status": 404 },
+    { "label": "行政改革推進課トップ・新着一覧", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/index-2.html", "status": 200, "pageUpdatedAt": "2026-12-01", "newSince20261020": true },
+    { "label": "【第9次行財政改革】延岡市行財政改革推進委員会の開催状況について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/53042.html", "status": 200, "pageUpdatedAt": "2026-12-01", "newSince20261020": true },
+    { "label": "答申書（第9次延岡市行財政改革大綱案について）", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30006.pdf", "status": 200, "documentDate": "2026-11-30", "newSince20261020": true },
+    { "label": "第三セクター等の経営改善に関する取り組みについて", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/1759.html", "status": 200, "pageUpdatedAt": "2026-11-18", "newSince20261020": true },
+    { "label": "事務処理ミスの公表（令和8年9月分）", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/52545.html", "status": 200, "pageUpdatedAt": "2026-10-20", "newSince20261020": true },
+    { "label": "事務処理ミスの公表（令和8年10月分）", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/52294.html", "status": 200, "pageUpdatedAt": "2026-11-20", "newSince20261020": true },
+    { "label": "事務処理ミスの公表（令和8年11月分）（個別公表）", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/53146.html", "status": 200, "pageUpdatedAt": "2026-11-20", "newSince20261020": true },
+    { "label": "第8次行財政改革の令和7年度における進捗状況について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/50356.html", "status": 200, "pageUpdatedAt": "2026-06-15", "newSince20261020": false },
+    { "label": "指定管理者制度", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/26313.html", "status": 200, "pageUpdatedAt": "2025-04-28", "newSince20261020": false, "note": "導入施設一覧 27775.pdf（令和8年4月1日現在、Last-Modified 2026-06-24）" },
+    { "label": "延岡市公共施設維持管理計画の改訂(令和4年2月)", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/1344.html", "status": 200, "pageUpdatedAt": "2022-04-18", "newSince20261020": false },
+    { "label": "総合政策課トップ・新着一覧", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/index-2.html", "status": 200, "newSince20261020": false, "note": "評価・効果検証関係の新規公表なし" },
+    { "label": "契約管理課トップ・新着一覧", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/index-2.html", "status": 200, "pageUpdatedAt": "2026-12-01", "newSince20261020": true, "note": "入札公告と物品等入札参加資格審査申請（定期受付）のみ。制度改正・指名停止の公表なし" },
+    { "label": "建設工事等・清掃等・物品等入札結果", "urls": [
+        "https://www.city.nobeoka.miyazaki.jp/soshiki/12/1636.html",
+        "https://www.city.nobeoka.miyazaki.jp/soshiki/12/1637.html",
+        "https://www.city.nobeoka.miyazaki.jp/soshiki/12/1621.html"
+      ], "status": 200, "pageUpdatedAt": "2026-04-01", "newSince20261020": false },
+    { "label": "市サイト全体新着RSS", "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/list1.xml", "status": 200, "note": "101件（2026-10-22〜12-01）。監査・指定管理選定・計画改訂の新規公表なし" }
+  ],
+  "existingCoverage": [
+    { "area": "決算審査意見書（出典）", "file": "src/data/archiveFiscalYears.json", "status": "covered", "note": "出典URLは生存。令和7年度分はTASK-214/Worker 04" },
+    { "area": "監査委員（人事）", "file": "src/data/citySpecialPosts.json", "status": "covered", "note": "1207.htmlの3名（後藤博文・服部俊明・甲斐正幸）と一致" },
+    { "area": "健全化判断比率等審査意見書", "file": null, "status": "no-field", "note": "financeDashboard.jsonの健全化判断比率は財政課資料が出典" },
+    { "area": "定期監査・財政援助団体等監査・措置状況・住民監査請求・行政監査・例月出納検査", "file": null, "status": "no-field" },
+    { "area": "行財政改革（大綱・進捗・推進委員会）", "file": null, "status": "no-field", "note": "archivePolicyCategories/themesの「行財政改革」は分類ラベルのみ" },
+    { "area": "事務事業評価・行政評価", "file": null, "status": "no-field" },
+    { "area": "指定管理者制度", "file": null, "status": "no-field" },
+    { "area": "公共施設維持管理計画・個別施設計画", "file": null, "status": "no-field" },
+    { "area": "入札・契約", "file": null, "status": "no-field" },
+    { "area": "第三セクター経営状況・事務処理ミス", "file": null, "status": "no-field", "note": "2026-10-20報告でも掲載欄なしと記録済み" },
+    { "area": "パブリックコメント", "file": "src/data/publicComments.json", "status": "covered", "note": "第9次行財政改革大綱（案）のパブコメが始まれば追加対象" }
+  ],
+  "proposedRecords": [],
+  "optionalUpdates": [
+    { "file": "src/data/citySpecialPosts.json", "target": "role=auditor 3件", "field": "lastVerifiedAt", "from": "2026-09-05", "to": "2026-12-02", "valueChange": false, "source": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1207.html" }
+  ],
+  "proposedSchemas": [
+    { "area": "監査結果の公表一覧", "usefulness": "high", "fields": ["id", "auditType", "fiscalYear", "periodLabel", "targetUnits", "reportUrl", "measuresUrl", "measuresStatus", "sourcePageUrl", "lastVerifiedAt"], "note": "措置状況PDFが無い回を「指摘なし」と扱わない" },
+    { "area": "行財政改革", "usefulness": "high", "fields": ["id", "planName", "status", "milestones[]", "progressReports[]", "sourcePageUrl", "lastVerifiedAt"], "note": "第8次 令和7年度: 96項目中 実施90、A9/B75/C6（市の評価、50356.html）" },
+    { "area": "指定管理者制度導入施設", "usefulness": "medium", "fields": ["facilityName", "managerName", "periodStart", "periodEnd", "billId", "sourceUrl", "asOf"] },
+    { "area": "公共施設維持管理計画", "usefulness": "medium-low", "note": "令和4年2月改訂、5年ごとに見直し" },
+    { "area": "入札・契約", "usefulness": "low-medium", "note": "契約管理課の入札結果ページへのリンク集にとどめる案" }
+  ],
+  "parentRequests": [
+    "第9次行財政改革大綱（案）のパブリックコメント実施予定をパブコメ担当workerへ共有（publicComments.json 追加候補）",
+    "監査結果一覧・行財政改革の新しい欄を作るかどうかの判断（作る場合はTASKS.mdへ別タスク登録）",
+    "外部リンク監査で /soshiki/78/1213.html が200に戻ったことを記録（TASK-209で404とした件の訂正。src/dataでは出典に未使用）"
+  ],
+  "unresolved": [
+    "令和8年度定期監査報告書（8月以降実施分）が未公表",
+    "令和7年度財政援助団体等監査（26236）の措置状況が未掲載",
+    "令和4年度決算審査意見書（15731・15733）は引き続き404（Internet Archiveの出典を維持）",
+    "第9次行財政改革大綱は答申済み・未策定（パブコメ・策定の公表待ち）",
+    "事務事業評価（行政評価）の専用公表ページは未確認",
+    "指名停止の公表ページは未確認"
+  ],
+  "noChange": [
+    "監査委員事務局：2026-10-20以降の新規公表なし",
+    "監査委員の構成：登録済みと一致",
+    "指定管理者制度ページ・公共施設維持管理計画・入札結果ページ：2026-10-20以降の内容更新なし",
+    "契約制度：制度改正の公表なし（入札公告と物品等入札参加資格審査申請の定期受付のみ）"
+  ]
+}

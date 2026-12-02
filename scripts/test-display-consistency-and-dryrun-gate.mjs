@@ -6,7 +6,7 @@
  *      算出され、直書きの古い日付（令和8年5月8日現在）が残っていない
  *   2. 委員会の表示人数（memberCount）と委員配列の件数が一致する
  *   3. パブリックコメントの「運用状況一覧の確認日」と「各案件の確認日」を混同しない
- *   4. 既知の削除済み（removed-confirmed）質問通告書14件がRED・サーキットブレーカー対象にならない
+ *   4. 既知の削除済み（removed-confirmed）質問通告書27件（令和8年6月14件＋9月13件）がRED・サーキットブレーカー対象にならない
  *   5. 未知の新規リンク切れ（会議録確認済み会期の通告書の消失疑い）は従来どおりREDになる
  *   6. 人口の正常な月次更新1件でサーキットブレーカーが発動しない
  *   7. Updaterの失敗・RED・サーキットブレーカー・error・品質監査失敗のいずれかでワークフローが失敗する
@@ -116,10 +116,10 @@ console.log("\n一般質問（questions）Updater");
 const memberIdSet = new Set(readJson("src/data/members.json").map((m) => m.id));
 const allowedHosts = new Set(["www.city.nobeoka.miyazaki.jp"]);
 
-check("既知の削除済み（removed-confirmed）質問通告書14件は判定対象外で、RED・サーキットブレーカーの母数にならない", () => {
+check("既知の削除済み（removed-confirmed）質問通告書27件（令和8年6月14件＋9月13件）は判定対象外で、RED・サーキットブレーカーの母数にならない", () => {
   const notices = readJson("src/data/councilWatchedDocuments.json").filter((r) => r.category === "question-notice");
   const resolved = notices.filter(isResolvedQuestionNoticeRecord);
-  assert.equal(resolved.length, 14, "removed-confirmed の質問通告書が14件ではない");
+  assert.equal(resolved.length, 27, "removed-confirmed の質問通告書が27件ではない");
   const remaining = notices.filter((r) => !isResolvedQuestionNoticeRecord(r));
   assert.ok(remaining.every((r) => r.status === "published"), "判定対象に削除済み資料が残っている");
 });

@@ -84,6 +84,34 @@ const ARCHIVE_FISCAL_YEARS_PATH = join(ROOT, "src", "data", "archiveFiscalYears.
 const FINANCE_DASHBOARD_PATH = join(ROOT, "src", "data", "financeDashboard.json");
 const STATE_DIR = join(__dirname, "state");
 const STATE_PATH = join(STATE_DIR, "finance-state.json");
+// 人が内容を確認済みのハッシュ（Git管理）。state/ は .gitignore のためCIでは毎回空になり、
+// 内容が変わっていないPDFでも outcome="new"→YELLOW が毎回出ていた（24913.pdf、2026-10-21 TASK-213で確認）。
+// ここに記録したハッシュと一致すれば「確認済みのまま変化なし」、異なれば人が確認して
+// このファイルを更新するまで毎回 "updated"→YELLOW を出し続ける（state/ と違い自動では更新しない）。
+const ACKNOWLEDGED_HASHES_PATH = join(__dirname, "acknowledged-hashes.json");
+
+/** 人が確認済みのハッシュを読む。ファイルが無い・壊れている場合は空（従来どおり state/ のみで判定）。 */
+function loadAcknowledgedHashes(path = ACKNOWLEDGED_HASHES_PATH) {
+  if (!existsSync(path)) return {};
+  try {
+    const parsed = JSON.parse(readFileSync(path, "utf8"));
+    return parsed && typeof parsed.entries === "object" && parsed.entries !== null ? parsed.entries : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * ハッシュ監視資料の outcome を決める。確認済みハッシュ（acknowledged）があればそれを基準にし、
+ * 無ければ従来どおり前回実行時のハッシュ（state/）を基準にする。
+ */
+function decideBinaryHashOutcome({ contentHash, previousHash, acknowledgedHash }) {
+  if (typeof acknowledgedHash === "string" && acknowledgedHash.length > 0) {
+    return { outcome: acknowledgedHash === contentHash ? "unchanged" : "updated", baseline: "acknowledged" };
+  }
+  if (previousHash === null || previousHash === undefined) return { outcome: "new", baseline: "none" };
+  return { outcome: previousHash === contentHash ? "unchanged" : "updated", baseline: "previous-run" };
+}
 
 function log(...args) {
   if (verbose) console.log(...args);
@@ -356,7 +384,7 @@ async function evaluateYearIndexTarget({ url, sourceType, linkPattern, knownLate
 }
 
 /** バイナリ資料（PDF等）のハッシュのみを監視する（内容抽出はしない＝常にYELLOW扱い）。 */
-async function evaluateBinaryHashTarget({ url, sourceType, stateKey, state }) {
+async function evaluateBinaryHashTarget({ url, sourceType, stateKey, state, acknowledged = {} }) {
   let buffer;
   try {
     buffer = await fetchCitySiteBuffer(url);
@@ -365,8 +393,10 @@ async function evaluateBinaryHashTarget({ url, sourceType, stateKey, state }) {
   }
   const contentHash = sha256OfBuffer(buffer);
   const previousHash = state[stateKey]?.contentHash ?? null;
-  const outcome = previousHash === null ? "new" : previousHash === contentHash ? "unchanged" : "updated";
-  return { url, sourceType, contentHash, schemaValid: true, schemaErrors: [], outcome, anomalyDetected: false };
+  const ack = acknowledged[stateKey];
+  const acknowledgedHash = ack && ack.url === url ? ack.contentHash : null;
+  const { outcome, baseline } = decideBinaryHashOutcome({ contentHash, previousHash, acknowledgedHash });
+  return { url, sourceType, contentHash, schemaValid: true, schemaErrors: [], outcome, baseline, anomalyDetected: false };
 }
 
 const BUDGET_REVISIONS_PATH = join(ROOT, "src", "data", "budgetRevisions.json");
@@ -802,6 +832,7 @@ async function main() {
     sourceType: "本市の財政状況について（延岡市公式PDF、基金残高等。内容は未抽出のため変更検知のみ）",
     stateKey: "fundPolicyPdf",
     state,
+    acknowledged: loadAcknowledgedHashes(),
   });
   if (fundResult.fetchError) {
     const result = classifyItem({
@@ -860,7 +891,7 @@ async function main() {
       httpStatus: 200,
       contentHash: fundResult.contentHash,
       parserVersion: PARSER_VERSION,
-      extractionStatus: `contentHashのみ監視（PDF本文抽出なし）`,
+      extractionStatus: `contentHashのみ監視（PDF本文抽出なし、比較基準=${fundResult.baseline}）`,
       validationStatus: validation.valid ? "schema_valid" : "schema_invalid",
       validationErrors: validation.errors,
       level: result.level,

@@ -80,6 +80,21 @@ function saveLocalState(state) {
 }
 
 /** 本番データ（読み取り専用）から、既に登録済みの最新人口エントリを取得する。 */
+// 月次の最新値は financeDashboard.json の populationTrend.latest に登録される（archiveFiscalYears.json は
+// 年度ごとの値で、基準日は年1回しか進まない）。archiveFiscalYears だけを基準にすると、登録済みの月でも
+// 毎回「新しい基準日」と判定されていたため、両方を読み、基準日が新しい方を既知最新値とする（2026-12-02）。
+const FINANCE_DASHBOARD_PATH = join(ROOT, "src", "data", "financeDashboard.json");
+
+function loadDashboardLatest() {
+  try {
+    const latest = JSON.parse(readFileSync(FINANCE_DASHBOARD_PATH, "utf8"))?.populationTrend?.latest;
+    if (!latest || latest.population == null || typeof latest.referenceDate !== "string") return null;
+    return { referenceDate: latest.referenceDate, population: latest.population, households: latest.households ?? null, fiscalYear: null, source: "financeDashboard.populationTrend.latest" };
+  } catch {
+    return null;
+  }
+}
+
 function loadProductionBaseline() {
   const years = JSON.parse(readFileSync(ARCHIVE_FISCAL_YEARS_PATH, "utf8"));
   let latest = null;
@@ -87,9 +102,11 @@ function loadProductionBaseline() {
     const p = y.population;
     if (!p || p.population == null || !p.referenceDate) continue;
     if (!latest || p.referenceDate > latest.referenceDate) {
-      latest = { referenceDate: p.referenceDate, population: p.population, households: p.households ?? null, fiscalYear: y.fiscalYear };
+      latest = { referenceDate: p.referenceDate, population: p.population, households: p.households ?? null, fiscalYear: y.fiscalYear, source: "archiveFiscalYears" };
     }
   }
+  const dashboard = loadDashboardLatest();
+  if (dashboard && (!latest || dashboard.referenceDate > latest.referenceDate)) return dashboard;
   return latest;
 }
 

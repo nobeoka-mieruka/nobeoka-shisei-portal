@@ -1,0 +1,131 @@
+{
+  "worker": "W10",
+  "phase": "Phase291",
+  "area": "自動更新・データ品質",
+  "baseDate": "2026-12-02",
+  "checkedItems": [
+    "gh run list 2026-10-20〜12-01：4ワークフロー計171回、失敗0",
+    "dry-run #46525805407（11/30）のArtifact：bills GREEN28／questions GREEN13（除外14）／finance YELLOW3／population YELLOW1",
+    "コミット18571546（TASK-016B review_required）の検知内容と県ページの現況",
+    "コミット1f771194（第28回審議結果29912.pdf・議案第73号の自動登録）、2f291f2d・b4ed2fec・a0bcae51（日付更新のみ）",
+    "Sync council data 11/19・11/24・11/30の実処理ログとArtifact",
+    "Civic archive crawler 12/01のログ（stale統合・population 404）",
+    "市議会公式6758・1416・1402・1456ページの現況（12/02）",
+    "fetch-nobeoka-council-documents.mjs／extract-council-pdf-data.mjsの差し替え・重複防止ロジック",
+    "24913.pdfの現ハッシュ（18b35924…、Last-Modified 2025-11-14）",
+    "本番 pages.dev：HTTP 200、sitemap一致、12月PDFハッシュ一致、Cloudflare Pagesチェックsuccess",
+    "外部リンク検査952URL（出力はスクラッチ）"
+  ],
+  "findings": [
+    {
+      "severity": "high",
+      "item": "TASK-016B：令和7年分政治資金収支報告書が2026-11-30に公表済み（みうら久知後援会 teiki/2025/sonota/documents/435.pdf）",
+      "evidence": "県public.html 更新日2026-11-30「令和7年分(令和8年11月30日公表)」。blockedTaskWatchは10/23からreview_requiredのままで再通知されない。10/23の変化は解散団体分（令和8年10月1日公表分）で無関係"
+    },
+    {
+      "severity": "high",
+      "item": "9月定例会の質問通告書13件（28849〜28861.pdf）が404",
+      "evidence": "12/01に1402.htmlが第28回へ切り替わった。外部リンク検査で404。generalQuestions・councilWatchedDocuments等が参照。次回dry-run questionsでサーキットブレーカー発動の可能性"
+    },
+    {
+      "severity": "medium",
+      "item": "Sync council dataの検出（第28回日程29821・予定表29939、12月通告書18件）が台帳に届かない",
+      "evidence": "11/24・11/30とも会議日程 新規2を検出したがBOT_PULL_REQUESTS_ENABLED未設定。通告書は12/01公開で、5日ゲートのため次の検出は12/05以降"
+    },
+    {
+      "severity": "medium",
+      "item": "第28回審議結果29912.pdfを自動登録（2026-12会期、議案第73号 11/27可決）。会期日程情報なし",
+      "evidence": "commit 1f771194"
+    },
+    {
+      "severity": "medium",
+      "item": "財政12月補正2件が未登録（dry-run YELLOW）",
+      "evidence": "29932/29933.pdf（一般会計）、29914.pdf（企業会計）"
+    },
+    {
+      "severity": "medium",
+      "item": "人口2026-11-01（29751.xls）が未登録。population updaterの基準がarchiveFiscalYearsのみだった",
+      "evidence": "dry-run population YELLOW。29305.xlsは404"
+    },
+    {
+      "severity": "low",
+      "item": "Civic archive crawlerが10/20の古いsync-council-data-report.jsonを毎回統合している",
+      "evidence": "12/01の実行でgeneral-question/member-rosterの日時が2026-10-20T08:58"
+    },
+    {
+      "severity": "low",
+      "item": "24913.pdfがCIで毎回YELLOW（基準ハッシュ無し）",
+      "evidence": "内容は不変（12/02のハッシュ18b35924…はTASK-213で照合済み）"
+    },
+    {
+      "severity": "low",
+      "item": "定期実行の開始が最大約12時間遅延",
+      "evidence": "cron UTC21:00に対し、実際の開始は00:30〜09:38 UTC"
+    },
+    {
+      "severity": "info",
+      "item": "本番とorigin/main 2f291f2dの差分なし",
+      "evidence": "sitemap.xmlがバイト一致、12月PDFのハッシュ一致、Cloudflare Pagesチェックsuccess"
+    },
+    {
+      "severity": "info",
+      "item": "Actions失敗0件（10/20以降）",
+      "evidence": "gh run list"
+    }
+  ],
+  "changes": [
+    {
+      "file": "scripts/auto-update/finance/acknowledged-hashes.json",
+      "summary": "新規。人が照合済みのハッシュ（24913.pdf＝18b35924…、2026-10-21 TASK-213）をGit管理"
+    },
+    {
+      "file": "scripts/auto-update/finance/update-finance.mjs",
+      "summary": "確認済みハッシュがあればそれと比べる（一致GREEN／不一致は人が更新するまで毎回YELLOW）。無ければ従来どおりstate/と比べる。extractionStatusに比較基準を表示"
+    },
+    {
+      "file": "scripts/check-external-links.mjs",
+      "summary": "--out=<path>を追加（キャッシュは読むだけで、指定パスへ書き出す）"
+    },
+    {
+      "file": "scripts/auto-update/population/resolve-population-source.mjs",
+      "summary": "PINNED_POPULATION_XLS_URLを29305→29751へ更新（親依頼）"
+    },
+    {
+      "file": "scripts/auto-update/population/update-population.mjs",
+      "summary": "既知の最新値をarchiveFiscalYearsとfinanceDashboard.populationTrend.latestのうち基準日が新しい方にする（親依頼）"
+    },
+    {
+      "file": ".github/workflows/sync-council-data.yml",
+      "summary": "ジョブ要約の案内文で存在しないnpm script名をnode scripts/sync-council-data.mjs --forceへ修正（文言のみ）"
+    }
+  ],
+  "parentRequests": [
+    "[高] TASK-016B：435.pdfを照合して登録し、blockedTaskWatchのlastAcknowledgedHashを更新",
+    "[高] councilWatchedDocumentsへ29821・29939・12月通告書18件を反映（node scripts/sync-council-data.mjs --forceをローカルで実行し人が確認）",
+    "[高] 9月の通告書13件の404をremoved-suspectedとして処理し、出典を保存版へ",
+    "[中] councilSessions 2026-12の会期日程を29821.pdfで補完。12月の議案IDは2026-12-gian-番号で統一",
+    "[中] budgetRevisionsへ12月補正2件を登録（原本で照合）",
+    "[中] 人口2026-11-01（107,496）をfinanceDashboard.populationTrend.latestなどへ登録（原本で照合）",
+    "[低] archiveCrawlerTargetsのpopulation固定URL（29305、404）を見直す",
+    "[低] その他の404（28674・29336・soshiki/40/52207・soshiki/60/52197・西都市PDF 2件）を確認。リンク監査キャッシュの更新はスクラッチの結果を取り込む"
+  ],
+  "unresolved": [
+    "BOT_PULL_REQUESTS_ENABLEDの設定（ユーザー判断）",
+    "crawlerが古いsyncレポートを読み続ける問題（ワークフローをまたぐcacheの共有、または古さの表示を提案）",
+    "定期実行の遅延：重点日はworkflow_dispatchで手動実行",
+    "第27回の会議録公開後、check-pending-council-minutesの既知会期に第27回を追加",
+    "日向市503・web.archive/YouTubeの接続エラーは日を改めて再確認"
+  ],
+  "linkCheck": {
+    "output": "C:Usersym198AppDataLocalTempclaude8a742ed3ee477386edeb6d30-5fb1-442e-9d5a-1d446710f23bscratchpadw10external-link-check.json",
+    "summary": {
+      "ok": 882,
+      "redirect": 13,
+      "not_found_404": 47,
+      "server_error": 4,
+      "error": 6
+    },
+    "newlyBroken": 30,
+    "sharedReportModified": false
+  }
+}

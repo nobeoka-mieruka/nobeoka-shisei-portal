@@ -1,0 +1,76 @@
+{
+  "worker": "W07",
+  "phase": "Phase288",
+  "scope": "福祉・医療・教育・子育て（パブリックコメント含む）",
+  "baseDate": "2026-12-02",
+  "editedFiles": ["src/data/publicComments.json"],
+  "validation": { "validateData": "errors=0 warnings=21（publicComments関連の警告なし）", "typecheck": "success" },
+  "checkedSources": [
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "result": "200、2026年12月1日更新" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/28/52747.html", "result": "200、2026年12月1日更新（ハートフルプラン21（案）意見募集）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/57/53140.html", "result": "200、2026年11月25日更新（若葉地区雨水枝線工事 結果）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "result": "200、2026年11月27日更新（中小企業振興センター 結果）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/52207.html", "result": "404" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/60/52197.html", "result": "404" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29186.pdf", "result": "404" },
+    { "url": "https://web.archive.org/web/20261012171053/https://www.city.nobeoka.miyazaki.jp/soshiki/60/52197.html", "result": "保存版あり（更新日2026年10月2日、募集期間10/13〜11/12）" },
+    { "url": "https://web.archive.org/web/20261006205919/https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29186.pdf", "result": "保存版あり（PDF 20ページ）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/51626.html", "result": "404（継続）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28700.pdf", "result": "404（継続）、保存版なし" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/", "result": "総合政策課のページ一覧。教育大綱の結果・策定ページなし" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/60/", "result": "アスリートタウン推進課のページ一覧。西階陸上競技場の移動先なし" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/75/49932.html", "result": "200、2026年6月5日更新（変化なし）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/81/50255.html", "result": "200、2026年7月3日更新（変化なし）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/4/50218.html", "result": "200、2026年7月17日更新（変化なし）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/30/52183.html", "result": "200、2026年9月28日更新（変化なし）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/30/52716.html", "result": "200、2026年11月20日更新（南部子育て拠点 基本設計の策定）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/list1-1.html", "result": "新着情報の一覧（1〜8ページ、2026-07-21〜12-01）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53234.html", "result": "令和8年11月20日市長定例記者会見（12月補正）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29847.pdf", "result": "令和8年度12月補正予算の概要（12ページ、テキスト抽出）" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/52730.html", "result": "令和8年10月23日市長定例記者会見" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/59/52888.html", "result": "全国学力・学習状況調査結果（本市の概要）、2026年11月9日更新" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/31/", "result": "障がい福祉課のページ一覧。次期障がい福祉計画の意見募集なし" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/35/", "result": "地域医療政策課のページ一覧。新規事項なし" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/58/", "result": "教育政策課のページ一覧。再編計画の新しいページなし" },
+    { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/59/", "result": "学校教育課のページ一覧" }
+  ],
+  "changes": [
+    { "file": "src/data/publicComments.json", "recordId": "(dataset)", "field": "statusSourceUpdatedAt", "before": "2026-10-13", "after": "2026-12-01", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "evidence": "更新日：2026年12月1日更新" },
+    { "file": "src/data/publicComments.json", "recordId": "(dataset) および pc-r08-001〜007", "field": "lastVerifiedAt", "before": "2026-10-21", "after": "2026-12-02", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "evidence": "一覧と全案件のページ・資料を2026-12-02に再確認" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-004", "field": "note / sourceRefs", "before": "基本設計（案）の結果まで", "after": "基本設計の策定（令和8年10月）、概算建設費 11.8→11.6億円、運営開始 令和11年3月→10月を追記。策定ページを出典に追加", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/30/52716.html", "evidence": "2026年11月20日更新ページの本文" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-005", "field": "note", "before": "【2026-10-21】まで", "after": "【2026-12-02】再確認（結果準備中・404のまま）を追記", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "evidence": "12/1更新版の一覧で「意見募集を終了した案件（結果準備中）」" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-006", "field": "status", "before": "open", "after": "result-published", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "evidence": "「意見募集を終了した案件（結果）」に掲載" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-006", "field": "officialUrl", "before": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/52207.html", "after": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "evidence": "一覧のリンク先が53256に変更。旧52207は404" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-006", "field": "documentUrls", "before": [], "after": ["https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29876.pdf"], "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "evidence": "「1 意見募集対象」の資料" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-006", "field": "resultUrl", "before": null, "after": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29879.pdf", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "evidence": "「意見内容と市の考え方」のPDF" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-006", "field": "submitterCount / opinionCount", "before": "null / null", "after": "2 / 20", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "evidence": "提出者数：2名、提出された意見数：20件" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-006", "field": "sourcePageUpdatedAt / note / sourceRefs", "before": "2026-09-26", "after": "2026-11-27（結果ページの更新日）", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "evidence": "更新日：2026年11月27日更新（新着情報の一覧の表示は11月26日）" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-007", "field": "status", "before": "open", "after": "closed-preparing-result", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "evidence": "「意見募集を終了した案件（結果準備中）」に掲載" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-007", "field": "sourceRefs / note", "before": "公式ページと一覧のみ", "after": "Internet Archive の保存版（ページ・PDF）を追加。404になったことを追記", "sourceUrl": "https://web.archive.org/web/20261012171053/https://www.city.nobeoka.miyazaki.jp/soshiki/60/52197.html", "evidence": "52197.html と 29186.pdf が404。保存版でタイトル・更新日・募集期間を確認" }
+  ],
+  "newRecords": [
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-008", "title": "「若葉地区雨水枝線工事」変更", "status": "result-published", "period": "2026-10-28〜2026-11-17", "counts": "0人・0件（市の公表値）", "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/57/53140.html" },
+    { "file": "src/data/publicComments.json", "recordId": "pc-r08-009", "title": "第10期ハートフルプラン21 (案)", "status": "open", "period": "2026-12-01〜2026-12-21", "documents": ["https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29792.pdf", "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29765.pdf"], "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/28/52747.html" }
+  ],
+  "parentRequests": [
+    { "target": "src/data/mayorPressConferences.ts", "request": "令和8年10月23日（/site/mayor/52730.html）と11月20日（/site/mayor/53234.html）の定例記者会見が未登録。市長担当の Worker と重複していないか確認のうえ登録" },
+    { "target": "src/data/updateHistory.json", "request": "パブコメの更新（新規 pc-r08-008・009、状態変更 006 結果公表・007 結果準備中、南部子育て拠点の基本設計の策定）を記録" },
+    { "target": "reports/external-link-check.json", "request": "新しい404：soshiki/60/52197.html、uploaded/attachment/29186.pdf、soshiki/40/52207.html（52207はデータから外した）" },
+    { "target": "npm test（scripts/test-display-consistency-and-dryrun-gate.mjs）", "request": "publicComments の不変条件（pc-r08-005 の保存版出典・resultUrl=null、sourcePageUpdatedAt ≤ lastVerifiedAt）は維持している。親側で実行して確認" },
+    { "target": "Worker 04（12月補正）", "request": "福祉・医療・教育関連の事業名（障がい児通所給付、認定こども園運営、地域医療体制整備、夜間急病センター施設補修助成、一時預かり・病児保育施設整備、小中学校空調設備整備（新）、南浦中学校閉校記念（新）、介護保険給付費、恒富地区高齢者コミュニティセンター指定管理料・ヘルストピア延岡の債務負担）の金額と突き合わせ" }
+  ],
+  "unresolved": [
+    { "recordId": "pc-r08-005", "item": "延岡市教育大綱（素案）の結果", "state": "WAITING_EXTERNAL（12/1更新版でも結果準備中。ページ・PDFは404）" },
+    { "recordId": "pc-r08-007", "item": "西階公園陸上競技場整備基本計画（案）の結果と、案件ページの移動先", "state": "WAITING_EXTERNAL" },
+    { "recordId": "pc-r08-009", "item": "第10期ハートフルプラン21の結果（12/21締切）", "state": "募集中" },
+    { "recordId": null, "item": "次期（第8期）障がい福祉計画・（第4期）障がい児福祉計画の意見募集", "state": "公表なし" }
+  ],
+  "noChange": [
+    { "recordId": "pc-r08-001", "reason": "ページ（2026-06-05更新）と資料PDFは変化なし。確認日のみ更新" },
+    { "recordId": "pc-r08-002", "reason": "ページ（2026-07-03更新）と資料PDFは変化なし。確認日のみ更新" },
+    { "recordId": "pc-r08-003", "reason": "ページ（2026-07-17更新）と資料PDFは変化なし。確認日のみ更新" },
+    { "item": "地域医療（夜間急病センター・県立延岡病院）", "reason": "地域医療政策課に新しいページなし（12月補正の補助金のみ）" },
+    { "item": "学校再編", "reason": "教育政策課・学校教育課に新しい再編計画なし。南浦中学校の令和8年度末閉校は billVotes.json に関連議案あり" },
+    { "item": "相談支援体制", "reason": "なんでも総合相談センター・自立相談支援センターに新規事項なし" }
+  ]
+}

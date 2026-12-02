@@ -1,0 +1,852 @@
+{
+  "worker": "w04-finance",
+  "phase": "Phase285",
+  "baseDate": "2026-12-02",
+  "checkedSources": [
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+      "result": "200。令和5〜7年度の決算審査意見書・公営企業会計決算審査意見書を掲載（令和7年度＝29429・29430）"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "result": "200（81ページ、テキスト抽出可）。延監第49号 令和8年8月14日。印字P2〜P8（PDF p8〜14）から登録"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29430.pdf",
+      "result": "200（73ページ）。延監第38号 令和8年6月30日。付表5 比較貸借対照表 水道 印字P29（PDF p37）・下水道 印字P61（PDF p71）"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/52850.html",
+      "result": "新規（2026年11月1日更新）延岡市の財政事情（令和7年度決算及び令和8年度前期）。29596〜29603の8PDF"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29601.pdf",
+      "result": "令和7年度末現在の市債残高：一般会計55,998,592千円・企業会計30,035,164千円・総計86,033,756千円"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29602.pdf",
+      "result": "令和7年度歳入歳出決算状況（一般会計 歳入78,059,855・歳出75,217,002千円、市債7,891,700千円、特別会計）"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "result": "一般会計決算状況・各種財政指標（財政力指数0.53・経常収支比率97.9%・公債費負担比率13.8%・実質公債費比率8.7%・将来負担比率32.3%・実質収支比率5.2%）・基金の状況"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+      "result": "令和8年度予算ページに「12月補正（予算書）29932.pdf」「12月補正（概要書）29933.pdf」が新規掲載（PDF Last-Modified 2026-11-27）"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29933.pdf",
+      "result": "12月補正予算の概要（令和8年11月20日）。議案第56〜61号。ページ画像で目視確認"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29932.pdf",
+      "result": "補正予算書（12月補正）。議案第56〜59号、令和8年11月27日提出。企業会計（第60・61号）の予算書は未収録"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48504.html",
+      "result": "財政状況資料集：最新は令和6年度版（2026年9月30日更新）。令和7年度版は未公表"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48507.html",
+      "result": "健全化判断比率：令和7年度（51957.html）は登録済み。変更なし"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/40989.html",
+      "result": "財政分析報告書：令和6年度（2026年3月）のみ。変更なし"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/life/3/22/96/",
+      "result": "財政カテゴリ一覧：令和9年度予算編成方針の掲載なし"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24913.pdf",
+      "result": "200、Last-Modified 2025-11-14（前回と同じ）。令和8年度版のまま。MANUAL_REVIEW維持"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/39/45391.html",
+      "result": "森林環境譲与税の使途：2026年10月7日更新のまま（令和7年度分は登録済み）。変更なし"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/soshiki-2-18.xml",
+      "result": "財政課RSS：最新2026-03-31（12月補正・財政事情の新規掲載はRSSに出ていない）"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "fund.isEstimate",
+      "before": true,
+      "after": false,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "令和7年度末の決算額が公表されたため見込→決算"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "fund.balance.fiscalAdjustmentFundYen",
+      "before": 7319234000,
+      "after": 8685716000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4（PDF p10）基金の増減状況表・本年度末残高（千円）／29603.pdf 基金の状況と一致（財源調整用基金 計 8,685,716千円）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "fund.balance.fiscalReserveFundYen",
+      "before": "(キーなし)",
+      "after": 5032997000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4（PDF p10）基金の増減状況表・本年度末残高（千円）／29603.pdf 基金の状況と一致（財政調整積立基金 5,032,997千円）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "fund.balance.bondRedemptionFundYen",
+      "before": null,
+      "after": 2017113000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4（PDF p10）基金の増減状況表・本年度末残高（千円）／29603.pdf 基金の状況と一致（減債基金 2,017,113千円）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "fund.balance.otherSpecificPurposeFundsYen",
+      "before": null,
+      "after": 10508516000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4（PDF p10）基金の増減状況表・本年度末残高（千円）／29603.pdf 基金の状況と一致（その他特定目的基金 10,508,516千円）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "fund.balance.totalYen",
+      "before": null,
+      "after": 19194232000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4（PDF p10）基金の増減状況表・本年度末残高（千円）／29603.pdf 基金の状況と一致（合計 19,194,232千円）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "debt.municipalBondIssuanceYen",
+      "before": 6882300000,
+      "after": 7891700000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P3（PDF p9）市債借入償還状況表（一般会計、円）「借入額 7,891,700,000」／29602.pdf 一般会計歳入「市債」7,891,700千円"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "debt.municipalBondIssuanceValueType",
+      "before": "budget",
+      "after": "settlement",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "予算額→決算額"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "debt.municipalBondIssuanceStatus",
+      "before": "budgetOnly",
+      "after": "settlementConfirmed",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "決算額を一次資料で確認"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "debt.balance.generalAccountBondBalanceYen",
+      "before": 52157491000,
+      "after": 55998591413,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P3（PDF p9）市債借入償還状況表（一般会計、円）「本年度末残高 55,998,591,413」／29601.pdf 一般会計合計55,998,592千円"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "debt.balance.includingEnterpriseAccountsYen",
+      "before": 82192655000,
+      "after": 86033755213,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29430.pdf",
+      "evidence": "計算値：一般会計55,998,591,413＋29430.pdf付表5 水道(印字P29) 7,332,466,383+628,373,173＋下水道(印字P61) 20,030,969,714+2,043,354,530／29601.pdf 総計86,033,756千円と一致"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "debt.balance.perCapitaYen",
+      "before": null,
+      "after": 518000,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P3（PDF p9）市債借入償還状況表（一般会計、円） 本文「市民一人当たりの市債残高は、約51万8千円」（原文の概数）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "budget.generalAccountFinalBudgetYen",
+      "before": 75675078000,
+      "after": 85017707291,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P2「決算の規模」・印字P8「概況」予算現額 一般会計85,017,707,291円（FY2023・FY2024と同じ定義＝予算現額）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "budget.generalAccountSettlementYen",
+      "before": null,
+      "after": 75217002059,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P8「概況」歳出決算額75,217,002,059円／29602.pdf 歳出合計75,217,002千円"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "finance.debtServiceRatioPercent",
+      "before": null,
+      "after": 13.8,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "29603.pdf「令和7年度決算に基づく各種財政指標」 公債費負担比率13.8%"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "finance.currentAccountRatioPercent",
+      "before": null,
+      "after": 97.9,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "29603.pdf「令和7年度決算に基づく各種財政指標」 経常収支比率97.9%（29429.pdf 印字P6も97.9%）"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json",
+      "recordId": "fiscalYear:2025",
+      "field": "finance.financialStrengthIndex",
+      "before": null,
+      "after": 0.53,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "29603.pdf「令和7年度決算に基づく各種財政指標」 財政力指数0.53（29429.pdf 印字P5は0.530）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "fundBalance",
+      "field": "fundBalance.fiscalAdjustmentFunds[4]",
+      "before": {
+        "fiscalYear": "令和7年度末見込",
+        "amountThousands": 7319234,
+        "isEstimate": true
+      },
+      "after": {
+        "fiscalYear": "令和7年度末",
+        "amountThousands": 8685716,
+        "isEstimate": false
+      },
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4（PDF p10）財源調整用基金 計 本年度末残高8,685,716千円（29603.pdfの4基金合計とも一致）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "fundBalance",
+      "field": "fundBalance.totalFunds",
+      "before": {
+        "fiscalYear": "令和6年度末",
+        "fiscalAdjustmentFunds": 10508279,
+        "otherSpecificPurposeFunds": 10446448,
+        "total": 20954727
+      },
+      "after": {
+        "fiscalYear": "令和7年度末",
+        "fiscalAdjustmentFunds": 8685716,
+        "otherSpecificPurposeFunds": 10508516,
+        "total": 19194232
+      },
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "29429.pdf 印字P4 基金の増減状況表 本年度末残高（その他特定目的基金10,508,516・合計19,194,232千円）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "fundBalance",
+      "field": "fundBalance.definitionNote",
+      "before": "…令和7年度末は決算額ではなく見込額です。",
+      "after": "…令和7年度末は決算審査意見書の決算額（以前は見込額7,319,234千円）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "見込→決算の注記"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.fiscalYearLabel",
+      "before": "令和6年度決算",
+      "after": "令和7年度決算",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "29603.pdf「令和7年度決算に基づく各種財政指標」"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.realDebtServiceRatioPercent",
+      "before": 8.6,
+      "after": 8.7,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "実質公債費比率8.7%（51957.htmlとも一致）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.futureBurdenRatioPercent",
+      "before": 15.9,
+      "after": 32.3,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "将来負担比率32.3%（51957.htmlとも一致）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.fiscalStrengthIndex",
+      "before": 0.53,
+      "after": 0.53,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "財政力指数0.53（値は同じ、対象年度のみ変更）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.currentBalanceRatioPercent",
+      "before": 97.2,
+      "after": 97.9,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "経常収支比率97.9%"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.realBalanceThousandYen",
+      "before": 1762775,
+      "after": 1751060,
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "一般会計決算状況 実質収支E 1,751,060千円（前年度実質収支1,762,775千円＝旧値と同定義）"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "financialIndicators",
+      "field": "financialIndicators.note",
+      "before": "実質収支比率5.4%、公債費負担比率13.9%",
+      "after": "実質収支比率5.2%、公債費負担比率13.8%",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "同表"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "sources[section=fundBalanceTotal]",
+      "field": "sources[section=fundBalanceTotal]",
+      "before": "24565.pdf（令和6年度意見書、referenceDate 2025-03-31）",
+      "after": "29429.pdf（令和7年度意見書、referenceDate 2026-03-31、confirmedDate 2026-12-02、page 10＝PDFページ）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "evidence": "出典差し替え"
+    },
+    {
+      "file": "src/data/financeDashboard.json",
+      "recordId": "sources[section=financialIndicators]",
+      "field": "sources[section=financialIndicators]",
+      "before": "24781.pdf（令和6年度決算、2025-11-01）",
+      "after": "29603.pdf（令和7年度決算、referenceDate 2026-11-01、confirmedDate 2026-12-02）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "evidence": "出典差し替え"
+    }
+  ],
+  "newRecords": [
+    {
+      "file": "src/data/budgetRevisions.json",
+      "status": "DRAFT_NOT_APPLIED",
+      "record": {
+        "id": "fy2026-dec-1",
+        "fiscalYear": 2026,
+        "kind": "supplementary",
+        "label": "12月補正",
+        "sessionId": "2026-12",
+        "round": 1,
+        "sequence": 6,
+        "status": "案（提出済み・議決前）※既存構造には案/議決済みの区別フィールドが無い",
+        "accounts": [
+          {
+            "accountName": "一般会計",
+            "accountCategory": "一般会計",
+            "billNumber": "議案第56号",
+            "billId": "2026-12-gian-56",
+            "beforeThousandYen": 71011749,
+            "supplementaryThousandYen": 2140150,
+            "afterThousandYen": 73151899,
+            "funding": {
+              "nationalPrefecturalThousandYen": 336721,
+              "localBondThousandYen": 278000,
+              "otherThousandYen": 82852,
+              "otherNote": null,
+              "generalRevenueThousandYen": 1442577,
+              "generalRevenueNote": null,
+              "combinedContentNote": "財産収入43,233、寄附金600、繰入金32,670、繰越金1,294,770、諸収入154,156（その他＋一般財源の内容を区別せず列挙）"
+            },
+            "submittedDate": "2026-11-27",
+            "submittedDateEvidence": "29932.pdf PDF p5「令和８年11月27日提出」"
+          },
+          {
+            "accountName": "国民健康保険特別会計",
+            "accountCategory": "特別会計",
+            "billNumber": "議案第57号",
+            "billId": "2026-12-gian-57",
+            "beforeThousandYen": 12307176,
+            "supplementaryThousandYen": -7970,
+            "afterThousandYen": 12299206,
+            "funding": {
+              "nationalPrefecturalThousandYen": -9326,
+              "localBondThousandYen": null,
+              "otherThousandYen": 1356,
+              "otherNote": "一般会計繰入金△2,471、基金繰入金2,665、諸収入1,162",
+              "generalRevenueThousandYen": null,
+              "generalRevenueNote": null
+            },
+            "submittedDate": "2026-11-27",
+            "submittedDateEvidence": "29932.pdf PDF p12"
+          },
+          {
+            "accountName": "介護保険特別会計",
+            "accountCategory": "特別会計",
+            "billNumber": "議案第58号",
+            "billId": "2026-12-gian-58",
+            "beforeThousandYen": 14227587,
+            "supplementaryThousandYen": 458970,
+            "afterThousandYen": 14686557,
+            "funding": {
+              "nationalPrefecturalThousandYen": 175400,
+              "localBondThousandYen": null,
+              "otherThousandYen": 283570,
+              "otherNote": "支払基金交付金118,371、基金繰入金113,883、一般会計繰入金51,319、諸収入△3",
+              "generalRevenueThousandYen": null,
+              "generalRevenueNote": null
+            },
+            "submittedDate": "2026-11-27",
+            "submittedDateEvidence": "29932.pdf PDF p14"
+          },
+          {
+            "accountName": "後期高齢者医療特別会計",
+            "accountCategory": "特別会計",
+            "billNumber": "議案第59号",
+            "billId": "2026-12-gian-59",
+            "beforeThousandYen": 2225521,
+            "supplementaryThousandYen": 19706,
+            "afterThousandYen": 2245227,
+            "funding": {
+              "nationalPrefecturalThousandYen": null,
+              "localBondThousandYen": null,
+              "otherThousandYen": 19706,
+              "otherNote": "保険料3,913、諸収入1、一般会計繰入金8,133、繰越金7,659",
+              "generalRevenueThousandYen": null,
+              "generalRevenueNote": null
+            },
+            "submittedDate": "2026-11-27",
+            "submittedDateEvidence": "29932.pdf PDF p17"
+          },
+          {
+            "accountName": "水道事業会計",
+            "accountCategory": "企業会計",
+            "billNumber": "議案第60号",
+            "billId": "2026-12-gian-60",
+            "beforeThousandYen": 4168178,
+            "supplementaryThousandYen": 17922,
+            "afterThousandYen": 4186100,
+            "funding": {
+              "nationalPrefecturalThousandYen": -6387,
+              "localBondThousandYen": null,
+              "otherThousandYen": 24309,
+              "otherNote": "一般会計出資金2,200、損益勘定留保資金等22,109",
+              "generalRevenueThousandYen": null,
+              "generalRevenueNote": null
+            },
+            "submittedDate": null,
+            "submittedDateEvidence": "企業会計の予算書は29932.pdfに含まれず未確認（予算ページに企業会計分の予算書の掲載なし）"
+          },
+          {
+            "accountName": "下水道事業会計",
+            "accountCategory": "企業会計",
+            "billNumber": "議案第61号",
+            "billId": "2026-12-gian-61",
+            "beforeThousandYen": 7126461,
+            "supplementaryThousandYen": 9061,
+            "afterThousandYen": 7135522,
+            "funding": {
+              "nationalPrefecturalThousandYen": null,
+              "localBondThousandYen": 1600,
+              "otherThousandYen": 7461,
+              "otherNote": "一般会計補助金9,061、一般会計出資金△1,600",
+              "generalRevenueThousandYen": null,
+              "generalRevenueNote": null
+            },
+            "submittedDate": null,
+            "submittedDateEvidence": "同上"
+          }
+        ],
+        "totals": {
+          "specialAccountsOverview": {
+            "before": 28760284,
+            "supplementary": 470706,
+            "after": 29230990,
+            "note": "概要書の特別会計合計（食肉センター特別会計100千円は補正なしのため不記載）。予算書の集計表では食肉センターを含み28,760,384→29,231,090千円"
+          },
+          "enterpriseAccounts": {
+            "before": 11294639,
+            "supplementary": 26983,
+            "after": 11321622
+          },
+          "allAccountsSupplementary": 2637839
+        },
+        "generalAccountListedProjects": {
+          "projectCoverage": "listedOnly",
+          "listedTotal": {
+            "supplementaryThousandYen": 1721007,
+            "nationalPrefectural": 297632,
+            "localBondAndOther": 193100,
+            "generalRevenue": 1230275
+          },
+          "projects": [
+            {
+              "no": 1,
+              "name": "離島地域買い物環境整備支援事業",
+              "department": "地域政策課",
+              "isNew": true,
+              "budgetClassification": "2総務費 1)総務管理費 (9)企画費",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 5611,
+              "afterThousandYen": 5611,
+              "funding": "国県3,796／一般1,815"
+            },
+            {
+              "no": 2,
+              "name": "南延岡駅バリアフリー化整備促進事業",
+              "department": "地域政策課",
+              "isNew": false,
+              "budgetClassification": "同上",
+              "beforeThousandYen": 685,
+              "supplementaryThousandYen": 1159,
+              "afterThousandYen": 1844,
+              "funding": "一般1,159"
+            },
+            {
+              "no": 3,
+              "name": "男女共同参画センター空調更新事業",
+              "department": "総合政策課",
+              "isNew": true,
+              "budgetClassification": "同上",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 12595,
+              "afterThousandYen": 12595,
+              "funding": "(債)9,400／一般3,195"
+            },
+            {
+              "no": 4,
+              "name": "国民スポーツ大会実行委員会負担金",
+              "department": "国スポ・障スポ推進課",
+              "isNew": false,
+              "budgetClassification": "(12)国スポ・障スポ推進費",
+              "beforeThousandYen": 312596,
+              "supplementaryThousandYen": 88407,
+              "afterThousandYen": 401003,
+              "funding": "一般88,407"
+            },
+            {
+              "no": 5,
+              "name": "財政調整基金積立金",
+              "department": "財政課",
+              "isNew": false,
+              "budgetClassification": "(14)財政調整基金費",
+              "beforeThousandYen": 21094,
+              "supplementaryThousandYen": 875531,
+              "afterThousandYen": 896625,
+              "funding": "一般875,531（令和7年度決算剰余金1,751,061千円×1/2）"
+            },
+            {
+              "no": 6,
+              "name": "障がい福祉サービス給付事業",
+              "department": "障がい福祉課",
+              "isNew": false,
+              "budgetClassification": "3民生費 1)社会福祉費 (3)障がい者自立支援費",
+              "beforeThousandYen": 3615326,
+              "supplementaryThousandYen": 155493,
+              "afterThousandYen": 3770819,
+              "funding": "国県114,690／一般40,803"
+            },
+            {
+              "no": 7,
+              "name": "障がい児通所給付事業",
+              "department": "障がい福祉課",
+              "isNew": false,
+              "budgetClassification": "同上",
+              "beforeThousandYen": 1018871,
+              "supplementaryThousandYen": 120249,
+              "afterThousandYen": 1139120,
+              "funding": "国県90,186／一般30,063"
+            },
+            {
+              "no": 8,
+              "name": "認定こども園運営事業",
+              "department": "こども保育課",
+              "isNew": false,
+              "budgetClassification": "2)児童福祉費 (4)子育て支援費",
+              "beforeThousandYen": 4051615,
+              "supplementaryThousandYen": 201834,
+              "afterThousandYen": 4253449,
+              "funding": "国県88,960／一般112,874"
+            },
+            {
+              "no": 9,
+              "name": "地域医療体制整備事業",
+              "department": "地域医療政策課",
+              "isNew": false,
+              "budgetClassification": "4衛生費 1)保健衛生費 (2)保健予防費",
+              "beforeThousandYen": 54717,
+              "supplementaryThousandYen": 9900,
+              "afterThousandYen": 64617,
+              "funding": "一般9,900"
+            },
+            {
+              "no": 10,
+              "name": "夜間急病センター施設補修助成事業",
+              "department": "地域医療政策課",
+              "isNew": true,
+              "budgetClassification": "同上",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 8503,
+              "afterThousandYen": 8503,
+              "funding": "一般8,503"
+            },
+            {
+              "no": 11,
+              "name": "ヘルストピア延岡施設整備事業",
+              "department": "総合福祉課",
+              "isNew": true,
+              "budgetClassification": "(5)健康増進施設費",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 14613,
+              "afterThousandYen": 14613,
+              "funding": "(債)13,100／一般1,513"
+            },
+            {
+              "no": 12,
+              "name": "北方最終処分場埋立区画移行事業",
+              "department": "清掃工場",
+              "isNew": true,
+              "budgetClassification": "2)清掃費 (5)塵芥埋立場管理費",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 26460,
+              "afterThousandYen": 26460,
+              "funding": "(債)19,800／一般6,660"
+            },
+            {
+              "no": 13,
+              "name": "循環型林業促進事業",
+              "department": "林務課",
+              "isNew": false,
+              "budgetClassification": "6農林水産業費 2)林業費 (2)林業振興費",
+              "beforeThousandYen": 87697,
+              "supplementaryThousandYen": 22673,
+              "afterThousandYen": 110370,
+              "funding": "その他22,673（Ｊ－クレジット販売代金）"
+            },
+            {
+              "no": 14,
+              "name": "Ｊ－クレジット基金積立金",
+              "department": "林務課",
+              "isNew": true,
+              "budgetClassification": "同上",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 29997,
+              "afterThousandYen": 29997,
+              "funding": "その他26,827（Ｊ－クレジット販売代金）／一般3,170"
+            },
+            {
+              "no": 15,
+              "name": "「東九州バスク化構想2.0」推進事業",
+              "department": "観光戦略課",
+              "isNew": false,
+              "budgetClassification": "7商工費 1)商工費 (2)商工振興費",
+              "beforeThousandYen": 11612,
+              "supplementaryThousandYen": 3641,
+              "afterThousandYen": 15253,
+              "funding": "その他2,000（地域振興基金繰入金）／一般1,641"
+            },
+            {
+              "no": 16,
+              "name": "道路長寿命化修繕事業",
+              "department": "土木課",
+              "isNew": false,
+              "budgetClassification": "8土木費 2)道路橋梁費 (2)道路維持費",
+              "beforeThousandYen": 75600,
+              "supplementaryThousandYen": 79832,
+              "afterThousandYen": 155432,
+              "funding": "(債)71,800／一般8,032"
+            },
+            {
+              "no": 17,
+              "name": "小学校施設補修事業",
+              "department": "学校支援課",
+              "isNew": false,
+              "budgetClassification": "10教育費 2)小学校費 (1)学校管理費",
+              "beforeThousandYen": 11866,
+              "supplementaryThousandYen": 24656,
+              "afterThousandYen": 36522,
+              "funding": "(債)16,800／一般7,856"
+            },
+            {
+              "no": 18,
+              "name": "小中学校空調設備整備事業",
+              "department": "学校支援課",
+              "isNew": true,
+              "budgetClassification": "2)小学校費・3)中学校費 (1)学校管理費",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 31578,
+              "afterThousandYen": 31578,
+              "funding": "(債)10,700／一般20,878"
+            },
+            {
+              "no": 19,
+              "name": "南浦中学校閉校記念事業",
+              "department": "学校支援課",
+              "isNew": true,
+              "budgetClassification": "3)中学校費 (1)学校管理費",
+              "beforeThousandYen": 0,
+              "supplementaryThousandYen": 2000,
+              "afterThousandYen": 2000,
+              "funding": "一般2,000"
+            },
+            {
+              "no": 20,
+              "name": "自治公民館建設補助事業",
+              "department": "社会教育課",
+              "isNew": false,
+              "budgetClassification": "5)社会教育費 (1)社会教育総務費",
+              "beforeThousandYen": 5972,
+              "supplementaryThousandYen": 6275,
+              "afterThousandYen": 12247,
+              "funding": "一般6,275"
+            }
+          ],
+          "otherListed": "特別会計：介護保険特別会計 保険給付費（介護保険課）補正前13,195,234・補正額430,430・補正後13,625,664千円（国県146,527／その他283,903）。企業会計（水道課・下水道課）の掲載事業は29933.pdf PDF p8で要確認（本ワーカーは数値を未転記）。"
+        },
+        "sources": [
+          {
+            "title": "令和8年度12月補正（概要書）「12月補正予算の概要」",
+            "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29933.pdf",
+            "sourceType": "概要書",
+            "pdfPage": 1,
+            "documentDate": "2026-11-20",
+            "retrievedAt": "2026-12-02",
+            "trustLevel": "PRIMARY",
+            "note": "表紙下部「令和８年11月20日」。ページ画像で目視確認。"
+          },
+          {
+            "title": "令和8年度12月補正（概要書）「主要事業等内訳（一般会計）」",
+            "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29933.pdf",
+            "sourceType": "概要書",
+            "pdfPage": 5,
+            "documentDate": "2026-11-20",
+            "retrievedAt": "2026-12-02",
+            "trustLevel": "PRIMARY",
+            "note": "PDF p5〜8（印字4〜7）をページ画像で目視確認"
+          },
+          {
+            "title": "令和8年度補正予算書（12月補正）議案第56〜59号",
+            "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29932.pdf",
+            "sourceType": "予算書",
+            "pdfPage": 5,
+            "documentDate": null,
+            "retrievedAt": "2026-12-02",
+            "trustLevel": "PRIMARY",
+            "note": "PDF p4 12月補正予算集計表、p5 議案第56号（令和８年11月27日提出）"
+          }
+        ],
+        "listingPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+        "appliedToData": false,
+        "reasonNotApplied": "budgetRevisions.json の既存構造には「案（議決前）」を表す項目が無く、accounts[].billId が billVotes.json の議案（votingDate必須）を参照し、scripts/test-budget-revisions.mjs が令和8年度を6段階・最新71,011,749千円と固定しているため、担当外ファイル（型・テスト・billVotes）を変更せずに登録すると検証が失敗する。議決済み扱いにしないため、データへは反映せず下書きとして提出する。"
+      }
+    }
+  ],
+  "parentRequests": [
+    {
+      "target": "src/pages/FinancePage.tsx L110",
+      "request": "基金の1人当たり額の人口参照年を \"令和7年\" → \"令和8年\"（2026-01-01）へ。totalFunds を令和7年度末（2026-03-31）に更新したため。変更しない場合は令和7年度末残高を2025-01-01人口で割ることになり基準日が約15か月ずれる。人口側はWorker 05の値を使用。"
+    },
+    {
+      "target": "src/pages/FinancePage.tsx L270",
+      "request": "「令和7年度は決算額ではなく見込額のため「令和7年度末見込」と表示し…」の説明文を削除または「令和7年度末は決算審査意見書の決算額」へ更新（データは isEstimate:false に変更済み）。"
+    },
+    {
+      "target": "src/data/dataCoverage.ts L44（financeIndicators.scope）",
+      "request": "「財政力指数・経常収支比率は令和6年度決算までを収録」→「令和7年度決算まで」へ（archiveFiscalYears FY2025 に登録済み。test-count-consistency は現状でも偶然通るが文言が古い）。コメントの「財政状況資料集が出るまで確定しない」は、今回の出典が延岡市「財政事情」（29603.pdf）である旨に合わせて調整を推奨。"
+    },
+    {
+      "target": "src/data/budgetRevisions.json / src/types/budgetRevision.ts / scripts/test-budget-revisions.mjs / src/data/billVotes.json",
+      "request": "令和8年度12月補正（議案第56〜61号、提出2026-11-27）の登録。newRecords[0] に会計別の補正前・補正額・補正後・財源内訳と一般会計の概要掲載20事業を検証済みの下書きとして添付。登録には (1) 2026-12 の議案56〜61 を billVotes.json に登録（議決前は result 未定）、(2) 案と議決済みを区別する項目（例：stage: \"proposed\"）を型に追加、(3) test-budget-revisions の「6段階・最新71,011,749千円」固定を「議決済み段階のみ」へ変更、が必要。議決（第28回定例会の最終日）後に議決済みとして登録するのが最も安全。財政ダッシュボードの総額（9月補正2次分後71,011,749千円）は議決前のため据え置いた。"
+    },
+    {
+      "target": "src/data/updateHistory.json",
+      "request": "「令和7年度決算（決算審査意見書・財政事情）を財政の年度別記録と財政ダッシュボードへ反映（基金・市債残高・予算現額・決算額・財政力指数・経常収支比率・公債費負担比率）」の更新履歴1件。"
+    },
+    {
+      "target": "TASKS.md / PROJECT_PLAN.md",
+      "request": "TASK-214 を DONE（2026-12-02）。新規 READY 候補：令和8年度12月補正の議決後登録、財政状況資料集 令和7年度版公表後の普通会計ベース（totalRevenue/Expenditure・歳入4項目・ordinaryAccountLocalBondBalance・debtBalanceTrend 令和7年度末）登録。"
+    },
+    {
+      "target": "生成物（searchIndex・dataQualitySummary・siteUpdate 等）",
+      "request": "archiveFiscalYears.json・financeDashboard.json の更新に伴う再生成。"
+    }
+  ],
+  "unresolved": [
+    "FY2025 budget の歳入4項目（localTaxRevenueYen 16,284,125千円 等）は引き続き予算額（現計、27138.pdf）。FY2024以前は財政状況資料集の普通会計・決算額のため、令和7年度版の公表後に同定義で置き換える（一般会計決算値は29602.pdfに市税16,341,579・地方交付税15,432,847・国庫支出金15,853,874・県支出金5,624,269千円とあるが、会計区分が異なるため未反映）。",
+    "FY2025 totalRevenueYen / totalExpenditureYen / ordinaryAccountLocalBondBalanceYen（普通会計）は財政状況資料集 令和7年度版が未公表のためnull。financeDashboard.debtBalanceTrend（普通会計・財政状況資料集ベース）の令和7年度末も同じ理由で未追加（一般会計ベースの55,998,592千円を混ぜない）。",
+    "FY2025 municipalBondIssuanceYen は一般会計の決算額（7,891,700千円）。FY2024以前は普通会計の値で、会計区分の表記が異なる（令和6年度は両者ほぼ同額）。財政状況資料集 令和7年度版で照合が必要。",
+    "実質単年度収支：決算審査意見書（一般会計 △4,111千円、繰上償還金を含む）と財政事情29603.pdf（一般会計 △11,715千円、繰上償還金0）で値が異なる。当サイトの登録項目外のため未登録・未判断。",
+    "決算審査意見書29429の財政指標は「財政力指数を除き決算統計等による速報値」と注記。登録値は延岡市「財政事情」29603.pdf（同値）を主出典とした。",
+    "令和8年度12月補正（第28回定例会）は案のため budgetRevisions.json へ未登録（parentRequests 参照）。企業会計（議案第60・61号）の予算書と提出日は未確認。",
+    "令和9年度予算編成方針：財政課ページ・財政カテゴリ一覧・RSSに掲載なし（24913.pdfは令和8年度版のまま、MANUAL_REVIEW維持）。",
+    "類似団体比較（similarMunicipalityFinanceComparison.json、FY2024）：令和7年度の総務省の同一条件の個別データが揃っていないため更新なし。",
+    "ふるさと納税実績：担当ファイルに該当項目が無く、令和7年度の寄附実績を明示した公式資料も今回の調査範囲では未確認（29602.pdfの寄附金1,373,573千円はふるさと納税以外を含むため転用しない）。"
+  ],
+  "noChange": [
+    {
+      "file": "src/data/forestEnvironmentTax.json",
+      "reason": "掲載ページ（/soshiki/39/45391.html）が2026年10月7日更新のまま。令和7年度分は登録済み"
+    },
+    {
+      "file": "src/data/similarMunicipalityFinanceComparison.json",
+      "reason": "同一条件の令和7年度公式個別データが揃っていない（推定順位を作らない）"
+    },
+    {
+      "file": "src/data/budgetRevisions.json",
+      "reason": "12月補正は議決前（案）。既存構造・テストが議決済み前提のため下書きのみ提出"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json FY2025 finance.soundness",
+      "reason": "令和7年度健全化判断比率（51957.html）登録済み、29603.pdfとも一致"
+    },
+    {
+      "file": "src/data/archiveFiscalYears.json FY2025 budget.specialAccountBudgetYen",
+      "reason": "28,884,550,000円が決算審査意見書の特別会計予算現額と一致（値据え置き）"
+    },
+    {
+      "file": "src/data/financeDashboard.json generalAccount/revenue/expenditure",
+      "reason": "9月補正（2次分）後の議決済み予算のまま。12月補正は議決前のため反映しない"
+    },
+    {
+      "file": "人口関連フィールド",
+      "reason": "担当外（Worker 05）。触っていない"
+    }
+  ],
+  "verification": {
+    "npm run validate:data": "errors=0 warnings=21（既存警告のみ）",
+    "npm run typecheck": "成功",
+    "npm run validate:finance": "errors=0 warnings=6（既存のFY2021〜23基金合計差・年度急変の警告のみ）",
+    "test-finance-data-quality": "成功",
+    "test-finance-source-hierarchy": "1019 checks 0 failures",
+    "test-finance-chart-gaps": "16件成功",
+    "test-finance-soundness-ratios": "13件成功",
+    "test-budget-revisions": "15件成功",
+    "test-count-consistency(参考)": "議案総数1216≠1215で失敗（他ワーカーの議案追加によるもの。財政指標のチェック自体は通過）"
+  }
+}

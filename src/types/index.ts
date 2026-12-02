@@ -543,7 +543,7 @@ export interface NobeokaCensusPopulationData {
     accessedAt: string;
   }[];
   ageGroups3Note?: string;
-  /** 令和7年国勢調査の速報値。確定値で改定されうるため、推移（series）には加えない。 */
+  /** 令和7年国勢調査の速報値（と、公表後の確定値）。推移（series）は延岡市統計書の数値のため、ここには加えない。 */
   census2025Preliminary?: {
     censusYear: number;
     referenceDate: string;
@@ -560,6 +560,18 @@ export interface NobeokaCensusPopulationData {
     sourceOrganization: string;
     publishedDate: string;
     caution: string;
+    /** 確定値（人口等基本集計）。公表後に記録する。延岡市統計書の推移（series）とは出典が異なるため、別に保持する。 */
+    confirmed?: {
+      population: number;
+      changeFromPreliminary: number;
+      publishedDate: string;
+      sourceUrl: string;
+      sourceTitle: string;
+      pageOrTable: string;
+      sourceOrganization: string;
+      accessedAt: string;
+      note: string;
+    };
   };
 }
 

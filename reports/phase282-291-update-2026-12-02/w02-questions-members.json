@@ -1,0 +1,708 @@
+{
+  "worker": "w02",
+  "phase": "Phase283",
+  "title": "一般質問・議員活動",
+  "referenceDate": "2026-12-02",
+  "checkedSources": [
+    {
+      "title": "総括質疑及び一般質問発言通告一覧表（第28回・令和8年12月定例会）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html",
+      "updated": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "result": "16名（12/8 6名・12/9 5名・12/10 5名）、質問順・予定時刻・会派・方式を確認"
+    },
+    {
+      "title": "質問通告書 個別16件",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29982.pdf 〜 29997.pdf",
+      "updated": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "result": "全件テキスト抽出可。提出日 令和8年12月1日。質問項目 計168件"
+    },
+    {
+      "title": "質問通告書一覧表",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29998.pdf",
+      "checkedAt": "2026-12-02",
+      "result": "1402.htmlの表と一致"
+    },
+    {
+      "title": "質問通告一覧（全員分：08年12月）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29999.pdf",
+      "checkedAt": "2026-12-02",
+      "result": "18ページ。1p=一覧表（29998と同一）、2p=方式説明、3〜18p=個別通告書16件と本文完全一致"
+    },
+    {
+      "title": "質問通告書ページ",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1416.html",
+      "updated": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "result": "12月議会の一覧表へのリンク"
+    },
+    {
+      "title": "第28回延岡市議会（定例会）会議日程（案）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29821.pdf",
+      "updated": "2026-11-20",
+      "checkedAt": "2026-12-02",
+      "result": "会期22日間（11/27〜12/18）、12/1 質問通告書提出期限、12/8〜10 総括質疑及び一般質問、11/27 故松田満男議員に対する敬弔決議（予定表上）"
+    },
+    {
+      "title": "議員名簿",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1455.html",
+      "updated": "2026-10-16",
+      "checkedAt": "2026-12-02",
+      "result": "令和8年10月14日現在（定数27名・現員25名）のまま。変更なし"
+    },
+    {
+      "title": "議長・副議長",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/7133.html",
+      "updated": "2026-05-19",
+      "checkedAt": "2026-12-02",
+      "result": "議長 早瀬賢一・副議長 小野挙。変更なし"
+    },
+    {
+      "title": "市議会の構成（委員会名簿29348.pdf・会派名簿29349.pdf）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1415.html",
+      "updated": "2026-10-16",
+      "checkedAt": "2026-12-02",
+      "result": "10月14日時点版のまま。変更なし"
+    },
+    {
+      "title": "のべおか市議会だより第109号（令和8年11月1日発行）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "updated": "2026-11-02（掲載ページ1457.html）",
+      "checkedAt": "2026-12-02",
+      "result": "画像PDF（テキスト抽出不可）のため紙面画像で確認。5〜7p 9月定例会の一般質問13名（日付別）、7p 故松田満男氏・故新井敏文氏の追悼、8p 議員定数27→26人（次回一般選挙から適用、議員全員の賛成で可決）"
+    },
+    {
+      "title": "延岡市新着一覧／議会トップ新着",
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/list1-1.html",
+      "checkedAt": "2026-12-02",
+      "result": "議員の異動・欠員・補欠選挙に関する掲載なし"
+    },
+    {
+      "title": "会議録検索システム（年別一覧）",
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/See.exe?Code=48o046ot0cia1xvtw7",
+      "checkedAt": "2026-12-02",
+      "result": "令和8年は第24回・第25回・第26回のみ。第27回（9月定例会）未掲載"
+    },
+    {
+      "title": "9月定例会の質問通告書PDF（28849〜28863.pdf）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28849.pdf ほか",
+      "checkedAt": "2026-12-02",
+      "result": "15件すべてHTTP 404、Internet Archiveに保存なし"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m15",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に中島 誠治議員が2026-09-08の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m15",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28849.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m21",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に前田 遼議員が2026-09-08の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m21",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28850.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m09",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に梶本 英一議員が2026-09-08の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m09",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28851.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m26",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に吉田 茂仁議員が2026-09-08の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m26",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28852.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m23",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に峯田 克明議員が2026-09-08の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m23",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28853.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m04",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に小野 正二議員が2026-09-09の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m04",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28854.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m20",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に平田 信広議員が2026-09-09の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m20",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28855.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m07",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に甲斐 忠篤議員が2026-09-09の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m07",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28856.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m25",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に山本 珠美議員が2026-09-09の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m25",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28857.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m16",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に中城 あかね議員が2026-09-10の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m16",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28858.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m13",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に小御門 綾議員が2026-09-10の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m13",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28859.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m14",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に柴 浩信議員が2026-09-10の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m14",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28860.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m24",
+      "field": "newsletterConfirmed / newsletterTitle / newsletterUrl / newsletterCheckedAt",
+      "before": "false / （なし）",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ「市政を問う！議員13名が一般質問」に宮田 博徳議員が2026-09-10の欄に掲載（13名・日付とも登録と一致）"
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-09-m24",
+      "field": "noticeUrlStatus / noticeUrlCheckedAt / lastVerified / notes",
+      "before": "（なし） / （なし） / 2026-09-01 / 既存notes",
+      "after": "removed / 2026-12-02 / 2026-12-02 / 既存notesに【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28861.pdf",
+      "evidence": "HTTP 404・保存記録なし（6月定例会14件と同じ扱い。元URLは記録として保持）"
+    },
+    {
+      "file": "src/data/questionCollectionStatus.json",
+      "recordId": "2026-09",
+      "field": "newsletterAvailable / newsletterTitle / newsletterUrl / newsletterCheckedAt / lastCheckedAt / notes",
+      "before": "false / null / null / 2026-10-09 / 2026-10-09 / 既存notes",
+      "after": "true / のべおか市議会だより第109号（令和8年11月1日発行） / https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf / 2026-12-02 / 2026-12-02 / 【2026-12-02】追記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面5〜7ページ。transcriptAvailable:false・status:transcriptUnavailable・登録件数0は据え置き（会議録未掲載）"
+    },
+    {
+      "file": "src/data/formerMembers.json",
+      "recordId": "fm36",
+      "field": "note / lastVerified",
+      "before": "退任日・理由未確認 / 2026-08-13",
+      "after": "市議会だより第109号の追悼記事（平成3年初当選、建設委員会委員長・議会選出監査委員等、平成19年まで在職、令和8年7月29日逝去・71歳）を追記。退任の正確な日付・理由は引き続き未確認 / 2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "紙面7ページ「故 新井敏文氏を悼む」"
+    }
+  ],
+  "newRecords": [
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m01",
+      "memberId": "m01",
+      "memberName": "稲田 雅之",
+      "questionDate": "2026-12-08",
+      "questionOrder": 1,
+      "questionCount": 16,
+      "topics": [
+        "公共交通",
+        "防災",
+        "空き家",
+        "地域活性化"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29982.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m17",
+      "memberId": "m17",
+      "memberName": "長友 幸子",
+      "questionDate": "2026-12-08",
+      "questionOrder": 2,
+      "questionCount": 10,
+      "topics": [
+        "環境",
+        "教育",
+        "地域活性化",
+        "文化",
+        "防災"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29983.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m02",
+      "memberId": "m02",
+      "memberName": "猪之鼻 哲",
+      "questionDate": "2026-12-08",
+      "questionOrder": 3,
+      "questionCount": 14,
+      "topics": [
+        "財政",
+        "スポーツ",
+        "DX",
+        "防災",
+        "環境",
+        "文化",
+        "地域活性化"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29984.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m25",
+      "memberId": "m25",
+      "memberName": "山本 珠美",
+      "questionDate": "2026-12-08",
+      "questionOrder": 4,
+      "questionCount": 10,
+      "topics": [
+        "財政",
+        "福祉",
+        "人口減少対策",
+        "文化",
+        "地域活性化"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29985.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m03",
+      "memberId": "m03",
+      "memberName": "上杉 泰洋",
+      "questionDate": "2026-12-08",
+      "questionOrder": 5,
+      "questionCount": 12,
+      "topics": [
+        "医療",
+        "財政",
+        "環境",
+        "教育",
+        "防災",
+        "スポーツ"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29986.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m04",
+      "memberId": "m04",
+      "memberName": "小野 正二",
+      "questionDate": "2026-12-08",
+      "questionOrder": 6,
+      "questionCount": 12,
+      "topics": [
+        "福祉",
+        "防災",
+        "教育",
+        "医療",
+        "子育て"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29987.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m08",
+      "memberId": "m08",
+      "memberName": "甲斐 正幸",
+      "questionDate": "2026-12-09",
+      "questionOrder": 7,
+      "questionCount": 11,
+      "topics": [
+        "スポーツ",
+        "環境",
+        "福祉",
+        "地域活性化"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29988.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m21",
+      "memberId": "m21",
+      "memberName": "前田 遼",
+      "questionDate": "2026-12-09",
+      "questionOrder": 8,
+      "questionCount": 7,
+      "topics": [
+        "地域活性化",
+        "公共交通"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29989.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m10",
+      "memberId": "m10",
+      "memberName": "河野 治満",
+      "questionDate": "2026-12-09",
+      "questionOrder": 9,
+      "questionCount": 12,
+      "topics": [
+        "公共交通",
+        "地域活性化",
+        "防災",
+        "医療"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29990.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m12",
+      "memberId": "m12",
+      "memberName": "後藤 司光",
+      "questionDate": "2026-12-09",
+      "questionOrder": 10,
+      "questionCount": 6,
+      "topics": [
+        "地域活性化",
+        "防災",
+        "防犯",
+        "環境"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29991.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m26",
+      "memberId": "m26",
+      "memberName": "吉田 茂仁",
+      "questionDate": "2026-12-09",
+      "questionOrder": 11,
+      "questionCount": 9,
+      "topics": [
+        "地域活性化",
+        "福祉",
+        "スポーツ",
+        "財政",
+        "医療",
+        "教育",
+        "公共交通"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29992.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m20",
+      "memberId": "m20",
+      "memberName": "平田 信広",
+      "questionDate": "2026-12-10",
+      "questionOrder": 12,
+      "questionCount": 11,
+      "topics": [
+        "財政",
+        "福祉",
+        "教育"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29993.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m23",
+      "memberId": "m23",
+      "memberName": "峯田 克明",
+      "questionDate": "2026-12-10",
+      "questionOrder": 13,
+      "questionCount": 10,
+      "topics": [
+        "スポーツ",
+        "防災",
+        "文化",
+        "地域活性化",
+        "公共交通"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29994.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m13",
+      "memberId": "m13",
+      "memberName": "小御門 綾",
+      "questionDate": "2026-12-10",
+      "questionOrder": 14,
+      "questionCount": 7,
+      "topics": [
+        "子育て",
+        "防災",
+        "地域活性化",
+        "教育",
+        "福祉"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29995.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m14",
+      "memberId": "m14",
+      "memberName": "柴 浩信",
+      "questionDate": "2026-12-10",
+      "questionOrder": 15,
+      "questionCount": 8,
+      "topics": [
+        "地域活性化",
+        "環境",
+        "医療",
+        "防災"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29996.pdf",
+      "newsletterConfirmed": false
+    },
+    {
+      "file": "src/data/generalQuestions.json",
+      "recordId": "gq2026-12-m24",
+      "memberId": "m24",
+      "memberName": "宮田 博徳",
+      "questionDate": "2026-12-10",
+      "questionOrder": 16,
+      "questionCount": 13,
+      "topics": [
+        "スポーツ",
+        "DX",
+        "財政",
+        "福祉",
+        "文化",
+        "子育て"
+      ],
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29997.pdf",
+      "newsletterConfirmed": false
+    }
+  ],
+  "parentRequests": [
+    {
+      "file": "scripts/test-question-notice-lifecycle.mjs",
+      "change": "期待値の更新（データ変更に伴うもの。他の28チェックは成功）",
+      "details": [
+        "60〜67行：「令和8年9月定例会は13件、全件newsletterConfirmed:false」→ 13件・全件newsletterConfirmed:true（市議会だより第109号で開催確認済み）",
+        "80〜82行：予定質問合計 27件 → 43件（6月14＋9月13＋12月16）",
+        "約469〜473行：scheduledCount 27 → 43（confirmedCount 422は不変）。ラベル文言の「27件」「合計459件」も「43件」「合計465件」へ",
+        "（任意）約462〜468行の最新会期予定質問者数に令和8年12月定例会16名を追加"
+      ],
+      "evidence": "テストのコピーをスクラッチパッドで全チェック継続モードで実行し、失敗が上記3件のみであることを確認"
+    },
+    {
+      "file": "src/data/billVotes.json",
+      "recordId": "2026-09-gian-55",
+      "field": "summary / individualVoteDisclosureStatus（memberVotesは親判断）",
+      "value": "市議会だより第109号8ページ：議会のあり方検討特別委員会（令和8年3月設置、計14回検討）の結論として、議員定数を27人から26人に1人削減する条例改正案が9月定例会に提出され、議員全員の賛成により可決。次回の市議会一般選挙から適用。理由：人口減少（前回削減の令和元年から1万人以上減）、財政状況（予算編成で10％シーリング）、令和7年度以降欠員により実質26人で運営。議員別の賛否は紙面に個人名の記載がないため、memberVotesへの全員賛成の展開は既存ルールに照らして親が判断",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf"
+    },
+    {
+      "file": "議員定数を扱う担当ファイル（councilSessions / 選挙・比較データ等）",
+      "value": "現任期の定数は27のまま（現員25）。改正後26人は次回の市議会一般選挙から適用。公布日・施行日の具体的日付と条例番号は未確認（例規集d1-lawは自動取得不可）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "value": "(1) 第27回（9月定例会）の質問通告書13件（28849〜28861.pdf）と一覧2件（28862・28863.pdf）が404・保存なし → 6月定例会分と同じ removed-confirmed への移行（既存ライフサイクルに従う）。(2) 第28回（12月定例会）の質問通告書16件（29982〜29997.pdf）・一覧表29998.pdf・全員分29999.pdf（sourcePageUrl /site/gikai/1402.html、2026-12-01掲載）の登録",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html"
+    },
+    {
+      "file": "src/data/updateHistory.json ほか生成物（searchIndex・siteUpdate・dataQualitySummary・sitemap等）",
+      "value": "更新履歴案：「令和8年12月定例会の一般質問（質問通告書に基づく予定）16名・168項目を掲載（12月8日〜10日予定）」「令和8年9月定例会の一般質問13件を、のべおか市議会だより第109号で開催確認済みに更新」。generalQuestions 27→43件に伴う generate 系の再実行",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html"
+    },
+    {
+      "file": "src/data/archiveMemberProfiles.json（任意）",
+      "recordId": "m22（松田満男）/ 新井敏文",
+      "value": "市議会だより第109号7ページの追悼記事を出典として追加可能（松田氏：平成19年初当選、議会選出監査委員・副議長、令和5年から1年間議長、10月13日70歳で逝去／新井氏：平成3年初当選、建設委員会委員長・議会選出監査委員等、平成19年まで在職、7月29日71歳で逝去）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf"
+    }
+  ],
+  "unresolved": [
+    "第27回（9月定例会）会議録：会議録検索システムに未掲載（2026-12-02）。gq2026-09-* の会議録照合・transcriptAvailable更新は公開後（既存IDへ追記、新規レコードは作らない）",
+    "議員定数条例改正：公布日・施行日の具体的日付と条例番号は未確認。「次回の一般選挙から適用」までは公式資料で確認",
+    "松田満男議員の逝去に伴う欠員（現員25）：補欠選挙の告示・選管資料なし（告示が無いことを「行わない」とは扱わない）",
+    "12月定例会のquestionDateは発言通告一覧表の予定日。実施確認は12月8〜10日以降に市議会だより・録画配信・会議録で行う",
+    "topicsは既存語彙のみで付与。農業（米農家支援）・上下水道・入札制度など既存語彙に該当がない項目には新語彙を作らず分類を付けていない"
+  ],
+  "noChange": [
+    {
+      "file": "src/data/members.json",
+      "reason": "議員名簿 令和8年10月14日現在（定数27・現員25、会派・議席番号）から変更なし。12月通告書の議席番号・会派表示も名簿と一致"
+    },
+    {
+      "file": "src/data/factions.json",
+      "reason": "会派名簿（29349.pdf、10月14日現在）の新版なし。通告一覧の会派表示も既存と一致"
+    },
+    {
+      "file": "src/data/committees.json",
+      "reason": "委員会名簿（29348.pdf、10月14日現在）の新版なし"
+    },
+    {
+      "file": "議長・副議長",
+      "reason": "早瀬賢一議長・小野挙副議長のまま（7133.html、2026-05-19更新）"
+    },
+    {
+      "file": "src/data/questionCollectionStatus.json（2026-12行）",
+      "reason": "閉会済み会期のみを対象とする既存ルール（test-question-notice-lifecycle）により12月定例会の行は追加しない"
+    },
+    {
+      "file": "relatedMayorPromiseIds等の関連付け",
+      "reason": "推測リンクを作らない方針により12月分には付与していない"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "worker": "w01-council-session",
+  "phase": "Phase282",
+  "baseDate": "2026-12-02",
+  "checkedSources": [
+    {
+      "title": "延岡市議会の日程をお知らせします（会議日程ページ、更新日2026-11-27）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "第28回延岡市議会（定例会）会議日程（案）（ページ上の更新日 令和8年11月20日、Last-Modified 2026-11-20）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29821.pdf",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "令和8年度 常任委員会・特別委員会開催予定表（令和8年11月27日現在）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "議案等審議結果ページ",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1456.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "第28回延岡市議会（定例会）での議案審査等結果（令和8年11月27日現在）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29912.pdf",
+      "checkedAt": "2026-12-02",
+      "note": "public/council-documents/2026/2026-12/results/deliberation-results.pdf とバイト一致"
+    },
+    {
+      "title": "第27回 議案等審議結果（令和8年10月5日現在、変更なし）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29234.pdf",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "質問通告書ページ（更新日2026-12-01）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "総括質疑及び一般質問発言通告一覧表（第28回）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29998.pdf",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "意見書・決議ページ（更新日2026-10-05、変更なし）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/19435.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "請願・陳情ページ（更新日2021-08-01、手続案内のみ）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1429.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "市議会の構成（委員会名簿10月14日現在、変更なし）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1415.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "YouTube配信ページ（更新日2026-10-13、12月定例会の掲載なし）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/28033.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "のべおか市議会だより（最新は第109号 令和8年11月1日発行）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1457.html",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "会議録検索システム 令和8年の会期一覧（第24〜26回のみ）",
+      "url": "https://www.kensakusystem.jp/nobeoka/",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "のべおか市議会だより第109号（令和8年11月1日発行）8ページ（画像PDFの紙面を目視）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "title": "質問通告一覧入口ページ（1416.html、「令和8年12月定例市議会の質問通告書を掲載しました」2026年12月1日）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1416.html",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/data/councilSessions.json",
+      "recordId": "2026-12",
+      "field": "meetingDaysStatus/meetingDaysStatusNote/meetingDaysStatusCheckedAt/meetingDaysScheduleSourceUrl",
+      "before": null,
+      "after": "minutesNotYetPublished / 会議日程（案）の位置付け・議案第73号の議決・敬弔決議が未掲載であることを説明 / 2026-12-02 / attachment/29821.pdf",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29821.pdf",
+      "evidence": "会議日程（案）：会期22日間、11/27本会議（敬弔決議・議案第73号）、12/8〜10総括質疑及び一般質問、12/18本会議。予定のため開催日・会期（startDate/endDate）は登録していない。開催日が未登録の会期に理由がない状態（test-session-day-integrity の検査対象）を解消"
+    },
+    {
+      "file": "src/data/councilSessions.json",
+      "recordId": "2026-12",
+      "field": "lastVerified",
+      "before": "2026-11-28",
+      "after": "2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29912.pdf",
+      "evidence": "審議結果PDFは11月27日現在版のまま（ローカル保存版とバイト一致）"
+    },
+    {
+      "file": "src/data/councilSessions.json",
+      "recordId": "2026-09",
+      "field": "meetingDaysStatusNote/meetingDaysStatusCheckedAt",
+      "before": "（2026年10月9日確認。…） / 2026-10-09",
+      "after": "（2026年10月9日、2026年12月2日に確認。…）、会議日程（案）の掲載終了を追記 / 2026-12-02",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/",
+      "evidence": "会議録検索システムの令和8年は第24〜26回のみ"
+    },
+    {
+      "file": "src/data/councilSessions.json",
+      "recordId": "2026-09",
+      "field": "meetingDaysScheduleSourceUrl",
+      "before": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28674.pdf",
+      "after": "（削除。注記に「市のホームページでの掲載が終了」と記録）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
+      "evidence": "28674.pdf は HTTP 404、Wayback Machine の保存なし。画面のリンク切れを防ぐため"
+    },
+    {
+      "file": "src/data/committeeMeetingSchedule.json",
+      "recordId": "sched-2026-001〜028, 034〜036（31件）",
+      "field": "sourceUrl/sourceTitle/asOf",
+      "before": "attachment/29336.pdf / 令和８年10月13日現在 / 2026-10-13",
+      "after": "attachment/29939.pdf / 令和８年11月27日現在 / 2026-11-27",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
+      "evidence": "新版本文と委員会名・日付・曜日・時刻・場所・協議内容が一致することを機械照合。旧版29336.pdfは404"
+    },
+    {
+      "file": "src/data/committeeMeetingSchedule.json",
+      "recordId": "sched-2026-029〜033",
+      "field": "sourceVersionNote（新規フィールド）",
+      "before": null,
+      "after": "新版で協議内容の年度が「令和８年度」と記載され旧版転記（令和７年度）と食い違うため、旧版の転記と出典を維持した旨",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
+      "evidence": "9月定例会で認定された決算は議案第22〜28号（令和7年度決算の認定）。委員会名・日時・場所・分科会は新版と一致"
+    },
+    {
+      "file": "src/data/committeeMeetingSchedule.json",
+      "recordId": "（meta）",
+      "field": "generatedAt/meta.description/meta.sourceUrl/meta.asOf/meta.sourceLastModifiedHttp/meta.sha1/meta.retrievedAt/meta.notes",
+      "before": "2026-10-20 / 10月13日現在版 / 29336.pdf",
+      "after": "2026-12-02 / 11月27日現在版 / 29939.pdf（sha1 ab0b3eef321860179b76020a276b3ee489b86bfa、Last-Modified Fri, 27 Nov 2026 09:30:13 GMT）、差し替え経緯の注記2件を追加",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
+      "evidence": "HTTPヘッダ・ファイルハッシュ"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "recordId": "session-schedule-376b0147ddbf",
+      "field": "status/lastCheckedAt/missingStreak/notes",
+      "before": "published / 2026-10-20 / 0 / なし",
+      "after": "removed-confirmed / 2026-12-02 / 1 / 404確認の注記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28674.pdf",
+      "evidence": "HTTP 404、Wayback Machine の保存なし"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "recordId": "session-schedule-9aa2326741da",
+      "field": "status/lastCheckedAt/missingStreak/notes",
+      "before": "published / 2026-10-20 / 0 / なし",
+      "after": "removed-confirmed / 2026-12-02 / 1 / 404確認の注記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29336.pdf",
+      "evidence": "HTTP 404、Wayback Machine の保存なし"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "recordId": "question-notice（第27回 28849〜28861.pdf の13件）",
+      "field": "status/lastCheckedAt/missingStreak/notes",
+      "before": "published / 2026-10-20 / 0",
+      "after": "removed-confirmed / 2026-12-02 / 1 / 404確認の注記",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html",
+      "evidence": "13件すべてHEADで404を確認、Wayback保存なし（W02報告）。6月分と同じ扱い。28862・28863.pdf（一覧）は監視対象に元々無い"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "recordId": "question-notice-index-state",
+      "field": "indexTitle/indexUpdateDate/sessionTitle/indexBodyHash/detailBodyHash/lastCheckedAt",
+      "before": "令和8年9月定例市議会の質問通告書を掲載しました / 2026年9月1日 / 第27回延岡市議会(令和8年9月定例会) / 2026-10-20",
+      "after": "令和8年12月定例市議会の質問通告書を掲載しました / 2026年12月1日 / 第28回延岡市議会(令和8年12月定例会) / 2026-12-02（ハッシュはsync-council-data.mjsと同じ算出法）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1416.html",
+      "evidence": "ページ取得"
+    },
+    {
+      "file": "src/data/billVotes.json",
+      "recordId": "2026-09-gian-55",
+      "field": "summary/summarySource/summaryGeneratedAt/relatedDocumentUrls/verificationNote/lastVerified",
+      "before": "テンプレート要約（template）/ なし / 2026-10-09",
+      "after": "定数27→26人・次回一般選挙から適用・10月5日原案可決・「議員全員の賛成により可決」（市議会だより）を記載した手動要約、市議会だより第109号を関連資料に追加、検証メモ、2026-12-02",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+      "evidence": "第109号8ページ「議会議員定数を27人から26人へ ～次回の市議会一般選挙から適用されます～」「9月定例議会において、議員定数を1人削減する条例改正案が提出され、議員全員の賛成により可決しました」。voteMethod・memberVotesは既存ルール（全会一致等を個人賛否へ展開しない、採決方法は会議録で確認）により未設定のまま"
+    }
+  ],
+  "newRecords": [
+    {
+      "file": "src/data/committeeMeetingSchedule.json",
+      "ids": [
+        "sched-2026-037",
+        "sched-2026-038",
+        "sched-2026-039",
+        "sched-2026-040",
+        "sched-2026-041",
+        "sched-2026-042",
+        "sched-2026-043",
+        "sched-2026-044"
+      ],
+      "summary": "11/16 議会活性化特別委（BCP）、11/27 産業建設委（本会議休憩中、付託議案）、12/1 議会のあり方検討特別委（委員会報告に関する協議）、12/11 予算審査特別委、12/14 総務政策委（第１委員会室）・産業建設委（第２委員会室）、12/15 厚生教育委、12/16 議会活性化特別委（字幕表示システム導入についての協議等）。いずれも kind=scheduled、heldConfirmed=null",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "ids": [
+        "session-schedule-8e7032bba547",
+        "session-schedule-d5066bec532c"
+      ],
+      "summary": "29821.pdf（第28回会議日程（案））と29939.pdf（開催予定表11月27日現在）。IDは sync-council-data.mjs と同じ規則（category＋sha256(URL)先頭12桁）、fileHashはファイルのsha256。自動同期で重複登録されない",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json",
+      "ids": [
+        "question-notice-1ad7202d64f2",
+        "question-notice-b8729e2b8064",
+        "question-notice-d4f6e063a06e",
+        "question-notice-8f8694346f45",
+        "question-notice-01a0d97ebd7e",
+        "question-notice-d201dbe4c5f7",
+        "question-notice-3ec371e41c72",
+        "question-notice-9209061fc7f8",
+        "question-notice-3c2917eeea65",
+        "question-notice-1e895e41ded6",
+        "question-notice-da49cd23a47c",
+        "question-notice-40d666ee3a44",
+        "question-notice-d2b0fefd7ef1",
+        "question-notice-566a367417de",
+        "question-notice-8d875dae3e9e",
+        "question-notice-1050f57ebf10"
+      ],
+      "summary": "第28回の個別質問通告書16件（29982〜29997.pdf）。sync-council-data.mjs の新規登録処理と同じロジック（ライブラリ関数を流用）で、title・questionDate・memberId・会派・方式・fileHash・ETag・Last-Modified・本文プレビューを設定。全件text-extracted、16件ともmemberId確定（猪之鼻哲議員は一覧ページの氏名に&nbsp;が入っており自動照合できなかったため、通告書本文と名簿でm02に確定し、notesに記録）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html"
+    }
+  ],
+  "parentRequests": [
+    {
+      "file": "src/data/updateHistory.json",
+      "action": "追加を検討",
+      "content": "常任委員会・特別委員会開催予定表を11月27日現在版に更新（12月定例会までの委員会日程8件を追加）。第28回（12月定例会）のページに会議日程（案）と会議録公開待ちの説明を追加。既存の u200/u201 と重複しない範囲で",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf"
+    },
+    {
+      "file": "生成物（civicEventTimeline / searchIndex / siteUpdate / dataQualitySummary / sitemap 等）",
+      "action": "再生成",
+      "content": "committeeMeetingSchedule.json（+8件、出典変更31件）と councilSessions.json（2026-12・2026-09）の変更を反映。generate-civic-event-timeline.mjs は committeeMeetingSchedule.json を読む"
+    },
+    {
+      "file": "src/data/generalQuestions.json 等（W02担当分）",
+      "action": "情報共有",
+      "content": "親からの追加依頼に基づき、第28回の質問通告書16件の監視登録と第27回13件のremoved-confirmed化は本workerで実施済み（changes/newRecords参照）。generalQuestions側の noticeUrlStatus 等はW02で対応済み"
+    },
+    {
+      "file": "TASKS.md / blockedTaskClassification.json",
+      "action": "確認日の更新",
+      "content": "TASK-004：2026-12-02時点でも第27回の会議録は未公開（令和8年は第24〜26回のみ）。WAITING_EXTERNALを維持し、確認日だけ更新"
+    },
+    {
+      "file": "検証",
+      "action": "テスト実行",
+      "content": "scripts/test-session-day-integrity.mjs を実行してほしい。2026-12 は従来 meetingDaysStatus がなく「開催日が未登録で、理由の記録がない」に該当していたはずで、今回の追加で解消する見込み。本workerは許可範囲外のため未実行"
+    },
+    {
+      "file": "scripts/test-display-consistency-and-dryrun-gate.mjs",
+      "action": "期待値の更新（必須）",
+      "content": "「既知の削除済み（removed-confirmed）質問通告書14件」のチェック（約119〜125行、assert.equal(resolved.length, 14)）が、第27回13件の追加で27件になり失敗する見込み。14→27へ（ラベル文言も）。"
+    },
+    {
+      "file": "scripts/sync-council-data.mjs",
+      "action": "不具合の修正を検討",
+      "content": "1402.htmlの氏名セルに「&nbsp;」が含まれる場合（今回「猪之鼻&nbsp;&nbsp;哲」）、name正規化で除去されず matchSpeakerToMember が失敗し memberId=null・要確認になる。HTMLエンティティのデコード（&nbsp;→空白）を追加すべき。今回の16件は手動登録済みなので、既存レコードは更新時にmemberNameを書き換えない"
+    },
+    {
+      "file": "src/data/councilWatchedDocuments.json（未登録）",
+      "action": "判断",
+      "content": "質問通告書一覧表（29998.pdf）と全員分（29999.pdf）は、既存形式（question-noticeは1402.htmlの表の行ごとの個別通告書のみ、9月分の一覧28862/28863も未登録）に該当するカテゴリが無いため登録していない。監視が必要なら新カテゴリの設計が必要"
+    }
+  ],
+  "unresolved": [
+    {
+      "item": "決算審査特別委員会5件（sched-2026-029〜033）の協議内容の年度表記",
+      "detail": "11月27日現在版は「令和８年度各会計決算の審査」等、旧版（現在404）からの転記は「令和７年度」。新版の記載誤りの可能性が高いが、公式の訂正を確認できないため旧版の転記と旧出典を維持"
+    },
+    {
+      "item": "故松田満男議員に対する敬弔決議",
+      "detail": "会議日程（案）に11/27本会議の議題として記載があるのみ。審議結果（11月27日現在）と意見書・決議ページには掲載なし。会議録公開まで決議の事実は登録しない"
+    },
+    {
+      "item": "第28回の提出議案一覧（議案第74号以降・補正予算・人事案件・専決処分の報告・請願陳情）",
+      "detail": "議会サイトで提出議案一覧・議案書の掲載を確認できない。審議結果には議案第73号のみ"
+    },
+    {
+      "item": "第27回の会議録、議案第48号の採決方法と付託委員会、閉会日",
+      "detail": "会議録検索システムに未掲載（2026-12-02）。TASK-004 WAITING_EXTERNAL"
+    },
+    {
+      "item": "11/27 産業建設委員会（sched-2026-038）の開催確認",
+      "detail": "議案第73号は11/27に原案可決されたが、委員会開催の直接の根拠（委員長報告）は会議録公開待ち。heldConfirmed=null"
+    },
+    {
+      "item": "審議結果ページに掲載されているが councilSessions.json に未収録の旧資料31件",
+      "detail": "平成27〜令和4年度の臨時会と旧任期の定例会等（13388・11588・10594・9554・8723・8004・7846・7428・1529・1530・1562・1557・1554・1714・1599・1601・1602・1603・1625・1604・1626・1627・1629・1633・1632・1630・1715・1658・1659・1662・1661.pdf）。reports/phase50-bills-findings.md で既に把握されているスコープ外資料を含むため、登録せず列挙のみ"
+    }
+  ],
+  "noChange": [
+    {
+      "file": "src/data/billVotes.json",
+      "recordId": "2026-12-gian-73",
+      "reason": "29912.pdf（11月27日現在）と件名・議決結果（原案可決）・議決日（11/27）・提出者（市長）が一致。ローカルPDFもバイト一致"
+    },
+    {
+      "file": "src/data/billVotes.json",
+      "recordId": "2026-09-gian-48",
+      "reason": "会議録未公開のため、採決方法・付託委員会は未確定のまま"
+    },
+    {
+      "file": "src/data/councilSessions.json",
+      "recordId": "2026-09 documents",
+      "reason": "審議結果は10月5日現在版（29234.pdf）のまま"
+    },
+    {
+      "file": "src/data/councilReports.json",
+      "reason": "変更不要"
+    },
+    {
+      "file": "src/data/councilSessions.json",
+      "recordId": "2026-12 recordedVideo",
+      "reason": "YouTube配信ページ（28033.html）に12月定例会の掲載なし"
+    }
+  ],
+  "nextChecks": [
+    "12/8〜10 総括質疑及び一般質問（録画配信ページ28033.htmlの更新）",
+    "12/10 補正予算の予算審査特別委員会設置・付託、請願陳情の付託",
+    "12/11 予算審査特別委員会、12/14・15 常任委員会、12/16 議会活性化特別委員会（開催予定表の次の版）",
+    "12/18 最終日：固定資産評価審査委員会委員の選任、補正予算・議案の採決、専決処分の報告、意見書・決議（19435.html）、請願陳情",
+    "閉会後：議案等審議結果PDFの次の版（29912.pdfの差し替え）、追加議案の登録、敬弔決議の掲載有無",
+    "会議録検索システム：第27回（TASK-004）と第28回の会議録の公開",
+    "のべおか市議会だより次号（発行時期は未確認）"
+  ],
+  "validation": {
+    "validate:data": "errors=0 warnings=21（既存の警告のみ）",
+    "typecheck": "pass"
+  }
+}

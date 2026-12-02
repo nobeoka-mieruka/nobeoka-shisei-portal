@@ -165,9 +165,9 @@ check("議案品質データ（Phase207適用後＋Phase225・Phase262・2026-10
     else l1++;
   }
   assert.equal(l1, 384, `Level1が384件ではありません（${l1}件）`);
-  assert.equal(l2, 179, `Level2が179件ではありません（${l2}件）`);
+  assert.equal(l2, 180, `Level2が180件ではありません（${l2}件）`);
   assert.equal(l3, 652, `Level3が652件ではありません（${l3}件）`);
-  assert.equal(bv.filter((b) => b.sourceTextVerifiedAt).length, 831, "sourceTextVerifiedが831件ではありません");
+  assert.equal(bv.filter((b) => b.sourceTextVerifiedAt).length, 832, "sourceTextVerifiedが832件ではありません（2026-12-02：議案第55号を市議会だより本文で確認し+1、議案第73号の追加はLevel1）");
 });
 
 console.log(`\n${passCount}件成功`);

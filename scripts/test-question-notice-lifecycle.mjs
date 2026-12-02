@@ -57,12 +57,21 @@ check("generalQuestions.jsonの令和8年6月定例会は14件、全件newslette
   );
 });
 
-check("generalQuestions.jsonの令和8年9月定例会は13件、全件newsletterConfirmed:false（開催未確認）", () => {
+check("generalQuestions.jsonの令和8年9月定例会は13件、全件newsletterConfirmed:true（のべおか市議会だより第109号で開催確認済み）", () => {
   const septQuestions = generalQuestions.filter((q) => q.sessionName === "令和8年9月定例会");
   assert.equal(septQuestions.length, 13, `令和8年9月定例会が13件ではありません（${septQuestions.length}件）`);
   assert.ok(
-    septQuestions.every((q) => q.newsletterConfirmed === false),
-    "令和8年9月定例会の一部がnewsletterConfirmed:falseではありません（まだ開催・実施を確認していないはず）",
+    septQuestions.every((q) => q.newsletterConfirmed === true),
+    "令和8年9月定例会の一部がnewsletterConfirmed:trueではありません（第109号で13名・質問日を確認済み）",
+  );
+});
+
+check("generalQuestions.jsonの令和8年12月定例会は16件、全件newsletterConfirmed:false（通告に基づく予定）", () => {
+  const decQuestions = generalQuestions.filter((q) => q.sessionName === "令和8年12月定例会");
+  assert.equal(decQuestions.length, 16, `令和8年12月定例会が16件ではありません（${decQuestions.length}件）`);
+  assert.ok(
+    decQuestions.every((q) => q.newsletterConfirmed === false && !q.transcriptUrl),
+    "令和8年12月定例会の一部が予定（newsletterConfirmed:false・会議録URLなし）ではありません",
   );
 });
 
@@ -81,8 +90,8 @@ check("会議録を確認していない会期の質問レコードは1件もtra
   assert.equal(withTranscript.length, 0, `会議録URLを持つ予定質問が${withTranscript.length}件あります（${withTranscript.map((q) => q.id).join("、")}）`);
 });
 
-check("generalQuestions.jsonの予定質問合計（scheduledCount）は27件（6月14件＋9月13件）", () => {
-  assert.equal(generalQuestions.length, 27, `予定質問の合計が27件ではありません（${generalQuestions.length}件）`);
+check("generalQuestions.jsonの予定質問合計（scheduledCount）は43件（6月14件＋9月13件＋12月16件）", () => {
+  assert.equal(generalQuestions.length, 43, `予定質問の合計が43件ではありません（${generalQuestions.length}件）`);
 });
 
 console.log("\nPhase171-2：questionCollectionStatus.jsonとの整合（会議録公開状況の単一情報源）");
@@ -466,10 +475,10 @@ check("最新会期（現時点で会議録未公開）の予定質問者数：�
   assert.equal(septMembers.size, 13, `令和8年9月定例会の質問者数（議員の種類数）が13名ではありません（${septMembers.size}名）`);
 });
 
-check("未公開会期の予定質問合計（scheduledCount=27件）と確認済み件数（confirmedCount=422件）は、それぞれ独立した集計値として固定される（generalQuestionStats.tsの設計方針どおり、対象が重ならない別々の集合として扱われ、単純合算した「合計459件」等の値をどこにも表示していないことを、この2つの期待値そのものが担保する）", () => {
+check("未公開会期の予定質問合計（scheduledCount=43件）と確認済み件数（confirmedCount=422件）は、それぞれ独立した集計値として固定される（generalQuestionStats.tsの設計方針どおり、対象が重ならない別々の集合として扱われ、単純合算した「合計465件」等の値をどこにも表示していないことを、この2つの期待値そのものが担保する）", () => {
   const scheduledCount = generalQuestions.length;
   const { confirmedCount } = computeConfirmedStats();
-  assert.equal(scheduledCount, 27);
+  assert.equal(scheduledCount, 43);
   assert.equal(confirmedCount, 422);
 });
 

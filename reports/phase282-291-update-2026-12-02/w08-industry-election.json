@@ -1,0 +1,135 @@
+{
+  "worker": "w08",
+  "phase": "Phase289",
+  "scope": "産業・公共事業・防災・選挙",
+  "baseDate": "2026-12-02",
+  "checkedAt": "2026-12-02",
+  "checkedSources": [
+    { "title": "公職の任期、定数（延岡市選挙管理委員会）", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/79/2719.html", "pageUpdated": "2023-06-28", "accessedAt": "2026-12-02", "finding": "市議会議員 任期満了日 令和9年5月1日、定数27人、前回執行 令和5年4月23日" },
+    { "title": "選挙人名簿登録者数（延岡市選挙管理委員会）", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/79/2735.html", "pageUpdated": "2026-03-17", "accessedAt": "2026-12-02", "finding": "令和8年3月1日現在 94,947人（男44,591・女50,356）、在外50人。9月・12月定時登録は未掲載" },
+    { "title": "選挙管理委員会事務局 ページ一覧", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/79/", "accessedAt": "2026-12-02", "finding": "補欠選挙・2027年市議選の告知なし" },
+    { "title": "選挙運動用ポスター掲示場設置場所について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/79/52598.html", "pageUpdated": "2026-10-19", "accessedAt": "2026-12-02", "finding": "226箇所。特定選挙の期日記載なし" },
+    { "title": "宮崎県選挙管理委員会 トップ", "url": "https://www.pref.miyazaki.lg.jp/senkyo/index.html", "pageUpdated": "2026-11-30", "accessedAt": "2026-12-02", "finding": "延岡市の補欠選挙の案内なし" },
+    { "title": "【投票日12月27日】宮崎県知事選挙のお知らせ", "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/20261016085533.html", "pageUpdated": "2026-11-27", "accessedAt": "2026-12-02", "finding": "告示2026-12-10、投票2026-12-27（延岡市の選挙ではなくelectionResultsの対象外）" },
+    { "title": "公職の任期満了日一覧（令和8年1月1日現在）（宮崎県選管PDF）", "url": "https://www.pref.miyazaki.lg.jp/documents/915/915_20260108105825-1.pdf", "accessedAt": "2026-12-02", "finding": "延岡市議会議員 5月1日満了・定数27" },
+    { "title": "議員名簿（延岡市議会）", "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1455.html", "pageUpdated": "2026-10-16", "accessedAt": "2026-12-02", "finding": "令和8年10月14日現在 定数27名-現員25名" },
+    { "title": "第27回延岡市議会定例会（9月定例会）議案等審議結果", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29234.pdf", "accessedAt": "2026-12-02", "finding": "議案第55号（委員会提出）原案可決 10月5日／陳情第7号 延岡市議会議員定数削減に関する陳情 採択 10月5日" },
+    { "title": "のべおか市議会だより第109号（令和8年11月1日発行）", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf", "listPage": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1457.html", "pageUpdated": "2026-11-02", "accessedAt": "2026-12-02", "finding": "p.8 議員定数を27人から26人へ、次回の市議会一般選挙から適用、議員全員の賛成により可決。画像PDFのため目視で確認" },
+    { "title": "これからの商店街のあり方に関する市民意識調査（アンケート）のお願い", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/53362.html", "pageUpdated": "2026-12-01", "accessedAt": "2026-12-02", "finding": "実施中・回答期限2026-12-11・結果未公表。企業人材と自治体職員がチームを組む研修の一環" },
+    { "title": "中小企業振興センター設備等改修事業への意見募集の結果について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "pageUpdated": "2026-11-27", "accessedAt": "2026-12-02", "finding": "募集期間2026-10-06〜10-26、提出者2名・意見20件" },
+    { "title": "「若葉地区雨水枝線工事」変更に関する意見募集の結果について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/57/53140.html", "pageUpdated": "2026-11-25", "accessedAt": "2026-12-02", "finding": "募集期間2026-10-28〜11-17、提出者0人・意見0件（公表値）" },
+    { "title": "令和8年11月20日市長定例記者会見", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53234.html", "pageUpdated": "2026-11-20", "accessedAt": "2026-12-02", "finding": "宮崎大学・延岡商工会議所との包括連携協定、祝子川温泉への公共交通アクセス、12月補正予算概要" },
+    { "title": "発表事項：宮崎大学と延岡商工会議所及び延岡市との包括連携協定の締結について", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29849.pdf", "accessedAt": "2026-12-02", "finding": "締結式 令和8年11月24日（予定）、宮崎大学木花キャンパス。協定項目：地域経済活性化、人材育成、産業振興、学術研究及び地域課題解決" },
+    { "title": "発表事項：祝子川温泉美人の湯へのアクセス方法", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29848.pdf", "accessedAt": "2026-12-02", "finding": "11月から路線バス六首線＋予約型乗合タクシー（1乗車100円、事前登録・予約制）を祝子川地区外の住民も利用可能に" },
+    { "title": "延岡市業務継続計画及び延岡市受援計画修正支援業務委託に関する公募型プロポーザルの実施について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/15/52786.html", "pageUpdated": "2026-11-02", "accessedAt": "2026-12-02", "finding": "見積限度額17,598,000円（税込）、提案書期限2026-11-30、審査会12月1日以降予定" },
+    { "title": "同プロポーザルに関する質問への回答について", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/15/53069.html", "pageUpdated": "2026-11-12", "accessedAt": "2026-12-02" },
+    { "title": "医療的ケア児（者）と家族を対象とした避難訓練を実施しました", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/31/53067.html", "pageUpdated": "2026-11-13", "accessedAt": "2026-12-02", "finding": "2026-11-07実施、8世帯15名・関係機関5機関6名" },
+    { "title": "延岡市役所RSS（新着更新情報）", "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/list1.xml", "accessedAt": "2026-12-02" },
+    { "title": "各課ページ一覧（危機管理企画課・防災施設整備室・災害支援課・総合農政課・農業畜産課・水産課・林務課・産業政策課・観光戦略課・東九州バスク化構想推進室・工業振興課・都市計画課・土木課・建築住宅課・高速道対策課・下水道課・地域政策課、企業立地・防災ポータル）", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/", "accessedAt": "2026-12-02" }
+  ],
+  "existingCoverage": [
+    { "file": "src/data/electionResults.json", "route": "/elections", "note": "執行済みの市長選・市議選の結果のみ（39件、electionType: mayor|councilMember）。将来日程・名簿登録者数の欄なし" },
+    { "file": "src/data/billVotes.json", "id": "2026-09-gian-55", "note": "件名・原案可決のみ。改正後人数未登録、summaryはテンプレート" },
+    { "file": "src/data/civicTimelineEvents.json", "note": "category 災害／公共事業／教育・福祉・産業／行政組織で収録（civic-217・218 過去の定数改正、civic-219 防災実践塾、civic-221 都市計画道路）" },
+    { "file": "src/data/themes.json", "note": "theme-industry・theme-tourism・theme-primary-industry・theme-transportation・theme-disaster" },
+    { "file": "src/data/publicComments.json", "id": "pc-r08-006", "note": "中小企業振興センター設備等改修事業：status open・結果未反映" },
+    { "file": "src/data/mayorPromises.json", "note": "課題解決研修「GIFT」（テーマに商店街の活性化）" },
+    { "file": "src/data/committees.json", "note": "termEnd 2027-05-01（任期満了日と整合）" },
+    { "file": "src/data/cityGuideEntries.json", "note": "地域防災計画等の窓口案内" }
+  ],
+  "changes": [],
+  "proposedRecords": [
+    {
+      "target": "electionSchedule（新設案。作成しない）",
+      "usefulness": "次回選挙の任期満了日・告示日・投票日・定数を一か所で確認できる",
+      "schema": { "id": "string", "electionName": "string", "electionType": "mayor|councilMember", "termExpiryDate": "YYYY-MM-DD", "seats": "number", "seatsBasis": "string", "announcementDate": "YYYY-MM-DD|null", "electionDate": "YYYY-MM-DD|null", "status": "任期満了日のみ確定|期日告示済み|執行済み", "sourceRefs": "array", "lastVerifiedAt": "YYYY-MM-DD" },
+      "example": { "id": "election-council-2027", "electionName": "延岡市議会議員一般選挙", "electionType": "councilMember", "termExpiryDate": "2027-05-01", "seats": 26, "seatsBasis": "延岡市議会の議員の定数を定める条例の一部改正（2026-10-05可決、次回一般選挙から適用）", "announcementDate": null, "electionDate": null, "status": "任期満了日のみ確定" }
+    },
+    {
+      "target": "voterRegistrationCounts（新設案。作成しない）",
+      "usefulness": "市選管ページは最新1時点のみで上書きされるため、取得日ごとの記録に意味がある",
+      "schema": { "asOfDate": "YYYY-MM-DD", "registrationType": "定時|選挙時", "male": "number", "female": "number", "total": "number", "overseasTotal": "number|null", "sourceUrl": "string", "accessedAt": "YYYY-MM-DD" },
+      "example": { "asOfDate": "2026-03-01", "registrationType": "定時", "male": 44591, "female": 50356, "total": 94947, "overseasTotal": 50, "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/79/2735.html", "accessedAt": "2026-12-02" }
+    }
+  ],
+  "parentRequests": [
+    {
+      "file": "src/data/billVotes.json", "id": "2026-09-gian-55", "action": "summary を事実記載へ更新",
+      "proposed": "延岡市議会の議員定数を現行の27人から26人に1人削減する条例改正。議会のあり方検討特別委員会（令和8年3月設置、計14回検討）の結論を受け委員会から提出され、議員全員の賛成により可決。次回の市議会議員一般選挙から適用される。",
+      "source": { "title": "のべおか市議会だより第109号（令和8年11月1日発行）p.8", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf", "published": "2026-11-01", "accessedAt": "2026-12-02" },
+      "note": "条例の施行日（附則）は未確認。memberVotes は議員別一覧が無いため展開しない"
+    },
+    {
+      "file": "src/data/civicTimelineEvents.json", "action": "新規", "category": "行政組織",
+      "title": "市議会議員定数を27人から26人に改正（次回一般選挙から適用）", "dateLabel": "2026年10月5日可決",
+      "sources": [
+        { "title": "のべおか市議会だより第109号（令和8年11月1日発行）p.8", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf", "published": "2026-11-01" },
+        { "title": "第27回延岡市議会定例会（9月定例会）議案等審議結果", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29234.pdf" }
+      ],
+      "accessedAt": "2026-12-02",
+      "note": "削減理由3点（前回削減時〔令和元年〕から人口1万人以上減少／予算編成で10%シーリング等の財政状況／令和7年度以降欠員により実質26人で運営し議会機能を維持）は議会の説明として引用し、当サイトの評価は加えない。陳情第7号（議員定数削減に関する陳情、10月5日採択）を併記可。施行日未確認"
+    },
+    {
+      "file": "src/data/publicComments.json", "id": "pc-r08-006", "action": "結果反映",
+      "proposed": { "status": "結果公表済み", "resultUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/40/53256.html", "submitterCount": 2, "opinionCount": 20, "documentUrls": ["https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29876.pdf", "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29879.pdf"] },
+      "sourcePageUpdatedAt": "2026-11-27", "accessedAt": "2026-12-02", "note": "意見募集担当workerと重複調整"
+    },
+    {
+      "file": "src/data/publicComments.json", "action": "未収録なら新規",
+      "title": "「若葉地区雨水枝線工事」変更に関する意見募集", "department": "下水道課",
+      "startDate": "2026-10-28", "endDate": "2026-11-17", "submitterCount": 0, "opinionCount": 0,
+      "resultUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/57/53140.html",
+      "documentUrls": ["https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29762.pdf"],
+      "sourcePageUpdatedAt": "2026-11-25", "accessedAt": "2026-12-02",
+      "note": "0は市の公表値。議案第73号との関係はWorker 01の確認結果に従う"
+    },
+    {
+      "file": "src/data/civicTimelineEvents.json", "action": "新規", "category": "教育・福祉・産業",
+      "title": "宮崎大学・延岡商工会議所・延岡市が包括連携協定を締結すると発表",
+      "dateLabel": "2026年11月20日発表（締結式予定日：2026年11月24日）",
+      "sources": [
+        { "title": "令和8年11月20日市長定例記者会見", "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53234.html" },
+        { "title": "発表事項：包括連携協定の締結について", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29849.pdf" }
+      ],
+      "accessedAt": "2026-12-02", "note": "事前発表資料。締結の事後公表は未確認（civic-219と同じ扱い）"
+    },
+    {
+      "file": "src/data/civicTimelineEvents.json", "action": "新規", "category": "公共事業",
+      "title": "祝子川温泉への公共交通アクセス（六首線＋予約型乗合タクシー）を祝子川地区外の住民にも拡大",
+      "dateLabel": "2026年11月20日発表（11月から）",
+      "sources": [ { "title": "発表事項：祝子川温泉美人の湯へのアクセス方法", "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29848.pdf" } ],
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "file": "src/data/mayorPromises.json", "target": "課題解決研修「GIFT」の項", "action": "progressHistory 追記候補（状態は変更しない）",
+      "proposed": "研修の一環として「これからの商店街のあり方に関する市民意識調査」を実施（回答期限2026-12-11、結果未公表）",
+      "source": { "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/53362.html", "pageUpdated": "2026-12-01", "accessedAt": "2026-12-02" },
+      "note": "市ページに「GIFT」の名称は無く「企業人材と自治体職員がチームを組んで地域課題を考える研修の一環」「商店街の活性化をテーマ」と記載。同一研修と扱うかは親が判断"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json", "action": "情報提供（政治資金担当worker向け）",
+      "note": "宮崎県選管が令和7年分政治団体収支報告書を2026-11-30に定期公表。pf-org-001 の再開条件に該当する可能性",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/index.html"
+    }
+  ],
+  "unresolved": [
+    "議案第55号の条例本文・施行日（附則）：例規集・議案書で未確認",
+    "松田満男議員逝去による欠員の扱い：補欠選挙の告示なし（告示が無いことを「行わない」とは扱わない）",
+    "2027年市議選の選挙期日・告示日・立候補予定者説明会：公式告知なし",
+    "選挙人名簿登録者数の9月・12月定時登録値：市選管ページ未更新（3月1日現在のまま）",
+    "市選管「公職の任期、定数」の市議定数は27人のまま（現任期としては正しい）",
+    "包括連携協定の締結実施の事後公表",
+    "商店街市民意識調査の結果公表",
+    "BCP・受援計画修正支援業務の受託者決定（審査会12月1日以降予定）"
+  ],
+  "noChange": [
+    "src/data/electionResults.json（追加すべき確定選挙情報なし）",
+    "企業立地（site/kigyorichi 最終更新2026-03-17）・工業振興課（2026-04-01）",
+    "観光戦略課（新規なし）",
+    "地域公共交通活性化協議会（2026-08-31）・まちなか循環バス・路線再編",
+    "高速道対策課（2026-09-01）",
+    "地域防災計画・ハザードマップ・指定避難所運営マニュアル（改定公表なし）、防災施設整備室（2026-03-30）",
+    "農業畜産課（新規なし）"
+  ],
+  "validation": { "validateData": "errors=0 warnings=21（既存の警告のみ）", "typecheck": "pass" }
+}

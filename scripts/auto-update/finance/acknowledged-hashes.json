@@ -1,0 +1,11 @@
+{
+  "note": "財政dry-run（update-finance.mjs）のハッシュ監視資料について、人が原本を開いて登録値との一致を確認したハッシュ。Git管理する（state/ は .gitignore のためCIでは毎回空になる）。公式資料のハッシュがここと異なる間は毎回YELLOWになる。内容を確認したら contentHash・acknowledgedAt・evidence を更新すること。自動では書き換えない。",
+  "entries": {
+    "fundPolicyPdf": {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24913.pdf",
+      "contentHash": "18b3592480a6487fe02aafb6a9f091e4e255117b0944367ec848b3db62895444",
+      "acknowledgedAt": "2026-10-21",
+      "evidence": "TASK-213：P2「基金残高推移」（財源調整用基金 令和3〜7年度末見込）と「当初予算額推移」を登録値と目視照合し一致。Last-Modified 2025-11-14。2026-11-30のdry-run（CI）でも同じハッシュ。"
+    }
+  }
+}

@@ -54,15 +54,15 @@
       { "fiscalYear": "令和4年度末", "amountThousands": 13143179, "isEstimate": false },
       { "fiscalYear": "令和5年度末", "amountThousands": 12262706, "isEstimate": false },
       { "fiscalYear": "令和6年度末", "amountThousands": 10508279, "isEstimate": false },
-      { "fiscalYear": "令和7年度末見込", "amountThousands": 7319234, "isEstimate": true }
+      { "fiscalYear": "令和7年度末", "amountThousands": 8685716, "isEstimate": false }
     ],
     "totalFunds": {
-      "fiscalYear": "令和6年度末",
-      "fiscalAdjustmentFunds": 10508279,
-      "otherSpecificPurposeFunds": 10446448,
-      "total": 20954727
+      "fiscalYear": "令和7年度末",
+      "fiscalAdjustmentFunds": 8685716,
+      "otherSpecificPurposeFunds": 10508516,
+      "total": 19194232
     },
-    "definitionNote": "財源調整用基金は、財政調整積立基金、地域づくり推進事業基金、退職手当基金、減債基金の合計です。令和7年度末は決算額ではなく見込額です。"
+    "definitionNote": "財源調整用基金は、財政調整積立基金、地域づくり推進事業基金、退職手当基金、減債基金の合計です。令和3〜6年度末は「令和8年度当初予算編成方針」、令和7年度末は「令和7年度 延岡市歳入歳出決算審査意見書・基金運用状況審査意見書」（延岡市監査委員）の決算額です（以前は見込額7,319,234千円を掲載していました）。"
   },
   "populationTrend": {
     "trend": [
@@ -74,7 +74,7 @@
       { "year": "令和7年", "referenceDate": "2025-01-01", "population": 111150 },
       { "year": "令和8年", "referenceDate": "2026-01-01", "population": 109181 }
     ],
-    "latest": { "referenceDate": "2026-10-01", "population": 107614 },
+    "latest": { "referenceDate": "2026-11-01", "population": 107496 },
     "decreaseCount": 9983,
     "decreaseRatePercent": 8.4,
     "note": "各年1月1日現在の現住人口を比較しています。現住人口は住民基本台帳人口と異なる場合があります。"
@@ -88,14 +88,14 @@
     { "fiscalYear": "令和6年度末", "amountThousandYen": 53950273, "isEstimate": false }
   ],
   "financialIndicators": {
-    "fiscalYearLabel": "令和6年度決算",
-    "realDebtServiceRatioPercent": 8.6,
-    "futureBurdenRatioPercent": 15.9,
+    "fiscalYearLabel": "令和7年度決算",
+    "realDebtServiceRatioPercent": 8.7,
+    "futureBurdenRatioPercent": 32.3,
     "fiscalStrengthIndex": 0.53,
-    "currentBalanceRatioPercent": 97.2,
-    "realBalanceThousandYen": 1762775,
+    "currentBalanceRatioPercent": 97.9,
+    "realBalanceThousandYen": 1751060,
     "notApplicableIndicators": ["実質赤字比率", "連結実質赤字比率", "資金不足比率"],
-    "note": "実質赤字比率・連結実質赤字比率・資金不足比率は、延岡市の公表資料で「対象なし」（赤字・資金不足が生じていない）とされています。このほか、当サイトの掲載項目にない参考指標として、実質収支比率5.4%、公債費負担比率13.9%が同資料に記載されています。"
+    "note": "実質赤字比率・連結実質赤字比率・資金不足比率は、延岡市の公表資料で「－」（赤字・資金不足が生じていない）とされています。このほか、当サイトの掲載項目にない参考指標として、実質収支比率5.2%、公債費負担比率13.8%が同資料に記載されています。"
   },
   "sources": [
     {
@@ -160,21 +160,21 @@
     },
     {
       "section": "fundBalanceTotal",
-      "title": "延岡市「令和6年度 延岡市歳入歳出決算審査意見書・基金運用状況審査意見書」",
+      "title": "延岡市「令和7年度 延岡市歳入歳出決算審査意見書・基金運用状況審査意見書」",
       "organization": "延岡市監査委員",
-      "referenceDate": "2025-03-31",
-      "confirmedDate": "2026-07-14",
-      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24565.pdf",
+      "referenceDate": "2026-03-31",
+      "confirmedDate": "2026-12-02",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
       "page": 10,
       "trustLevel": "OFFICIAL_ARCHIVE"
     },
     {
       "section": "population",
-      "title": "延岡市「現住人口及び世帯数の推移」（令和8年10月1日現在）",
+      "title": "延岡市「現住人口及び世帯数の推移」（令和8年11月1日現在）",
       "organization": "延岡市",
-      "referenceDate": "2026-10-01",
-      "confirmedDate": "2026-10-20",
-      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29305.xls",
+      "referenceDate": "2026-11-01",
+      "confirmedDate": "2026-12-02",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
       "page": 1,
       "trustLevel": "OFFICIAL_ARCHIVE"
     },
@@ -189,11 +189,11 @@
     },
     {
       "section": "financialIndicators",
-      "title": "延岡市の財政事情（令和6年度決算及び令和7年度前期）－令和6年度一般会計決算状況及び各種財政指標、基金の状況",
+      "title": "延岡市の財政事情（令和7年度決算及び令和8年度前期）－令和7年度一般会計決算状況及び各種財政指標、基金の状況",
       "organization": "延岡市",
-      "referenceDate": "2025-11-01",
-      "confirmedDate": "2026-08-06",
-      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24781.pdf",
+      "referenceDate": "2026-11-01",
+      "confirmedDate": "2026-12-02",
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
       "trustLevel": "OFFICIAL_ARCHIVE"
     },
     {

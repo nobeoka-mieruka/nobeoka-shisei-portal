@@ -1,0 +1,174 @@
+{
+  "worker": "w09",
+  "phase": "Phase290",
+  "title": "広報・歴史資料・未収録資料",
+  "baseDate": "2026-12-02",
+  "generatedAt": "2026-12-02",
+  "editedFiles": ["src/data/kohoNobeokaIssues.json"],
+  "checkedSources": [
+    {
+      "label": "広報のべおかPDF版（バックナンバー）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/koho/1714.html",
+      "publisher": "延岡市",
+      "pageUpdatedAt": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "result": "2026年12月号（attachment/29973.pdf、35.32MB）と2026年11月号（attachment/29568.pdf、28.76MB）が未登録だったため追加"
+    },
+    {
+      "label": "広報のべおかPDF版（最新号）",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/koho/7527.html",
+      "publisher": "延岡市",
+      "pageUpdatedAt": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "result": "最新号ページでは12月号がattachment/29974.pdf（35.32MB）として掲載されている。バックナンバーページの29973.pdfとは添付IDが違うがサイズは同じ。既存エントリはバックナンバーページのURLで登録しているため、29973を採用"
+    },
+    {
+      "label": "北方総合支所だより 一覧",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/koho/list32-84.html",
+      "publisher": "延岡市北方総合支所",
+      "checkedAt": "2026-12-02",
+      "result": "最新は令和8年12月号（236号、/site/koho/53283.html）。収録欄なし"
+    },
+    {
+      "label": "北浦総合支所だより 一覧",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/koho/list32-85.html",
+      "publisher": "延岡市北浦総合支所",
+      "checkedAt": "2026-12-02",
+      "result": "最新は令和8年12月号（185号、/site/koho/53333.html）。収録欄なし"
+    },
+    {
+      "label": "北川総合支所だより 一覧",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/koho/list32-86.html",
+      "publisher": "延岡市北川総合支所",
+      "checkedAt": "2026-12-02",
+      "result": "最新は令和8年11月号（229号、/site/koho/52925.html）。12月号は未掲載。収録欄なし"
+    },
+    {
+      "label": "のべおか市議会だより",
+      "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1457.html",
+      "publisher": "延岡市議会",
+      "pageUpdatedAt": "2026-11-02",
+      "checkedAt": "2026-12-02",
+      "result": "第109号（令和8年11月1日発行、attachment/29534.pdf、5.54MB、8ページ、画像PDF）が新たに掲載された。専用の収録ファイルはないため、親へ反映を依頼"
+    },
+    {
+      "label": "Wayback Machine 再生バックエンド（reports/wayback-recovery-queue.json 先頭ほか計5件）",
+      "url": "https://web.archive.org/web/20140715222748/http://www.city.nobeoka.miyazaki.jp/display.php?cont=060131140925",
+      "publisher": "Internet Archive",
+      "checkedAt": "2026-12-02",
+      "result": "再生は復旧済み（5件ともHTTP 200で本文を取得）。ただし5件とも市長・選挙とは関係のないページだった"
+    },
+    {
+      "label": "Wayback CDX：旧延岡市議会サイト（contents/sonota/gikai 配下、text/html）",
+      "url": "http://web.archive.org/cdx/search/cdx?url=city.nobeoka.miyazaki.jp/contents/sonota/gikai&matchType=prefix&collapse=urlkey&filter=mimetype:text/html",
+      "publisher": "Internet Archive",
+      "checkedAt": "2026-12-02",
+      "result": "70件。shigikai/dekigoto.html（20060323233225）とkousei.html（20060323233259）がUNR-032（歴代議長）の候補。dekigotoの取得はHTTP 429（rate limit）で失敗。kouseiは :80 なしのURLで要求したため未アーカイブと表示された（正しいURLでは未試行）"
+    }
+  ],
+  "changes": [
+    {
+      "file": "src/data/kohoNobeokaIssues.json",
+      "action": "append",
+      "ids": ["koho-2026-11", "koho-2026-12"],
+      "before": 199,
+      "after": 201,
+      "method": "PDFを取得（HTTP 200）。xpdf pdftotext 4.06で非空白文字数を数え、pdfinfoでページ数を確認。既存のkoho-2026-10（29199.pdf）を同じ方法で数えると登録値2698と一致したため、計測方法は既存エントリと同じ。どちらも画像PDFと判定。OCRは未実施（ocrCompleted=false）"
+    }
+  ],
+  "newRecords": [
+    {
+      "id": "koho-2026-11",
+      "issueYearMonth": "2026-11",
+      "title": "広報のべおか2026年11月号",
+      "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29568.pdf",
+      "fileSizeApproxMb": 28.76,
+      "pageCount": 15,
+      "extractedNonWhitespaceChars": 3832,
+      "fileType": "imagePdf",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "koho-2026-12",
+      "issueYearMonth": "2026-12",
+      "title": "広報のべおか2026年12月号",
+      "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29973.pdf",
+      "fileSizeApproxMb": 35.32,
+      "pageCount": 13,
+      "extractedNonWhitespaceChars": 3792,
+      "fileType": "imagePdf",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "parentRequests": [
+    {
+      "id": "PR-W09-1",
+      "target": "生成物（civicEventTimeline.json、searchIndex.json、dataQualitySummary.json など、kohoNobeokaIssues.json を読む生成物）",
+      "request": "koho-2026-11・koho-2026-12 の追加を反映するため、親が生成スクリプトを再実行する（scripts/generate-civic-event-timeline.mjs は kohoNobeokaIssues.json を読む）。kohoOcrSearchIndex.json は2号ともOCR未実施のため変更不要"
+    },
+    {
+      "id": "PR-W09-2",
+      "target": "questionCollectionStatus.json / councilSessions.json / generalQuestions.json（議会担当workerと重複しないよう親が調整）",
+      "request": "のべおか市議会だより第109号を、9月定例会（第27回）の開催確認資料として出典に追加し、『最新号は第108号』という記述を更新する",
+      "source": {
+        "label": "のべおか市議会だより第109号（令和8年11月1日発行）",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29534.pdf",
+        "pageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1457.html",
+        "publisher": "延岡市議会",
+        "issuedAt": "2026-11-01",
+        "pageUpdatedAt": "2026-11-02",
+        "checkedAt": "2026-12-02"
+      },
+      "rawOcrCandidateNotVerified": "2ページ目のWinRT OCR（生データ・未照合）：『9月定例議会で決まったこと（8/28～10/5）』『一般会計補正予算など34件の議案と意見書案2件、決議案1件を可決・同意』『市長から18件の報告』『陳情1件を採択』『一般質問では3日間で13名が登壇』。教育委員会委員・公平委員会委員の選任、人権擁護委員候補者の推薦、委員会提出議案2件（議員の請負の状況の公表に関する条例の制定、議員定数条例の一部改正）の記載あり。数値と人名はOCR誤認識のおそれがあるため、元PDFと目視で照合してから登録すること"
+    },
+    {
+      "id": "PR-W09-3",
+      "target": "reports/wayback-recovery-queue.json / .md（P0 高信頼度42件）",
+      "request": "Wayback再生バックエンドは2026-12-02時点で復旧しているため、reviewStatus=temporarily_unavailable の解除を検討する。ただし抽出した5件（060131140925、060203131824、060215140603、140206164018、180206092515）は、本文の内容と掲載日がcontIdから推定した日付・ページ種別と合わなかった。42件全体の優先度づけ（contIdの日付が市長交代日に近い＝市長関連という推定）は根拠が弱い。各件は reviewed/not_relevant として記録し、残る37件は時間をおいて間隔を空けて確認すること（今回は429が返ったため中断）",
+      "evidence": [
+        {"contId": "060131140925", "archiveUrl": "https://web.archive.org/web/20140715222748/http://www.city.nobeoka.miyazaki.jp/display.php?cont=060131140925", "pageTitle": "毎月第3日曜日は「家庭の日」", "postedDate": "2010-03-11", "relevance": "市長・選挙と無関係"},
+        {"contId": "060203131824", "archiveUrl": "https://web.archive.org/web/20110614222021/http://www.city.nobeoka.miyazaki.jp:80/display.php?cont=060203131824", "pageTitle": "延岡市税等の納期一覧(平成23年度)", "postedDate": "2011-03-28", "relevance": "市長・選挙と無関係"},
+        {"contId": "060215140603", "archiveUrl": "https://web.archive.org/web/20140715154020/http://www.city.nobeoka.miyazaki.jp/display.php?cont=060215140603", "pageTitle": "市税に関する不服申立て", "postedDate": "2007-04-01", "relevance": "市長・選挙と無関係"},
+        {"contId": "140206164018", "archiveUrl": "https://web.archive.org/web/20140715132012/http://www.city.nobeoka.miyazaki.jp/display.php?cont=140206164018", "pageTitle": "麻しん(はしか)に注意しましょう！", "postedDate": "2014-02-06", "relevance": "市長・選挙と無関係"},
+        {"contId": "180206092515", "archiveUrl": "https://web.archive.org/web/20211130042144/http://www.city.nobeoka.miyazaki.jp/display.php?cont=180206092515", "pageTitle": "市民活動団体等の登録に関するお知らせ", "postedDate": "2018-02-06", "relevance": "市長・選挙と無関係"}
+      ]
+    },
+    {
+      "id": "PR-W09-4",
+      "target": "reports/phase33-master-unresolved-ledger.json UNR-032（歴代議長・副議長 初代〜第46代）",
+      "request": "nextActionCandidatesInOrder の『Wayback Machine』について、次の確認候補URLを記録する。旧延岡市議会サイトの『議会のできごと』https://web.archive.org/web/20060323233225/http://www.city.nobeoka.miyazaki.jp:80/contents/sonota/gikai/shigikai/dekigoto.html と『議会の構成』https://web.archive.org/web/20060323233259/http://www.city.nobeoka.miyazaki.jp:80/contents/sonota/gikai/shigikai/kousei.html（いずれもCDXで存在を確認済み、本文は未確認）。歴代議長の記載があるかは不明。現状は未解決のまま"
+    }
+  ],
+  "unresolved": [
+    {
+      "item": "UNR-032 Wayback候補ページ（shigikai/dekigoto.html・kousei.html）の本文確認",
+      "reason": "Wayback が HTTP 429（Too Many Requests）を返したため中断。過剰なアクセスを避けて再試行していない",
+      "next": "間隔を空けて、上の2つのURL（:80 付き）を各1回取得する"
+    },
+    {
+      "item": "wayback-recovery-queue 残り37件",
+      "reason": "今回の範囲（最大数件）を超えるため未確認。429も発生",
+      "next": "PR-W09-3 を参照"
+    },
+    {
+      "item": "広報のべおか2026年11月号・12月号のOCR",
+      "reason": "本タスクの範囲外（kohoOcrSearchIndex.json は生成物で、本workerは編集しない）",
+      "next": "scripts/ocr-batch-pdf-windows.ps1 で後日処理（pwshでは動かないため powershell.exe 5.1 を使う。UTF-8 BOMなしのため、5.1では文字化けしてパースエラーになる点に注意）"
+    },
+    {
+      "item": "UNR台帳のNDLログイン必須項目（UNR-001〜011ほか）",
+      "reason": "NDL個人送信サービス（ログイン必要）または現地閲覧・照会が必要なため、方針どおり未着手のまま維持",
+      "next": "変更なし"
+    }
+  ],
+  "noChange": [
+    {"item": "総合支所だより（北方・北浦・北川）", "reason": "src/data に収録欄がない。最新号の存在だけを checkedSources に記録"},
+    {"item": "kohoOcrSearchIndex.json", "reason": "生成物で、新しい2号はOCR未実施のため変更不要"},
+    {"item": "既存の広報のべおか（2026年5〜10月号）", "reason": "バックナンバーページ上のPDF URLが登録値と一致（それ以前の号は今回照合していない）"},
+    {"item": "歴代市長・過去財政資料のUNR項目", "reason": "外部要因（Wayback復旧）で解決できるものは、今回確認した範囲では見つからなかった"}
+  ],
+  "validation": {
+    "validateData": "errors=0 warnings=21（kohoNobeokaIssues関連の警告なし）",
+    "typecheck": "成功"
+  }
+}
