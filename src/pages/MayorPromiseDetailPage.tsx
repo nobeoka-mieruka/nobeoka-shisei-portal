@@ -33,7 +33,7 @@ import {
 import { GlobeIcon, DocumentIcon, YenIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate, toEraFiscalYearLabel } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import {
   VOTE_DISCLOSURE_CATEGORY_LABELS_JA,
   VOTE_METHOD_CATEGORY_LABELS_JA,
@@ -181,7 +181,7 @@ export function MayorPromiseDetailPage() {
   const promise = promisesData.promises.find((p) => p.id === id);
   const seo = getSeoForPath(location.pathname);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!promise) {
     return (

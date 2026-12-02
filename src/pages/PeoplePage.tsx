@@ -16,7 +16,7 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { DataAvailabilityBadge } from "../components/DataAvailabilityBadge";
 import { BriefcaseIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { SITE_URL } from "../config/site";
 import { archiveVerificationStatusLabel, termsForMayor } from "../lib/archiveMayors";
 import {
@@ -100,7 +100,7 @@ const PEOPLE_CSV_COLUMNS: CsvColumn<PersonSummary>[] = [
 export function PeoplePage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useSearchParams();
 
   // 静的ホスティング（Cloudflare Pages）はクエリ文字列を無視して同一ファイルを配信するため、
@@ -337,7 +337,7 @@ export function PersonDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const parsed = slug ? parsePersonSlug(slug) : undefined;
   const people = buildPersonIndex();

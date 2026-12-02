@@ -67,7 +67,7 @@ const MUNICIPALITY_CSV_COLUMNS: CsvColumn<MunicipalityComparisonEntry>[] = [
 export function CompareMunicipalitiesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const municipalities = sortedMunicipalityComparisons();
 
@@ -130,7 +130,7 @@ export function CompareMunicipalitiesPage() {
         />
       </SectionCard>
 
-      <SectionCard title="財政指標（令和5年度決算ベース）">
+      <SectionCard title="財政指標（令和6年度決算ベース）">
         <CompareTable
           caption="延岡市と比較対象5市の財政力指数・経常収支比率・実質公債費比率・将来負担比率・自主財源比率"
           rows={municipalities}
@@ -145,11 +145,11 @@ export function CompareMunicipalitiesPage() {
           ]}
         />
         <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">
-          出典：宮崎県「指標でみる宮崎県」市町村編財政。6市とも令和5年度決算・同一資料で年度がそろっています。
+          出典：宮崎県「指標でみる宮崎県」市町村編財政。6市とも令和6年度決算・同一資料で年度がそろっています。
         </p>
       </SectionCard>
 
-      <SectionCard title="歳入総額・市町村税（令和5年度決算ベース）">
+      <SectionCard title="歳入総額・市町村税（令和6年度決算ベース）">
         <CompareTable
           caption="延岡市と比較対象5市の歳入総額・市町村税収入済額と、それぞれの住民1人当たり額"
           rows={municipalities}
@@ -163,7 +163,7 @@ export function CompareMunicipalitiesPage() {
           ]}
         />
         <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">
-          1人当たり額は当サイトの算出値ではなく、出典資料が直接公表している値です（令和5年1月1日現在の住民基本台帳人口を用いて算定されており、上表の「人口」欄の基準日とは異なります）。歳出・財政調整基金単体・標準財政規模は、この出典資料には掲載が無く、当サイトでは未確認です。
+          1人当たり額は当サイトの算出値ではなく、出典資料が直接公表している値です（令和6年1月1日現在の住民基本台帳人口を用いて算定されており、上表の「人口」欄の基準日とは異なります）。歳出・財政調整基金単体・標準財政規模は、この出典資料には掲載が無く、当サイトでは未確認です。
         </p>
       </SectionCard>
 

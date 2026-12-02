@@ -15,7 +15,7 @@ import { PersonTimeline } from "../components/council/PersonTimeline";
 import { getPersonTimeline } from "../lib/personTimeline";
 import { getFaction } from "../lib/factions";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import {
   activityTargetPeriodLabel,
   getAllCurrentMemberActivity,
@@ -91,7 +91,7 @@ export function CouncilActivityMemberPage() {
   const { memberId } = useParams<{ memberId: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const member = members.find((m) => m.id === memberId);
 

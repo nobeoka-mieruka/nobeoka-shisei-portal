@@ -76,7 +76,7 @@ import { JsonLd } from "../components/JsonLd";
 import { GlobeIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { buildCompareSearchParams } from "../lib/archiveCompare";
 import { personSlug } from "../lib/people";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
@@ -256,7 +256,7 @@ export function MemberDetailPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [member?.id]);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (formerMember) {
     const formerSpeechRecord = findMemberSpeechRecord(speechSummaryData.members, formerMember.id);

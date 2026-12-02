@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T03:37:04.226Z",
+  "generatedAt": "2026-12-02T05:03:04.523Z",
   "baseUrl": "http://localhost:4194",
   "checkedUrls": 75,
   "hydrationErrors": 0,
@@ -229,7 +229,7 @@
       "hydrationErrors": 0,
       "consoleErrors": 0,
       "prerenderChars": 819,
-      "hydratedChars": 7255
+      "hydratedChars": 9284
     },
     {
       "url": "http://localhost:4194/compare/similar-municipalities/",
@@ -355,7 +355,7 @@
       "hydrationErrors": 0,
       "consoleErrors": 0,
       "prerenderChars": 819,
-      "hydratedChars": 3003
+      "hydratedChars": 2975
     },
     {
       "url": "http://localhost:4194/?faction=komei",
@@ -364,7 +364,7 @@
       "hydrationErrors": 0,
       "consoleErrors": 0,
       "prerenderChars": 819,
-      "hydratedChars": 3003
+      "hydratedChars": 2975
     },
     {
       "url": "http://localhost:4194/policies/",
@@ -679,7 +679,7 @@
       "hydrationErrors": 0,
       "consoleErrors": 0,
       "prerenderChars": 819,
-      "hydratedChars": 17825
+      "hydratedChars": 17826
     }
   ],
   "findings": []

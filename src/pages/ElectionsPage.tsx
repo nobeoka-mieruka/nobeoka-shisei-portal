@@ -25,7 +25,7 @@ const TYPE_LABEL: Record<"mayor" | "councilMember", string> = {
 export function ElectionsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   const [nameQuery, setNameQuery] = useState("");

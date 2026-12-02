@@ -25,7 +25,7 @@ const monetizationLabels: Record<string, string> = {
 export function AboutPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const operatorName = getOperatorField("operatorName");
   const editorName = getOperatorField("editorName");

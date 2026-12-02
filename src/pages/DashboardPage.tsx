@@ -160,7 +160,7 @@ function normalizeCommitteeName(committee: string): string {
 export function DashboardPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const total = members.length;
   const vacancySeats = Math.max(COUNCIL_STATUTORY_SEATS - total, 0);
 

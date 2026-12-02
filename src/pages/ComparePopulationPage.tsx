@@ -21,7 +21,7 @@ const yearIds = archiveFiscalYears.map((y) => String(y.fiscalYear));
 export function ComparePopulationPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
 
   const selected = parseCompareSelection(searchParams, yearIds, "years");

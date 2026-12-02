@@ -36,7 +36,7 @@ const yearGapNote = fiscalYearGapNote(archiveFiscalYears);
 export function FinanceFundsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const rows = archiveFiscalYears.filter(hasFundData);
   const missingYearsNote = formatMissingFiscalYearsNote(missingFiscalYears(archiveFiscalYears, hasAnyFundBalance), "基金残高");

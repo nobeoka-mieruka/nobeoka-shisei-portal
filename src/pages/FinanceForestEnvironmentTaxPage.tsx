@@ -35,7 +35,7 @@ const groups = [...new Set(data.settlement.rows.map((r) => r.group))];
 export function FinanceForestEnvironmentTaxPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const summary = data.usageSummary;
   const settlement = data.settlement;
 

@@ -16,7 +16,7 @@ import { BackLink } from "../components/BackLink";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate, toEraFiscalYearLabel } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import type { CommitteeRole } from "../types";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 import {
@@ -46,7 +46,7 @@ export function CommitteeDetailPage() {
   const committee = id ? getCommittee(id) : undefined;
   const seo = getSeoForPath(location.pathname);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!committee) {
     return (

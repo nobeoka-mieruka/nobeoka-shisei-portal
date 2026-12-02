@@ -79,7 +79,7 @@ function BillSummaryColumn({ bill }: { bill: BillVoteItem }) {
 export function BillComparePage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
 
   const leftId = searchParams.get("left") ?? "";

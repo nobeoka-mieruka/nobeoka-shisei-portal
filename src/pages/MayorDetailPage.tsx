@@ -19,7 +19,7 @@ import { SourceRefList } from "../components/SourceRefList";
 import { ClockIcon } from "../components/icons";
 import { ImplementationAttributionNote } from "../components/ImplementationAttributionNote";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { formatJapaneseDate } from "../config/site";
 import { formatArchiveDateWithPrecision, isActingMayorTerm, mayorRoleLabel, termsForMayor } from "../lib/archiveMayors";
 import { buildCompareSearchParams } from "../lib/archiveCompare";
@@ -75,7 +75,7 @@ export function MayorDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const mayor = archiveMayors.find((m) => m.slug === slug);
 

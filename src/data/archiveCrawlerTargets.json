@@ -158,5 +158,45 @@
     "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html",
     "existingImplementation": null,
     "notes": "Phase272で追加。延岡市「令和8年度 パブリックコメント条例 運用状況」ページ（src/data/publicComments.json の statusSource と同一）。案件の追加や「募集中→結果準備中→結果」の区分の移動を検知する。状態は市の一覧の見出しをそのまま転記する方針のため、反映は人が確認してから行う。年度が替わると別ページになるため、新年度の運用状況ページが公開されたらURLを更新する。"
+  },
+  {
+    "id": "mayor-entertainment-expenses",
+    "category": "mayor",
+    "categoryLabel": "市長の交際費等（月次公表ページ）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/49506.html",
+    "existingImplementation": null,
+    "notes": "Phase295（2026-12-02）で追加。延岡市「延岡市市長交際費の公表（令和8年度）」ページ（src/data/mayorEntertainmentExpenses.json の sourcePageUrl と同一）。月ごとのPDF（例：attachment/29728.pdf・29729.pdf）の追加や差し替え（2026-11-12に9月分が29347→29728へ差し替え）でページの内容が変わる。検知のみで、交際費の明細の登録・修正は人が月次PDFを確認してから行う。年度ごとに別ページになるため、令和9年度のページが公開されたらURLを更新する。"
+  },
+  {
+    "id": "koho-nobeoka-backnumber",
+    "category": "publication",
+    "categoryLabel": "広報のべおか PDF版バックナンバー（最新号を含む）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/site/koho/1714.html",
+    "existingImplementation": null,
+    "notes": "Phase295（2026-12-02）で追加。延岡市「広報のべおかPDF版バックナンバー（最新号含む）」ページ（src/data/kohoNobeokaIssues.json の各号の pdfUrl の掲載元）。毎月の新しい号の掲載でページの内容が変わる。検知のみで、号の登録（kohoNobeokaIssues.json）は人がPDFを確認してから行う。最新号ページ（/site/koho/7527.html）は同じ号を別の添付ID（例：12月号 29974.pdf、バックナンバーでは29973.pdf）で掲載するため、重複を避けてバックナンバー側だけを監視する。"
+  },
+  {
+    "id": "finance-situation-index",
+    "category": "finance",
+    "categoryLabel": "延岡市の財政事情（半期ごとの公表一覧）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48505.html",
+    "existingImplementation": null,
+    "notes": "Phase295（2026-12-02）で追加。延岡市財政課「延岡市の財政事情」の一覧ページ。半期ごとに新しいページ（例：令和7年度決算及び令和8年度前期＝/soshiki/18/52850.html、2026-11-01公表）が追加されるとこの一覧が変わる。当初予算・補正予算は auto-update-dryrun.yml の finance（年度の予算ページの段階検知）、健全化判断比率は id=finance と finance dry-run が扱うため、ここでは財政事情の新規公表の検知だけを担う。反映は人が資料を確認してから行う。"
+  },
+  {
+    "id": "audit-settlement-opinion",
+    "category": "finance",
+    "categoryLabel": "決算審査意見書・基金運用状況審査意見書（監査委員）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+    "existingImplementation": null,
+    "notes": "Phase295（2026-12-02）で追加。延岡市監査委員「決算審査意見書・基金運用状況審査意見書の公表について」ページ（TASK-214で令和7年度決算の17項目の出典にした 29429・29430.pdf の掲載元）。毎年秋の新年度分の掲載でページの内容が変わる。このページの更新は監査委員事務局のRSS（id=audit-committee-rss）に載らないことがあるため（2026-12-02確認：RSSは31306・1208・1207の3件のみ）、個別に監視する。検知のみで、決算値の登録は人が意見書を確認してから行う。"
+  },
+  {
+    "id": "audit-committee-rss",
+    "category": "publication",
+    "categoryLabel": "監査委員事務局の新着（定期監査・財政援助団体等監査ほか、RSS）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/soshiki-12-78.xml",
+    "existingImplementation": null,
+    "notes": "Phase295（2026-12-02）で追加。延岡市公式サイトが配信する監査委員事務局のRSS（/soshiki/78/ のページに掲載）。定期監査報告書（/soshiki/78/31306.html）・財政援助団体等監査報告書（1208.html）などの新規掲載・更新で内容が変わる。監査結果を収録する欄は現時点でサイトに無い（Phase287 W06）ため、検知した内容は人が確認し、必要に応じて報告・タスク化する。"
   }
 ]

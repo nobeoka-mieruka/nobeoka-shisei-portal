@@ -43,7 +43,7 @@ type MonthRow =
 export function MayorEntertainmentExpensesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const total = useMemo(() => data.expenses.reduce((sum, e) => sum + e.amount, 0), []);
   const count = data.expenses.length;

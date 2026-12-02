@@ -23,7 +23,7 @@ import { LastUpdated } from "../components/LastUpdated";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { SourceRefList } from "../components/SourceRefList";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import {
   categoryLabel,
   policyOwnerLinkTo,
@@ -56,7 +56,7 @@ export function PolicyDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const policy = archivePolicies.find((p) => p.slug === slug);
 

@@ -26,7 +26,7 @@ const debtMetrics = financeMetricsByGroup("debt");
 export function CompareDebtPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
   const [metricKey, setMetricKey] = useState<string>("debtIssuance");
 

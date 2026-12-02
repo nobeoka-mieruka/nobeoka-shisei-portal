@@ -134,7 +134,7 @@ const PRIMARY_SOURCES = [
 export function GeneralQuestionsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [query, setQuery] = useState("");
   // Phase240：初期値は「すべて」に固定する。プリレンダリング済みHTMLは常にクエリなしの内容
   // （静的ホスティングはクエリを無視して同じファイルを返す）のため、初回レンダリングで

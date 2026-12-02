@@ -168,7 +168,7 @@ check("「公約」と「個別施策」の件数を取り違えた固定文言�
     walk(dir);
     return out;
   };
-  const files = [...glob(join(ROOT, "src/pages"), [".tsx"]), ...glob(join(ROOT, "src/components"), [".tsx"]), join(ROOT, "src/lib/seo.ts")];
+  const files = [...glob(join(ROOT, "src/pages"), [".tsx"]), ...glob(join(ROOT, "src/components"), [".tsx"]), join(ROOT, "src/lib/seo.ts"), join(ROOT, "src/lib/seoDetail.ts")];
   // 「N公約」「公約N件」のNが実際の公約数（promises.length）と異なる場合、または
   // 「N施策」「施策N件」のNが実際の施策数（measures.length）と異なる場合に検出する。
   // 実際の件数と一致する表記（動的計算の結果を偶然ハードコードしたに過ぎない場合を含む）は

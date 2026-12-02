@@ -89,7 +89,7 @@ function LeadershipSection({ role, entries }: { role: ArchiveCouncilLeadershipRo
 export function CouncilLeadershipHistoryPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const chairs = archiveCouncilLeadership.filter((t) => t.role === "議長");
   const viceChairs = archiveCouncilLeadership.filter((t) => t.role === "副議長");

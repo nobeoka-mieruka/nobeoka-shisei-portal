@@ -12,9 +12,16 @@
  *   人による内容確認が必要というフラグを立てるだけ）。
  * - lastAcknowledgedHash はこのスクリプトからは更新しない（人が実際に内容を確認し、
  *   関連するタスク・データを処理した上で、次回の再登録時にのみ更新する）。
- *   そのため、一度 review_required になったエントリは、人が対応するまで
- *   同じ差分で何度もフラグが再送されることはない（既にreview_requiredのエントリは
- *   このスクリプトが素通りする＝冪等）。
+ * - 一度 review_required になったエントリは、同じ内容（同じハッシュ）のままなら再通知しない（冪等）。
+ * - Phase295（2026-12-02）：review_required のまま人の確認を待っている間に、監視対象のページが
+ *   「さらに」変わった場合は、もう一度通知する（status は review_required のまま、lastTransitionAt と
+ *   lastNotifiedHash を更新し、BLOCKED_RESUME_CHANGED=true を出す）。従来は review_required の
+ *   エントリを素通りしていたため、TASK-016B（10/23 に解散団体分の公表で review_required）の後、
+ *   11/30 の令和7年分の定期公表という本命の変化が通知されなかった。
+ *   lastNotifiedHash は「最後に通知したときのハッシュ」で、このスクリプトだけが書く（人の承認を表す
+ *   lastAcknowledgedHash とは別物）。lastNotifiedHash が無い既存エントリは、前回のレポート
+ *   （reports/blocked-resume-check-report.json）に記録された通知時のハッシュを基準にする。
+ *   どちらも無い場合は基準が分からないため再通知しない（従来どおり already_flagged）。
  * - crawlerTargetIdが設定されていない、またはdetectionModeが"hash"以外のエントリは
  *   処理対象外（監視できない・別の仕組みで既にカバーされている、のいずれか）。
  * - 実際のデータ（人物経歴・金額・日付等）を取得・登録することは一切行わない
@@ -26,8 +33,8 @@
  * 終了時、標準出力へ BLOCKED_RESUME_CHANGED=true|false を出力する
  * （呼び出し側のワークフローが、後続のcommit/pushステップを実行するかどうかの判定に使う）。
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -41,77 +48,138 @@ function readJson(path) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
-const watchList = readJson(WATCH_PATH);
-const crawlerState = readJson(CRAWLER_STATE_PATH);
-
-const checkedAt = new Date().toISOString();
-const results = [];
-let anyTransition = false;
-
-for (const entry of watchList) {
-  if (entry.detectionMode !== "hash" || !entry.crawlerTargetId) {
-    results.push({ taskId: entry.taskId, action: "skipped", reason: `detectionMode=${entry.detectionMode}（監視対象URLなし、または既存の別の仕組みでカバー済み）` });
-    continue;
+/** 前回レポートから、タスクごとに「最後に通知したハッシュ」を拾う（lastNotifiedHash が無い既存エントリ用）。 */
+export function notifiedHashesFromReport(report) {
+  const map = new Map();
+  const carried = report?.notifiedHashes;
+  if (carried && typeof carried === "object") {
+    for (const [taskId, hash] of Object.entries(carried)) if (typeof hash === "string") map.set(taskId, hash);
   }
-
-  const targetState = crawlerState.targets?.find((t) => t.targetId === entry.crawlerTargetId);
-  if (!targetState) {
-    results.push({ taskId: entry.taskId, action: "skipped", reason: `archiveCrawlerState.jsonに${entry.crawlerTargetId}の記録がありません（未実行の可能性）` });
-    continue;
+  for (const r of report?.results ?? []) {
+    if ((r.action === "transitioned_to_review_required" || r.action === "renotified_review_required") && typeof r.newHash === "string") {
+      map.set(r.taskId, r.newHash);
+    }
   }
-
-  if (targetState.lastStatus === "error" || targetState.lastStatus === "skipped") {
-    results.push({ taskId: entry.taskId, action: "skipped", reason: `巡回対象の直近ステータスが${targetState.lastStatus}のため判定を見送りました` });
-    continue;
-  }
-
-  if (entry.status === "review_required") {
-    // 既にフラグ済み。人が対応するまで再送しない（冪等性の担保）。
-    results.push({ taskId: entry.taskId, action: "already_flagged", reason: "既にreview_required状態です（人による対応待ち）" });
-    continue;
-  }
-
-  const currentHash = targetState.lastContentHash ?? null;
-  if (!currentHash) {
-    results.push({ taskId: entry.taskId, action: "skipped", reason: "巡回対象にcontentHashがありません（フェッチ失敗の可能性）" });
-    continue;
-  }
-
-  if (currentHash === entry.lastAcknowledgedHash) {
-    results.push({ taskId: entry.taskId, action: "no_change", reason: "前回承認済みハッシュと一致（変化なし）" });
-    continue;
-  }
-
-  // ここに到達するのは「blocked状態」かつ「承認済みハッシュと異なる新しいコンテンツを検知した」場合のみ。
-  entry.status = "review_required";
-  entry.lastTransitionAt = checkedAt;
-  entry.lastCheckedAt = checkedAt;
-  anyTransition = true;
-  results.push({
-    taskId: entry.taskId,
-    action: "transitioned_to_review_required",
-    reason: `監視対象（${entry.crawlerTargetId}）のコンテンツハッシュが変化しました（旧: ${entry.lastAcknowledgedHash ?? "なし"} → 新: ${currentHash}）。内容の確認・承認（lastAcknowledgedHashの更新）は人が行ってください。`,
-    previousHash: entry.lastAcknowledgedHash,
-    newHash: currentHash,
-  });
+  return map;
 }
 
-// lastCheckedAtは「実際にステータスが変化した」エントリのみ更新する（req #9：状態変更が発生した場合のみ
-// 後続処理を起動する、という設計に合わせ、変化のないエントリの見かけ上の差分でcommitが発生しないようにする）。
+/**
+ * 監視エントリを判定する。watchList のエントリは必要に応じてその場で更新する（status・lastTransitionAt・
+ * lastCheckedAt・lastNotifiedHash のみ）。
+ * @returns {{ results: object[], anyTransition: boolean }}
+ */
+export function evaluateBlockedWatch({ watchList, crawlerState, checkedAt, previousReport = null }) {
+  const results = [];
+  let anyTransition = false;
+  const reportNotified = notifiedHashesFromReport(previousReport);
 
-if (anyTransition) {
-  writeFileSync(WATCH_PATH, `${JSON.stringify(watchList, null, 2)}\n`, "utf8");
+  for (const entry of watchList) {
+    if (entry.detectionMode !== "hash" || !entry.crawlerTargetId) {
+      results.push({ taskId: entry.taskId, action: "skipped", reason: `detectionMode=${entry.detectionMode}（監視対象URLなし、または既存の別の仕組みでカバー済み）` });
+      continue;
+    }
+
+    const targetState = crawlerState.targets?.find((t) => t.targetId === entry.crawlerTargetId);
+    if (!targetState) {
+      results.push({ taskId: entry.taskId, action: "skipped", reason: `archiveCrawlerState.jsonに${entry.crawlerTargetId}の記録がありません（未実行の可能性）` });
+      continue;
+    }
+
+    if (targetState.lastStatus === "error" || targetState.lastStatus === "skipped") {
+      results.push({ taskId: entry.taskId, action: "skipped", reason: `巡回対象の直近ステータスが${targetState.lastStatus}のため判定を見送りました` });
+      continue;
+    }
+
+    const currentHash = targetState.lastContentHash ?? null;
+
+    if (entry.status === "review_required") {
+      const notifiedHash = entry.lastNotifiedHash ?? reportNotified.get(entry.taskId) ?? null;
+      if (!currentHash || !notifiedHash || currentHash === notifiedHash) {
+        // 同じ内容のまま（または基準が分からない）。人が対応するまで再送しない（冪等性の担保）。
+        results.push({
+          taskId: entry.taskId,
+          action: "already_flagged",
+          reason: notifiedHash
+            ? "既にreview_required状態です（前回通知時から変化なし。人による対応待ち）"
+            : "既にreview_required状態です（前回通知時のハッシュが不明のため再通知の判定はしません。人による対応待ち）",
+        });
+        continue;
+      }
+      // 通知後、人の確認前に監視対象がさらに変わった。もう一度知らせる（status は review_required のまま）。
+      entry.lastTransitionAt = checkedAt;
+      entry.lastCheckedAt = checkedAt;
+      entry.lastNotifiedHash = currentHash;
+      anyTransition = true;
+      results.push({
+        taskId: entry.taskId,
+        action: "renotified_review_required",
+        reason: `review_required（人の確認待ち）の間に、監視対象（${entry.crawlerTargetId}）の内容がさらに変化しました（前回通知時: ${notifiedHash} → 新: ${currentHash}）。最新の公式ページを確認し、対応後に lastAcknowledgedHash を更新してください。`,
+        previousHash: notifiedHash,
+        newHash: currentHash,
+      });
+      continue;
+    }
+
+    if (!currentHash) {
+      results.push({ taskId: entry.taskId, action: "skipped", reason: "巡回対象にcontentHashがありません（フェッチ失敗の可能性）" });
+      continue;
+    }
+
+    if (currentHash === entry.lastAcknowledgedHash) {
+      results.push({ taskId: entry.taskId, action: "no_change", reason: "前回承認済みハッシュと一致（変化なし）" });
+      continue;
+    }
+
+    // ここに到達するのは「blocked状態」かつ「承認済みハッシュと異なる新しいコンテンツを検知した」場合のみ。
+    entry.status = "review_required";
+    entry.lastTransitionAt = checkedAt;
+    entry.lastCheckedAt = checkedAt;
+    entry.lastNotifiedHash = currentHash;
+    anyTransition = true;
+    results.push({
+      taskId: entry.taskId,
+      action: "transitioned_to_review_required",
+      reason: `監視対象（${entry.crawlerTargetId}）のコンテンツハッシュが変化しました（旧: ${entry.lastAcknowledgedHash ?? "なし"} → 新: ${currentHash}）。内容の確認・承認（lastAcknowledgedHashの更新）は人が行ってください。`,
+      previousHash: entry.lastAcknowledgedHash,
+      newHash: currentHash,
+    });
+  }
+
+  return { results, anyTransition };
 }
 
-mkdirSync(dirname(REPORT_PATH), { recursive: true });
-writeFileSync(
-  REPORT_PATH,
-  `${JSON.stringify({ checkedAt, anyTransition, results }, null, 2)}\n`,
-  "utf8",
-);
+function main() {
+  const watchList = readJson(WATCH_PATH);
+  const crawlerState = readJson(CRAWLER_STATE_PATH);
+  const previousReport = existsSync(REPORT_PATH) ? (() => { try { return readJson(REPORT_PATH); } catch { return null; } })() : null;
 
-console.log(`[check-blocked-resume] 判定完了：対象${watchList.length}件中、状態変化${results.filter((r) => r.action === "transitioned_to_review_required").length}件`);
-for (const r of results) {
-  console.log(`  - ${r.taskId}: ${r.action}（${r.reason}）`);
+  const checkedAt = new Date().toISOString();
+  const { results, anyTransition } = evaluateBlockedWatch({ watchList, crawlerState, checkedAt, previousReport });
+
+  // lastCheckedAtは「実際にステータスが変化した（または再通知した）」エントリのみ更新する（req #9：状態変更が
+  // 発生した場合のみ後続処理を起動する、という設計に合わせ、変化のないエントリの見かけ上の差分でcommitが発生しないようにする）。
+  if (anyTransition) {
+    writeFileSync(WATCH_PATH, `${JSON.stringify(watchList, null, 2)}\n`, "utf8");
+  }
+
+  mkdirSync(dirname(REPORT_PATH), { recursive: true });
+  // 再通知の基準（notifiedHashesFromReport）を失わないよう、変化が無い回も前回の通知ハッシュを引き継いで残す。
+  const carriedNotified = Object.fromEntries(notifiedHashesFromReport(previousReport));
+  for (const r of results) {
+    if (r.action === "transitioned_to_review_required" || r.action === "renotified_review_required") carriedNotified[r.taskId] = r.newHash;
+  }
+  writeFileSync(REPORT_PATH, `${JSON.stringify({ checkedAt, anyTransition, results, notifiedHashes: carriedNotified }, null, 2)}\n`, "utf8");
+
+  const transitions = results.filter((r) => r.action === "transitioned_to_review_required" || r.action === "renotified_review_required").length;
+  console.log(`[check-blocked-resume] 判定完了：対象${watchList.length}件中、状態変化・再通知${transitions}件`);
+  for (const r of results) {
+    console.log(`  - ${r.taskId}: ${r.action}（${r.reason}）`);
+  }
+  console.log(`BLOCKED_RESUME_CHANGED=${anyTransition}`);
 }
-console.log(`BLOCKED_RESUME_CHANGED=${anyTransition}`);
+
+// テストから関数だけを読み込めるよう、直接実行されたときだけ main() を呼ぶ。
+const samePath = (a, b) => (process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b);
+if (process.argv[1] && samePath(resolve(process.argv[1]), fileURLToPath(import.meta.url))) {
+  main();
+}

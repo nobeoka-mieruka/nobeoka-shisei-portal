@@ -22,7 +22,7 @@ const linkClass =
 export function ThemesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const aggregates = aggregateSpeechesByTheme(speechSummaryData.members);
   // 「未分類」「その他」は政策テーマではない。前者は自動分類が当たらなかった状態、

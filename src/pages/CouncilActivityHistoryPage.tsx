@@ -26,7 +26,7 @@ const linkClass =
 export function CouncilActivityHistoryPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const entries = getAllFormerMemberActivity();
 

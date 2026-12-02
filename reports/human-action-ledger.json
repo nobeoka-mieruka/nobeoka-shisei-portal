@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "note": "残課題の運用台帳。件数を減らすことを目的にしていない。一次資料が確認できない項目は、維持することが正しい状態である。運用者向けの記録であり、市民向けページへはそのまま出さない（citizenLabelの表現だけを使う）。",
   "definitions": {
     "warning": "validate:data が出力する [WARN] の件数。データの誤りではなく、一次資料の不足に起因する未確認項目。",
@@ -10,15 +10,15 @@
   },
   "counts": {
     "validateDataErrors": 0,
-    "validateDataWarnings": 21,
-    "openTasks": 13,
-    "waitingOfficialSource": 2,
+    "validateDataWarnings": 26,
+    "openTasks": 12,
+    "waitingOfficialSource": 1,
     "humanActionRequired": 11,
     "blocksRelease": 0,
     "byCategory": {
-      "WAITING_OFFICIAL_SOURCE": 2,
+      "WAITING_OFFICIAL_SOURCE": 1,
       "ONSITE_CONFIRMATION": 3,
-      "MANUAL_REVIEW": 0,
+      "MANUAL_REVIEW": 1,
       "EXTERNAL_ACCESS_REQUIRED": 8,
       "DATA_GAP": 0,
       "TECHNICAL_LIMITATION": 0,
@@ -38,24 +38,6 @@
       "requiredAction": "waiting_for_publication",
       "sourceCandidate": "令和8年9月定例会分の公開時期は未定（会議録の公開スケジュールは公式サイトで個別公表されていないため、時期を推定せず、日次の自動巡回で登場を待つ）",
       "lastCheckedAt": "2026-12-01",
-      "priority": "high",
-      "blocksRelease": false,
-      "blocksDataPublication": true,
-      "autoRecheck": true,
-      "relatedWarningFile": null
-    },
-    {
-      "id": "TASK-016B",
-      "origin": "blocked-task",
-      "category": "WAITING_OFFICIAL_SOURCE",
-      "categoryLabel": "一次資料の公開待ち",
-      "citizenLabel": "一次資料の公開待ち",
-      "title": "年度別収支報告書データ登録（pf-org-001＝市長の後援会、令和7年分）",
-      "domain": "年度別収支報告書データ登録",
-      "reason": "宮崎県選挙管理委員会の政治資金収支報告書公表ページで、令和7年分（三浦市長在任分）が本日時点でも未公表（令和8年11月頃公表見込み）。",
-      "requiredAction": "waiting_for_publication",
-      "sourceCandidate": "令和8年11月頃（宮崎県選挙管理委員会の例年の公表時期に基づく見込み）",
-      "lastCheckedAt": "2026-08-12",
       "priority": "high",
       "blocksRelease": false,
       "blocksDataPublication": true,
@@ -319,6 +301,26 @@
       "relatedTaskId": "TASK-102",
       "warningCount": 1,
       "warningFile": "archiveFiscalYears.json"
+    },
+    {
+      "id": "WARN-archiveCrawlerState",
+      "origin": "data-warning",
+      "category": "MANUAL_REVIEW",
+      "categoryLabel": "人間による判断・照合が必要",
+      "citizenLabel": "追加確認中",
+      "title": "archiveCrawlerState.json のwarning",
+      "domain": "archiveCrawlerState.json",
+      "reason": "archiveCrawlerTargets.jsonの対象がstateに存在しません（未実行のため反映されていない可能性）: mayor-entertainment-expenses",
+      "requiredAction": null,
+      "sourceCandidate": null,
+      "lastCheckedAt": null,
+      "priority": "medium",
+      "blocksRelease": false,
+      "blocksDataPublication": true,
+      "autoRecheck": false,
+      "relatedTaskId": null,
+      "warningCount": 5,
+      "warningFile": "archiveCrawlerState.json"
     }
   ]
 }

@@ -51,7 +51,7 @@ const sections: { id?: string; title: string; body: string; link?: { label: stri
 export function TermsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   return (
     <div className="space-y-4 px-4 py-4 sm:px-6">

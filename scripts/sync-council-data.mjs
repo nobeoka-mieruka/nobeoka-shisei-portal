@@ -41,7 +41,7 @@
  *                                                            成功したかどうかを判断しない）。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALLOWED_HOSTS, fetchCitySiteText, fetchCitySiteWithMeta, resolveUrl, sha256OfBuffer, stats as fetchStats } from "./lib/city-site-fetch.mjs";
 import { extractPdfText } from "./lib/pdf-text.mjs";
@@ -102,6 +102,37 @@ function extractMainBody(html) {
   const end = html.indexOf('id="section_footer"');
   if (start === -1 || end === -1 || end <= start) return html;
   return html.slice(start, end);
+}
+
+/**
+ * 表のセル（HTML断片）を平文にする。タグを除き、HTML文字参照を戻す。
+ * 2026-12-02：第28回の質問通告一覧（/site/gikai/1402.html）で氏名セルが「猪之鼻&nbsp;&nbsp;哲」と
+ * 書かれており、&nbsp; が文字列のまま残って名簿と照合できず memberId=null になった（Phase282 W01）。
+ */
+export function htmlCellToText(cellHtml) {
+  return String(cellHtml ?? "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&nbsp;|&#160;|&#x0*a0;/gi, " ")
+    .replace(/&#(\d+);/g, (m, d) => {
+      const code = Number(d);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : m;
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => {
+      const code = Number.parseInt(h, 16);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : m;
+    })
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/ /g, " ")
+    .trim();
+}
+
+/** 質問通告一覧の氏名セルを、名簿照合用に空白（全角・半角・&nbsp;由来）を除いた形にする。 */
+export function normalizeNoticeMemberName(rawName) {
+  return htmlCellToText(rawName).replace(/[\s　]+/g, "");
 }
 
 function readJson(path, fallback) {
@@ -414,10 +445,10 @@ async function syncQuestionNotices({ records, report, members }) {
     while ((rowMatch = rowRe.exec(tableHtml))) {
       const rowHtml = rowMatch[1];
       if (/<th/.test(rowHtml)) continue; // ヘッダー行
-      const cells = [...rowHtml.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => c[1].replace(/<[^>]+>/g, "").trim());
+      const cells = [...rowHtml.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => htmlCellToText(c[1]));
       if (cells.length < 5) continue;
       const [, , rawName, faction, format] = cells;
-      const name = rawName.replace(/[　\s]+/g, " ").replace(/\s+/g, "");
+      const name = normalizeNoticeMemberName(rawName);
       const pdfLinkMatch = rowHtml.match(/<a href="([^"]+\.pdf)"/i);
       if (!pdfLinkMatch) continue;
       const sourceUrl = resolveUrl(pdfLinkMatch[1]);
@@ -735,8 +766,12 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  console.error(`[sync-council-data] 予期しないエラーで中止しました: ${e.stack ?? e.message}`);
-  console.log("SYNC_RAN=error");
-  process.exitCode = 1;
-});
+// テストから htmlCellToText 等だけを読み込めるよう、直接実行されたときだけ main() を呼ぶ。
+const samePath = (a, b) => (process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b);
+if (process.argv[1] && samePath(resolve(process.argv[1]), fileURLToPath(import.meta.url))) {
+  main().catch((e) => {
+    console.error(`[sync-council-data] 予期しないエラーで中止しました: ${e.stack ?? e.message}`);
+    console.log("SYNC_RAN=error");
+    process.exitCode = 1;
+  });
+}

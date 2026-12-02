@@ -9,7 +9,7 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { GlobeIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 
 export function MayorPressConferenceDetailPage() {
   const { date } = useParams<{ date: string }>();
@@ -17,7 +17,7 @@ export function MayorPressConferenceDetailPage() {
   const conference = date ? getMayorPressConferenceByDate(date) : undefined;
   const seo = getSeoForPath(location.pathname);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!conference) {
     return (

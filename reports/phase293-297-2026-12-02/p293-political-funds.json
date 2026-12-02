@@ -1,0 +1,527 @@
+{
+  "phase": "Phase293",
+  "task": "TASK-218",
+  "date": "2026-12-02",
+  "checkedSources": [
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/index.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/03sonotanoseijidantai_shikinkanridantai.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_{a,ka,sa,ta,na,ha,ma,ya_wa}.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/kaisandantai/index.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/024.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/070.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/071.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/073.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/074.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/077.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/083.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/106.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/119.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/181.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/211.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/305.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/307.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/362.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/367.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/389.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/414.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/424.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/512.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/555.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf",
+    "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20260109102356-1.pdf",
+    "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf"
+  ],
+  "changes": [
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "organizationType",
+      "before": "確認中",
+      "after": "資金管理団体",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": "PDF1ページ 資金管理団体の指定「有」（延岡市長・現職）／県の資金管理団体一覧に掲載"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "representativeName",
+      "before": null,
+      "after": "三浦 久知",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": "PDF1ページ 代表者の氏名"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "treasurerName",
+      "before": null,
+      "after": "佐藤 翔平",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": "PDF1ページ・12ページ 会計責任者"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "verificationStatus",
+      "before": "pending",
+      "after": "confirmed",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": "主要項目を原本で確認"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "disclosureAuthority",
+      "before": "確認中",
+      "after": "宮崎県選挙管理委員会",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": "県選管公表・受付印"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "officialListUrl",
+      "before": "https://hisatomo-m.jp/donation/",
+      "after": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": "令和7年分公表PDF"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-001",
+      "field": "verifiedAt",
+      "before": "2026-10-01",
+      "after": "2026-12-02",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "page": 1,
+      "evidence": ""
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-018",
+      "field": "representativeName",
+      "before": "前田 遼",
+      "after": "牧野 修一",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/414.pdf",
+      "page": 1,
+      "evidence": "活字"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-018",
+      "field": "treasurerName",
+      "before": "藤原 弘嗣",
+      "after": "前田 篤志",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/414.pdf",
+      "page": 1,
+      "evidence": "活字"
+    },
+    {
+      "file": "src/data/politicalFundOrganizations.json",
+      "recordId": "pf-org-002..021",
+      "field": "notes, verifiedAt",
+      "before": "(既存)",
+      "after": "令和7年分掲載確認を追記、verifiedAt=2026-12-02",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/",
+      "page": 1,
+      "evidence": "県一覧ページ"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json",
+      "recordId": "TASK-016B",
+      "field": "status",
+      "before": "review_required",
+      "after": "blocked",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "page": null,
+      "evidence": "正規化ハッシュを2回取得し一致、pf-org-001令和7年分を登録済み"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json",
+      "recordId": "TASK-016B",
+      "field": "lastAcknowledgedHash",
+      "before": "00e2dec7dad6c51ca8cb0e8ed49d606a97afbd3661c83b5ac0e44fdedeabab77",
+      "after": "7cb3b47e68291c4fb79540522279b91e6c2803566b615cb5c9aef9cf0f5f0f86",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "page": null,
+      "evidence": "正規化ハッシュを2回取得し一致、pf-org-001令和7年分を登録済み"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json",
+      "recordId": "TASK-016B",
+      "field": "lastAcknowledgedAt",
+      "before": "2026-08-10T07:40:00+09:00",
+      "after": "2026-12-02T13:00:00+09:00",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "page": null,
+      "evidence": "正規化ハッシュを2回取得し一致、pf-org-001令和7年分を登録済み"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json",
+      "recordId": "TASK-016B",
+      "field": "lastTransitionAt",
+      "before": "2026-10-23T21:53:28.667Z",
+      "after": null,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "page": null,
+      "evidence": "正規化ハッシュを2回取得し一致、pf-org-001令和7年分を登録済み"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json",
+      "recordId": "TASK-016B",
+      "field": "lastCheckedAt",
+      "before": "2026-10-23T21:53:28.667Z",
+      "after": "2026-12-02T13:00:00+09:00",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "page": null,
+      "evidence": "正規化ハッシュを2回取得し一致、pf-org-001令和7年分を登録済み"
+    },
+    {
+      "file": "src/data/blockedTaskWatch.json",
+      "recordId": "TASK-016B",
+      "field": "notes",
+      "before": "(既存)",
+      "after": "処理経緯を追記",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "page": null,
+      "evidence": "正規化ハッシュを2回取得し一致、pf-org-001令和7年分を登録済み"
+    }
+  ],
+  "newRecords": [
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-001-r7",
+      "organizationId": "pf-org-001",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 2780000,
+      "totalExpenditure": 2741382,
+      "carriedOverToNextYear": 38618,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-002-r7",
+      "organizationId": "pf-org-002",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/024.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-003-r7",
+      "organizationId": "pf-org-003",
+      "carriedOverFromPreviousYear": 9553,
+      "totalIncome": 8,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 9561,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/070.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-004-r7",
+      "organizationId": "pf-org-004",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/071.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-005-r7",
+      "organizationId": "pf-org-005",
+      "carriedOverFromPreviousYear": 684965,
+      "totalIncome": 60000,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 744965,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/073.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-006-r7",
+      "organizationId": "pf-org-006",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 228250,
+      "totalExpenditure": 228250,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/074.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-007-r7",
+      "organizationId": "pf-org-007",
+      "carriedOverFromPreviousYear": 1550,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 1550,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/077.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-008-r7",
+      "organizationId": "pf-org-008",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/083.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-009-r7",
+      "organizationId": "pf-org-009",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/106.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-010-r7",
+      "organizationId": "pf-org-010",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/119.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-011-r7",
+      "organizationId": "pf-org-011",
+      "carriedOverFromPreviousYear": 460000,
+      "totalIncome": 60000,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 520000,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/181.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-012-r7",
+      "organizationId": "pf-org-012",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/211.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-013-r7",
+      "organizationId": "pf-org-013",
+      "carriedOverFromPreviousYear": 0,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/305.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-014-r7",
+      "organizationId": "pf-org-014",
+      "carriedOverFromPreviousYear": 87567,
+      "totalIncome": 194496,
+      "totalExpenditure": 194392,
+      "carriedOverToNextYear": 87671,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/307.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-015-r7",
+      "organizationId": "pf-org-015",
+      "carriedOverFromPreviousYear": 3368644,
+      "totalIncome": 60000,
+      "totalExpenditure": 493735,
+      "carriedOverToNextYear": 2934909,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/362.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-016-r7",
+      "organizationId": "pf-org-016",
+      "carriedOverFromPreviousYear": 2442,
+      "totalIncome": 0,
+      "totalExpenditure": 2442,
+      "carriedOverToNextYear": 0,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/367.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-017-r7",
+      "organizationId": "pf-org-017",
+      "carriedOverFromPreviousYear": 84220,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 84220,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/389.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-018-r7",
+      "organizationId": "pf-org-018",
+      "carriedOverFromPreviousYear": 60000,
+      "totalIncome": 60000,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 120000,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/414.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-019-r7",
+      "organizationId": "pf-org-019",
+      "carriedOverFromPreviousYear": 9613,
+      "totalIncome": 0,
+      "totalExpenditure": 0,
+      "carriedOverToNextYear": 9613,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/424.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-020-r7",
+      "organizationId": "pf-org-020",
+      "carriedOverFromPreviousYear": 242030,
+      "totalIncome": 0,
+      "totalExpenditure": 63800,
+      "carriedOverToNextYear": 178230,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/512.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    },
+    {
+      "file": "src/data/politicalFundReports.json",
+      "id": "pfr-pf-org-021-r7",
+      "organizationId": "pf-org-021",
+      "carriedOverFromPreviousYear": 62253,
+      "totalIncome": 420081,
+      "totalExpenditure": 463650,
+      "carriedOverToNextYear": 18684,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/555.pdf",
+      "pages": "2（総括表）ほか notes参照"
+    }
+  ],
+  "parentRequests": [
+    {
+      "id": "R1",
+      "priority": "high",
+      "summary": "令和6年分の既存誤り（上書きしていない）",
+      "items": [
+        {
+          "recordId": "pfr-pf-org-011-r6",
+          "source": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf",
+          "page": 2,
+          "original": {
+            "prev": 400000,
+            "income": 60000,
+            "next": 460000
+          },
+          "registered": {
+            "prev": 40000,
+            "income": 60000,
+            "next": 100000
+          }
+        },
+        {
+          "recordId": "pfr-pf-org-021-r6",
+          "source": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf",
+          "page": 2,
+          "original": {
+            "prev": 2253,
+            "income": 60000,
+            "donationsFromPoliticalOrganizations": 60000,
+            "next": 62253
+          },
+          "registered": {
+            "prev": 22530,
+            "income": 600000,
+            "donationsFromPoliticalOrganizations": 600000,
+            "next": 622530
+          },
+          "note": "notesの各150,000円も要再確認"
+        },
+        {
+          "recordId": "pfr-pf-org-005-r6",
+          "source": "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf",
+          "page": "2,3",
+          "original": {
+            "prev": 624965,
+            "income": 60000,
+            "donationsFromPoliticalOrganizations": 60000,
+            "next": 684965
+          },
+          "registered": {
+            "prev": null,
+            "income": 600000,
+            "donationsFromPoliticalOrganizations": 600000,
+            "next": null
+          },
+          "note": "その7合計60,000円（行は訂正印付き15,000円）"
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "priority": "medium",
+      "summary": "はやせけんいち後援会：令和6年分原本の翌年繰越368,644円と令和7年分原本の前年繰越3,368,644円が不一致（原本どうし）。令和7年分は原本どおり登録しnotesに明記"
+    },
+    {
+      "id": "R3",
+      "summary": "TASKS.md TASK-218をDONE、TASK-016B更新（pf-org-001解消）、PROJECT_PLAN.md更新"
+    },
+    {
+      "id": "R4",
+      "summary": "blockedTaskClassification.json TASK-016BをWAITING_EXTERNALから解消へ。pf-org-016記述の整合確認。archiveCrawlerTargets election-fund-report notesと、blockedTaskWatch TASK-016Bエントリの削除（TASK-011前例）可否を判断"
+    },
+    {
+      "id": "R5",
+      "summary": "updateHistory.json追記、searchIndex/siteUpdate/dataQualitySummary/sitemap等の再生成"
+    },
+    {
+      "id": "R6",
+      "summary": "収録基準判断：いのはなさとし後援会（m02と同名、R7 025.pdf/R6 024.pdf）、うちだりさ後援会（fm47と同名、R7 046.pdf/R6 044.pdf）は未収録。ユーザー確認が必要なため追加していない"
+    }
+  ],
+  "unresolved": [
+    "pf-org-006 令和7年分 支出220,550円の項目区分（選挙関係費／機関紙誌）：総括表の訂正記入のためnull",
+    "pf-org-010・017 令和7年分の会計責任者名（手書き判読不確実）",
+    "pf-org-007 代表者名の表記（小田／小ノ田）",
+    "pf-org-005・007・016 令和6年分繰越のnullは据え置き（逆算補完しない）",
+    "archiveCrawlerState.json election-fund-report のlastContentHashが00e2…のまま（未編集）"
+  ],
+  "validation": {
+    "validateData": "errors=0 warnings=21（政治資金関係0）",
+    "validatePoliticalFunds": "errors=0 warnings=0",
+    "typecheck": "pass"
+  },
+  "srcPagesComponentsChanged": false
+}

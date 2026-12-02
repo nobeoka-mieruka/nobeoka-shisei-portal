@@ -122,7 +122,7 @@ const DATA_STATUS_JA: Record<string, string> = {
 export function MethodologyCouncilActivityPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const entries = getAllCurrentMemberActivity();
   const targetPeriod = activityTargetPeriodLabel();

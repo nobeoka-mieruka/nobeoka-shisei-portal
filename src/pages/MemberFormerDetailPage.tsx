@@ -19,7 +19,7 @@ import { EmptyState } from "../components/EmptyState";
 import { SourceRefList } from "../components/SourceRefList";
 import { ClockIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { formatJapaneseDate } from "../config/site";
 import { evidenceAvailabilityLabel, evidenceAvailabilityDescription } from "../lib/evidenceAvailability";
 import {
@@ -70,7 +70,7 @@ export function MemberFormerDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   // legacyMemberId（現職）が設定されたプロフィールは対象外とする。archiveMemberProfiles.jsonは
   // 現職・元議員の両方を収録するため、slugの一致だけで検索すると、Phase35で追加した現職議員の

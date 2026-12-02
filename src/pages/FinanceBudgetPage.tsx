@@ -37,7 +37,7 @@ const linkClass =
 export function FinanceBudgetPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const rows = archiveFiscalYears.filter(hasBudgetData);
   const financeConfirmed = countFinanceConfirmations(archiveFiscalYears);

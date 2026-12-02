@@ -11,7 +11,9 @@ import { renderToReadableStream } from "react-dom/server.edge";
 import { StaticRouter } from "react-router-dom";
 import App from "./App";
 
-export { getSeoForPath } from "./lib/seo";
+// Phase294：プリレンダリングは全URL（動的セグメントを含む詳細ページを含む）のSEO情報を導出するため、
+// 詳細ページ用の導出まで含む seoDetail の getSeoForPath を使う（静的ページの結果は lib/seo と同一）。
+export { getSeoForPath } from "./lib/seoDetail";
 
 const RENDER_TIMEOUT_MS = 20000;
 

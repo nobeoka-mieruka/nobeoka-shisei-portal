@@ -17,7 +17,7 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { DocumentIcon } from "../components/icons";
 import { GlossaryNote } from "../components/GlossaryNote";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { archiveVerificationStatusLabel } from "../lib/archiveMayors";
 import {
   documentResultLabel,
@@ -85,7 +85,7 @@ interface ListPageConfig {
 function DocumentsListPage({ documentType, basePath, heroTitle, heroDescription }: ListPageConfig) {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
 
   const docs = documentsOfType(archiveCouncilDocuments, documentType);
@@ -256,7 +256,7 @@ function DocumentDetailPage({ documentType, basePath, listLabel }: DetailPageCon
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const doc = archiveCouncilDocuments.find((d) => d.documentType === documentType && d.slug === slug);
 

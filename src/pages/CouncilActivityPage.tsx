@@ -122,7 +122,7 @@ function RateBar({ value, notApplicable }: { value: number | null; notApplicable
 export function CouncilActivityPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const [searchParams, setSearchParams] = useSearchParams();
   const [sortKey, setSortKey] = useState<SortKey>("name");

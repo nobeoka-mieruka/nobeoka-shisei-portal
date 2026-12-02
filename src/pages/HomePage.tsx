@@ -2,24 +2,16 @@ import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useInitialSearchParams } from "../hooks/useHydratedSearchParams";
 import membersData from "../data/members.json";
-// Phase193：トップページで使うのは「公開議案の件数」と「一般質問の件数」だけのため、
-// 本文を含む billVotes.json（約2.6MB）・councilSpeechSummaries.json（約6.0MB）ではなく、
-// 同じデータから項目を絞って生成した軽量インデックスを読み込む（件数は元データと同一）。
-// トップページはエントリチャンクに含まれるため、ここでのimportが初期ロード量を直接左右する。
-import billVotesIndexData from "../data/billVotesIndex.json";
 import mayorData from "../data/mayor.json";
-import generalQuestionsData from "../data/generalQuestions.json";
-import councilSpeechIndexData from "../data/councilSpeechIndex.json";
-import updateHistoryData from "../data/updateHistory.json";
-import type {
-  CouncilMember,
-  Gender,
-  BillVoteIndexItem,
-  Mayor,
-  GeneralQuestionItem,
-  CouncilSpeechSummaryData,
-  UpdateHistoryEntry,
-} from "../types";
+// Phase294（TASK-216）：トップページはエントリチャンクに含まれるため、ここでのimportが全ページ共通の
+// 初期ロード量を直接左右する。件数・集計（議案の公開件数・一般質問の集計・最新の更新履歴4件・
+// データ整備状況）は src/lib/homeSummary.ts の computeHomeSummary() をビルド時に実行した結果
+// （仮想モジュール。vite.config.ts の homeSummaryPlugin）を使い、集計のためだけに
+// billVotesIndex.json・councilSpeechIndex.json・generalQuestions.json・updateHistory.json・
+// archiveFiscalYears.json・archiveMayorTerms.json（合計約1.2MB）をブラウザへ送らない。
+// 算出に使う関数・入力データは以前このページで実行していたものと同一（表示値は変わらない）。
+import homeSummary from "virtual:home-summary";
+import type { CouncilMember, Gender, Mayor } from "../types";
 import { allFactions, getFaction } from "../lib/factions";
 import { COUNCIL_STATUTORY_SEATS } from "../lib/constants";
 import { COUNCIL_GLOSSARY } from "../lib/councilGlossary";
@@ -47,29 +39,26 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { getLastUpdatedText } from "../lib/lastUpdated";
 import { getSeoForPath } from "../lib/seo";
 import { coverageHint, dataCoverage } from "../data/dataCoverage";
-import { publicBills } from "../lib/billVotes";
-import { calculateGeneralQuestionStats, scheduledSessionBreakdownHint } from "../lib/generalQuestionStats";
+import { scheduledSessionBreakdownHint } from "../lib/generalQuestionStats";
 import { LATEST_CONFIRMED_SESSION_HEADING, UPCOMING_SESSION_HEADING } from "../lib/councilSessions";
 import { useTodayJst } from "../hooks/useTodayJst";
-import { UPDATE_HISTORY_CATEGORY_CLASS, sortUpdateHistoryByDateDesc } from "../lib/updateHistory";
+import { UPDATE_HISTORY_CATEGORY_CLASS } from "../lib/updateHistory";
 import { formatJapaneseDate } from "../config/site";
-import { homeDataCoverageItems } from "../lib/dataCompletenessSummary";
 import { formatCoverageRate, COMPLETENESS_STATUS_LABELS } from "../lib/completeness";
 import { MAYOR_PROMISE_LEVELS, MAYOR_PROMISE_SCALE_NOTE, mayorPromiseCounts } from "../lib/mayorPromiseTerms";
 
 const members = membersData as CouncilMember[];
-const billVotes = publicBills(billVotesIndexData as BillVoteIndexItem[]);
 const mayor = mayorData as Mayor;
-const generalQuestions = generalQuestionsData as GeneralQuestionItem[];
-const speechSummaryData = councilSpeechIndexData as unknown as CouncilSpeechSummaryData;
 const vacantSeats = Math.max(COUNCIL_STATUTORY_SEATS - members.length, 0);
-const questionStats = calculateGeneralQuestionStats(speechSummaryData.members, generalQuestions);
+// 公開議案の件数（publicBills適用後。billVotesIndex.json＝billVotes.jsonの軽量インデックスから算出）。
+const publicBillCount = homeSummary.publicBillCount;
+const questionStats = homeSummary.questionStats;
 // TASK-077：更新履歴（updateHistory.json）は手動キュレーションされた既存データを
 // そのまま再利用する。トップページ専用の別データを新設しない（二重管理を避ける）。
-const recentUpdates = sortUpdateHistoryByDateDesc(updateHistoryData as UpdateHistoryEntry[]).slice(0, 4);
+const recentUpdates = homeSummary.recentUpdates;
 // TASK-078：/data-statusと同じsimpleCompleteness()の式・同じ入力データで算出するため、
 // トップページと/data-statusの数字が食い違わない（単一の「完成率○%」スコアは作らない）。
-const dataCoverageItems = homeDataCoverageItems(questionStats);
+const dataCoverageItems = homeSummary.dataCoverageItems;
 
 const genderLabels: Record<Gender, string> = {
   male: "男性",
@@ -202,7 +191,7 @@ export function HomePage() {
   const location = useLocation();
   const navigate = useNavigate();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   // Phase221：会期の状態（開催予定／開催中／結果確認中）の判定に使う日本標準時の今日。
   // ハイドレーション完了後にだけ確定するため、プリレンダリング済みHTMLへビルド日時の状態が入らない。
   const todayJst = useTodayJst();
@@ -438,9 +427,9 @@ export function HomePage() {
           <StatCard label="欠員" value={vacantSeats} unit="名" />
           <StatCard
             label="登録済み議案数"
-            value={billVotes.length}
+            value={publicBillCount}
             unit="件"
-            hint={coverageHint("billVotes", billVotes.length)}
+            hint={coverageHint("billVotes", publicBillCount)}
           />
           <StatCard
             label="一般質問（登壇・確認済み件数）"

@@ -31,7 +31,7 @@ function formatIssueDate(issueDate: string | null): string {
 export function KohoSearchPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [verifiedOnly, setVerifiedOnly] = useState(false);

@@ -37,7 +37,7 @@ import { categoryLabel, policyStatusLabel } from "../lib/archivePolicies";
 import { documentResultLabel, documentTypeLabel } from "../lib/archiveCouncilDocuments";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 
 const themes = themesData as Theme[];
@@ -81,7 +81,7 @@ export function ThemeDetailPage() {
   const { themeSlug } = useParams<{ themeSlug: string }>();
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const [query, setQuery] = useState("");
   const [year, setYear] = useState("all");

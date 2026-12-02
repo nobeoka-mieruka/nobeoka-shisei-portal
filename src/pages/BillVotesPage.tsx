@@ -182,7 +182,7 @@ function sortBills(items: BillVoteItem[], sort: SortKey): BillVoteItem[] {
 export function BillVotesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [, setSearchParams] = useSearchParams();
 
   // Phase240：絞り込み条件の初期値は既定値に固定する。プリレンダリング済みHTMLは常に

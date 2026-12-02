@@ -14,7 +14,7 @@ import { EmptyState } from "../components/EmptyState";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { findMemberOrFormerLink } from "../lib/councilSpeeches";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 
 const members = membersData as CouncilMember[];
@@ -76,7 +76,7 @@ export function PoliticalFundOrganizationDetailPage() {
   const organization = id ? getPoliticalFundOrganization(id) : undefined;
   const seo = getSeoForPath(location.pathname);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!organization) {
     return (

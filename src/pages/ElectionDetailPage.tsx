@@ -8,7 +8,7 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { LastUpdated } from "../components/LastUpdated";
 import { BackLink } from "../components/BackLink";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { electionResultById, personLinkForCandidate, formatElectionDate, electionCandidateListConfirmed, ELECTION_SOURCE_HOST_TYPE_LABEL, groupGazetteItemsByCategory } from "../lib/elections";
 import mayorPromisesData from "../data/mayorPromises.json";
 import type { ElectionCandidate } from "../types/election";
@@ -51,7 +51,7 @@ export function ElectionDetailPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
   const election = id ? electionResultById(id) : undefined;
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!election) {
     return (

@@ -122,7 +122,7 @@ console.log(
 if (shouldUpdate || !existsSync(budgetFile)) {
   const budget = {
     _comment:
-      "Phase193：初期ロード量の基準値（bytes）。npm run check:bundle-size -- --update で現在値へ更新する。意図的に増やす場合のみ更新し、理由をコミットメッセージへ残すこと。",
+      "Phase193：初期ロード量の基準値（bytes）。npm run check:bundle-size -- --update で現在値へ更新する。意図的に増やす場合のみ更新し、理由をコミットメッセージへ残すこと。データ追加で超過したときは基準値を引き上げる前に、全ページ共通の初期ロードへ入ったデータを外す（Phase294：src/lib/seo.tsとseoDetail.tsの分割、トップページ集計のビルド時算出）。",
     updatedAt: new Date().toISOString().slice(0, 10),
     warnRatio: WARN_RATIO,
     failRatio: FAIL_RATIO,

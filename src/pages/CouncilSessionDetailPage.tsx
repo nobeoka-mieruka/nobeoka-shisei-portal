@@ -23,7 +23,7 @@ import { UpcomingSessionsNotice } from "../components/council/UpcomingSessionsNo
 import generalQuestionsData from "../data/generalQuestions.json";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { GlobeIcon } from "../components/icons";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 import { questionsForSession } from "../lib/relatedRecords";
@@ -54,7 +54,7 @@ export function CouncilSessionDetailPage() {
   const session = councilSessions.find((s) => s.id === sessionId);
   const seo = getSeoForPath(location.pathname);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!session) {
     return (

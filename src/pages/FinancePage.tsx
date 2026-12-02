@@ -94,7 +94,7 @@ function SectionSource({ section }: { section: string }) {
 export function FinancePage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const populationWithYoy = useMemo(
     () =>

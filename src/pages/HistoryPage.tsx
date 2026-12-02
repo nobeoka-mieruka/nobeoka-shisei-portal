@@ -98,7 +98,7 @@ const HISTORY_CSV_COLUMNS: CsvColumn<CivicTimelineEvent>[] = [
 export function HistoryPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
 
   const [decade, setDecade] = useState("all");

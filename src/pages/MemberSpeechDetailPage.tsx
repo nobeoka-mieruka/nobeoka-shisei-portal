@@ -21,7 +21,7 @@ import {
 } from "../lib/councilSpeeches";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { RelatedRecords } from "../components/RelatedRecords";
 import { relatedLinksForSpeech } from "../lib/relatedRecords";
 
@@ -65,7 +65,7 @@ export function MemberSpeechDetailPage() {
   const speech = member && speechId ? findPublishedSpeech(speechSummaryData, member.id, speechId) : undefined;
   const seo = getSeoForPath(location.pathname);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!member || !speech) {
     return (

@@ -224,3 +224,7 @@ if (failures.length > 0) {
   process.exit(1);
 }
 console.log(`[test-hydration-safety] ${checks} check(s) passed.`);
+
+// Phase294（TASK-216）：SEO導出モジュールの分割（静的ページ／詳細ページ）が崩れると、プリレンダリングと
+// クライアントでパンくず・構造化データが食い違いハイドレーション不一致になるため、同じ `npm test` で検査する。
+await import("./test-seo-module-split.mjs");

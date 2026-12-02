@@ -2,12 +2,14 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { writeFileSync } from 'node:fs'
+import { homeSummaryPlugin } from './vite.config'
 
 // 一時的なバンドル解析用の設定（Phase193の調査用・コミット対象外）
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    homeSummaryPlugin(),
     {
       name: 'chunk-analyze',
       generateBundle(_o, bundle) {

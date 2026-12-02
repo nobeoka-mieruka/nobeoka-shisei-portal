@@ -35,7 +35,7 @@ const METRIC_GROUPS: FinanceMetricGroup[] = ["population", "budget", "debt", "fu
 export function CompareFinancePage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
   const [metricKey, setMetricKey] = useState<string>("financialStrengthIndex");
 

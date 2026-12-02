@@ -110,7 +110,7 @@ const CSV_COLUMNS: CsvColumn<SimilarMunicipalityFinanceEntry>[] = [
 export function CompareSimilarMunicipalitiesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [query, setQuery] = useState("");
   const [miyazakiOnly, setMiyazakiOnly] = useState(false);
 

@@ -86,7 +86,7 @@ const ALL_FISCAL_YEARS = groupEventsByFiscalYear(timelineEvents).map((g) => ({
 export function TimelinePage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [activeCategories, setActiveCategories] = useState<Set<ArchiveTimelineEventCategory>>(new Set(ALL_CATEGORIES));
   // TASK-202：年度別の記録（約2,400件・HTML約2MB）は、閉じている間は描画しない。
   // 事前生成HTMLにも含めず、開いたときに初めて組み立てる（初期値falseのためhydrationも一致する）。

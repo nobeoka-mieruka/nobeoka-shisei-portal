@@ -478,7 +478,7 @@ function PromiseQualityRow({ item }: { item: PromiseQualityMetric }) {
 export function DataStatusPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   // Phase221：会期の状態（開催予定／開催中／一般質問終了・結果確認中）の判定に使う日本標準時の今日。
   // ハイドレーション完了後にだけ確定するため、プリレンダリング済みHTMLへビルド日時の状態が入らない。
   const todayJst = useTodayJst();

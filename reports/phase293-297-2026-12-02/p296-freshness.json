@@ -1,0 +1,2300 @@
+{
+  "phase": "Phase296",
+  "title": "全データ鮮度監査",
+  "baseDate": "2026-12-02",
+  "datasets": [
+    {
+      "file": "adminReviewQueue.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（管理キュー）。編集対象外"
+    },
+    {
+      "file": "archiveAiCategoryCandidates.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（AI分類候補）。編集対象外"
+    },
+    {
+      "file": "archiveAiJobs.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "2026-08-04（ジョブ記録）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "内部ジョブ記録。公式資料と対応しない"
+    },
+    {
+      "file": "archiveAiSummaries.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "0件",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "空"
+    },
+    {
+      "file": "archiveCommitteeMembers.json",
+      "pages": "/archive 委員会",
+      "latestRecordDateOrReference": "lastVerifiedAt 2026-09-01、termStart 2025-05-09（歴代委員）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "歴代アーカイブ。現行委員会はcommittees.json（W02で10/14現在を確認済み）"
+    },
+    {
+      "file": "archiveCouncilDocuments.json",
+      "pages": "/archive",
+      "latestRecordDateOrReference": "decisionDate 2026-07-03",
+      "latestOfficialPublication": {
+        "date": "2026-11-27",
+        "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1456.html"
+      },
+      "status": "current",
+      "action": "第26回まで。第27回以降は会議録・閉会後資料待ち（第27回会議録未公開）"
+    },
+    {
+      "file": "archiveCouncilLeadership.json",
+      "pages": "/archive 歴代議長",
+      "latestRecordDateOrReference": "歴代（〜2012年）、accessed 2026-08-29",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "歴史データ（会議録からの抽出）。現職の議長・副議長はcouncilLeadershipTerms.json（2026-05-08就任）。第27・28回の審議結果に議長・副議長選挙なし"
+    },
+    {
+      "file": "archiveCouncilRelations.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "0件",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "空"
+    },
+    {
+      "file": "archiveCrawlerState.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "2026-10-01",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "クローラ状態（別worker担当領域）"
+    },
+    {
+      "file": "archiveCrawlerTargets.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "-",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "別worker担当（編集禁止）"
+    },
+    {
+      "file": "archiveEntityExtractionCandidates.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "0件",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "空"
+    },
+    {
+      "file": "archiveFiscalYears.json",
+      "pages": "/finance /archive",
+      "latestRecordDateOrReference": "FY2025決算（審査意見書）・人口2026-11-01",
+      "latestOfficialPublication": {
+        "date": "2026-11-13",
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/52850.html"
+      },
+      "status": "current",
+      "action": "W04・W05で更新済み（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "archiveMayorTerms.json",
+      "pages": "/archive 歴代市長",
+      "latestRecordDateOrReference": "2025-07-20 就任（現職）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "市長選挙以降の変更なし"
+    },
+    {
+      "file": "archiveMayors.json",
+      "pages": "/archive 歴代市長",
+      "latestRecordDateOrReference": "現職まで",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "変更要因なし"
+    },
+    {
+      "file": "archiveMemberAffiliations.json",
+      "pages": "/archive",
+      "latestRecordDateOrReference": "2025-03-21",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "会派の現況はfactions.json（10/14現在、W02確認済み）"
+    },
+    {
+      "file": "archiveMemberProfiles.json",
+      "pages": "/archive",
+      "latestRecordDateOrReference": "lastVerified 2026-10-20",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02で名簿変更なしを確認（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "archiveMemberTerms.json",
+      "pages": "/archive",
+      "latestRecordDateOrReference": "termEnd 2026-10-13",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "archivePolicies.json",
+      "pages": "/archive",
+      "latestRecordDateOrReference": "2026-06-23",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W03で公約一次資料に変化なし"
+    },
+    {
+      "file": "archivePolicyCategories.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "分類定義",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "分類マスタ"
+    },
+    {
+      "file": "archivePolicyFiscalRelations.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "0件",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "空"
+    },
+    {
+      "file": "archivePolicyQuestionRelations.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "2件",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "関連付けデータ"
+    },
+    {
+      "file": "archiveRelationCandidates.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（関連候補）。編集対象外"
+    },
+    {
+      "file": "billProposalRoles.json",
+      "pages": "/bills",
+      "latestRecordDateOrReference": "役割定義",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "マスタ"
+    },
+    {
+      "file": "billVotes.json",
+      "pages": "/bills",
+      "latestRecordDateOrReference": "議案第73号（2026-11-27原案可決）",
+      "latestOfficialPublication": {
+        "date": "2026-11-27",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29912.pdf"
+      },
+      "status": "current",
+      "action": "1456.html は2026-11-27更新のまま（29912.pdf、議案第73号のみ）。第28回の残り議案は12/18採決予定のため未掲載"
+    },
+    {
+      "file": "billVotesIndex.json",
+      "pages": "/bills",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（議案索引）。編集対象外"
+    },
+    {
+      "file": "blockedTaskClassification.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "lastChecked 2026-12-01",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "管理データ"
+    },
+    {
+      "file": "blockedTaskWatch.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "-",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "別worker担当（編集禁止）"
+    },
+    {
+      "file": "budgetRevisionBillsIndex.json",
+      "pages": "/finance",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（補正予算索引）。編集対象外"
+    },
+    {
+      "file": "budgetRevisions.json",
+      "pages": "/finance",
+      "latestRecordDateOrReference": "令和8年度9月補正（2次分、2026-09-18議決）",
+      "latestOfficialPublication": {
+        "date": "2026-11-27",
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html"
+      },
+      "status": "current",
+      "action": "12月補正（議案第56〜61号）は案の段階。議決（12/18予定）後に登録＝TASK-217 WAITING_EXTERNAL維持"
+    },
+    {
+      "file": "cityGuideCategories.json",
+      "pages": "/guide",
+      "latestRecordDateOrReference": "カテゴリ定義",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "マスタ"
+    },
+    {
+      "file": "cityGuideConfig.json",
+      "pages": "/guide",
+      "latestRecordDateOrReference": "代表電話 0982-34-2111",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1698.html"
+      },
+      "status": "current",
+      "action": "変更要因なし"
+    },
+    {
+      "file": "cityGuideEntries.json",
+      "pages": "/guide",
+      "latestRecordDateOrReference": "lastChecked 2026-07-22〜08-11",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/"
+      },
+      "status": "current",
+      "action": "担当課名は組織一覧（2026-12-02取得）と一致。個別の電話番号は全件再照合していない"
+    },
+    {
+      "file": "cityOrganizationDivisions.json",
+      "pages": "/organization",
+      "latestRecordDateOrReference": "dataAsOf 2026-08-11",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/"
+      },
+      "status": "current",
+      "action": "2026-12-02取得の組織一覧と部局16区分が一致（変更なし）"
+    },
+    {
+      "file": "cityOrganizationSections.json",
+      "pages": "/organization",
+      "latestRecordDateOrReference": "dataAsOf 2026-08-11（83課）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/"
+      },
+      "status": "current",
+      "action": "組織一覧の83課とID・名称が一致（差は全角/半角括弧の表記のみ）。電話・FAX・フロアの個別ページは再照合していない"
+    },
+    {
+      "file": "citySpecialPosts.json",
+      "pages": "/officials",
+      "latestRecordDateOrReference": "監査委員 2026-06-12選任、lastVerified 2026-09-05",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/1760.html"
+      },
+      "status": "current",
+      "action": "特別職ページ（2026-04-01更新）・監査委員（2025-05-09更新）・農業委員会（2026-04-01更新）に変更なし。第27回の人事同意（教育委員会委員・公平委員会委員・人権擁護委員候補）は本データの役職区分外。第28回では12/18に固定資産評価審査委員会委員の選任が予定（区分外、結果未公表）"
+    },
+    {
+      "file": "civicEventTimeline.json",
+      "pages": "/timeline",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（年表）。編集対象外"
+    },
+    {
+      "file": "civicTimelineEvents.json",
+      "pages": "/timeline",
+      "latestRecordDateOrReference": "2026-09-17（都市計画決定告示）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "手入力の厳選年表。定期公表資料と対応しない"
+    },
+    {
+      "file": "committeeActivityReports.json",
+      "pages": "/committees",
+      "latestRecordDateOrReference": "visitDate 2026-01-22",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "委員会視察報告。新しい公表は見当たらない"
+    },
+    {
+      "file": "committeeMeetingSchedule.json",
+      "pages": "/committees",
+      "latestRecordDateOrReference": "2026-11-27現在版（29939.pdf）",
+      "latestOfficialPublication": {
+        "date": "2026-11-27",
+        "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html"
+      },
+      "status": "current",
+      "action": "6758.html は2026-11-27更新のまま（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "committeeReportActivity.json",
+      "pages": "/committees",
+      "latestRecordDateOrReference": "meetingDate 2026-07-03",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "会議録由来。第27回会議録未公開のため据え置き"
+    },
+    {
+      "file": "committees.json",
+      "pages": "/committees",
+      "latestRecordDateOrReference": "lastVerified 2026-10-20、任期2026-05-16〜",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02（名簿・委員会は10/14現在のまま）"
+    },
+    {
+      "file": "compensationComparison.json",
+      "pages": "/compensation",
+      "latestRecordDateOrReference": "延岡市 令和7年4月1日現在",
+      "latestOfficialPublication": {
+        "date": "2026-04-30",
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/16/14315.html"
+      },
+      "status": "current",
+      "action": "延岡市「人事行政の運営状況」は2026-04-30更新で令和7年4月1日現在のまま。宮崎市は令和8年度版を公表済みだが、延岡市と基準日をそろえるため更新しない"
+    },
+    {
+      "file": "compensationPendingMunicipalities.json",
+      "pages": "/compensation",
+      "latestRecordDateOrReference": "5件",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "未登録自治体の一覧"
+    },
+    {
+      "file": "councilDebateSpeeches.json",
+      "pages": "/debates",
+      "latestRecordDateOrReference": "meetingDate 2026-07-03",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      },
+      "status": "current",
+      "action": "会議録検索の2026年分は第24〜26回のみ（2026-12-02確認）"
+    },
+    {
+      "file": "councilDocumentSources.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "2026-11-28",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "自動取得の記録"
+    },
+    {
+      "file": "councilExtractionSources.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "2026-11-28",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "自動取得の記録"
+    },
+    {
+      "file": "councilLeadershipTerms.json",
+      "pages": "/council",
+      "latestRecordDateOrReference": "議長・副議長 2026-05-08就任",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "第27回・第28回（11/27現在）の審議結果に議長・副議長選挙なし"
+    },
+    {
+      "file": "councilReports.json",
+      "pages": "/reports",
+      "latestRecordDateOrReference": "報告第23号（2026-10-05）",
+      "latestOfficialPublication": {
+        "date": "2026-11-27",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29912.pdf"
+      },
+      "status": "current",
+      "action": "第28回の審議結果（11/27現在）に報告案件の掲載なし"
+    },
+    {
+      "file": "councilSessions.json",
+      "pages": "/sessions",
+      "latestRecordDateOrReference": "第28回（会期中）lastVerified 2026-12-02",
+      "latestOfficialPublication": {
+        "date": "2026-11-27",
+        "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1456.html"
+      },
+      "status": "current",
+      "action": "W01（Phase282〜292で確認済み・再調査なし）。第27回会議録は2026-12-02時点でも未公開"
+    },
+    {
+      "file": "councilSpeechIndex.json",
+      "pages": "/speeches",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（発言索引（会議録由来、2026-06-25まで））。編集対象外"
+    },
+    {
+      "file": "councilSpeechSummaries.json",
+      "pages": "/speeches",
+      "latestRecordDateOrReference": "2026-06-25（第26回）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      },
+      "status": "current",
+      "action": "会議録由来。第27回会議録未公開のため最新"
+    },
+    {
+      "file": "councilWatchedDocuments.json",
+      "pages": "管理用",
+      "latestRecordDateOrReference": "2026-12-02",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "別worker担当（編集禁止）"
+    },
+    {
+      "file": "dataCoverage.ts",
+      "pages": "/about",
+      "latestRecordDateOrReference": "収録範囲",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "表示文言。今回の変更で記述の変更は不要"
+    },
+    {
+      "file": "dataQualitySummary.json",
+      "pages": "/quality",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（品質集計）。編集対象外"
+    },
+    {
+      "file": "electionResults.json",
+      "pages": "/elections",
+      "latestRecordDateOrReference": "2025-07-20 市長選挙",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W08：補欠選挙の告示なし、次回市議選（任期満了2027-05-01）の期日未告知"
+    },
+    {
+      "file": "executiveCompensationComparison.json",
+      "pages": "/compensation",
+      "latestRecordDateOrReference": "延岡市 令和7年4月1日現在／日向市 令和6年4月1日現在",
+      "latestOfficialPublication": {
+        "date": "2026-04-30",
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/16/14315.html"
+      },
+      "status": "stale-unconfirmed",
+      "action": "延岡市分は最新。日向市分（令和6年4月1日現在）の令和7年度版は、登録済みURL（display.php?cont=211025164943）がトップページへ転送され所在を確認できず未確認"
+    },
+    {
+      "file": "factions.json",
+      "pages": "/factions",
+      "latestRecordDateOrReference": "officersAsOf 2026-10-14",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "financeDashboard.json",
+      "pages": "/finance",
+      "latestRecordDateOrReference": "令和7年度決算・人口2026-11-01",
+      "latestOfficialPublication": {
+        "date": "2026-11-01",
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/52850.html"
+      },
+      "status": "current",
+      "action": "W04・W05（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "forestEnvironmentTax.json",
+      "pages": "/finance/forest-tax",
+      "latestRecordDateOrReference": "sourcePageUpdatedAt 2026-10-07",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W04で2026-10-07更新のまま変更なしを確認（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "formerMembers.json",
+      "pages": "/members",
+      "latestRecordDateOrReference": "lastVerified 2026-12-02",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "generalQuestions.json",
+      "pages": "/questions",
+      "latestRecordDateOrReference": "12月定例会の通告16件（12/8〜10予定）",
+      "latestOfficialPublication": {
+        "date": "2026-12-01",
+        "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1402.html"
+      },
+      "status": "current",
+      "action": "W02（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "kohoNobeokaIssues.json",
+      "pages": "/koho",
+      "latestRecordDateOrReference": "広報のべおか12月号",
+      "latestOfficialPublication": {
+        "date": "2026-12-01",
+        "url": null
+      },
+      "status": "current",
+      "action": "W09（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "kohoOcrSearchIndex.json",
+      "pages": "/koho",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（OCR索引）。編集対象外"
+    },
+    {
+      "file": "mayor.json",
+      "pages": "/mayor",
+      "latestRecordDateOrReference": "verifiedAt 2026-12-02",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W03（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "mayorAssetDisclosures.json",
+      "pages": "/mayor/assets",
+      "latestRecordDateOrReference": "令和7年12月31日現在（2026-05-15更新）",
+      "latestOfficialPublication": {
+        "date": "2026-05-15",
+        "url": null
+      },
+      "status": "current",
+      "action": "次回は令和8年分（例年5月頃）"
+    },
+    {
+      "file": "mayorEntertainmentExpenses.json",
+      "pages": "/mayor/expenses",
+      "latestRecordDateOrReference": "2026-10-30（10月分）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "11月分は公表期限12/15で未公表"
+    },
+    {
+      "file": "mayorPolicyProgress.json",
+      "pages": "/mayor/policy",
+      "latestRecordDateOrReference": "referenceDate 2026-07-31",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W03（一次資料に変化なし）"
+    },
+    {
+      "file": "mayorPressConferences.ts",
+      "pages": "/mayor/press",
+      "latestRecordDateOrReference": "2026-11-20 定例記者会見",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.city.nobeoka.miyazaki.jp/site/mayor/53234.html"
+      },
+      "status": "current",
+      "action": "W03（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "mayorPromiseMeasures.json",
+      "pages": "/mayor/promises",
+      "latestRecordDateOrReference": "asOf 2026-07-31",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W03（一次資料に変化なし）"
+    },
+    {
+      "file": "mayorPromiseMeasuresIndex.json",
+      "pages": "/mayor/promises",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（索引）。編集対象外"
+    },
+    {
+      "file": "mayorPromises.json",
+      "pages": "/mayor/promises",
+      "latestRecordDateOrReference": "lastVerified 2026-12-02",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W03（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "mayorPromisesIndex.json",
+      "pages": "/mayor/promises",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（索引）。編集対象外"
+    },
+    {
+      "file": "memberSpeechAnalysis.json",
+      "pages": "/members",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（会議録由来の集計）。編集対象外"
+    },
+    {
+      "file": "members.json",
+      "pages": "/members",
+      "latestRecordDateOrReference": "verifiedAt 2026-08-12（現職25人）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02で名簿・会派・委員会は10/14現在から変更なしを確認"
+    },
+    {
+      "file": "miyazakiCompensationComparison.json",
+      "pages": "/compensation",
+      "latestRecordDateOrReference": "令和7年4月1日現在（県「令和7年度市町村公務員制度の概況」）",
+      "latestOfficialPublication": {
+        "date": "2026-03-31",
+        "url": "https://www.pref.miyazaki.lg.jp/shichoson/kense/shichoson/20260331085107.html"
+      },
+      "status": "current",
+      "action": "令和8年度版は未公表（県ページは2026-03-31更新のまま）"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "pages": "/compare/municipalities",
+      "latestRecordDateOrReference": "財政：令和5年度決算 → 令和6年度決算",
+      "latestOfficialPublication": {
+        "date": "2026-06-12",
+        "url": "https://data.stat.pref.miyazaki.lg.jp/dataset/sihyou-43"
+      },
+      "status": "stale-updated",
+      "action": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（2026-06-12掲載）で7市×11項目（77値）を更新。旧版の値77件は全件一致を確認してから置換。延岡市の人口注記の誤記（108,044人→107,959人）を訂正。表示文言（CompareMunicipalitiesPage.tsx）の更新が必要＝親への依頼1"
+    },
+    {
+      "file": "nationalCompensationRanking.json",
+      "pages": "/compensation",
+      "latestRecordDateOrReference": "令和7年12月31日現在（2026-06-04公表）",
+      "latestOfficialPublication": {
+        "date": "2026-06-04",
+        "url": "https://www.si-gichokai.jp/research/teisu/1208461_1954.html"
+      },
+      "status": "current",
+      "action": "年1回（例年6月）公表"
+    },
+    {
+      "file": "nobeokaCensusPopulation.json",
+      "pages": "/history",
+      "latestRecordDateOrReference": "令和7年国勢調査確定値",
+      "latestOfficialPublication": {
+        "date": "2026-09-29",
+        "url": null
+      },
+      "status": "current",
+      "action": "W05（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "ogManifest.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（OGP）。編集対象外"
+    },
+    {
+      "file": "petitionIntroducers.json",
+      "pages": "/petitions",
+      "latestRecordDateOrReference": "verifiedAt 2026-09-23",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "会議録由来。陳情第7号（10/5採択）の紹介議員は第27回会議録未公開のため未確認"
+    },
+    {
+      "file": "photoDimensions.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（画像寸法）。編集対象外"
+    },
+    {
+      "file": "politicalFundOrganizations.json",
+      "pages": "/funds",
+      "latestRecordDateOrReference": "-",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "別worker担当（編集禁止）"
+    },
+    {
+      "file": "politicalFundReports.json",
+      "pages": "/funds",
+      "latestRecordDateOrReference": "-",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "別worker担当（編集禁止）"
+    },
+    {
+      "file": "prefectureCompensationRanking.json",
+      "pages": "/compensation",
+      "latestRecordDateOrReference": "令和7年4月1日現在",
+      "latestOfficialPublication": {
+        "date": "2026-03-31",
+        "url": "https://www.pref.miyazaki.lg.jp/shichoson/kense/shichoson/20260331085107.html"
+      },
+      "status": "current",
+      "action": "同上（令和8年度版未公表）"
+    },
+    {
+      "file": "publicComments.json",
+      "pages": "/public-comments",
+      "latestRecordDateOrReference": "2026-12-01（ハートフルプラン21）",
+      "latestOfficialPublication": {
+        "date": "2026-12-01",
+        "url": null
+      },
+      "status": "current",
+      "action": "W07（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "questionCollectionStatus.json",
+      "pages": "/questions",
+      "latestRecordDateOrReference": "2026-12-02",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "current",
+      "action": "W02（Phase282〜292で確認済み・再調査なし）"
+    },
+    {
+      "file": "relatedRecordsIndex.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（関連索引）。編集対象外"
+    },
+    {
+      "file": "searchIndex.json",
+      "pages": "/search",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（検索索引）。編集対象外"
+    },
+    {
+      "file": "searchIndexMeta.json",
+      "pages": "/search",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（検索索引）。編集対象外"
+    },
+    {
+      "file": "searchSynonyms.json",
+      "pages": "/search",
+      "latestRecordDateOrReference": "設定（2026-09-02）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "設定"
+    },
+    {
+      "file": "similarMunicipalityComparison.json",
+      "pages": "/compare/similar",
+      "latestRecordDateOrReference": "令和7年4月1日現在",
+      "latestOfficialPublication": {
+        "date": "2026-04-30",
+        "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/16/14315.html"
+      },
+      "status": "current",
+      "action": "延岡市「人事行政の運営状況」が最新のまま"
+    },
+    {
+      "file": "similarMunicipalityFinanceComparison.json",
+      "pages": "/compare/similar-finance",
+      "latestRecordDateOrReference": "令和6年度決算（総務省 主要財政指標一覧）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": "https://www.soumu.go.jp/menu_seisaku/toukei/02zaisei07_04000135.html"
+      },
+      "status": "current",
+      "action": "令和7年度版は例年翌年3月頃の公表。今回は総務省ページを取得していない"
+    },
+    {
+      "file": "siteUpdate.json",
+      "pages": "-",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（最終更新日）。編集対象外"
+    },
+    {
+      "file": "themeCrossLinks.json",
+      "pages": "/themes",
+      "latestRecordDateOrReference": "設定",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "設定"
+    },
+    {
+      "file": "themeKeywordMatches.json",
+      "pages": "/themes",
+      "latestRecordDateOrReference": "生成物",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "生成物（テーマ照合）。編集対象外"
+    },
+    {
+      "file": "themes.json",
+      "pages": "/themes",
+      "latestRecordDateOrReference": "テーマ定義（17件）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "マスタ。日付を持たない"
+    },
+    {
+      "file": "updateHistory.json",
+      "pages": "/updates",
+      "latestRecordDateOrReference": "u210（2026-12-02）",
+      "latestOfficialPublication": {
+        "date": null,
+        "url": null
+      },
+      "status": "not-applicable",
+      "action": "編集禁止（親が統合時に追記）"
+    }
+  ],
+  "changes": [
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.515,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.525,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 8.1,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 8.6,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": 2.1,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 15.9,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 54021888,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 53950273,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 96.9,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 97.2,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 39.1,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 37.1,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 72565693,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 74004811,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 15937351,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 15616152,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 617,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 639,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 135564,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 134800,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 460,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 466,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.692,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.689,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 7.5,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 7.9,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": 20.9,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 23.3,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 165298235,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 158337253,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 94.3,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 92.4,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 43,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 43.8,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 202966368,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 209156748,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 56587480,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 56091501,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 508,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 526,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 141619,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 141144,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "宮崎市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 414,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 398,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.544,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.547,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 5.7,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 6.1,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": null,
+        "referenceDate": "令和5年度決算",
+        "notApplicableReason": "将来負担額が充当可能財源見込額を下回るため算定されず（健全であることを示す）"
+      },
+      "after": {
+        "value": null,
+        "referenceDate": "令和6年度決算",
+        "notApplicableReason": "将来負担額が充当可能財源見込額を下回るため算定されず（健全であることを示す）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 64977976,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 63280732,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 95.9,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 97.3,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 55.8,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 53.3,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 133140300,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 138116662,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 20736561,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 20306878,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 824,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 855,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 128316,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 125728,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "都城市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 402,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 392,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.552,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.564,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 10.9,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 10.5,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": 34.8,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 30.9,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 29313041,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 27871518,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 89.7,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 92.1,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 40.3,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 40.6,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 34566893,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 36049150,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 8898314,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 8618591,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 582,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 614,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 149828,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 146857,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日向市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 494,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 475,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.394,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.396,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 9.7,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 9.4,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": 57.7,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 51.9,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 28539769,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 28570242,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 91.6,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 93.6,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 37.5,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 38.7,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 35564732,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 37352776,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 5573967,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 5423623,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 711,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 762,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 111504,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 110603,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "日南市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 571,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 583,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.385,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.395,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 12.8,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 12.5,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": 70.6,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 56.7,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 25861289,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 25048784,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 95.7,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 94.3,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 33,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 33.3,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 32838468,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 32082337,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 5140251,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 5127433,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 754,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 747,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 118020,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 119398,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "小林市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 594,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 583,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "fiscalStrengthIndex",
+      "before": {
+        "value": 0.382,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 0.387,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "realDebtServiceRatioPercent",
+      "before": {
+        "value": 2.8,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 3,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "futureBurdenRatioPercent",
+      "before": {
+        "value": null,
+        "referenceDate": "令和5年度決算",
+        "notApplicableReason": "将来負担額が充当可能財源見込額を下回るため算定されず（健全であることを示す）"
+      },
+      "after": {
+        "value": null,
+        "referenceDate": "令和6年度決算",
+        "notApplicableReason": "将来負担額が充当可能財源見込額を下回るため算定されず（健全であることを示す）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "municipalBondBalanceThousandYen",
+      "before": {
+        "value": 11589338,
+        "referenceDate": "令和5年度末"
+      },
+      "after": {
+        "value": 11422884,
+        "referenceDate": "令和6年度末"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "currentAccountRatioPercent",
+      "before": {
+        "value": 90.9,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 92.1,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "independentFinancialResourceRatioPercent",
+      "before": {
+        "value": 43.7,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 45.7,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "totalRevenueThousandYen",
+      "before": {
+        "value": 24692494,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 27019502,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "localTaxRevenueThousandYen",
+      "before": {
+        "value": 3306731,
+        "referenceDate": "令和5年度決算"
+      },
+      "after": {
+        "value": 3276478,
+        "referenceDate": "令和6年度決算"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "perCapitaRevenueThousandYen",
+      "before": {
+        "value": 855,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 948,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "perCapitaLocalTaxYen",
+      "before": {
+        "value": 114551,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 114952,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "西都市",
+      "field": "perCapitaBondBalanceThousandYen",
+      "before": {
+        "value": 401,
+        "referenceDate": "令和5年度決算（令和5年1月1日現在住民基本台帳人口により算定）"
+      },
+      "after": {
+        "value": 401,
+        "referenceDate": "令和6年度決算（令和6年1月1日現在住民基本台帳人口により算定）"
+      },
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "宮崎県「指標でみる宮崎県」市町村編10財政 令和7年度版（CKAN resource 9dfeb64c、2026-06-12作成）シート「財政」の市の行。表下の注記「令和６年度」「令和６年１月１日現在住民基本台帳人口により算定」。旧版（c9e99a1a）の同じ列が登録値と一致することで列対応を検証"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "(7市)",
+      "field": "sourceRefs[].label/url",
+      "before": "指標でみる宮崎県（令和6年度版）… resource c9e99a1a",
+      "after": "指標でみる宮崎県（令和7年度版）… resource 9dfeb64c",
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/sihyou-43",
+      "evidence": "CKAN package_show の resources（2026-12-02取得）"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "(7市)",
+      "field": "notes",
+      "before": "令和5年度決算／令和5年1月1日 の記述",
+      "after": "令和6年度決算／令和6年1月1日 へ置換し【2026-12-02】更新経緯を追記",
+      "sourceUrl": "https://data.stat.pref.miyazaki.lg.jp/dataset/e58af3cd-165a-4f26-83eb-1ab2f25eb5ff/resource/9dfeb64c-d877-4dae-83ed-02d1657fa7c3/download/p157-158%E5%B8%82%E7%94%BA%E6%9D%9110%E8%B2%A1%E6%94%BF.xlsx",
+      "evidence": "同上"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "延岡市",
+      "field": "notes（人口の注記）",
+      "before": "令和8年7月1日現在 108,044人",
+      "after": "令和8年7月1日現在 107,959人（改訂後の値。11月1日現在版の同じ行と一致）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29751.xls",
+      "evidence": "29751.xls「現住人口（H.９～）」359行目 8年7月1日 107959。population.value（107959）は既に正しく、注記だけが旧値のままだった（updateHistoryに108,044→107,959の訂正記録あり）"
+    },
+    {
+      "file": "municipalityComparison.json",
+      "recordId": "(7市)",
+      "field": "lastVerifiedAt",
+      "before": "2026-08-11",
+      "after": "2026-12-02",
+      "sourceUrl": null,
+      "evidence": "財政項目の再照合日。報酬・人口・面積は延岡市分のみ再確認（他市の報酬は再照合していない）"
+    }
+  ],
+  "parentRequests": [
+    {
+      "priority": "必須（municipalityComparison.json と同じコミットで）",
+      "file": "src/pages/CompareMunicipalitiesPage.tsx",
+      "request": "L133「財政指標（令和5年度決算ベース）」→「財政指標（令和6年度決算ベース）」。L148「6市とも令和5年度決算・同一資料で…」→「6市とも令和6年度決算・同一資料で…」（出典表記に「令和7年度版」を加えてもよい）。L152「歳入総額・市町村税（令和5年度決算ベース）」→「（令和6年度決算ベース）」。L166「令和5年1月1日現在の住民基本台帳人口」→「令和6年1月1日現在の住民基本台帳人口」。表の「財政指標基準年度」列はデータの referenceDate から自動で「令和6年度決算」と表示される"
+    },
+    {
+      "priority": "任意",
+      "file": "src/data/updateHistory.json",
+      "request": "「7市比較の財政指標を令和6年度決算（宮崎県『指標でみる宮崎県』令和7年度版）へ更新。延岡市：財政力指数0.525、実質公債費比率8.6％、将来負担比率15.9％、経常収支比率97.2％」の1件を追加"
+    },
+    {
+      "priority": "任意",
+      "file": "生成物",
+      "request": "generate:* 実行時に searchIndex 等へ反映（比較ページの数値が索引に含まれる場合）"
+    }
+  ],
+  "unresolved": [
+    "TASK-217（12月補正予算の議決）：1456.html は2026-11-27更新のまま（29912.pdf＝議案第73号のみ）。議案第56〜61号は12/18採決予定で未議決 → WAITING_EXTERNAL維持（データ未変更）",
+    "TASK-219（第28回閉会後資料）：会期中（〜12/18予定）。審議結果の最終版・意見書・会議録とも未公開 → WAITING_EXTERNAL維持",
+    "第27回（9月定例会）会議録：会議録検索システムの2026年分は第24回・第25回・第26回のみ（discover-nobeoka-minutes.mjs --year=2026、2026-12-02）。未公開 → TASK-004 WAITING_EXTERNAL維持",
+    "第28回の提出議案一覧（議案第56〜61号以外の人事・条例・専決処分）：未公開。12月補正予算書（29932.pdf）の給与費明細書では特別職（長等・議員）の補正額は0で、給与・報酬改定の予算計上は確認できない。給与条例改正議案の有無は、議案一覧が出るまで未確認",
+    "12/18予定の固定資産評価審査委員会委員の選任：結果未公表（citySpecialPosts の役職区分外）",
+    "日向市の特別職給料（executiveCompensationComparison、令和6年4月1日現在）：令和7年度版の所在を確認できず",
+    "宮崎市「人事行政の運営等の状況の概要」令和8年度版が公表済み：延岡市の令和8年4月1日現在版（14315.html は2026-04-30更新時点で令和7年版のまま）が出た時点で、報酬比較の4市をそろえて更新するのが望ましい",
+    "cityOrganizationSections／cityGuideEntries の電話・FAX・フロア：組織の構成と名称は一致を確認したが、83課の個別ページは再照合していない",
+    "陳情第7号（議員定数削減、10/5採択）の紹介議員：会議録未公開のため未確認",
+    "市長交際費11月分（公表期限12/15）、人口12月1日現在：未公表"
+  ]
+}

@@ -65,7 +65,7 @@ type SortOrder = "newest" | "oldest";
 export function MayorsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
 
   const actingOnlyCount = useMemo(

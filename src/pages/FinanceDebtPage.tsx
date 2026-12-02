@@ -36,7 +36,7 @@ const yearGapNote = fiscalYearGapNote(archiveFiscalYears);
 export function FinanceDebtPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const rows = archiveFiscalYears.filter(hasDebtData);
   const bondBalanceYearCount = archiveFiscalYears.filter(hasAnyBondBalance).length;

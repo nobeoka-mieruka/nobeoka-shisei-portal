@@ -86,7 +86,7 @@ function countMetricValue(personId: string, key: CountMetricKey): number | null 
 export function CompareMembersPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
   const [metricKey, setMetricKey] = useState<CountMetricKey>("voteCount");
 

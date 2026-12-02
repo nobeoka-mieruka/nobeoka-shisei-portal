@@ -29,7 +29,7 @@ import { CompareTable } from "../components/compare/CompareTable";
 import { CompareSourceNotice } from "../components/compare/CompareSourceNotice";
 import { ClockIcon, LandmarkIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { formatJapaneseDate } from "../config/site";
 import { fiscalYearLabel } from "../lib/archiveFinance";
 import { mayorTermsInFiscalYear, memberTermsInFiscalYear, fiscalYearOfIsoDate } from "../lib/archiveTimeline";
@@ -58,7 +58,7 @@ const ownerLookup: PolicyOwnerLookup = { members, formerMembers, mayors: archive
 export function TimelineYearPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const params = useParams<{ year: string }>();
 
   const fiscalYear = Number(params.year);

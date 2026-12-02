@@ -34,7 +34,7 @@ const OWNER_TYPE_OPTIONS: ArchivePolicyOwnerType[] = ["mayor", "member", "former
 export function PoliciesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const [searchParams, setSearchParams] = useHydratedSearchParams();
 
   const ownerTypeFilter = searchParams.get("ownerType") ?? "";

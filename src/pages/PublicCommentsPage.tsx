@@ -179,7 +179,7 @@ function PublicCommentCard({ entry, today }: { entry: PublicComment; today: stri
 export function PublicCommentsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
   const today = useTodayJst();
 
   const grouped = STATUS_ORDER.map((status) => ({

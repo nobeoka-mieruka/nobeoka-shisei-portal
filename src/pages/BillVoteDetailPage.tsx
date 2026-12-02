@@ -24,7 +24,7 @@ import { JsonLd } from "../components/JsonLd";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
 import { GlobeIcon } from "../components/icons";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { ReviewFlowTimeline } from "../components/bills/ReviewFlowTimeline";
 import { GlossaryNote } from "../components/GlossaryNote";
 import { COUNCIL_GLOSSARY } from "../lib/councilGlossary";
@@ -129,7 +129,7 @@ export function BillVoteDetailPage() {
   const seo = getSeoForPath(location.pathname);
   const [copied, setCopied] = useState(false);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!bill) {
     return (

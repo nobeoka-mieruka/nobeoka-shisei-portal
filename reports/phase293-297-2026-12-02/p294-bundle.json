@@ -1,0 +1,852 @@
+{
+  "phase": "Phase294",
+  "task": "TASK-216",
+  "title": "初期ロードJavaScriptの実質的な軽量化",
+  "date": "2026-12-02",
+  "summary": {
+    "initialJs": {
+      "before": {
+        "bytes": 3120523,
+        "gzip": 458204,
+        "brotli": 331093,
+        "files": [
+          {
+            "file": "assets/usePageTitle-CDgV5SYI.js",
+            "bytes": 1907197,
+            "gzip": 252824,
+            "brotli": 174379
+          },
+          {
+            "file": "assets/index-BAXqJ5A2.js",
+            "bytes": 1213326,
+            "gzip": 205380,
+            "brotli": 156714
+          }
+        ]
+      },
+      "after": {
+        "bytes": 534798,
+        "gzip": 145356,
+        "brotli": 120533,
+        "files": [
+          {
+            "file": "assets/index-BqW944pN.js",
+            "bytes": 379638,
+            "gzip": 105128,
+            "brotli": 87128
+          },
+          {
+            "file": "assets/usePageTitle-Bpk_glTN.js",
+            "bytes": 155160,
+            "gzip": 40228,
+            "brotli": 33405
+          }
+        ]
+      },
+      "css": {
+        "gzipBefore": 10127,
+        "gzipAfter": 10127
+      }
+    },
+    "checkBundleSize": {
+      "before": {
+        "initialJsBytes": 3120523,
+        "initialJsGzip": 458213,
+        "largestInitialChunkGzip": 252824
+      },
+      "after": {
+        "initialJsBytes": 534798,
+        "initialJsGzip": 145356,
+        "largestInitialChunkGzip": 105128
+      },
+      "baselineUpdated": "scripts/bundle-size-budget.json を改善後の実測値（下がった値）へ更新"
+    }
+  },
+  "routeJsClosure": {
+    "note": "エントリ＋各ページの遅延チャンクから静的importで到達するJSの合計（そのページの表示・ハイドレーションに必要なJS全量）。dist-analyze（同一ソースの解析用ビルド）で算出",
+    "before": {
+      "/": {
+        "files": 2,
+        "bytes": 3120523,
+        "gzip": 458204,
+        "brotli": 331093
+      },
+      "/questions/": {
+        "files": 11,
+        "bytes": 8040900,
+        "gzip": 1329510,
+        "brotli": 878707
+      },
+      "/finance/": {
+        "files": 12,
+        "bytes": 3257635,
+        "gzip": 495038,
+        "brotli": 361886
+      },
+      "/members/m01/": {
+        "files": 37,
+        "bytes": 12033314,
+        "gzip": 1670265,
+        "brotli": 1084507
+      },
+      "/bills/votes/": {
+        "files": 10,
+        "bytes": 6066286,
+        "gzip": 692258,
+        "brotli": 452749
+      },
+      "/about/": {
+        "files": 5,
+        "bytes": 3134915,
+        "gzip": 463381,
+        "brotli": 335378
+      },
+      "/questions/:id": {
+        "files": 16,
+        "bytes": 6186998,
+        "gzip": 722188,
+        "brotli": 477855
+      }
+    },
+    "after": {
+      "/": {
+        "files": 2,
+        "bytes": 534793,
+        "gzip": 145351,
+        "brotli": 120616
+      },
+      "/questions/": {
+        "files": 15,
+        "bytes": 6149273,
+        "gzip": 1084074,
+        "brotli": 719239
+      },
+      "/finance/": {
+        "files": 14,
+        "bytes": 1342623,
+        "gzip": 245532,
+        "brotli": 196670
+      },
+      "/members/m01/": {
+        "files": 53,
+        "bytes": 11198827,
+        "gzip": 1573837,
+        "brotli": 1037532
+      },
+      "/bills/votes/": {
+        "files": 11,
+        "bytes": 3483938,
+        "gzip": 380947,
+        "brotli": 243517
+      },
+      "/about/": {
+        "files": 5,
+        "bytes": 549178,
+        "gzip": 150522,
+        "brotli": 124900
+      },
+      "/questions/:id": {
+        "files": 32,
+        "bytes": 5297676,
+        "gzip": 615911,
+        "brotli": 423539
+      }
+    }
+  },
+  "dataModulePlacement": {
+    "note": "初期ロード（エントリ静的閉包）に入っていた／入っているデータモジュールの配置。renderedBytesはrolldownのrenderedLength",
+    "rows": [
+      {
+        "module": "archiveFiscalYears.json",
+        "renderedBytes": 415713,
+        "before": "assets/index(初期)",
+        "after": "assets/archiveFiscalYears"
+      },
+      {
+        "module": "councilSpeechIndex.json",
+        "renderedBytes": 285719,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/seoDetail"
+      },
+      {
+        "module": "billVotesIndex.json",
+        "renderedBytes": 265413,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/seoDetail"
+      },
+      {
+        "module": "councilSessions.json",
+        "renderedBytes": 197287,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/councilSessions"
+      },
+      {
+        "module": "electionResults.json",
+        "renderedBytes": 107020,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/electionResults"
+      },
+      {
+        "module": "updateHistory.json",
+        "renderedBytes": 97605,
+        "before": "assets/index(初期)",
+        "after": "assets/UpdatesPage"
+      },
+      {
+        "module": "archiveMemberProfiles.json",
+        "renderedBytes": 97274,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/archiveMemberProfiles"
+      },
+      {
+        "module": "generalQuestions.json",
+        "renderedBytes": 91906,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/generalQuestions"
+      },
+      {
+        "module": "formerMembers.json",
+        "renderedBytes": 56055,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/formerMembers"
+      },
+      {
+        "module": "archiveMayorTerms.json",
+        "renderedBytes": 42892,
+        "before": "assets/index(初期)",
+        "after": "assets/archiveMayorTerms"
+      },
+      {
+        "module": "members.json",
+        "renderedBytes": 41861,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/index(初期)"
+      },
+      {
+        "module": "archiveMayors.json",
+        "renderedBytes": 39616,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/archiveMayors"
+      },
+      {
+        "module": "archiveCouncilDocuments.json",
+        "renderedBytes": 36819,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/archiveCouncilDocuments"
+      },
+      {
+        "module": "mayorPressConferences.ts",
+        "renderedBytes": 25760,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/mayorPressConferences"
+      },
+      {
+        "module": "archiveCouncilLeadership.json",
+        "renderedBytes": 18135,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "politicalFundReports.json",
+        "renderedBytes": 17032,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/politicalFundReports"
+      },
+      {
+        "module": "committees.json",
+        "renderedBytes": 16833,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/committees"
+      },
+      {
+        "module": "mayorEntertainmentExpenses.json",
+        "renderedBytes": 15068,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "archivePolicies.json",
+        "renderedBytes": 14854,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/archivePolicies"
+      },
+      {
+        "module": "politicalFundOrganizations.json",
+        "renderedBytes": 14119,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/politicalFundReports"
+      },
+      {
+        "module": "financeDashboard.json",
+        "renderedBytes": 9673,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "questionCollectionStatus.json",
+        "renderedBytes": 9071,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/index(初期)"
+      },
+      {
+        "module": "factions.json",
+        "renderedBytes": 4775,
+        "before": "assets/index(初期)",
+        "after": "assets/index(初期)"
+      },
+      {
+        "module": "themes.json",
+        "renderedBytes": 3566,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/index(初期)"
+      },
+      {
+        "module": "mayorPromiseMeasuresIndex.json",
+        "renderedBytes": 3407,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "compensationComparison.json",
+        "renderedBytes": 2556,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "mayor.json",
+        "renderedBytes": 2543,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "mayorPromisesIndex.json",
+        "renderedBytes": 2431,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "photoDimensions.json",
+        "renderedBytes": 1756,
+        "before": "assets/usePageTitle(初期)",
+        "after": "assets/usePageTitle(初期)"
+      },
+      {
+        "module": "dataCoverage.ts",
+        "renderedBytes": 720,
+        "before": "assets/index(初期)",
+        "after": "assets/index(初期)"
+      }
+    ]
+  },
+  "performance": {
+    "conditions": {
+      "network": "latency 150ms, down 1638.4kbps, up 750kbps (Lighthouse mobile slow 4G相当)",
+      "cpu": "4x slowdown",
+      "cache": "disabled, fresh context per run",
+      "compression": "brotli q9 (Cloudflare相当の圧縮配信を模擬)",
+      "runs": 3,
+      "waitAfter": "ページ本体の遅延チャンク取得完了→networkidle→1500ms"
+    },
+    "mode": "interleaved A/B (before, after alternately per run)",
+    "metricsNote": {
+      "fcp": "First Contentful Paint(ms)",
+      "lcp": "Largest Contentful Paint(ms)",
+      "dcl": "DOMContentLoaded終了(ms)。type=moduleのエントリJSの取得・実行完了を待つため初期JS量に直結",
+      "load": "loadイベント終了(ms)",
+      "pageChunkStartMs": "ページ本体の遅延チャンクの取得開始(ms)（/はエントリ）",
+      "jsDoneMs": "JSの取得がすべて終わった時刻(ms)",
+      "scriptMs": "Long Animation Frameのスクリプト帰属時間合計(ms)＝メインスレッドでのJS実行量",
+      "longFrameMs": "50ms超のフレーム時間合計(ms)",
+      "tbt": "longtask由来のTBT近似(ms)。下記の注意参照",
+      "transferKB": "転送量合計(KB、brotli)",
+      "jsTransferKB": "JS転送量(KB)"
+    },
+    "results": [
+      {
+        "label": "before",
+        "page": "/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1032,
+          "lcp": 1748,
+          "dcl": 4002.5,
+          "load": 7598,
+          "pageChunkStartMs": 203.2,
+          "jsDoneMs": 3180.3,
+          "tbt": 126,
+          "scriptMs": 226.9,
+          "longFrameMs": 2438.3,
+          "longTaskTotal": 226,
+          "transferKB": 1407.2,
+          "jsTransferKB": 351.2,
+          "errors": 1
+        }
+      },
+      {
+        "label": "after",
+        "page": "/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 992,
+          "lcp": 1708,
+          "dcl": 1939.2,
+          "load": 2118.7,
+          "pageChunkStartMs": 202.8,
+          "jsDoneMs": 1807.8,
+          "tbt": 1007,
+          "scriptMs": 189.6,
+          "longFrameMs": 2329.3,
+          "longTaskTotal": 1157,
+          "transferKB": 358.7,
+          "jsTransferKB": 126.4,
+          "errors": 1
+        }
+      },
+      {
+        "label": "before",
+        "page": "/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 996,
+          "lcp": 2132,
+          "dcl": 4035.6,
+          "load": 7585.5,
+          "pageChunkStartMs": 190.2,
+          "jsDoneMs": 3157.2,
+          "tbt": 123,
+          "scriptMs": 222.9,
+          "longFrameMs": 2460.5,
+          "longTaskTotal": 223,
+          "transferKB": 1407.3,
+          "jsTransferKB": 351.2,
+          "errors": 1
+        }
+      },
+      {
+        "label": "after",
+        "page": "/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 972,
+          "lcp": 1940,
+          "dcl": 1909.8,
+          "load": 2092.2,
+          "pageChunkStartMs": 187.7,
+          "jsDoneMs": 1778.8,
+          "tbt": 966,
+          "scriptMs": 250.9,
+          "longFrameMs": 2385.1,
+          "longTaskTotal": 1137,
+          "transferKB": 358.7,
+          "jsTransferKB": 126.4,
+          "errors": 1
+        }
+      },
+      {
+        "label": "before",
+        "page": "/questions/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1008,
+          "lcp": 2720,
+          "dcl": 5494.3,
+          "load": 12706.5,
+          "pageChunkStartMs": 5600.1,
+          "jsDoneMs": 15161.3,
+          "tbt": 196,
+          "scriptMs": 402.2,
+          "longFrameMs": 5178.3,
+          "longTaskTotal": 396,
+          "transferKB": 2943.7,
+          "jsTransferKB": 946.7,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/questions/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1016,
+          "lcp": 2628,
+          "dcl": 2752.7,
+          "load": 12926.7,
+          "pageChunkStartMs": 5409.9,
+          "jsDoneMs": 15409.7,
+          "tbt": 2567,
+          "scriptMs": 369.9,
+          "longFrameMs": 5085.8,
+          "longTaskTotal": 2767,
+          "transferKB": 2773.3,
+          "jsTransferKB": 776,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/questions/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 988,
+          "lcp": 2612,
+          "dcl": 5543.2,
+          "load": 12701.3,
+          "pageChunkStartMs": 5655.6,
+          "jsDoneMs": 15135.5,
+          "tbt": 196,
+          "scriptMs": 400,
+          "longFrameMs": 5028,
+          "longTaskTotal": 396,
+          "transferKB": 2943.9,
+          "jsTransferKB": 946.7,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/questions/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 1000,
+          "lcp": 2712,
+          "dcl": 2792,
+          "load": 12852.2,
+          "pageChunkStartMs": 5367.8,
+          "jsDoneMs": 15360.3,
+          "tbt": 2534,
+          "scriptMs": 366.5,
+          "longFrameMs": 5075.7,
+          "longTaskTotal": 2734,
+          "transferKB": 2771.7,
+          "jsTransferKB": 776,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/finance/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 984,
+          "lcp": 2052,
+          "dcl": 4681.1,
+          "load": 8412.3,
+          "pageChunkStartMs": 4792.4,
+          "jsDoneMs": 7803.1,
+          "tbt": 137,
+          "scriptMs": 244.1,
+          "longFrameMs": 3459,
+          "longTaskTotal": 237,
+          "transferKB": 1579.1,
+          "jsTransferKB": 385.3,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/finance/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1060,
+          "lcp": 2152,
+          "dcl": 3825.4,
+          "load": 7932.4,
+          "pageChunkStartMs": 4012.7,
+          "jsDoneMs": 7835,
+          "tbt": 80,
+          "scriptMs": 184.8,
+          "longFrameMs": 3424.9,
+          "longTaskTotal": 180,
+          "transferKB": 1402.4,
+          "jsTransferKB": 208.6,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/finance/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 1028,
+          "lcp": 2140,
+          "dcl": 4656.6,
+          "load": 8386.4,
+          "pageChunkStartMs": 4757.1,
+          "jsDoneMs": 7766.2,
+          "tbt": 142,
+          "scriptMs": 244.3,
+          "longFrameMs": 3455.3,
+          "longTaskTotal": 242,
+          "transferKB": 1579.2,
+          "jsTransferKB": 385.3,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/finance/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 1008,
+          "lcp": 2168,
+          "dcl": 3762.9,
+          "load": 7886.7,
+          "pageChunkStartMs": 3991.7,
+          "jsDoneMs": 7840.9,
+          "tbt": 90,
+          "scriptMs": 196.8,
+          "longFrameMs": 3417.2,
+          "longTaskTotal": 190,
+          "transferKB": 1402.4,
+          "jsTransferKB": 208.6,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/members/m01/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1060,
+          "lcp": 2396,
+          "dcl": 4868.2,
+          "load": 10217.6,
+          "pageChunkStartMs": 5030.5,
+          "jsDoneMs": 13059.6,
+          "tbt": 134,
+          "scriptMs": 421.2,
+          "longFrameMs": 4143.2,
+          "longTaskTotal": 334,
+          "transferKB": 2515.2,
+          "jsTransferKB": 1166.5,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/members/m01/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1032,
+          "lcp": 2308,
+          "dcl": 4189.5,
+          "load": 9898.1,
+          "pageChunkStartMs": 4329.9,
+          "jsDoneMs": 13428.3,
+          "tbt": 142,
+          "scriptMs": 388.3,
+          "longFrameMs": 3955,
+          "longTaskTotal": 342,
+          "transferKB": 2463.8,
+          "jsTransferKB": 1115.2,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/members/m01/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 1064,
+          "lcp": 2384,
+          "dcl": 4791.8,
+          "load": 10226.6,
+          "pageChunkStartMs": 4902.5,
+          "jsDoneMs": 13077.2,
+          "tbt": 132,
+          "scriptMs": 379.6,
+          "longFrameMs": 4016.6,
+          "longTaskTotal": 332,
+          "transferKB": 2515.1,
+          "jsTransferKB": 1166.5,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/members/m01/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 1024,
+          "lcp": 2336,
+          "dcl": 4202.5,
+          "load": 9896.2,
+          "pageChunkStartMs": 4336.3,
+          "jsDoneMs": 13442.4,
+          "tbt": 154,
+          "scriptMs": 450.3,
+          "longFrameMs": 3981.4,
+          "longTaskTotal": 437,
+          "transferKB": 2463.8,
+          "jsTransferKB": 1115.2,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/bills/votes/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1028,
+          "lcp": 1652,
+          "dcl": 3923.6,
+          "load": 7884.4,
+          "pageChunkStartMs": 4060,
+          "jsDoneMs": 8109.2,
+          "tbt": 153,
+          "scriptMs": 252.7,
+          "longFrameMs": 2302.4,
+          "longTaskTotal": 253,
+          "transferKB": 1512.9,
+          "jsTransferKB": 480,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/bills/votes/",
+        "viewport": "375x812",
+        "median": {
+          "fcp": 1004,
+          "lcp": 1688,
+          "dcl": 1932.4,
+          "load": 2115.2,
+          "pageChunkStartMs": 2042,
+          "jsDoneMs": 6769.2,
+          "tbt": 978,
+          "scriptMs": 175,
+          "longFrameMs": 2285.6,
+          "longTaskTotal": 1128,
+          "transferKB": 1289.7,
+          "jsTransferKB": 256.8,
+          "errors": 0
+        }
+      },
+      {
+        "label": "before",
+        "page": "/bills/votes/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 1020,
+          "lcp": 2128,
+          "dcl": 3892,
+          "load": 7870.2,
+          "pageChunkStartMs": 3995.5,
+          "jsDoneMs": 8093.8,
+          "tbt": 124,
+          "scriptMs": 224,
+          "longFrameMs": 2246.4,
+          "longTaskTotal": 224,
+          "transferKB": 1513.1,
+          "jsTransferKB": 480,
+          "errors": 0
+        }
+      },
+      {
+        "label": "after",
+        "page": "/bills/votes/",
+        "viewport": "1280x800",
+        "median": {
+          "fcp": 984,
+          "lcp": 1952,
+          "dcl": 1928.3,
+          "load": 2103,
+          "pageChunkStartMs": 2059.9,
+          "jsDoneMs": 6833.3,
+          "tbt": 886,
+          "scriptMs": 194.3,
+          "longFrameMs": 2183.2,
+          "longTaskTotal": 1036,
+          "transferKB": 1290,
+          "jsTransferKB": 256.8,
+          "errors": 0
+        }
+      }
+    ]
+  },
+  "changedFiles": [
+    {
+      "file": "src/lib/seo.ts",
+      "reason": "静的ページのSEO導出だけを残し、詳細ページ用の重いデータimportを除去（全ページ共通チャンク）。補助関数をexport"
+    },
+    {
+      "file": "src/lib/seoDetail.ts（新規）",
+      "reason": "動的セグメントを含むURLのSEO導出を分離（ロジック・出力は分離前と同一）。完全版getSeoForPathを提供"
+    },
+    {
+      "file": "src/hooks/usePageTitle.ts",
+      "reason": "ページが計算済みのSeoResultを引数で受け取る（フックが詳細用導出をimportしない）。引数省略時は静的導出"
+    },
+    {
+      "file": "src/pages/*.tsx（72ファイル）",
+      "reason": "usePageTitle() → usePageTitle(seo)。動的ルートを描画する18ファイルは ../lib/seoDetail からimport"
+    },
+    {
+      "file": "src/entry-server.tsx",
+      "reason": "プリレンダリングは seoDetail の getSeoForPath を使用"
+    },
+    {
+      "file": "src/lib/homeSummary.ts（新規）",
+      "reason": "トップページの集計（議案件数・一般質問集計・最新更新4件・データ整備状況）を1関数に集約"
+    },
+    {
+      "file": "vite.config.ts",
+      "reason": "homeSummaryPlugin：ビルド時にcomputeHomeSummary()をNodeで実行し仮想モジュール virtual:home-summary として結果のみ埋め込む"
+    },
+    {
+      "file": "src/types/virtual-modules.d.ts（新規）",
+      "reason": "仮想モジュールの型宣言"
+    },
+    {
+      "file": "src/pages/HomePage.tsx",
+      "reason": "集計用JSON（billVotesIndex・councilSpeechIndex・generalQuestions・updateHistory、経由でarchiveFiscalYears・archiveMayorTerms）のimportを除去し仮想モジュールを使用"
+    },
+    {
+      "file": "vite.analyze.config.ts",
+      "reason": "解析ビルドにもhomeSummaryPluginを登録"
+    },
+    {
+      "file": "scripts/bundle-size-budget.json",
+      "reason": "基準値を改善後の実測値へ更新（3,047.4KB→522.3KB）"
+    },
+    {
+      "file": "scripts/check-bundle-size.mjs",
+      "reason": "--update時のコメントに「基準値を上げる前に初期ロードからデータを外す」旨を追記"
+    },
+    {
+      "file": "scripts/test-seo-module-split.mjs（新規）",
+      "reason": "動的ルートのページがseoDetailを使う・usePageTitle(seo)・初期ロード対象モジュールが重いデータをimportしない等を固定（102チェック）"
+    },
+    {
+      "file": "scripts/test-hydration-safety.mjs",
+      "reason": "末尾で test-seo-module-split.mjs を実行（npm testに載せるため）"
+    },
+    {
+      "file": "scripts/test-count-consistency.mjs",
+      "reason": "議案件数の算出箇所をHomePage.tsx→src/lib/homeSummary.tsへ、直書き検査対象にseoDetail.ts・homeSummary.tsを追加"
+    },
+    {
+      "file": "scripts/test-mayor-promise-tracking.mjs",
+      "reason": "固定文言検査の対象にseoDetail.tsを追加"
+    }
+  ],
+  "verification": {
+    "prerenderedHtmlDiff": "改善前dist（2,340 HTML）と比較：アセットハッシュ・ビルド日時を正規化すると2,316件完全一致。差分24件は他workerが並行編集中のデータ（politicalFund*.json 22ページ、municipalityComparison.json→/compare/municipalities、/data-status）によるもので、トップページ・全詳細ページのhead/本文は同一",
+    "validateSeo": "failures=0 warnings=0（2,337ページ）",
+    "validateContent": "errors=1（/political-funds/pf-org-006 の本文に\"null\"表示。他workerが編集中の src/data/politicalFundReports.json の注記由来で本変更とは無関係）",
+    "checkInternalLinks": "リンク切れ0件",
+    "auditHydration": "75URL ハイドレーションエラー0件・コンソールエラー0件",
+    "clientTitleCheck": "直接アクセス22URL・クライアント遷移18経路で title/robots/canonical がプリレンダリングHTMLと一致、NG=0",
+    "search": "/search?q=予算 509件、トップのヒーロー検索→/search?q=防災 193件、ヘッダー検索リンク存在、エラー0",
+    "typecheck": "tsc -b 成功",
+    "lint": "oxlint エラー0（既存の警告のみ）",
+    "test": "npm test：test-human-action-ledger の1件（台帳 reports/human-action-ledger.json の再生成差分。他workerの未コミット変更・日付依存で本変更と無関係）以外すべて成功。後続4テストも個別実行で成功",
+    "build": "npm run build：tsc・vite build・prerender・validate:seo まで成功、validate:content で上記の他worker由来1件により停止。後続の check:bundle-size／check:internal-links／check:broken-link-exposure／scan:era／test-text-quality／check-citizen-status-exposure は個別実行ですべて成功"
+  },
+  "remaining": [
+    "各ページの遅延チャンクはエントリJSの実行後に初めて要求されるウォーターフォール（例：/bills/votes/ はページ本体＋billVotes.json 2.9MB）。prerender.mjs でページごとの modulepreload を出力すれば取得開始を前倒しできる（要マニフェスト出力、帯域競合の評価が必要）",
+    "/questions/・/members/:id は各ページ自身が councilSpeechSummaries.json（4.7MB）・billVotes.json（2.9MB）等の本文データを読み込むため、ページ単位のJSは依然大きい（jsDoneMs≒13〜15秒）。ページ単位の軽量インデックス化・ページング用分割JSONの検討が次段階",
+    "TBT近似値の増加（/・/bills/votes/ で約0.1→1.0秒）は、スクリプト帰属のないフレーム（Google Fonts CSS到着後のスタイル再計算・レイアウト、改善前も約0.95秒存在）がlongtaskとして計上される時刻・形に変わったことによる計測上の見かけ。スクリプト実行時間（scriptMs）は全代表ページで減少〜同等。フォントCSS起因のレイアウトコストは別課題",
+    "トップページ集計はビルド時に確定するため、集計の入力データを変えたら再ビルドが必要（従来もビルド時バンドルのため運用は同じ）"
+  ]
+}

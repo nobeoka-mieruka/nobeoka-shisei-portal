@@ -28,7 +28,7 @@ type DiagnosisStep = "category" | "question" | "result";
 export function CityGuidePage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const [mode, setMode] = useState<ViewMode>("diagnosis");
   const [step, setStep] = useState<DiagnosisStep>("category");

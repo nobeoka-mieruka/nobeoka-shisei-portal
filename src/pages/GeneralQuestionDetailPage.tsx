@@ -15,7 +15,7 @@ import { GlobeIcon, PlayIcon } from "../components/icons";
 import { getFaction } from "../lib/factions";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seo";
+import { getSeoForPath } from "../lib/seoDetail";
 import { publicBills } from "../lib/billVotes";
 import { fiscalYearOfIsoDate } from "../lib/archiveTimeline";
 import {
@@ -80,7 +80,7 @@ export function GeneralQuestionDetailPage() {
   // Phase221：日本標準時の「今日」はハイドレーション完了後にだけ確定する（プリレンダリング済み
   // HTMLへビルド日時の状態を焼き付けないため）。フックの呼び出し順を固定するため早期returnより前に置く。
 
-  usePageTitle();
+  usePageTitle(seo);
 
   if (!item) {
     return (

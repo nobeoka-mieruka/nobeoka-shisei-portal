@@ -50,7 +50,7 @@ const termStart = termStartEntry?.year ?? mayor.career[mayor.career.length - 1]?
 export function MayorPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-4 sm:px-6">

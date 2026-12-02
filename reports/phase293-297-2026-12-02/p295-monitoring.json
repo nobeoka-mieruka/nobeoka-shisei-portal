@@ -1,0 +1,56 @@
+{
+  "phase": "Phase295",
+  "title": "自動更新・監視対象の確認と強化",
+  "baseDate": "2026-12-02",
+  "coverage": [
+    { "category": "市議会：会議日程（案）29821・開催予定表 29939", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html", "monitoredBy": "scripts/sync-council-data.mjs（session-schedule、5日ゲート、sync-council-data.yml）", "status": "partial", "action": "変更なし。PR作成が無効なため検知結果は台帳に入らず人手で取り込む（W01が登録済み）" },
+    { "category": "市議会：質問通告書・通告一覧", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1416.html（→ 1402.html）", "monitoredBy": "scripts/sync-council-data.mjs（question-notice）＋ scripts/auto-update/questions/update-questions.mjs（dry-run、毎日）", "status": "covered", "action": "氏名セルの&nbsp;未変換で議員IDがnullになる不具合を修正（実ページで15/16→16/16一致）" },
+    { "category": "市議会：審議結果", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1456.html", "monitoredBy": "scripts/fetch-nobeoka-council-documents.mjs（update-council-documents.yml、毎日）", "status": "covered", "action": "なし" },
+    { "category": "市議会：会議録", "officialUrl": "https://www.kensakusystem.jp/nobeoka/", "monitoredBy": "scripts/check-pending-council-minutes.mjs・scripts/check-question-transcript-publication.mjs（毎日）", "status": "covered", "action": "なし（第27回反映後に既知会期を更新）" },
+    { "category": "政治資金収支報告書（県選管、令和7年分）", "officialUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html", "monitoredBy": "crawler election-fund-report ＋ blockedTaskWatch TASK-016B（scripts/check-blocked-resume.mjs）", "status": "covered", "action": "review_required後にさらに変化した場合の再通知を実装（従来はpartial：10/23の無関係な検知の後、11/30の本命の公表を通知できなかった）" },
+    { "category": "市長記者会見", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/", "monitoredBy": "crawler mayor-office-index", "status": "covered", "action": "変化した対象をURLつきでログ・ジョブ要約に列挙するようにした" },
+    { "category": "市長交際費（公表ページ・月次PDF）", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/site/mayor/49506.html", "monitoredBy": "crawler mayor-entertainment-expenses（今回追加）", "status": "covered", "action": "巡回対象を追加（従来はmissing）。令和8年度のページのため、新年度にURL更新が必要" },
+    { "category": "パブリックコメント運用状況", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/6/1699.html", "monitoredBy": "crawler public-comment-status", "status": "covered", "action": "なし（年度ごとにURLが変わる）" },
+    { "category": "人口統計（1364.html・29751.xls）", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/1364.html", "monitoredBy": "scripts/auto-update/population/update-population.mjs（dry-run、毎日、xlsを自動で解決）＋ crawler population（固定xls）", "status": "covered", "action": "変更なし。crawlerの固定xlsは月ごとに404になるノイズ（提案4）" },
+    { "category": "広報のべおか", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/site/koho/1714.html", "monitoredBy": "crawler koho-nobeoka-backnumber（今回追加）", "status": "covered", "action": "巡回対象を追加（従来はmissing）。7527.htmlは同じ号を別の添付IDで載せるため対象外" },
+    { "category": "財政：当初・補正予算", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html", "monitoredBy": "scripts/auto-update/finance/update-finance.mjs（dry-run、毎日）", "status": "covered", "action": "なし" },
+    { "category": "財政：財政事情（52850.html）", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48505.html", "monitoredBy": "crawler finance-situation-index（今回追加）", "status": "covered", "action": "巡回対象を追加（従来はmissing）。財政課RSSには52850が載っていなかったため一覧ページを対象にした" },
+    { "category": "財政：予算編成方針", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24913.pdf", "monitoredBy": "crawler fund ＋ dry-run finance（24913.pdfのハッシュ）", "status": "partial", "action": "令和9年度分の掲載先が未特定のため追加なし（unresolved）" },
+    { "category": "監査結果（決算審査意見書ほか）", "officialUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html", "monitoredBy": "crawler audit-settlement-opinion ＋ audit-committee-rss（今回追加）", "status": "covered", "action": "巡回対象を2件追加（従来はmissing）。RSSに1210の更新が載らないことがあるため個別にも監視" }
+  ],
+  "changes": [
+    { "file": "scripts/sync-council-data.mjs", "summary": "質問通告一覧の表セルをhtmlCellToText()でデコード（&nbsp;・数値文字参照・&amp;等）し、normalizeNoticeMemberName()で照合。直接実行時のみmain()を実行（テスト用にimport可能）" },
+    { "file": "scripts/check-blocked-resume.mjs", "summary": "review_required中に監視対象がさらに変化したら再通知（renotified_review_required、lastNotifiedHash記録、BLOCKED_RESUME_CHANGED=true）。ready化・lastAcknowledgedHash書換はしない。evaluateBlockedWatch()に切り出し、レポートにnotifiedHashesを追加" },
+    { "file": "scripts/run-archive-crawler.mjs", "summary": "既存実装レポートが168時間超（または実行日時なし・ran=false）ならskippedにして統合しない。前回巡回結果をゲート状態ファイル（actions/cacheで保持）のtargetBaselineに保存し比較基準に使う。変化した対象をURLつきでログ・ジョブ要約に列挙" },
+    { "file": "src/data/archiveCrawlerTargets.json", "summary": "巡回対象5件を追加（mayor-entertainment-expenses、koho-nobeoka-backnumber、finance-situation-index、audit-settlement-opinion、audit-committee-rss）。20→25件。いずれも2回取得でHTTP 200・正規化ハッシュ安定を確認" },
+    { "file": "scripts/test-monitoring-phase295.mjs", "summary": "新規。上記修正の回帰テスト53件（ネットワーク不使用）。53 passed / 0 failures" }
+  ],
+  "proposals": [
+    "package.jsonのtestに node scripts/test-monitoring-phase295.mjs を追加する",
+    "（任意）sync-council-data.ymlでreports/sync-council-data-report.jsonをactions/cacheに保存し、civic-archive-sync.ymlで復元して、crawlerが最新の会議日程・通告の検出結果を統合できるようにする",
+    "（任意）crawlerで変化を検知したときにIssue等で通知する（現状はジョブ要約・ログのみ。新しい通知手段のためユーザー判断）",
+    "crawlerのpopulation（固定xls、月ごとに404）は、URLを/soshiki/1/1364.htmlに変えるか対象から外す（dry-run populationが毎日xlsを解決している）",
+    "年度でURLが変わる対象（交際費49506、パブコメ1699）を4月に差し替えるよう、年次チェックリストに入れる",
+    "BOT_PULL_REQUESTS_ENABLED（PR方式）の設定はユーザー判断（継続）"
+  ],
+  "parentRequests": [
+    "package.jsonのtestに新しいテストを追加する",
+    "src/data/archiveCrawlerState.jsonに追加5件の初期エントリを入れる（lastStatus:null、lastContentHash:null、consecutiveNotFoundCount:0等）。またはvalidate:dataの警告5件（21→26）を一時的なものとして受け入れる",
+    "政治資金worker（blockedTaskWatch.json）へ：今後check-blocked-resume.mjsがlastNotifiedHashを書く（validate-dataの検査対象外の項目で影響なし）。TASK-016Bを削除してもcrawlerのelection-fund-reportは残る。令和8年分（2027年11月ごろ公表見込み）の待ちを監視するなら新しいエントリを登録する",
+    "第27回の会議録が反映されたら、check-pending-council-minutes.mjsの既知会期に第27回定例会を追加する（W10から継続）"
+  ],
+  "unresolved": [
+    "令和9年度予算編成方針の掲載先ページが未特定（財政課ページ・RSS・一覧のどこにも無い）。公開されたら掲載ページをcrawlerの対象に追加する",
+    "追加した5件は、次のCI実行では「新規（比較基準なし）」として表示される（初回のみ）",
+    "変更後の最初のCI実行は、まだtargetBaselineが無いためコミット済みの古いstateとの比較になる（2回目以降は解消）"
+  ],
+  "verification": {
+    "nodeCheck": "OK（変更した3スクリプト＋テスト）",
+    "newTest": "53 checks, 0 failures",
+    "relatedTests": "test-question-notice-lifecycle 32件、test-question-transcript-publication 34件、test-display-consistency-and-dryrun-gate 15件、test-workflow-branch-policy 50件、test-population-source-resolution：すべて成功",
+    "validateData": "errors=0、warnings=26（追加対象がstateに無いという警告が5件増えた）",
+    "typecheck": "成功",
+    "lint": "エラー0、警告4（既存）",
+    "liveNoticeNameMatch": "1402.htmlで16/16一致（修正前は15/16）"
+  }
+}

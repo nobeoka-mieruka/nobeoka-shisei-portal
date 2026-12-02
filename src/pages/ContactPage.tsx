@@ -11,7 +11,7 @@ import { getSeoForPath } from "../lib/seo";
 export function ContactPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   return (
     <div className="space-y-4 px-4 py-4 sm:px-6">

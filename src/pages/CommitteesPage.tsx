@@ -50,7 +50,7 @@ const TYPE_DESCRIPTIONS: Record<string, string> = {
 export function CommitteesPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const committees = sortedCommittees();
   const latestVerifiedAt = committees

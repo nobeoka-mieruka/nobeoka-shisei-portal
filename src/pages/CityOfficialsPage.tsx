@@ -59,7 +59,7 @@ const ROLE_DESCRIPTIONS: Record<CitySpecialPostRole, string> = {
 export function CityOfficialsPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const currentPosts = citySpecialPosts.filter((p) => p.status !== "former");
   const formerPosts = citySpecialPosts.filter((p) => p.status === "former");

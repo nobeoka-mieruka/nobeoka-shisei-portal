@@ -61,7 +61,7 @@ const MIYAZAKI_COMPARISON_CSV_COLUMNS: CsvColumn<MiyazakiCompensationComparison[
 export function CompensationPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const nobeoka = comparison.find((c) => c.municipality === NOBEOKA);
 

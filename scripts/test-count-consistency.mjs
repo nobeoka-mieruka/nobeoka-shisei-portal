@@ -322,7 +322,9 @@ const BILL_COUNT_DISPLAY_FILES = [
   "src/pages/BillVotesPage.tsx",
   "src/pages/CouncilDocumentsArchivePage.tsx",
   "src/lib/seo.ts",
+  "src/lib/seoDetail.ts",
   "src/lib/dataCompletenessSummary.ts",
+  "src/lib/homeSummary.ts",
   "src/lib/councilActivityBarometer.ts",
   "src/lib/billSourceRetrieval.ts",
 ];
@@ -364,7 +366,8 @@ check("議案の件数を画面へ出すファイルに、議案総数が固定�
 
 check("議案の件数を画面へ出す主要ページが、データからの算出（billVotes.length）を使っている", () => {
   for (const file of [
-    "src/pages/HomePage.tsx",
+    // Phase294：トップページの件数は src/lib/homeSummary.ts がビルド時に算出する（HomePage.tsxはその結果を表示する）。
+    "src/lib/homeSummary.ts",
     "src/pages/DashboardPage.tsx",
     "src/pages/DataStatusPage.tsx",
     "src/pages/CouncilDocumentsArchivePage.tsx",

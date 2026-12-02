@@ -32,7 +32,7 @@ export function PoliticalFundsPage() {
     .sort()
     .at(-1);
 
-  usePageTitle();
+  usePageTitle(seo);
 
   const hasOrganizationsWithoutReports = organizations.some((o) => reportsForOrganization(o.id).length === 0);
 

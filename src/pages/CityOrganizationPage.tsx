@@ -12,7 +12,7 @@ import { cityOrganizationDivisions, cityOrganizationSections } from "../lib/city
 export function CityOrganizationPage() {
   const location = useLocation();
   const seo = getSeoForPath(location.pathname);
-  usePageTitle();
+  usePageTitle(seo);
 
   const dataAsOf = cityOrganizationSections
     .map((s) => s.dataAsOf)
