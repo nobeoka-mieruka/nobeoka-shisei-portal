@@ -21,7 +21,8 @@ function check(label, fn) {
   console.log(`  ok - ${label}`);
 }
 
-const profileSrc = readSrc("src/lib/councilActivityProfile.ts");
+// Phase303：型・表示用定数・判定関数は councilActivityProfileShared.ts へ分けた（profile側から再export）。両方を合わせて検査する。
+const profileSrc = readSrc("src/lib/councilActivityProfile.ts") + "\n" + readSrc("src/lib/councilActivityProfileShared.ts");
 const chartSrc = readSrc("src/components/council/CouncilActivityProfileChart.tsx");
 const barometerSrc = readSrc("src/lib/councilActivityBarometer.ts");
 const recordSrc = readSrc("src/lib/councilActivityRecord.ts");

@@ -1,0 +1,329 @@
+{
+  "phase": "Phase304",
+  "date": "2026-12-02",
+  "decision": {
+    "result": "最小の新設（dataCorrections.json＋更新履歴ページ内の表示）。更新履歴（updateHistory.json）は変更せず、updateHistoryIdで結び付ける",
+    "reasons": [
+      "updateHistory.jsonは文章で残す記録で、訂正前の値・訂正後の値・一次資料・影響範囲・誤りの所在を項目として持たない（項目は id/date/title/description/targetPages/sourceUsed/category/type/linkUrl/linkLabel/sourcePublishedDate のみ）",
+      "category「修正」は表示改善や照合作業の報告も含み、当サイトの誤りの訂正と区別できない",
+      "既存のsourceVersionNote（committeeMeetingSchedule.json）は公式資料の版の違いを個々の記録に残す仕組みで、サイト横断の訂正記録ではない",
+      "訂正専用の新ページは作らず、既存の/updatesページに「データの訂正記録」の節を足すだけにした（ルート・sitemap・SEO設定の追加なし）"
+    ]
+  },
+  "files": {
+    "added": [
+      "src/data/dataCorrections.json",
+      "src/types/dataCorrection.ts",
+      "src/lib/dataCorrections.ts",
+      "src/components/DataCorrectionLog.tsx",
+      "scripts/audit-political-fund-consistency.mjs",
+      "scripts/test-political-fund-audit.mjs"
+    ],
+    "modified": [
+      "src/pages/UpdatesPage.tsx",
+      "src/pages/EditorialPolicyPage.tsx",
+      "package.json（scripts: audit:political-funds, test:political-fund-audit を追加）"
+    ]
+  },
+  "registeredCorrections": {
+    "total": 12,
+    "byKind": {
+      "当サイトの誤り": 12,
+      "公式資料の訂正・差し替え": 0
+    },
+    "bySiteErrorType": {
+      "転記・読み取り": 5,
+      "出典情報": 1,
+      "説明文・表示": 3,
+      "集計・算定": 3
+    },
+    "entries": [
+      {
+        "id": "corr-001",
+        "correctedDate": "2026-12-02",
+        "kind": "当サイトの誤り",
+        "type": "転記・読み取り",
+        "target": "こみかど綾後援会 政治資金収支報告書（令和6年分）",
+        "updateHistoryId": "u212"
+      },
+      {
+        "id": "corr-002",
+        "correctedDate": "2026-12-02",
+        "kind": "当サイトの誤り",
+        "type": "転記・読み取り",
+        "target": "吉本やすし後援会 政治資金収支報告書（令和6年分）",
+        "updateHistoryId": "u212"
+      },
+      {
+        "id": "corr-003",
+        "correctedDate": "2026-12-02",
+        "kind": "当サイトの誤り",
+        "type": "転記・読み取り",
+        "target": "甲斐行雄後援会 政治資金収支報告書（令和6年分）",
+        "updateHistoryId": "u212"
+      },
+      {
+        "id": "corr-004",
+        "correctedDate": "2026-10-09",
+        "kind": "当サイトの誤り",
+        "type": "出典情報",
+        "target": "令和8年9月定例会の市長報告の出典に表示していた公開日",
+        "updateHistoryId": "u191"
+      },
+      {
+        "id": "corr-005",
+        "correctedDate": "2026-09-22",
+        "kind": "当サイトの誤り",
+        "type": "説明文・表示",
+        "target": "議案・定例会のページの委員会に関する説明",
+        "updateHistoryId": "u172"
+      },
+      {
+        "id": "corr-006",
+        "correctedDate": "2026-08-23",
+        "kind": "当サイトの誤り",
+        "type": "転記・読み取り",
+        "target": "現職市長の「代」の表記（市長公約データ、広報のべおか文字起こし検索の一部）",
+        "updateHistoryId": "u115"
+      },
+      {
+        "id": "corr-007",
+        "correctedDate": "2026-08-05",
+        "kind": "当サイトの誤り",
+        "type": "転記・読み取り",
+        "target": "議案第36号 令和4年度延岡市下水道事業会計剰余金の処分及び決算の認定（令和5年9月定例会）の議決結果",
+        "updateHistoryId": "u28"
+      },
+      {
+        "id": "corr-008",
+        "correctedDate": "2026-08-24",
+        "kind": "当サイトの誤り",
+        "type": "説明文・表示",
+        "target": "報酬比較ページの宮崎県内5市（日南市・小林市・西都市・串間市・えびの市）についての説明",
+        "updateHistoryId": "u121"
+      },
+      {
+        "id": "corr-009",
+        "correctedDate": "2026-09-22",
+        "kind": "当サイトの誤り",
+        "type": "説明文・表示",
+        "target": "議員活動バロメーターのデータ充足状況の出席状況",
+        "updateHistoryId": "u174"
+      },
+      {
+        "id": "corr-010",
+        "correctedDate": "2026-09-23",
+        "kind": "当サイトの誤り",
+        "type": "集計・算定",
+        "target": "一般質問の確認済みの件数（代表質問の重複）",
+        "updateHistoryId": "u180"
+      },
+      {
+        "id": "corr-011",
+        "correctedDate": "2026-09-23",
+        "kind": "当サイトの誤り",
+        "type": "集計・算定",
+        "target": "一般質問の確認済みの件数（関連質問の重複）",
+        "updateHistoryId": "u181"
+      },
+      {
+        "id": "corr-012",
+        "correctedDate": "2026-09-23",
+        "kind": "当サイトの誤り",
+        "type": "集計・算定",
+        "target": "本会議の討論の件数",
+        "updateHistoryId": "u177"
+      }
+    ],
+    "notRegistered": [
+      {
+        "updateHistoryId": "u182",
+        "reason": "財政の数値3件（万円から円への換算の誤り）は、更新履歴に対象項目・訂正前後の値の記載がなく、記録から確認できないため登録しない"
+      },
+      {
+        "updateHistoryId": "u181",
+        "reason": "財政・人口の「2項目の値の誤り」も同様に対象・値の記載がないため登録しない（一般質問の件数425→422のみ登録）"
+      },
+      {
+        "updateHistoryId": "u175, u178",
+        "reason": "算定方法の変更・誤りの修正を含むが、訂正前後の値が議員ごとに異なり更新履歴から一つの値として確認できないため登録しない"
+      },
+      {
+        "updateHistoryId": "u166",
+        "reason": "出典の帰属の変更で、どちらが誤りというものではないと更新履歴に明記されているため訂正記録の対象外"
+      },
+      {
+        "updateHistoryId": "u116, u124",
+        "reason": "集計方法・説明の改善で、訂正前の値が更新履歴から確認できないため登録しない"
+      }
+    ],
+    "officialRevisionCandidatesNotRegistered": [
+      "甲斐行雄後援会 令和6年分の原本（104010_20260109102106-1.pdf）の寄附の内訳に「R7.12.22 寄附年月日修正」の訂正印がある（politicalFundReports.jsonのnotesに既載）。提出者による報告書の訂正だが、訂正前の内容が確認できず、当サイトの登録値も変わっていないため登録しない",
+      "延岡市議会の議案等審議結果・委員会開催予定表の新しい版への差し替え（sourceVersionNoteに既載）は、会期の進行に伴う通常の版の更新で、訂正ではないため登録しない"
+    ]
+  },
+  "audit": {
+    "script": "node scripts/audit-political-fund-consistency.mjs（--json <出力先> でJSON出力。npm run audit:political-funds）",
+    "test": "node scripts/test-political-fund-audit.mjs（npm run test:political-fund-audit、13件）",
+    "result": {
+      "reportCount": 41,
+      "organizationCount": 21,
+      "checked": {
+        "balance": 39,
+        "grossIncome": 2,
+        "incomeBreakdown": 18,
+        "expenditureBreakdown": 10,
+        "continuity": 18
+      },
+      "summary": {
+        "error": 0,
+        "acknowledged": 1,
+        "warning": 0,
+        "info": 5
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "balance",
+          "reportId": "pfr-pf-org-007-r6",
+          "message": "前年繰越額・翌年繰越額が未登録のため、収支の照合ができません"
+        },
+        {
+          "severity": "info",
+          "code": "balance",
+          "reportId": "pfr-pf-org-016-r6",
+          "message": "前年繰越額・翌年繰越額が未登録のため、収支の照合ができません"
+        },
+        {
+          "severity": "info",
+          "code": "expenditureBreakdown",
+          "reportId": "pfr-pf-org-006-r7",
+          "message": "支出の内訳のうち2項目が未登録で、登録済みの合計7,700円は支出総額228,250円より220,550円少ない（未登録分の照合ができません）"
+        },
+        {
+          "severity": "info",
+          "code": "continuity",
+          "reportId": "pfr-pf-org-007-r7",
+          "message": "令和6年分の翌年繰越額が未登録のため、繰越額の連続性を照合できません（令和7年分の前年繰越額は1,550円）。推測では補完しません",
+          "previousReportId": "pfr-pf-org-007-r6"
+        },
+        {
+          "severity": "acknowledged",
+          "code": "continuity",
+          "reportId": "pfr-pf-org-015-r7",
+          "message": "令和6年分の翌年繰越額368,644円と、令和7年分の前年繰越額3,368,644円が一致しません（pfr-pf-org-015-r6 → pfr-pf-org-015-r7）",
+          "acknowledgedReason": "原本どうしの相違。令和6年分の原本（104008_20260109102356-1.pdf 2ページ）の翌年への繰越額は368,644円、令和7年分の原本（2025/sonota/documents/362.pdf 2ページ、活字）の前年からの繰越額は3,368,644円で、当サイトの登録値はどちらも原本どおり（2026-12-02 両原本を目視で再確認）。どちらが正しいかは当サイトでは判断しない。",
+          "expected": 368644,
+          "actual": 3368644,
+          "previousReportId": "pfr-pf-org-015-r6",
+          "hint": "先頭に数字が1つ多い（または少ない）可能性"
+        },
+        {
+          "severity": "info",
+          "code": "continuity",
+          "reportId": "pfr-pf-org-016-r7",
+          "message": "令和6年分の翌年繰越額が未登録のため、繰越額の連続性を照合できません（令和7年分の前年繰越額は2,442円）。推測では補完しません",
+          "previousReportId": "pfr-pf-org-016-r6"
+        }
+      ]
+    },
+    "originalChecks": [
+      {
+        "reportIds": [
+          "pfr-pf-org-015-r6",
+          "pfr-pf-org-015-r7"
+        ],
+        "result": "両原本とも当サイトの登録値どおり（令和6年分 翌年への繰越額368,644円、令和7年分 前年からの繰越額3,368,644円、収入総額3,428,644円、支出総額493,735円、翌年への繰越額2,934,909円）。原本どうしの相違のため修正しない。監査スクリプトのACKNOWLEDGEDに理由を記録",
+        "sources": [
+          "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20260109102356-1.pdf p2",
+          "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/362.pdf p2"
+        ],
+        "method": "PDFをWindows.Data.Pdfで画像化し目視"
+      },
+      {
+        "reportIds": [
+          "pfr-pf-org-007-r6"
+        ],
+        "result": "収支の総括表の手書き数字は、収入総額・前年からの繰越額・翌年への繰越額とも1,550円と読める（千の位1・百の位5・十の位5・一の位0）。令和7年分の原本の前年繰越額1,550円と一致",
+        "method": "PDFを画像化し目視"
+      },
+      {
+        "reportIds": [
+          "pfr-pf-org-016-r6"
+        ],
+        "result": "印字の1,442円が二重線で消され、訂正印とともに手書きで2,442円と書き直されている（収入総額・前年からの繰越額・翌年への繰越額の3か所）。令和7年分の原本の前年繰越額2,442円と一致",
+        "method": "PDFを画像化し目視"
+      }
+    ]
+  },
+  "proposedCorrections": [
+    {
+      "id": "pfr-pf-org-007-r6",
+      "kind": "未登録値の登録（当サイトの誤りの訂正ではない）",
+      "fields": [
+        {
+          "field": "carriedOverFromPreviousYear",
+          "current": null,
+          "original": 1550
+        },
+        {
+          "field": "carriedOverToNextYear",
+          "current": null,
+          "original": 1550
+        }
+      ],
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf",
+      "page": "2ページ「収支の総括表」",
+      "method": "原本PDF（画像のみ）をWindows.Data.Pdfで画像化し目視。手書きだが桁の枠に沿って1・5・5・0と読め、収入総額欄も同じ1,550。令和7年分原本（2025/…/documents/）の前年繰越額1,550円と一致",
+      "caution": "以前の確認では「判読に確信が持てない」として未登録にしていた値。令和7年分からの逆算ではなく令和6年分原本の目視による。統合時に親が原本画像を再確認のうえ判断すること。notesの「未登録とした」の記述も更新が必要",
+      "suggestedNoteAppend": "【2026-12-02】原本2ページの収支の総括表を画像で再確認し、手書きの前年からの繰越額・翌年への繰越額・収入総額がいずれも1,550円と読めることを確認して登録した（令和7年分報告書の前年繰越額1,550円とも一致）。"
+    },
+    {
+      "id": "pfr-pf-org-016-r6",
+      "kind": "未登録値の登録（当サイトの誤りの訂正ではない）",
+      "fields": [
+        {
+          "field": "carriedOverFromPreviousYear",
+          "current": null,
+          "original": 2442
+        },
+        {
+          "field": "carriedOverToNextYear",
+          "current": null,
+          "original": 2442
+        },
+        {
+          "field": "reportStatus",
+          "current": "確認中",
+          "original": "確認済み（親の判断）"
+        }
+      ],
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/362.pdf",
+      "page": "2ページ「収支の総括表」",
+      "method": "原本PDFを画像化し目視。印字1,442円が二重線で消され、訂正印付きで手書き2,442円に書き直されている（3か所）。令和7年分原本の前年繰越額2,442円と一致",
+      "caution": "原本上の訂正（訂正印）後の値を採る。訂正前の印字1,442円は登録しない。notesの「未登録とした」「reportStatus確認中を維持」の記述も更新が必要。blockedTaskClassification/blockedTaskWatch の TASK-016B 関連記述の整合も確認のこと",
+      "suggestedNoteAppend": "【2026-12-02】原本2ページの収支の総括表を画像で再確認し、印字の1,442円が二重線で消され訂正印とともに2,442円と書き直されていること（収入総額・前年からの繰越額・翌年への繰越額の3か所）を確認し、訂正後の2,442円を登録した（令和7年分報告書の前年繰越額2,442円とも一致）。"
+    }
+  ],
+  "proposalsForParent": {
+    "updateHistory": {
+      "note": "updateHistory.jsonは編集していない。統合時に次のエントリの追加を提案",
+      "entry": {
+        "date": "2026-12-02",
+        "title": "更新履歴に「データの訂正記録」を設けました",
+        "description": "これまで更新履歴の文章の中で説明していた訂正について、訂正前と訂正後の値、訂正の理由、確認した一次資料、影響したページを項目ごとに整理した「データの訂正記録」を更新履歴ページに設けました。誤りの所在は「当サイトの誤り」（当サイトの転記・集計・説明の誤りで、公式資料や政治団体・議員・行政の誤りではないもの）と「公式資料の訂正・差し替え」に分けて示します。現在の記録は12件で、すべて当サイトの誤りです。あわせて、政治資金収支報告書の金額（収支の計算、内訳の合計、前年と翌年の繰越額のつながり）を自動で点検する仕組みを追加しました。",
+        "targetPages": [
+          "更新履歴",
+          "編集方針"
+        ],
+        "category": "品質改善",
+        "type": "manual",
+        "linkUrl": "/updates#corrections",
+        "linkLabel": "データの訂正記録を見る"
+      },
+      "ifProposedCorrectionsApplied": "pf-org-007・016の令和6年分繰越額を登録した場合は、上記とは別に「データ更新」として記録し、当サイトの誤りの訂正ではないこと（未登録だった値の登録）を明記する。dataCorrections.jsonには登録しない"
+    },
+    "seo": "src/lib/seo.ts の /updates の description（他workerと競合を避けるため未編集）を「…更新履歴と、掲載内容の訂正記録（訂正前後の値・理由・一次資料）を掲載しています。」に改める案",
+    "validateData": "dataCorrections.json の検証は test-political-fund-audit.mjs に実装（ID重複・日付・URL・関連ID・区分・公開文）。build/validate:data への組み込みは未実施（validate-data.mjsは共有ファイルのため）。統合時に build の連鎖へ node scripts/test-political-fund-audit.mjs を足すかを判断"
+  }
+}

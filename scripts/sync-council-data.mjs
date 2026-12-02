@@ -40,7 +40,7 @@
  *                                                            を更新する（このスクリプト自身は
  *                                                            成功したかどうかを判断しない）。
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ALLOWED_HOSTS, fetchCitySiteText, fetchCitySiteWithMeta, resolveUrl, sha256OfBuffer, stats as fetchStats } from "./lib/city-site-fetch.mjs";
@@ -140,8 +140,45 @@ function readJson(path, fallback) {
   return JSON.parse(readFileSync(path, "utf8"));
 }
 
+/**
+ * Phase306：JSONを原子的に書き込む（一時ファイルへ書いてから rename する）。
+ * 書き込み途中でプロセスが落ちても、src/data の既存JSONが途中まで書かれた壊れた状態にならない。
+ */
 function writeJson(path, data) {
-  writeFileSync(path, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  const tmpPath = `${path}.tmp-${process.pid}`;
+  writeFileSync(tmpPath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  renameSync(tmpPath, path);
+}
+
+/**
+ * Phase306：取得した資料が、URLから期待される形式かを確認する（不正な外部データの混入防止）。
+ * PDFのURLなのにHTML（エラーページ・メンテナンス画面等）が返ってきた場合に、それを「資料の更新」として
+ * ハッシュを書き換えてしまうことを防ぐ。scripts/fetch-nobeoka-council-documents.mjs の downloadPdf と同じ基準。
+ * @returns {string|null} 問題があれば理由、無ければ null
+ */
+export function assessDownloadedContent(sourceUrl, buffer, contentType) {
+  if (!buffer || buffer.length === 0) return "取得した資料が0バイトです";
+  if (/\.pdf(?:$|[?#])/i.test(sourceUrl)) {
+    if (contentType && !/pdf|octet-stream/i.test(contentType)) return `Content-TypeがPDFではありません: ${contentType}`;
+    if (buffer.subarray(0, 5).toString("latin1") !== "%PDF-") return "PDFの先頭が正常なPDF形式ではありません";
+  }
+  return null;
+}
+
+/**
+ * Phase306：一覧ページの解析結果が「異常に少ない」場合に、削除検知（missingStreak加算）を止める。
+ * 公式サイトの構造変更・メンテナンス画面・一時的な空ページで0件と解析されると、既存資料が一斉に
+ * 「URL変更の可能性／削除の可能性」と記録されてしまうため（データ破損防止）。
+ * @returns {string|null} 削除検知を止める理由、問題が無ければ null
+ */
+export function listingAnomalyReason({ detected, existingCount, missingCount }) {
+  if (existingCount > 0 && detected === 0) {
+    return `一覧から資料を1件も検出できませんでした（既存${existingCount}件）。ページ構造の変更または一時的な障害の可能性があるため、削除検知を行いません。`;
+  }
+  if (existingCount >= 4 && missingCount / existingCount > 0.5) {
+    return `既存${existingCount}件のうち${missingCount}件が一度に見つかりませんでした。一斉削除より構造変更の可能性が高いため、削除検知を行いません（要人手確認）。`;
+  }
+  return null;
 }
 
 function todayIso() {
@@ -166,6 +203,11 @@ const MAX_STORED_TEXT_CHARS = 6000;
 async function downloadAndAssess(sourceUrl, options = {}) {
   const meta = await fetchCitySiteWithMeta(sourceUrl);
   const { buffer } = meta;
+  const contentProblem = assessDownloadedContent(sourceUrl, buffer, meta.contentType);
+  if (contentProblem) {
+    // 呼び出し側の try/catch でエラー件数に数え、既存レコードのハッシュは書き換えない。
+    throw new Error(`取得内容の検証に失敗（取り込みません）: ${contentProblem}`);
+  }
   const fileHash = sha256OfBuffer(buffer);
   let ocrRequired = null;
   let totalChars = null;
@@ -282,7 +324,22 @@ async function syncGenericListing({ category, categoryLabel, pageUrl, records, r
   // 削除検知（一覧に見つからなかった既存資料）。連続2回以上見つからない場合のみ「削除された可能性」。
   let removedSuspectedCount = 0;
   let urlChangeSuspectedCount = 0;
-  if (!isDryRun) {
+  const removalCandidates = records.filter(
+    (r) =>
+      r.category === category &&
+      !seenUrls.has(r.sourceUrl) &&
+      r.status !== "removed-confirmed-suspected" &&
+      r.status !== "removed-confirmed",
+  );
+  const anomaly = listingAnomalyReason({
+    detected: entries.length,
+    existingCount: records.filter((r) => r.category === category).length,
+    missingCount: removalCandidates.length,
+  });
+  if (anomaly) {
+    console.warn(`[sync-council-data] ${categoryLabel}: ${anomaly}`);
+  }
+  if (!isDryRun && !anomaly) {
     for (const r of records) {
       if (r.category !== category) continue;
       if (seenUrls.has(r.sourceUrl)) continue;
@@ -312,6 +369,7 @@ async function syncGenericListing({ category, categoryLabel, pageUrl, records, r
     removedSuspected: removedSuspectedCount,
     urlChangeSuspected: urlChangeSuspectedCount,
     errors: errorCount,
+    ...(anomaly ? { needsReview: removalCandidates.length, anomaly } : {}),
   });
   console.log(
     `[sync-council-data] ${categoryLabel}: 検出=${entries.length} 新規=${newCount} 更新=${updatedCount} 変更なし=${unchangedCount} 削除疑い=${removedSuspectedCount} エラー=${errorCount}`
@@ -526,7 +584,12 @@ async function syncQuestionNotices({ records, report, members }) {
 
   let removedSuspectedCount = 0;
   let urlChangeSuspectedCount = 0;
-  if (!isDryRun) {
+  // Phase306：通告一覧は会期ごとに内容が入れ替わるため「一斉に見つからない」こと自体は正常だが、
+  // 0件しか解析できなかった場合（構造変更・障害）は削除検知を行わない。
+  const existingNoticeCount = records.filter((r) => r.category === "question-notice").length;
+  const noticeAnomaly = listingAnomalyReason({ detected: seenUrls.size, existingCount: existingNoticeCount, missingCount: 0 });
+  if (noticeAnomaly) console.warn(`[sync-council-data] 質問通告一覧: ${noticeAnomaly}`);
+  if (!isDryRun && !noticeAnomaly) {
     for (const r of records) {
       if (r.category !== "question-notice") continue;
       if (seenUrls.has(r.sourceUrl)) continue;
@@ -559,6 +622,7 @@ async function syncQuestionNotices({ records, report, members }) {
     urlChangeSuspected: urlChangeSuspectedCount,
     needsReview: needsReviewCount,
     errors: errorCount,
+    ...(noticeAnomaly ? { anomaly: noticeAnomaly } : {}),
   });
   console.log(
     `[sync-council-data] 質問通告一覧: 検出=${seenUrls.size} 新規=${newCount} 更新=${updatedCount} 変更なし=${unchangedCount} 要確認（議員特定不可）=${needsReviewCount} エラー=${errorCount}`

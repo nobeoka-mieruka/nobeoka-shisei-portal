@@ -43,9 +43,11 @@
 # 全ページ共通のセキュリティ関連ヘッダー。
 # index.html（SPAのため実質すべてのルートで配信される）は、ここでは長期キャッシュを指定しない。
 #
-# Content-Security-Policyのscript-srcは、固定3種類のインラインscriptだけをsha256ハッシュで
-# 許可し、'unsafe-inline'は使わない：
-# 1. Google Fontsスタイルシートの読み込み完了後にmedia="print"→"all"へ切り替えるscript
+# Content-Security-Policyのscript-srcは、固定2種類のインラインscriptだけをsha256ハッシュで
+# 許可し、'unsafe-inline'は使わない。
+# 【2026-12-02（Phase301、TASK-222）】Google Fontsの読込をやめたため、下記1.のscriptのハッシュと、
+# style-src・font-src の fonts.googleapis.com・fonts.gstatic.com の許可を削除した（経緯として説明は残す）。
+# 1.（削除済み）Google Fontsスタイルシートの読み込み完了後にmedia="print"→"all"へ切り替えるscript
 #    （index.html、TASK-051で発見・修正：従来はonload属性＝インラインイベントハンドラーだった
 #    ため、ハッシュ許可の対象外でありCSPに常時ブロックされ続けていた。結果としてNoto Sans JP
 #    フォントが実際には一度も適用されず、システム標準フォントにフォールバックし続けていた
@@ -78,4 +80,4 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-UqkJlcUVbdU+1nbxzzWROzef/JjOjfrKbktl5AKuwFM=' 'sha256-7mu4H06fwDCjmnxxr/xNHyuQC6pLTHr4M2E4jXw5WZs=' 'sha256-QAlSewaQLi/NPCznjAZSyvQ72heD0VdxmNDDkZeCxgc=' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-7mu4H06fwDCjmnxxr/xNHyuQC6pLTHr4M2E4jXw5WZs=' 'sha256-QAlSewaQLi/NPCznjAZSyvQ72heD0VdxmNDDkZeCxgc=' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'

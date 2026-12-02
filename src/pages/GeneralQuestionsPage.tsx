@@ -3,19 +3,10 @@ import { useLocation } from "react-router-dom";
 import { useInitialSearchParams } from "../hooks/useHydratedSearchParams";
 import generalQuestionsData from "../data/generalQuestions.json";
 import membersData from "../data/members.json";
-import formerMembersData from "../data/formerMembers.json";
-import archiveMemberProfilesData from "../data/archiveMemberProfiles.json";
-import councilSessionsData from "../data/councilSessions.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
-import type {
-  CouncilMember,
-  CouncilSession,
-  CouncilSpeech,
-  CouncilSpeechSummaryData,
-  FormerMember,
-  GeneralQuestionItem,
-} from "../types";
-import type { ArchiveMemberProfile } from "../types/historicalArchive";
+// Phase302：確認済み一般質問アーカイブの一覧・絞り込み候補・件数は、ビルド時に
+// councilSpeechSummaries.json（約4.7MB）から算出した値だけを読み込む（src/lib/questionsArchive.ts）。
+import questionsArchive from "virtual:questions-archive";
+import type { CouncilMember, GeneralQuestionItem } from "../types";
 import { SearchBar } from "../components/SearchBar";
 import { FilterSelect } from "../components/FilterSelect";
 import { GlossaryNote } from "../components/GlossaryNote";
@@ -30,43 +21,39 @@ import { VerifiedSpeechCard } from "../components/questions/VerifiedSpeechCard";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { GlobeIcon } from "../components/icons";
 import { getSeoForPath } from "../lib/seo";
-import {
-  allPublicSpeeches,
-  archiveCoverageRangeLabel,
-  councilSpeechCoverage,
-  findMemberOrFormerLink,
-  questionLikeSpeeches,
-  resolveMemberDisplayName,
-} from "../lib/councilSpeeches";
 import { CsvDownloadButton } from "../components/CsvDownloadButton";
 import type { CsvColumn } from "../lib/csv";
 import { SITE_URL } from "../config/site";
 import { scheduledQuestionSessions, sessionsAwaitingTranscript } from "../lib/generalQuestionStats";
 import { UpcomingSessionsNotice } from "../components/council/UpcomingSessionsNotice";
-import { LATEST_CONFIRMED_SESSION_HEADING, latestConfirmedCouncilSession } from "../lib/councilSessions";
+import { LATEST_CONFIRMED_SESSION_HEADING } from "../lib/councilSessions";
 import { CouncilSessionStatusBadge } from "../components/council/CouncilSessionStatusBadge";
 
 const questions = generalQuestionsData as GeneralQuestionItem[];
 const members = membersData as CouncilMember[];
-const formerMembers = formerMembersData as FormerMember[];
-const archiveMemberProfiles = archiveMemberProfilesData as ArchiveMemberProfile[];
-const councilSessions = councilSessionsData as CouncilSession[];
 
 // Phase219：アーカイブの収録範囲は固定文字列で書かず、実データの会期タイトルから組み立てる
 // （実際には平成12年9月定例会までさかのぼって収録しているが、説明文は「旧任期（令和元年6月〜
 // 令和5年3月）」までとしか書いておらず、同ページの「収録期間」の実測値と矛盾していた）。
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
-const archiveRangeLabel = archiveCoverageRangeLabel(councilSpeechCoverage(speechSummaryData.members, councilSessions));
+// Phase302：組み立てはビルド時（computeQuestionsArchive）に同じ関数で行う。
+const archiveRangeLabel = questionsArchive.archiveRangeLabel;
 
-const verifiedSpeeches: CouncilSpeech[] = questionLikeSpeeches(allPublicSpeeches(speechSummaryData.members)).sort(
-  (a, b) => (b.date ?? "").localeCompare(a.date ?? ""),
-);
+// 公開・収録対象期間内の一般質問等（日付の新しい順）。表示・絞り込みに必要な項目だけを持つ。
+const verifiedSpeeches = questionsArchive.speeches;
+
+// Phase302：キーワード検索で照合する質問項目の件名・質問要旨は初回表示には不要なため、
+// ハイドレーション後（ブラウザの空き時間、または検索語の入力時）に別チャンクとして読み込む。
+// 読み込み前に検索された場合は、議員名・テーマ・概要での一致を先に表示し、読み込み完了後に
+// 質問項目の内容での一致を加える（判定式は以前と同じ）。
+let searchTextsPromise: Promise<string[][]> | undefined;
+function loadVerifiedSearchTexts(): Promise<string[][]> {
+  searchTextsPromise ??= import("virtual:questions-archive-search").then((m) => m.default);
+  return searchTextsPromise;
+}
 
 // 400件超（2026-08時点）にのぼる確認済み一般質問を1ページに全件表示すると、スマートフォンで
 // スクロールが極端に長くなる（実測で18万px超）ため、20件ずつページ分割して表示する。
 const VERIFIED_PAGE_SIZE = 20;
-
-const REGULAR_SESSION_TYPES = new Set(["定例会"]);
 
 // Phase203：質問通告書ベースの予定質問を会期ごとにまとめ、「開催済み（会議録の公開待ち）」と
 // 「これから開催される会期」を分けて表示するための集計。会期名・件数・質問予定日は
@@ -78,7 +65,7 @@ const scheduledSessions = sessionsAwaitingTranscript(questions);
 const allScheduledSessions = scheduledQuestionSessions(questions);
 const completedScheduledSessions = scheduledSessions.filter((s) => s.phase === "completed");
 const upcomingScheduledSessions = scheduledSessions.filter((s) => s.phase === "upcoming");
-const latestConfirmedSession = latestConfirmedCouncilSession(councilSessions);
+const latestConfirmedSessionTitle = questionsArchive.latestConfirmedSessionTitle;
 // Phase221：質問カード側でも会期全体の日程から状態を判定できるよう、会期名から会期を引ける表を作る
 // （1件だけの質問予定日で判定して、ページごとに会期の状態表示が食い違わないようにするため）。
 const scheduledSessionByName = new Map(allScheduledSessions.map((s) => [s.sessionName, s]));
@@ -241,46 +228,39 @@ export function GeneralQuestionsPage() {
   const [vAnswerer, setVAnswerer] = useState("all");
   const [vPage, setVPage] = useState(1);
 
-  const verifiedMemberOptions = useMemo(() => {
-    const ids = new Set(verifiedSpeeches.map((s) => s.memberId));
-    return [...ids]
-      .map((id) => ({ value: id, label: resolveMemberDisplayName(id, members, formerMembers) }))
-      .sort((a, b) => a.label.localeCompare(b.label, "ja"));
-  }, []);
+  // 絞り込み候補（議員・テーマ・年・会議・答弁者）はビルド時に算出済み（以前と同じ並び順）。
+  const verifiedMemberOptions = questionsArchive.memberOptions;
+  const verifiedThemeOptions = questionsArchive.themeOptions;
+  const verifiedYearOptions = questionsArchive.yearOptions;
+  const verifiedSessionOptions = questionsArchive.sessionOptions;
+  const verifiedAnswererOptions = questionsArchive.answererOptions;
 
-  const verifiedThemeOptions = useMemo(
-    () =>
-      Array.from(new Set(verifiedSpeeches.flatMap((s) => s.topics)))
-        .sort((a, b) => a.localeCompare(b, "ja"))
-        .map((t) => ({ value: t, label: t })),
-    [],
-  );
-
-  const verifiedYearOptions = useMemo(
-    () =>
-      Array.from(new Set(verifiedSpeeches.map((s) => s.sessionId.slice(0, 4))))
-        .sort((a, b) => b.localeCompare(a))
-        .map((y) => ({ value: y, label: `${y}年` })),
-    [],
-  );
-
-  const verifiedSessionOptions = useMemo(() => {
-    const ids = new Set(verifiedSpeeches.map((s) => s.sessionId));
-    return councilSessions
-      .filter((s) => ids.has(s.id))
-      .map((s) => ({ value: s.id, label: s.title }))
-      .sort((a, b) => b.value.localeCompare(a.value));
-  }, []);
-
-  const verifiedAnswererOptions = useMemo(
-    () =>
-      Array.from(
-        new Set(verifiedSpeeches.flatMap((s) => s.questionItems.flatMap((qi) => qi.answerers ?? []))),
-      )
-        .sort((a, b) => a.localeCompare(b, "ja"))
-        .map((a) => ({ value: a, label: a })),
-    [],
-  );
+  const [verifiedSearchTexts, setVerifiedSearchTexts] = useState<string[][] | null>(null);
+  const trimmedVQuery = vQuery.trim();
+  const needSearchTextsNow = trimmedVQuery !== "";
+  useEffect(() => {
+    if (verifiedSearchTexts) return;
+    let cancelled = false;
+    const load = () => {
+      void loadVerifiedSearchTexts().then((texts) => {
+        if (!cancelled) setVerifiedSearchTexts(texts);
+      });
+    };
+    // 検索語が入力されたら直ちに、そうでなければブラウザの空き時間に読み込む。
+    if (needSearchTextsNow || typeof window.requestIdleCallback !== "function") {
+      const timer = window.setTimeout(load, needSearchTextsNow ? 0 : 3000);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(timer);
+      };
+    }
+    const handle = window.requestIdleCallback(load, { timeout: 5000 });
+    return () => {
+      cancelled = true;
+      window.cancelIdleCallback(handle);
+    };
+  }, [needSearchTextsNow, verifiedSearchTexts]);
+  const verifiedSearchPending = needSearchTextsNow && verifiedSearchTexts === null;
 
   const hasVerifiedFilter =
     vQuery !== "" || vMemberId !== "all" || vTheme !== "all" || vYear !== "all" || vSessionId !== "all" || vAnswerer !== "all";
@@ -294,24 +274,22 @@ export function GeneralQuestionsPage() {
   };
 
   const filteredVerifiedSpeeches = useMemo(() => {
-    const q = vQuery.trim();
-    return verifiedSpeeches.filter((s) => {
-      const memberName = resolveMemberDisplayName(s.memberId, members, formerMembers);
+    const q = trimmedVQuery;
+    return verifiedSpeeches.filter((s, index) => {
       const matchesQuery =
         q === "" ||
-        memberName.includes(q) ||
+        s.searchName.includes(q) ||
         s.topics.some((t) => t.includes(q)) ||
         (s.shortSummary ?? "").includes(q) ||
-        s.questionItems.some((qi) => qi.title.includes(q) || qi.questionSummary.includes(q));
+        (verifiedSearchTexts?.[index] ?? []).some((text) => text.includes(q));
       const matchesMember = vMemberId === "all" || s.memberId === vMemberId;
       const matchesTheme = vTheme === "all" || s.topics.includes(vTheme);
       const matchesYear = vYear === "all" || s.sessionId.startsWith(vYear);
       const matchesSession = vSessionId === "all" || s.sessionId === vSessionId;
-      const matchesAnswerer =
-        vAnswerer === "all" || s.questionItems.some((qi) => (qi.answerers ?? []).includes(vAnswerer));
+      const matchesAnswerer = vAnswerer === "all" || s.answerers.includes(vAnswerer);
       return matchesQuery && matchesMember && matchesTheme && matchesYear && matchesSession && matchesAnswerer;
     });
-  }, [vQuery, vMemberId, vTheme, vYear, vSessionId, vAnswerer]);
+  }, [trimmedVQuery, verifiedSearchTexts, vMemberId, vTheme, vYear, vSessionId, vAnswerer]);
 
   // 検索条件が変わったら1ページ目に戻す（前の絞り込みでの途中ページのまま次の検索結果を
   // 見せてしまい、0件や範囲外ページに見えてしまう事故を防ぐ）。
@@ -326,20 +304,13 @@ export function GeneralQuestionsPage() {
   );
 
   // 収録状況：対象期間内の定例会（一般質問が行われる会議区分）のうち、確認済み発言が1件以上ある会期の割合。
-  const regularSessionsInPeriod = useMemo(
-    () => councilSessions.filter((s) => REGULAR_SESSION_TYPES.has(s.sessionType)),
-    [],
-  );
-  const coveredSessionIds = useMemo(() => new Set(verifiedSpeeches.map((s) => s.sessionId)), []);
-  const coveredRegularSessionCount = regularSessionsInPeriod.filter((s) => coveredSessionIds.has(s.id)).length;
-  const uncoveredRegularSessions = regularSessionsInPeriod.filter((s) => !coveredSessionIds.has(s.id));
-  const verifiedQuestionItemCount = useMemo(
-    () => verifiedSpeeches.reduce((sum, s) => sum + s.questionItems.length, 0),
-    [],
-  );
-  const verifiedDates = verifiedSpeeches.map((s) => s.date).filter((d): d is string => !!d).sort();
-  const verifiedEarliestDate = verifiedDates[0];
-  const verifiedLatestDate = verifiedDates[verifiedDates.length - 1];
+  // Phase302：ビルド時に同じ式で算出済み（computeQuestionsArchive）。
+  const regularSessionCount = questionsArchive.regularSessionCount;
+  const coveredRegularSessionCount = questionsArchive.coveredRegularSessionCount;
+  const uncoveredRegularSessionTitles = questionsArchive.uncoveredRegularSessionTitles;
+  const verifiedQuestionItemCount = questionsArchive.verifiedQuestionItemCount;
+  const verifiedEarliestDate = questionsArchive.earliestDate;
+  const verifiedLatestDate = questionsArchive.latestDate;
 
   return (
     <div className="px-4 py-4 sm:px-6">
@@ -415,9 +386,9 @@ export function GeneralQuestionsPage() {
                   </li>
                 ))}
               </ul>
-              {latestConfirmedSession && (
+              {latestConfirmedSessionTitle && (
                 <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
-                  議案等審議結果などの公式資料を確認できている直近の会期は「{latestConfirmedSession.title}」です。会議録本文が公開され次第、下の「確認済み」側へ移します。
+                  議案等審議結果などの公式資料を確認できている直近の会期は「{latestConfirmedSessionTitle}」です。会議録本文が公開され次第、下の「確認済み」側へ移します。
                 </p>
               )}
             </div>
@@ -515,7 +486,7 @@ export function GeneralQuestionsPage() {
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatCard
           label="全収録対象会期（現任期＋旧任期以前）"
-          value={`${coveredRegularSessionCount}/${regularSessionsInPeriod.length}`}
+          value={`${coveredRegularSessionCount}/${regularSessionCount}`}
           unit="会期"
           hint="現任期・旧任期以前を合わせた定例会のうち、確認済み発言が登録済みの会期数。トップページの「現任期対象会期」（現任期の定例会のみが対象）とは集計範囲が異なります。"
         />
@@ -538,10 +509,10 @@ export function GeneralQuestionsPage() {
         />
       </div>
 
-      {uncoveredRegularSessions.length > 0 && (
+      {uncoveredRegularSessionTitles.length > 0 && (
         <p className="mb-4 rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
           未収録・会議録未公開の定例会：
-          {uncoveredRegularSessions.map((s) => s.title).join("、")}
+          {uncoveredRegularSessionTitles.join("、")}
           （公式会議録の公開を確認でき次第、追加します。「質問なし」ではなく「未確認」です。）
         </p>
       )}
@@ -575,23 +546,22 @@ export function GeneralQuestionsPage() {
           <p className="mb-3 mt-3 text-sm text-on-surface-variant" aria-live="polite" aria-atomic="true">
             {filteredVerifiedSpeeches.length > 0
               ? `${filteredVerifiedSpeeches.length}件の質問が見つかりました（全${verifiedTotalPages}ページ中${vPage}ページ目）`
-              : "条件に一致する一般質問は見つかりませんでした。"}
+              : verifiedSearchPending
+                ? "質問項目の内容を検索しています…"
+                : "条件に一致する一般質問は見つかりませんでした。"}
+            {filteredVerifiedSpeeches.length > 0 && verifiedSearchPending && "（質問項目の内容での一致を確認しています…）"}
           </p>
           {filteredVerifiedSpeeches.length > 0 && (
             <ul className="space-y-3">
-              {pagedVerifiedSpeeches.map((speech) => {
-                const memberLink = findMemberOrFormerLink(speech.memberId, members, formerMembers, archiveMemberProfiles);
-                const session = councilSessions.find((s) => s.id === speech.sessionId);
-                return (
-                  <VerifiedSpeechCard
-                    key={speech.id}
-                    speech={speech}
-                    memberName={memberLink?.name ?? speech.memberId}
-                    memberHref={memberLink?.href ?? "/people"}
-                    sessionTitle={session?.title ?? speech.sessionId}
-                  />
-                );
-              })}
+              {pagedVerifiedSpeeches.map((speech) => (
+                <VerifiedSpeechCard
+                  key={speech.id}
+                  speech={speech}
+                  memberName={speech.memberName}
+                  memberHref={speech.memberHref}
+                  sessionTitle={speech.sessionTitle}
+                />
+              ))}
             </ul>
           )}
           <Pagination

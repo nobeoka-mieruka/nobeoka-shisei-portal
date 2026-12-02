@@ -8,7 +8,7 @@ import {
   measurableAxisCount,
   POLYGON_MIN_AXES,
   type CouncilActivityAxis,
-} from "../../lib/councilActivityProfile";
+} from "../../lib/councilActivityProfileShared";
 import { formatJapaneseDate } from "../../config/site";
 
 const linkClass =

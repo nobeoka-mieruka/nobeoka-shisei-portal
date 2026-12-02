@@ -53,7 +53,14 @@
   --shadow-e3: 0px 1px 3px 0px rgba(0, 0, 0, 0.3), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
   --shadow-e4: 0px 2px 3px 0px rgba(0, 0, 0, 0.3), 0px 6px 10px 4px rgba(0, 0, 0, 0.15);
 
-  --font-sans: "Noto Sans JP", "Roboto", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+  /* Phase301（TASK-222）：Google FontsのWebフォント（Noto Sans JP、4ウェイト×約120分割）の読込をやめ、
+     端末に入っている日本語ゴシック体を使う。先頭は従来と同じ Noto Sans JP（Windows 11等で導入済みの場合）、
+     次に Android 標準の Noto Sans CJK JP（Noto Sans JP と同一デザイン）、Apple端末のヒラギノ角ゴ
+     （ウェイトの多い Hiragino Sans を優先）、それ以外は従来どおり system-ui（Windowsは Yu Gothic UI）。
+     従来も display=optional のため初回訪問ではWebフォントで描画されないことが多く、一方で初回訪問ごとに
+     0.9〜1.9MB（40〜66リクエスト）のフォント転送と、CSS適用時の全文書の再レイアウト（CPU4倍で1.1〜2.7秒）が
+     発生していた。文字サイズ・行間・ウェイト・色は変更していない。根拠は reports/phase298-307-2026-12-02/p301-303-perf.md。 */
+  --font-sans: "Noto Sans JP", "Roboto", "Noto Sans CJK JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
 }
 
 /* ---- Dark theme overrides (follows system preference) ---- */
@@ -115,6 +122,14 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
+}
+
+/* Phase301（TASK-222）：長い一覧のカード用（一般質問カード）。画面外にある間はレイアウト・描画を
+   後回しにする（DOM・テキストはそのまま残るため、ページ内検索・支援技術・検索エンジンからは従来どおり読める）。
+   contain-intrinsic-size の auto は、一度描画した後は実際の高さを記憶するため、上方向へのスクロールでも位置がずれにくい。 */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
 }
 
 /* Utility: line clamp for card text (Tailwind v4 has line-clamp-* built in, kept here as fallback) */

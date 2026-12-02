@@ -1,0 +1,202 @@
+{
+  "phase": "Phase305",
+  "baseDate": "2026-12-02",
+  "checkedAt": "2026-12-02",
+  "coverage": [
+    {
+      "item": "一般質問 12/8〜10 質問通告書",
+      "mechanism": "councilWatchedDocuments（question-notice、16件登録済み）／sync-council-data.mjs",
+      "interval": "5日ゲート",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "一般質問 12/8〜10 会議録（答弁）",
+      "mechanism": "scripts/check-question-transcript-publication.mjs（会期2026-12が待ち対象）",
+      "interval": "毎日",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "一般質問 録画配信（28033.html）",
+      "mechanism": "archiveCrawlerTargets council-news-rss",
+      "interval": "5日ゲート",
+      "status": "新規"
+    },
+    {
+      "item": "委員会 12/11・12/14〜15・12/16（開催予定表の改訂）",
+      "mechanism": "sync-council-data.mjs（session-schedule、29939.pdfのハッシュ）",
+      "interval": "5日ゲート",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "12/18 採決結果・委員会審査結果",
+      "mechanism": "update-council-documents（fetch:council-documents、1456.html）",
+      "interval": "毎日",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "議案等審議結果 /site/gikai/1456.html",
+      "mechanism": "同上",
+      "interval": "毎日",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "会議日程の確定版（6758.html）",
+      "mechanism": "sync-council-data.mjs（session-schedule）",
+      "interval": "5日ゲート",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "12月補正予算の議決結果",
+      "mechanism": "update-council-documents（審議結果）",
+      "interval": "毎日",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "12月補正予算の予算書追加（48542.html）",
+      "mechanism": "auto-update dry-run finance",
+      "interval": "毎日",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "会議録（第27回・第28回）",
+      "mechanism": "scripts/check-pending-council-minutes.mjs（既知会期は第24〜26回）",
+      "interval": "毎日",
+      "status": "既存で検知可能"
+    },
+    {
+      "item": "市議会だより（1457.html）",
+      "mechanism": "archiveCrawlerTargets council-newsletter",
+      "interval": "5日ゲート",
+      "status": "新規"
+    },
+    {
+      "item": "意見書・決議（19435.html）",
+      "mechanism": "sync-council-data.mjs（statement-resolution）",
+      "interval": "5日ゲート",
+      "status": "既存で検知可能"
+    }
+  ],
+  "added": {
+    "archiveCrawlerTargets": {
+      "before": 25,
+      "after": 27,
+      "ids": [
+        "council-newsletter",
+        "council-news-rss"
+      ],
+      "stabilityCheck": [
+        {
+          "id": "council-newsletter",
+          "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1457.html",
+          "http": 200,
+          "hash": "d11fb77f1fcda317c6cdcd867da2859bb5259db5018d2d38cf2881f007cb3cba",
+          "fetches": 2,
+          "stable": true
+        },
+        {
+          "id": "council-news-rss",
+          "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/site-26.xml",
+          "http": 200,
+          "hash": "41c40408f6d138f262b106293be10644f435b78542b862f5d6af36990f6962ee",
+          "fetches": 2,
+          "stable": true
+        }
+      ]
+    },
+    "councilWatchedDocuments": {
+      "before": 104,
+      "after": 104,
+      "newIds": [],
+      "notesAppended": [
+        "session-schedule-8e7032bba547",
+        "session-schedule-d5066bec532c"
+      ]
+    },
+    "blockedTaskWatch": {
+      "changed": false,
+      "reason": "TASK-217・219はBLOCKEDではなく公開待ちで、検知は既存の日次の仕組みで足りる"
+    }
+  },
+  "scheduleConfirmation": {
+    "page": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
+    "pageUpdated": "2026-11-27",
+    "listed": [
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29821.pdf",
+        "label": "第28回会議日程（案、令和8年11月20日）",
+        "sha256": "903dc30baa0f368ba553f5ac6ee70454f69457c92627bb28f01d00aff6c96a77",
+        "matchesLedger": true
+      },
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
+        "label": "常任委員会・特別委員会開催予定表（令和8年11月27日現在）",
+        "sha256": "a8792fdc83adf47004a2bc159a2772eb23146890251cd9932a25ccdfc072dc58",
+        "matchesLedger": true
+      }
+    ],
+    "confirmedVersionPublished": false,
+    "dataChanged": false,
+    "councilRssLatestItem": "2026-12-01T14:30:00+09:00 令和8年12月定例市議会の質問通告書を掲載しました"
+  },
+  "publicationStatus": [
+    {
+      "taskId": "TASK-217",
+      "status": "WAITING_EXTERNAL",
+      "finding": "1456.html（更新日2026-11-27）の第28回は29912.pdf（先議の議案第73号）のみ。12月補正の予算書29932.pdf・概要書29933.pdfは48542.htmlに掲載済みだが未議決（12/18採決予定）"
+    },
+    {
+      "taskId": "TASK-219",
+      "status": "WAITING_EXTERNAL",
+      "finding": "一般質問・委員会・最終日は未実施。市議会だより最新号は第109号（1457.html更新日2026-11-02）。YouTube配信ページ28033.html（更新日2026-10-13）に12月定例会の一覧なし"
+    },
+    {
+      "taskId": "TASK-004",
+      "status": "blocked",
+      "finding": "会議録検索システムの令和8年は第24回定例会・第25回臨時会・第26回定例会のみ。第27回は未公開"
+    }
+  ],
+  "proposedScriptChanges": [
+    {
+      "file": ".github/workflows/sync-council-data.yml / scripts/sync-council-data.mjs",
+      "change": "会期中（12/7〜12/25）だけ会議日程・意見書の巡回ゲートを120時間から約20時間に短くする（例：環境変数でゲート時間を渡す）",
+      "reason": "開催予定表の改訂・12/18の意見書の検知が最大5日遅れる"
+    },
+    {
+      "file": "scripts/sync-council-data.mjs / scripts/validate-data.mjs",
+      "change": "市議会だより（/site/gikai/1457.html）を新分類 council-newsletter として syncGenericListing で巡回し、号ごとのPDFをハッシュつきで台帳に登録。validate-data の ALLOWED_WATCH_CATEGORIES に追加",
+      "reason": "現状はページ全体のハッシュ（crawler）でしか検知できず、どの号が増えたかは人が確認する必要がある"
+    },
+    {
+      "file": "scripts/check-pending-council-minutes.mjs",
+      "change": "新しい会期の検知時の通知文（reasonSummary）が第27回に固定されているため、見つかった会期名ごとに出し分ける。第27回の反映後は knownSessions に追加",
+      "reason": "第28回が見つかった場合に通知文が誤解を招く"
+    },
+    {
+      "file": ".github/workflows/civic-archive-sync.yml",
+      "change": "会期中は run-archive-crawler.mjs を --force で毎日実行するか、議会関係の対象だけ毎日巡回する",
+      "reason": "crawler の5日ゲートで、市議会だより・議会新着RSSの検知が最大5日遅れる"
+    },
+    {
+      "file": "src/data/archiveCrawlerState.json",
+      "change": "council-newsletter・council-news-rss の初期エントリを追加（または次回の state コミットを待つ）",
+      "reason": "validate:data の警告が2件増える（26→28）"
+    }
+  ],
+  "verification": {
+    "test-monitoring-phase305": "36 checks, 0 failures",
+    "test-monitoring-phase295": "53 checks, 0 failures",
+    "test-question-notice-lifecycle": "32件成功",
+    "validate:data": "errors=0, warnings=28",
+    "typecheck": "成功",
+    "oxlint": "新規テストに指摘なし",
+    "build": "未実行（指示により）"
+  },
+  "packageJsonChanged": false,
+  "filesChanged": [
+    "src/data/archiveCrawlerTargets.json",
+    "src/data/councilWatchedDocuments.json",
+    "scripts/test-monitoring-phase305.mjs",
+    "reports/phase298-307-2026-12-02/p305-december-monitoring.md",
+    "reports/phase298-307-2026-12-02/p305-december-monitoring.json"
+  ]
+}

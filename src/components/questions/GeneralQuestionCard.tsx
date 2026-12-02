@@ -59,7 +59,7 @@ export function GeneralQuestionCard({
   };
 
   return (
-    <li className="rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
+    <li className="cv-auto rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant">
           <span>

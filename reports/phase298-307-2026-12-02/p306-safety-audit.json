@@ -1,0 +1,44 @@
+{
+  "phase": "306",
+  "title": "自動更新システム安全性監査",
+  "baseDate": "2026-12-02",
+  "findings": [
+    { "id": "S01", "area": "dangerous-triggers", "result": "pull_request_target 等の不使用を確認", "action": "test-guarded" },
+    { "id": "S02", "area": "permissions", "target": "sync-council-data.yml", "result": "workflow全体write、npm ciを書き込みトークン付きで実行", "action": "fixed: default read / sync job read+persist-credentials:false / open-pr job write only (no npm ci)" },
+    { "id": "S03", "area": "permissions", "target": "civic-archive-sync.yml", "result": "workflow全体write", "action": "fixed: default read, job-level write" },
+    { "id": "S04", "area": "permissions", "target": "update-council-documents.yml", "result": "workflow全体 contents:write、mainへ直接push", "action": "not-fixed (approved existing design); proposal: split fetch/validate (read) and push (write) jobs" },
+    { "id": "S05", "area": "script-injection", "targets": ["sync-council-data.yml", "civic-archive-sync.yml", "auto-update-dryrun.yml"], "result": "${{ github.event.inputs.* }} / step outputs を run: に直接展開", "action": "fixed: env経由＋choice値のallowlist検証、テストで禁止" },
+    { "id": "S06", "area": "action-pinning", "result": "GitHub公式actionのみ(v4タグ)、サードパーティなし", "action": "not-fixed; proposal: SHA pin + Dependabot" },
+    { "id": "S07", "area": "secrets", "result": "env経由のみ、ログ出力なし", "action": "none" },
+    { "id": "S08", "area": "fetch-redirect-timeout", "target": "scripts/lib/city-site-fetch.mjs", "result": "429後の再試行にタイムアウト・リダイレクト先検査なし", "action": "fixed" },
+    { "id": "S09", "area": "response-size", "target": "scripts/lib/city-site-fetch.mjs", "result": "上限なし", "action": "fixed: 80MB (Content-Length + actual size)" },
+    { "id": "S10", "area": "content-type", "target": "scripts/sync-council-data.mjs", "result": "PDF URLでHTMLエラーページを受けてもハッシュ更新し得た", "action": "fixed: assessDownloadedContent" },
+    { "id": "S11", "area": "failure-handling", "target": "sync-council-data.yml", "result": "異常終了が | tee で握りつぶされ成功扱い", "action": "fixed: set -o pipefail; ::warning:: for category fetch errors" },
+    { "id": "S12", "area": "structure-change", "target": "scripts/sync-council-data.mjs", "result": "一覧0件・構造変更で既存資料が一斉に削除疑いになる", "action": "fixed: listingAnomalyReason stops removal detection" },
+    { "id": "S13", "area": "hash-and-replacement-detection", "result": "SHA-256比較・ETag等で検出済み", "action": "none (reused)" },
+    { "id": "S14", "area": "atomic-json-write", "target": "scripts/sync-council-data.mjs", "result": "直接上書き", "action": "fixed: tmp + rename; other scripts not changed (proposal)" },
+    { "id": "S15", "area": "validate-before-commit", "result": "全経路で検証後にcommit/PR", "action": "none" },
+    { "id": "S16", "area": "concurrency", "result": "全ワークフローにgroupあり", "action": "none; pr-checks uses per-ref group" },
+    { "id": "S17", "area": "duplicate-bot-pr", "result": "日時付きブランチを毎回作成", "action": "fixed (Phase300): fixed branch + aggregation" },
+    { "id": "S18", "area": "auto-merge-approve", "result": "不使用、allow_auto_merge=false", "action": "test-guarded" },
+    { "id": "S19", "area": "pr-body-injection", "result": "外部題名による表崩れ・@メンション", "action": "fixed: sanitizeText + allowlisted URLs" },
+    { "id": "S20", "area": "logs", "result": "Artifact 30〜90日", "action": "added bot-pr-history artifact (90d)" },
+    { "id": "S21", "area": "recovery-docs", "result": "rollback-policy.md 既存", "action": "appended docs/auto-update-infrastructure-assessment.md §5" }
+  ],
+  "openProposals": [
+    "update-council-documents.yml のジョブ分割（read/write）またはPR方式化",
+    "GitHub公式actionのSHAピン留め＋Dependabot",
+    "他取得スクリプトのJSON原子的書き込みの共通化",
+    "civic-archive-sync.yml の opt-in PR を固定ブランチ方式へ統一",
+    "mainのブランチ保護／rulesetでPR checksを必須化（人の判断）"
+  ],
+  "verification": {
+    "testWorkflowBranchPolicy": "107 checks, 0 failures",
+    "testBotPrSafety": "8 checks, 0 failures",
+    "actionlint": "0 findings",
+    "validateData": "errors=0",
+    "typecheck": "pass",
+    "lint": "0 errors",
+    "build": "not run (instructed)"
+  }
+}

@@ -30,6 +30,10 @@ function check(name, ok, detail = "") {
 
 const SEO_CORE_IMPORT = /from\s+"\.\.\/lib\/seo"/;
 const SEO_DETAIL_IMPORT = /from\s+"\.\.\/lib\/seoDetail"/;
+// Phase303：ページ別データ（SEO情報を含む）をビルド時に算出する動的ルートのページ。
+const BUILD_TIME_SEO_PAGES = {
+  "src/pages/MemberDetailPage.tsx": { virtualModule: "virtual:member-detail-loaders", module: "src/lib/memberDetailData.ts" },
+};
 
 // --- 1. App.tsx のルート定義から、動的セグメントを持つルートのページファイルを求める ---
 const app = read("src/App.tsx");
@@ -53,6 +57,19 @@ for (const r of dynamicRoutes) {
     continue;
   }
   const src = read(file);
+  const buildTime = BUILD_TIME_SEO_PAGES[file];
+  if (buildTime) {
+    // Phase303：議員別データをビルド時に算出するページは、SEO情報も同じ議員別データの中で
+    // seoDetail の getSeoForPath により導出済みのものを受け取る（ブラウザへ seoDetail を送らない）。
+    check(
+      `${r.path} を描画する ${file} は、ビルド時に seoDetail の getSeoForPath で導出したSEO情報（${buildTime.module}）を使う`,
+      src.includes(`from "${buildTime.virtualModule}"`) &&
+        !SEO_DETAIL_IMPORT.test(src) &&
+        /from\s+"\.\/seoDetail"/.test(read(buildTime.module)) &&
+        read(buildTime.module).includes("getSeoForPath(`/members/${id}`)"),
+    );
+    continue;
+  }
   check(
     `${r.path} を描画する ${file} は詳細ページ用の getSeoForPath（src/lib/seoDetail.ts）を使う`,
     SEO_DETAIL_IMPORT.test(src) && !SEO_CORE_IMPORT.test(src),
@@ -105,6 +122,37 @@ for (const rel of ["src/lib/seo.ts", "src/hooks/usePageTitle.ts", "src/pages/Hom
     (spec) => HEAVY_DATA.some((d) => spec.endsWith(`/${d}`)) || HEAVY_MODULES.some((mod) => spec.endsWith(`/${mod}`)),
   );
   check(`${rel} が詳細ページ用・集計用の大きなデータを静的importしていない`, offenders.length === 0, offenders.join(", "));
+}
+
+// --- 3b. Phase302・303：一般質問一覧・議員詳細は、全件の本文データをビルド時に絞り込んだ値だけを読み込む ---
+{
+  const PAGE_HEAVY = [
+    "councilSpeechSummaries.json",
+    "billVotes.json",
+    "memberSpeechAnalysis.json",
+    "councilSessions.json",
+    "formerMembers.json",
+    "archiveMemberProfiles.json",
+  ];
+  const PAGE_HEAVY_MODULES = ["seoDetail", "councilActivityBarometer", "councilActivityProfile", "committees", "elections", "people", "relatedRecords", "memberDetailData", "questionsArchive"];
+  for (const rel of [
+    "src/pages/GeneralQuestionsPage.tsx",
+    "src/pages/MemberDetailPage.tsx",
+    "src/components/questions/VerifiedSpeechCard.tsx",
+    "src/components/council/CouncilActivityProfileChart.tsx",
+  ]) {
+    const src = read(rel);
+    const imports = [...src.matchAll(/^import\s+(?!type\b)[^;]*?from\s+"([^"]+)"/gms)].map((m) => m[1]);
+    const offenders = imports.filter(
+      (spec) => PAGE_HEAVY.some((d) => spec.endsWith(`/${d}`)) || PAGE_HEAVY_MODULES.some((mod) => spec.endsWith(`/${mod}`)),
+    );
+    check(`${rel} が全件の本文データ・算定用モジュールを静的importしていない（ビルド時算出の値を使う）`, offenders.length === 0, offenders.join(", "));
+  }
+  check("GeneralQuestionsPage.tsx は virtual:questions-archive を読む", /from\s+"virtual:questions-archive"/.test(read("src/pages/GeneralQuestionsPage.tsx")));
+  check(
+    "vite.config.ts が questionsArchivePlugin・memberDetailPlugin を登録している",
+    /plugins:\s*\[[^\]]*questionsArchivePlugin\(\)[^\]]*memberDetailPlugin\(\)/.test(read("vite.config.ts")),
+  );
 }
 
 // --- 4. プリレンダリングは全URLを詳細ページ用の導出で処理する ---

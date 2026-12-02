@@ -1,0 +1,465 @@
+[
+  {
+    "id": "corr-001",
+    "correctedDate": "2026-12-02",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "こみかど綾後援会 政治資金収支報告書（令和6年分）",
+    "targetRecordIds": [
+      "pfr-pf-org-011-r6"
+    ],
+    "changes": [
+      {
+        "item": "前年繰越額",
+        "before": "40,000円",
+        "after": "400,000円"
+      },
+      {
+        "item": "翌年繰越額",
+        "before": "100,000円",
+        "after": "460,000円"
+      }
+    ],
+    "reason": "令和7年分の報告書を確認する際に令和6年分の原本を見直したところ、収支の総括表の繰越額の桁を読み誤っていたことが分かりました。当サイトが原本の数字を読み誤って登録したもので、報告書の記載や政治団体の誤りではありません。原本では収入総額460,000円＝前年繰越額400,000円＋本年の収入額60,000円、支出0円で、令和7年分の報告書の前年繰越額460,000円とも一致します。",
+    "primarySources": [
+      {
+        "title": "宮崎県選挙管理委員会 政治資金収支報告書の公表（令和6年分） こみかど綾後援会",
+        "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf",
+        "location": "2ページ「収支の総括表」"
+      }
+    ],
+    "impactScope": "この団体の令和6年分の繰越額の表示（政治資金のページ、団体の詳細ページ）。本年の収入額・支出額は変わりません。",
+    "affectedPages": [
+      {
+        "label": "政治資金収支報告書",
+        "path": "/political-funds"
+      },
+      {
+        "label": "こみかど綾後援会の詳細",
+        "path": "/political-funds/pf-org-011"
+      }
+    ],
+    "updateHistoryId": "u212"
+  },
+  {
+    "id": "corr-002",
+    "correctedDate": "2026-12-02",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "吉本やすし後援会 政治資金収支報告書（令和6年分）",
+    "targetRecordIds": [
+      "pfr-pf-org-021-r6"
+    ],
+    "changes": [
+      {
+        "item": "前年繰越額",
+        "before": "22,530円",
+        "after": "2,253円"
+      },
+      {
+        "item": "本年の収入額（政治団体からの寄附）",
+        "before": "600,000円",
+        "after": "60,000円"
+      },
+      {
+        "item": "翌年繰越額",
+        "before": "622,530円",
+        "after": "62,253円"
+      }
+    ],
+    "reason": "令和7年分の報告書を確認する際に令和6年分の原本を見直したところ、収支の総括表の金額をいずれも1桁多く読み誤っていたことが分かりました。当サイトが原本の数字を読み誤って登録したもので、報告書の記載や政治団体の誤りではありません。寄附の内訳（各15,000円×4回、計60,000円）とも合い、令和7年分の報告書の前年繰越額62,253円とも一致します。",
+    "primarySources": [
+      {
+        "title": "宮崎県選挙管理委員会 政治資金収支報告書の公表（令和6年分） 吉本やすし後援会",
+        "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf",
+        "location": "2ページ「収支の総括表」"
+      }
+    ],
+    "impactScope": "この団体の令和6年分の繰越額・収入額・収入の内訳の表示（政治資金のページ、団体の詳細ページ）。",
+    "affectedPages": [
+      {
+        "label": "政治資金収支報告書",
+        "path": "/political-funds"
+      },
+      {
+        "label": "吉本やすし後援会の詳細",
+        "path": "/political-funds/pf-org-021"
+      }
+    ],
+    "updateHistoryId": "u212"
+  },
+  {
+    "id": "corr-003",
+    "correctedDate": "2026-12-02",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "甲斐行雄後援会 政治資金収支報告書（令和6年分）",
+    "targetRecordIds": [
+      "pfr-pf-org-005-r6"
+    ],
+    "changes": [
+      {
+        "item": "本年の収入額（政治団体からの寄附）",
+        "before": "600,000円",
+        "after": "60,000円"
+      },
+      {
+        "item": "前年繰越額",
+        "before": "未登録",
+        "after": "624,965円"
+      },
+      {
+        "item": "翌年繰越額",
+        "before": "未登録",
+        "after": "684,965円"
+      }
+    ],
+    "reason": "令和7年分の報告書を確認する際に令和6年分の原本を見直したところ、本年の収入額を1桁多く読み誤っていたことが分かりました。当サイトが原本の数字を読み誤って登録したもので、報告書の記載や政治団体の誤りではありません。あわせて、判読できず未登録としていた前年繰越額・翌年繰越額を原本で確認して登録しました（624,965円＋60,000円−0円＝684,965円で、令和7年分の報告書の前年繰越額とも一致）。",
+    "primarySources": [
+      {
+        "title": "宮崎県選挙管理委員会 政治資金収支報告書の公表（令和6年分） 甲斐行雄後援会",
+        "url": "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf",
+        "location": "2ページ「収支の総括表」、寄附の内訳"
+      }
+    ],
+    "impactScope": "この団体の令和6年分の収入額・収入の内訳・繰越額の表示（政治資金のページ、団体の詳細ページ）。",
+    "affectedPages": [
+      {
+        "label": "政治資金収支報告書",
+        "path": "/political-funds"
+      },
+      {
+        "label": "甲斐行雄後援会の詳細",
+        "path": "/political-funds/pf-org-005"
+      }
+    ],
+    "updateHistoryId": "u212"
+  },
+  {
+    "id": "corr-004",
+    "correctedDate": "2026-10-09",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "出典情報",
+    "target": "令和8年9月定例会の市長報告の出典に表示していた公開日",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "出典の公開日",
+        "before": "2026年9月18日",
+        "after": "2026年10月5日"
+      }
+    ],
+    "reason": "延岡市議会の議案等審議結果は、会期の進行に合わせて新しい版が公開されます。当サイトは出典を令和8年10月5日現在の版に改めた際に、公開日を前の版（令和8年9月18日現在）の日付のまま残していました。新しい版の公開日は、一覧ページの更新日・PDFファイルの更新日時・資料の表題がいずれも2026年10月5日で一致することを確認しました。報告の件名・報告日は変わりません。",
+    "primarySources": [
+      {
+        "title": "延岡市議会「第27回延岡市議会（定例会）での議案審議等結果」（令和8年10月5日現在）",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29234.pdf"
+      }
+    ],
+    "impactScope": "令和8年9月定例会のページの「市長報告」の出典表示のみ。議案の詳細ページ・更新履歴には同じ誤りがないことを確認しています。",
+    "affectedPages": [
+      {
+        "label": "令和8年9月定例会",
+        "path": "/council-documents/2026-09"
+      }
+    ],
+    "updateHistoryId": "u191"
+  },
+  {
+    "id": "corr-005",
+    "correctedDate": "2026-09-22",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "説明文・表示",
+    "target": "議案・定例会のページの委員会に関する説明",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "委員会の開催日・審査結果についての説明",
+        "before": "委員会がいつ開かれ何を審査したかは公表されていない",
+        "after": "公表されているが、当サイトがまだ取り込んでいない"
+      }
+    ],
+    "reason": "委員会の開催日と審査結果は、本会議での委員長報告として会議録に記録されており、延岡市議会の「常任委員会・特別委員会開催予定表」にも掲載されています。延岡市議会が公表していないかのような誤った説明を当サイトが書いていました。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録検索システム",
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      },
+      {
+        "title": "延岡市議会「常任委員会・特別委員会開催予定表」",
+        "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html"
+      }
+    ],
+    "impactScope": "議案ごとの賛否のページと定例会ごとの資料のページの説明文。数値・議決結果は変わりません。",
+    "affectedPages": [
+      {
+        "label": "定例会ごとの資料",
+        "path": "/council-documents"
+      },
+      {
+        "label": "議案ごとの賛否",
+        "path": "/bills/votes"
+      }
+    ],
+    "updateHistoryId": "u172"
+  },
+  {
+    "id": "corr-006",
+    "correctedDate": "2026-08-23",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "現職市長の「代」の表記（市長公約データ、広報のべおか文字起こし検索の一部）",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "代数",
+        "before": "第四代",
+        "after": "第29代"
+      }
+    ],
+    "reason": "当サイトの一部データで「第四代」という誤った値になっており、市長ページ等の「第29代」と食い違っていました。市の広報紙「広報のべおか」原本の画像で、表紙目次・本文見出しとも「第29代」と記載されていることを確認して訂正しました。",
+    "primarySources": [
+      {
+        "title": "延岡市「広報のべおか」原本（表紙目次・本文見出し）"
+      }
+    ],
+    "impactScope": "市長公約の進捗、広報のべおか文字起こし検索、歴代市長一覧・詳細での代数の表示。",
+    "affectedPages": [
+      {
+        "label": "歴代市長一覧",
+        "path": "/mayors"
+      }
+    ],
+    "updateHistoryId": "u115"
+  },
+  {
+    "id": "corr-007",
+    "correctedDate": "2026-08-05",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "議案第36号 令和4年度延岡市下水道事業会計剰余金の処分及び決算の認定（令和5年9月定例会）の議決結果",
+    "targetRecordIds": [
+      "2023-09-gian-36"
+    ],
+    "changes": [
+      {
+        "item": "議決結果",
+        "before": "認定",
+        "after": "否決及び不認定"
+      }
+    ],
+    "reason": "議案等審議結果の資料から議決結果を自動で読み取る際、読み取る範囲を誤り、否決・不認定だった議案を「認定」と表示していました。原文を確認して訂正しました。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 議案等審議結果（令和5年9月定例会）",
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/15532.pdf",
+        "location": "1ページ"
+      }
+    ],
+    "impactScope": "この議案の詳細ページと、議案ごとの賛否の一覧での議決結果の表示。",
+    "affectedPages": [
+      {
+        "label": "この議案の詳細",
+        "path": "/bills/votes/2023-09-gian-36"
+      }
+    ],
+    "updateHistoryId": "u28"
+  },
+  {
+    "id": "corr-008",
+    "correctedDate": "2026-08-24",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "説明文・表示",
+    "target": "報酬比較ページの宮崎県内5市（日南市・小林市・西都市・串間市・えびの市）についての説明",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "未確認の内容の説明",
+        "before": "基準日・月額・期末手当を公式資料で確認できていない",
+        "after": "月額報酬は確認済みで、未確認なのは期末手当の支給月数のみ"
+      }
+    ],
+    "reason": "5市の月額報酬は宮崎県の公表資料で確認済みで、同じページの「宮崎県9市の比較（月額）」の表に掲載していたにもかかわらず、確認できていないと説明していました。",
+    "primarySources": [
+      {
+        "title": "宮崎県 市町村の議員報酬等の公表資料",
+        "url": "https://www.pref.miyazaki.lg.jp/documents/107925/97124_20260330203858-1.xlsx"
+      }
+    ],
+    "impactScope": "報酬比較ページの説明文のみ。金額は変わりません。",
+    "affectedPages": [
+      {
+        "label": "報酬比較",
+        "path": "/compensation"
+      }
+    ],
+    "updateHistoryId": "u121"
+  },
+  {
+    "id": "corr-009",
+    "correctedDate": "2026-09-22",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "説明文・表示",
+    "target": "議員活動バロメーターのデータ充足状況の出席状況",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "出席状況の表示",
+        "before": "0会期、出席記録0件",
+        "after": "議員別の出席・欠席名簿を確認できていない（未確認）"
+      }
+    ],
+    "reason": "調べた結果がゼロだったのではなく、議員別の出席・欠席の名簿を当サイトが確認できていないという意味でしたが、0件と表示していました。0件と未確認を取り違えた表示の誤りです。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録検索システム",
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      }
+    ],
+    "impactScope": "議員活動バロメーターのデータ充足状況の表示。",
+    "affectedPages": [
+      {
+        "label": "議会活動の記録の算定方法",
+        "path": "/methodology/council-activity"
+      }
+    ],
+    "updateHistoryId": "u174"
+  },
+  {
+    "id": "corr-010",
+    "correctedDate": "2026-09-23",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "集計・算定",
+    "target": "一般質問の確認済みの件数（代表質問の重複）",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "確認済みの一般質問の件数",
+        "before": "432件",
+        "after": "425件"
+      }
+    ],
+    "reason": "同じ登壇を2件として数えていた代表質問の記録7件があったため、公開対象から外しました（記録自体は残しています）。会議録で同じ登壇であることを確認しています。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録検索システム",
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      }
+    ],
+    "impactScope": "一般質問の件数の表示、議員ごとの一般質問の件数。",
+    "affectedPages": [
+      {
+        "label": "一般質問",
+        "path": "/questions"
+      }
+    ],
+    "updateHistoryId": "u180"
+  },
+  {
+    "id": "corr-011",
+    "correctedDate": "2026-09-23",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "集計・算定",
+    "target": "一般質問の確認済みの件数（関連質問の重複）",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "確認済みの一般質問の件数",
+        "before": "425件",
+        "after": "422件"
+      }
+    ],
+    "reason": "令和8年2月の関連質問3件について、同じ登壇を一般質問としても登録していたため、一般質問側を公開対象から外しました（記録自体は残しています）。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録検索システム",
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      }
+    ],
+    "impactScope": "一般質問の件数の表示、議員ごとの一般質問の件数。",
+    "affectedPages": [
+      {
+        "label": "一般質問",
+        "path": "/questions"
+      }
+    ],
+    "updateHistoryId": "u181"
+  },
+  {
+    "id": "corr-012",
+    "correctedDate": "2026-09-23",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "集計・算定",
+    "target": "本会議の討論の件数",
+    "targetRecordIds": [],
+    "changes": [
+      {
+        "item": "討論の総数",
+        "before": "46件",
+        "after": "43件"
+      }
+    ],
+    "reason": "議事進行の質問や他の議員の討論への補足など、登壇せずに自席から行われた発言3件を、当サイトが討論として数えていました。会議録の登壇の記録で確認し、討論から除きました。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録検索システム",
+        "url": "https://www.kensakusystem.jp/nobeoka/"
+      }
+    ],
+    "impactScope": "議員詳細の討論の件数、議会活動の記録の算定方法。",
+    "affectedPages": [
+      {
+        "label": "議会活動の記録の算定方法",
+        "path": "/methodology/council-activity"
+      }
+    ],
+    "updateHistoryId": "u177"
+  },
+  {
+    "id": "corr-013",
+    "correctedDate": "2026-12-02",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "updateHistoryId": "u216",
+    "target": "甲斐正幸後援会（政治団体の基本情報）",
+    "targetRecordIds": [
+      "pf-org-007"
+    ],
+    "changes": [
+      {
+        "item": "代表者の氏名",
+        "before": "小ノ田 兼裕",
+        "after": "小田 兼裕"
+      },
+      {
+        "item": "会計責任者の氏名",
+        "before": "甲斐 菜子",
+        "after": "甲斐 葉子"
+      }
+    ],
+    "reason": "手書きの収支報告書の氏名を当サイトが読み誤って登録していました。報告書の記載や政治団体の誤りではありません。令和6年分の原本では代表者欄の「小」の字の画が離れて書かれており、これを「小ノ」と読んでいました。令和5年分の原本では「小田兼裕」「甲斐葉子」と明瞭に記載されています。",
+    "primarySources": [
+      {
+        "title": "宮崎県選挙管理委員会 政治資金収支報告書の公表（令和6年分） 甲斐正幸後援会",
+        "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf",
+        "location": "1ページ（代表者・会計責任者の氏名）"
+      },
+      {
+        "title": "宮崎県選挙管理委員会 政治資金収支報告書の公表（令和5年分） 甲斐正幸後援会",
+        "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/080.pdf",
+        "location": "1ページ・宣誓書"
+      }
+    ],
+    "impactScope": "この団体の代表者・会計責任者の氏名の表示（政治資金のページ、団体の詳細ページ、サイト内検索）。金額は変わりません。",
+    "affectedPages": [
+      {
+        "label": "政治資金収支報告書",
+        "path": "/political-funds"
+      },
+      {
+        "label": "甲斐正幸後援会の詳細",
+        "path": "/political-funds/pf-org-007"
+      }
+    ]
+  }
+]

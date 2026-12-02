@@ -1692,7 +1692,7 @@
     "lastCheckedAt": "2026-12-02",
     "updatedAt": null,
     "missingStreak": 0,
-    "notes": "【2026-12-02】手動確認で登録。表題は「会議日程（案）」で、会期22日間（11月27日〜12月18日）の予定。予定であり開催の記録ではないため、councilSessions.json（2026-12）では meetingDaysScheduleSourceUrl としてのみ参照し、開催日・会期には使っていない。"
+    "notes": "【2026-12-02】手動確認で登録。表題は「会議日程（案）」で、会期22日間（11月27日〜12月18日）の予定。予定であり開催の記録ではないため、councilSessions.json（2026-12）では meetingDaysScheduleSourceUrl としてのみ参照し、開催日・会期には使っていない。 【2026-12-02 Phase305】会議日程ページ（6758.html、更新日2026年11月27日）を再確認した。掲載は同じ29821.pdfのままで、ファイルのハッシュも登録時と一致した（確定版の掲載は無い）。確定版が同じURLの差し替えで出た場合はハッシュの変化として、別URLで出た場合は新規資料として、sync-council-data.mjs（会議日程）が検知する。"
   },
   {
     "id": "session-schedule-d5066bec532c",
@@ -1709,7 +1709,7 @@
     "lastCheckedAt": "2026-12-02",
     "updatedAt": null,
     "missingStreak": 0,
-    "notes": "【2026-12-02】手動確認で登録。committeeMeetingSchedule.json に転記（新規8件 sched-2026-037〜044）。"
+    "notes": "【2026-12-02】手動確認で登録。committeeMeetingSchedule.json に転記（新規8件 sched-2026-037〜044）。 【2026-12-02 Phase305】会議日程ページ（6758.html）を再確認した。掲載は同じ29939.pdf（令和8年11月27日現在）のままで、ファイルのハッシュも登録時と一致した。次の版（12月の委員会開催後の改訂）は sync-council-data.mjs（会議日程）が新規資料またはハッシュの変化として検知する。"
   },
   {
     "id": "question-notice-1ad7202d64f2",

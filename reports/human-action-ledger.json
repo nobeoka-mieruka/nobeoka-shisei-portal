@@ -10,7 +10,7 @@
   },
   "counts": {
     "validateDataErrors": 0,
-    "validateDataWarnings": 26,
+    "validateDataWarnings": 28,
     "openTasks": 12,
     "waitingOfficialSource": 1,
     "humanActionRequired": 11,
@@ -319,7 +319,7 @@
       "blocksDataPublication": true,
       "autoRecheck": false,
       "relatedTaskId": null,
-      "warningCount": 5,
+      "warningCount": 7,
       "warningFile": "archiveCrawlerState.json"
     }
   ]

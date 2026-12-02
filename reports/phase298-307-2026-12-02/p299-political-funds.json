@@ -1,0 +1,167 @@
+{
+  "phase": "Phase299",
+  "date": "2026-12-02",
+  "scope": "政治資金収支報告書の追加調査（いのはなさとし後援会・うちだりさ後援会の条件付き収録判断、未登録団体の公平調査、令和5年分以前の照合）",
+  "checkedSources": [
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/index.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/index.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/index.html",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/{2023,2024,2025}/sonota/{02,03,04_*}.html（全30ページ）",
+    "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/（解散団体・定期公表後追加 18ページ）",
+    "https://www.pref.miyazaki.lg.jp/gikai/about/members/50on/uchida_risa.html",
+    "https://www.pref.miyazaki.lg.jp/gikai/about/members/50on/matsumoto_tetsuya.html",
+    "https://www.city.nobeoka.miyazaki.jp/site/gikai/1397.html",
+    "https://www.uchidalisa.info/"
+  ],
+  "unavailableSources": [
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/index.html",
+      "note": "公表トップに「令和4年分（令和5年11月30日公表）」のリンクがあるが、HTTP 404（2026-12-02）。kaisan/2022/index.html・kaisan/2023/20231114174628.html も404。令和4年分以前は取得できなかった。"
+    }
+  ],
+  "newOrganizations": [
+    {
+      "id": "pf-org-022",
+      "name": "うちだりさ後援会",
+      "organizationType": "後援会（県の区分：その他の政治団体、資金管理団体の指定：無）",
+      "relatedMemberId": "fm47",
+      "representativeName": "白坂 幸則",
+      "treasurerName": "黒木 真由美",
+      "relationEvidence": [
+        "主たる事務所の所在地（延岡市出北1丁目23番地13）と電話番号が、宮崎県議会公式サイトの内田理佐議員紹介ページの住所・電話番号と一致（https://www.pref.miyazaki.lg.jp/gikai/about/members/50on/uchida_risa.html）",
+        "本人公式サイトに同じ所在地が「後援会事務所」として掲載（https://www.uchidalisa.info/）",
+        "fm47の漢字氏名「内田理佐」は既存データ（Phase49）で同県議会ページにより確認済み"
+      ],
+      "dissolution": "令和5〜7年分の定期公表に継続掲載。解散団体一覧への掲載なし",
+      "correctionReports": "令和5年分は令和7年1月23日付の訂正版（寄附2件の記載もれ）が県一覧からリンクされている。令和6・7年分に訂正の痕跡なし",
+      "sourceUrls": {
+        "r7": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/046.pdf",
+        "r6": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/044.pdf",
+        "r5": "https://www.pref.miyazaki.lg.jp/documents/93588/93588_20250309105715-1.pdf"
+      }
+    }
+  ],
+  "newReports": {
+    "count": 23,
+    "byYear": { "令和7年分": 1, "令和6年分": 1, "令和5年分": 21 },
+    "records": [
+      { "id": "pfr-pf-org-022-r7", "prev": 897778, "income": 1050000, "expenditure": 1142566, "next": 805212 },
+      { "id": "pfr-pf-org-022-r6", "prev": 1903920, "income": 70000, "expenditure": 1076142, "next": 897778 },
+      { "id": "pfr-pf-org-022-r5", "prev": 6848903, "income": 300000, "expenditure": 5244983, "next": 1903920, "note": "訂正版の値" },
+      { "id": "pfr-pf-org-002-r5", "prev": 0, "income": 267978, "expenditure": 267978, "next": 0, "note": "事務所費は訂正印で抹消・訂正値なしのためnull" },
+      { "id": "pfr-pf-org-003-r5", "prev": 9550, "income": 0, "expenditure": 0, "next": 9550 },
+      { "id": "pfr-pf-org-004-r5", "prev": 0, "income": 206555, "expenditure": 206555, "next": 0 },
+      { "id": "pfr-pf-org-005-r5", "prev": 624965, "income": 0, "expenditure": 0, "next": 624965 },
+      { "id": "pfr-pf-org-006-r5", "prev": 0, "income": 140800, "expenditure": 140800, "next": 0 },
+      { "id": "pfr-pf-org-007-r5", "prev": 4400, "income": 100000, "expenditure": 102850, "next": 1550 },
+      { "id": "pfr-pf-org-008-r5", "prev": 0, "income": 0, "expenditure": 0, "next": 0 },
+      { "id": "pfr-pf-org-009-r5", "prev": 0, "income": 0, "expenditure": 0, "next": 0 },
+      { "id": "pfr-pf-org-010-r5", "prev": 0, "income": 0, "expenditure": 0, "next": 0 },
+      { "id": "pfr-pf-org-011-r5", "prev": 0, "income": 400000, "expenditure": 0, "next": 400000 },
+      { "id": "pfr-pf-org-012-r5", "prev": 0, "income": 0, "expenditure": 0, "next": 0 },
+      { "id": "pfr-pf-org-013-r5", "prev": 0, "income": 0, "expenditure": 0, "next": 0 },
+      { "id": "pfr-pf-org-014-r5", "prev": 87561, "income": 281268, "expenditure": 281268, "next": 87561 },
+      { "id": "pfr-pf-org-015-r5", "prev": 1112643, "income": 1000000, "expenditure": 1803999, "next": 308644, "note": "本年収入は借入金。支出のうち1,674,317円は本人への寄付" },
+      { "id": "pfr-pf-org-016-r5", "prev": 1442, "income": 1000, "expenditure": 0, "next": 2442 },
+      { "id": "pfr-pf-org-017-r5", "prev": 44020, "income": 168000, "expenditure": 152800, "next": 59220 },
+      { "id": "pfr-pf-org-018-r5", "prev": 0, "income": 0, "expenditure": 0, "next": 0 },
+      { "id": "pfr-pf-org-019-r5", "prev": 9613, "income": 0, "expenditure": 0, "next": 9613 },
+      { "id": "pfr-pf-org-020-r5", "prev": 0, "income": 700000, "expenditure": 396048, "next": 303952 },
+      { "id": "pfr-pf-org-021-r5", "prev": 2253, "income": 0, "expenditure": 0, "next": 2253 }
+    ],
+    "method": "PDFはすべて画像スキャン（テキスト層なし）。pdftoppmで画像化し、pf-org-022の3年分・候補団体のその1/その2は本workerが目視。既存20団体の令和5年分は読み取り専用サブエージェント3体が全ページを転記し、本workerが算術検算・令和6年分前年繰越との連続性照合（該当18団体すべて一致）・疑義ページ（002 p4、004 p1、007 p1、015 p4/p8、017 p1）の目視再確認を行った。個人寄附者（本人を除く）・借入先個人の氏名、番地、電話番号は収録していない。"
+  },
+  "unrResolved": [
+    {
+      "key": "UNR-PF-299-01",
+      "name": "いのはなさとし後援会",
+      "possibleRelatedMemberId": "m02",
+      "decision": "UNR（未登録）",
+      "officialFacts": "令和5・6・7年分（2023/025.pdf、2024/024.pdf、2025/025.pdf）とも、区分：その他の政治団体、資金管理団体の指定：無、代表者：増田卓朗、会計責任者：矢野正道、所在地：延岡市伊達町1丁目。3年分とも収入・支出・繰越はすべて0円。",
+      "reason": "代表者・会計責任者・資金管理団体の届出者のいずれにも猪之鼻哲氏の氏名がない。市公式の議員紹介ページの連絡先（伊達町1丁目17番14号）は団体所在地（同17番8号）と町丁目・番は同じだが号が異なり、電話番号も一致しない。公式資料で本人との関連を確定できないため登録しない。",
+      "resumeCondition": "本人公式サイト・選挙公報・県選管の届出情報等で、団体と本人の関係を示す公式記載が確認できた場合"
+    }
+  ],
+  "candidatesPendingApproval": [
+    { "name": "後藤もりみつ後援会", "relatedMemberId": "m12", "evidence": "代表者：後藤司光（本人と同名、令和7年分 2025/176.pdf p1）、所在地：延岡市南一ケ岡2丁目", "strength": "強", "r7": { "prev": 110930, "income": 0, "expenditure": 0, "next": 110930 }, "otherYears": "2024/171.pdf、2023/174.pdf" },
+    { "name": "中島よしはる後援会", "relatedMemberId": "m15", "evidence": "代表者：中島誠治（本人と同名、2025/304.pdf p1）、所在地：延岡市平田町", "strength": "強", "r7": { "prev": 0, "income": 107800, "expenditure": 107800, "next": 0 }, "otherYears": "2024/296.pdf、2023/313.pdf" },
+    { "name": "みねだ克明後援会", "relatedMemberId": "m23", "evidence": "代表者・会計責任者：峯田克明（本人と同名、2025/440.pdf p1）、所在地：延岡市大貫町5丁目", "strength": "強", "r7": { "prev": 27279, "income": 300000, "expenditure": 324803, "next": 2476 }, "otherYears": "2024/435.pdf、2023/460.pdf" },
+    { "name": "山本あけみ後援会", "relatedMemberId": "m25", "evidence": "資金管理団体の指定：有（公職の種類：延岡市議会議員・現職、届出者：山本珠美）、代表者：山本珠美（2025/545.pdf p1）。県の資金管理団体一覧に3年連続掲載", "strength": "確定的", "r7": { "prev": 0, "income": 0, "expenditure": 0, "next": 0 }, "otherYears": "2024/545.pdf、2023/575.pdf" },
+    { "name": "吉田茂仁後援会", "relatedMemberId": "m26", "evidence": "代表者：吉田茂仁（本人と同名、令和5年分 2023/578.pdf p1）、所在地：延岡市古城町5丁目", "strength": "強", "note": "令和6・7年分の定期公表一覧および解散団体一覧に掲載なし（未提出・解散等の事情は未確認）" },
+    { "name": "松本てつや後援会", "relatedMemberId": "fm07", "evidence": "主たる事務所の所在地（延岡市北川町長井5539）が宮崎県議会公式サイトの松本哲也議員（延岡市選挙区）の住所と一致（2025/428.pdf p1）。代表者は井本人義", "strength": "強（所在地一致）", "r7": { "prev": 178470, "income": 0, "expenditure": 177532, "next": 938 }, "otherYears": "2024/424.pdf、2023/448.pdf" },
+    { "name": "三上毅後援会（解散）", "relatedMemberId": "fm04", "evidence": "資金管理団体の指定：有（延岡市議会議員・現職、届出者：三上毅）、代表者：三上毅（令和5年分・解散時報告、documents/93691/93691_20241118103627-1.pdf p1）", "strength": "確定的", "note": "令和5年中に解散。解散団体の報告書のみ" }
+  ],
+  "candidatesUnresolved": [
+    { "name": "下田えいじゅ後援会", "possibleRelatedMemberId": "fm08", "reason": "代表者：佐伯卓信、所在地：延岡市富美山町（2025/217.pdf p1）。本人氏名・本人の公式連絡先との一致は未確認" },
+    { "name": "ごとう哲朗後援会", "possibleRelatedMemberId": "fm14", "reason": "代表者：田中昇、所在地：延岡市別府町（2025/174.pdf p1）。現行の宮崎県議会議員名簿に掲載がなく、公式連絡先との照合ができない" },
+    { "name": "田村よしひろ後援会（解散）", "possibleRelatedMemberId": "fm06", "reason": "代表者・会計責任者：田村祐子、事務担当者：田村吉宏（fm06と同一表記、93691_20241118112639-1.pdf p1）。事務担当者は政治家本人を示す欄ではないため確定しない" },
+    { "name": "本部やすとし後援会（解散）", "possibleRelatedMemberId": "fm10", "reason": "代表者：赤坂彦四郎、会計責任者：本部ますみ（93691_20241118113654-1.pdf p1）。本人氏名の記載なし" },
+    { "name": "松田和己後援会（解散）", "possibleRelatedMemberId": "fm03", "reason": "代表者：金子祐三（93691_20241118113742-1.pdf p1）。本人氏名の記載なし" },
+    { "name": "よみやま洋司後援会・輝くふるさとをよみやま洋司とつくる会（解散）", "possibleRelatedPerson": "mayor-03 読谷山洋司（元市長）", "reason": "元市長は既存の収録基準（市長・現職市議・元市議）の範囲外。令和7年8月4日公表の解散団体一覧に掲載。PDF未確認" }
+  ],
+  "proposedCorrections": [
+    {
+      "targetId": "pf-org-007",
+      "field": "representativeName",
+      "currentValue": "小ノ田 兼裕",
+      "sourceValue": "小田 兼裕",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/080.pdf",
+      "page": 1,
+      "basis": "令和5年分その1の代表者欄は「小田兼裕」と明瞭に読める（ノなし）。Phase293でも令和7年分が「小田／小ノ田」で揺れると報告済み。令和6年分原本（2024/075.pdf p1）の再確認のうえ適用を推奨"
+    },
+    {
+      "targetId": "pf-org-007",
+      "field": "treasurerName",
+      "currentValue": "甲斐 菜子",
+      "sourceValue": "甲斐 葉子",
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/080.pdf",
+      "page": 1,
+      "basis": "令和5年分その1の会計責任者欄・宣誓書（p7）とも「甲斐葉子」と読める。令和6年分原本との再照合のうえ適用を推奨"
+    },
+    {
+      "targetId": "pfr-pf-org-007-r6",
+      "field": "carriedOverFromPreviousYear / carriedOverToNextYear",
+      "currentValue": null,
+      "sourceValue": 1550,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/080.pdf",
+      "page": 2,
+      "basis": "令和5年分の翌年繰越1,550円（080.pdf p2）と令和7年分の前年繰越1,550円（2025/077.pdf p2）が一致し、令和6年分は収入・支出とも0円。ただし令和6年分原本自体の繰越欄の読み取りではないため、令和6年分原本（2024/075.pdf p2）で1,550円が読み取れた場合に限り適用すること（推定補完はしない）"
+    },
+    {
+      "targetId": "pfr-pf-org-016-r6",
+      "field": "carriedOverFromPreviousYear / carriedOverToNextYear",
+      "currentValue": null,
+      "sourceValue": 2442,
+      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/382.pdf",
+      "page": 2,
+      "basis": "令和5年分の翌年繰越2,442円（382.pdf p2）と令和7年分の前年繰越2,442円（2025/367.pdf p2）が一致し、令和6年分は収入・支出とも0円。令和6年分原本は訂正印で判読不能とされているため、原本の再判読または訂正報告書で確認できた場合に限り適用すること（推定補完はしない）"
+    }
+  ],
+  "observations": [
+    "既存の令和6年分（pfr-pf-org-005/011/021-r6）は、Phase293のR1指摘値どおり原本と一致する値になっていることを確認した（本workerは変更していない）。令和5年分の翌年繰越と令和6年分の前年繰越は、繰越未登録の007・016を除く18団体すべてで一致した。",
+    "pf-org-018の令和5年分代表者は牧野修一・会計責任者は藤原弘嗣。既存notesでは令和6年分で代表者欄が前田遼へ訂正されたとあり、年ごとに異なる。データ変更は不要。",
+    "pf-org-010の令和5年分会計責任者は北林尚子（既存値と一致）。",
+    "pf-org-015の令和5年分は、本年収入1,000,000円が個人からの借入金で、支出のうち1,674,317円が早瀬賢一氏本人への寄付。原本どおり登録した。"
+  ],
+  "unresolved": [
+    "pf-org-002 令和5年分の事務所費（訂正印で抹消・訂正後の値の記入なし）。小計からは89,649円となるが、原本記載として確認できないためnull",
+    "pf-org-017 会計責任者名：令和5年分原本の手書き文字が「葛子／富子／冨子」のいずれか判読不確実。既存値「加藤 葛子」は据え置き",
+    "令和4年分以前：県の公表ページ（teiki/2022）が404で取得不可",
+    "政党支部（seitou配下）は既存の収録基準（個人の後援会・資金管理団体）の対象外として調査していない。延岡市関係の政党支部の扱いは収録基準の判断が必要",
+    "candidatesPendingApproval の7団体はユーザーの個別承認がないため未登録"
+  ],
+  "validation": {
+    "validatePoliticalFunds": "errors=0 warnings=0（収支・繰越の整合確認 62件）",
+    "auditPoliticalFunds": "error=0 acknowledged=1（既存のpf-org-015原本間相違）warning=0 info=8",
+    "testPoliticalFundAudit": "13 tests passed",
+    "validateData": "errors=0 warnings=28（政治資金関係0）",
+    "validateContent": "errors=0 warnings=0",
+    "testTextQuality": "2 checks passed（prerender検査はdist未更新のためスキップ）",
+    "build": "未実行（指示により）"
+  },
+  "filesChanged": [
+    "src/data/politicalFundOrganizations.json（pf-org-022を追加、既存レコードは変更なし）",
+    "src/data/politicalFundReports.json（23件を末尾に追加、既存レコードは変更なし）"
+  ]
+}

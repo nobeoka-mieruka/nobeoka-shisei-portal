@@ -33,6 +33,12 @@ const USER_AGENT =
 const DISPATCH_INTERVAL_MS = 500;
 const TIMEOUT_MS = 15000;
 const BACKOFF_DELAYS_MS = [2000, 5000];
+/**
+ * Phase306：1レスポンスあたりの上限サイズ。延岡市議会・市の公開PDFは大きいものでも数十MB未満のため、
+ * これを超える応答は「想定外の内容（誤ったURL・巨大ファイルへの差し替え等）」として取り込まない。
+ * Content-Lengthで事前に、読み込み後の実サイズで事後に、二重に確認する。
+ */
+export const MAX_RESPONSE_BYTES = 80 * 1024 * 1024;
 
 export const stats = { checked: 0, count429: 0, count403: 0, count5xx: 0, errors: 0 };
 
@@ -127,7 +133,23 @@ export async function fetchCitySite(url, options = {}) {
       await new Promise((r) => setTimeout(r, backoff));
       // 429は1回だけ待って再試行し、それでも429ならエラーとして呼び出し側に委ねる（連続再試行しない）。
       await throttle();
-      const retryRes = await fetch(url, { redirect: "follow", headers: { "User-Agent": USER_AGENT } });
+      // Phase306：再試行にも初回と同じタイムアウトとリダイレクト先ドメイン検査を適用する
+      // （以前は再試行だけタイムアウト無し・リダイレクト先未検査だった）。
+      const retryController = new AbortController();
+      const retryTimer = setTimeout(() => retryController.abort(), TIMEOUT_MS);
+      let retryRes;
+      try {
+        retryRes = await fetch(url, { redirect: "follow", signal: retryController.signal, headers: { "User-Agent": USER_AGENT } });
+      } catch (e) {
+        stats.errors++;
+        throw new Error(`ネットワークエラー（429後の再試行）: ${e.message}`);
+      } finally {
+        clearTimeout(retryTimer);
+      }
+      if (!isAllowedUrl(retryRes.url || url)) {
+        stats.errors++;
+        throw new Error(`許可されていないドメインへリダイレクトされました: ${retryRes.url}`);
+      }
       if (retryRes.status === 429) {
         stats.errors++;
         throw new Error("HTTP 429（再試行後も継続）");
@@ -157,28 +179,46 @@ export async function fetchCitySite(url, options = {}) {
       throw new Error(`HTTP ${res.status} ${res.statusText}`);
     }
 
+    const declaredLength = Number(res.headers.get("content-length"));
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_RESPONSE_BYTES) {
+      stats.errors++;
+      throw new Error(`応答サイズが上限を超えています（${declaredLength} bytes > ${MAX_RESPONSE_BYTES}）`);
+    }
+
     return res;
   }
 }
 
+/** Phase306：Content-Lengthが無い・実際と異なる応答に備え、読み込み後の実サイズでも上限を確認する。 */
+async function readBodyWithLimit(res) {
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > MAX_RESPONSE_BYTES) {
+    stats.errors++;
+    throw new Error(`応答サイズが上限を超えています（${buf.length} bytes > ${MAX_RESPONSE_BYTES}）`);
+  }
+  return buf;
+}
+
 export async function fetchCitySiteText(url) {
   const res = await fetchCitySite(url);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const buf = await readBodyWithLimit(res);
   // 延岡市公式サイトの通常ページはUTF-8。
   return buf.toString("utf8");
 }
 
 export async function fetchCitySiteBuffer(url) {
   const res = await fetchCitySite(url);
-  return Buffer.from(await res.arrayBuffer());
+  return readBodyWithLimit(res);
 }
 
 /** 本文に加え、変更検知に使う条件付きリクエスト用ヘッダー（ETag等）も返す。 */
 export async function fetchCitySiteWithMeta(url) {
   const res = await fetchCitySite(url);
-  const buffer = Buffer.from(await res.arrayBuffer());
+  const buffer = await readBodyWithLimit(res);
   return {
     buffer,
+    // Phase306：呼び出し側が内容の形式（PDFか等）を検証できるよう、Content-Typeも返す。
+    contentType: res.headers.get("content-type"),
     etag: res.headers.get("etag"),
     lastModified: res.headers.get("last-modified"),
     contentLength: res.headers.get("content-length"),

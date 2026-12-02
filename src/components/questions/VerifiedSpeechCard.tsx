@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import type { CouncilSpeech } from "../../types";
+import type { VerifiedSpeechListItem } from "../../lib/questionsArchive";
 import { formatJapaneseDate } from "../../config/site";
 import { speechSummaryStatusLabel } from "../../lib/councilSpeeches";
 import { humanizeDataNote } from "../../lib/citizenTermLabels";
@@ -11,6 +11,8 @@ const linkClass =
 /**
  * 公式会議録本文を基にした確認済み質問・答弁（councilSpeechSummaries.json）1件分のカード。
  * 質問通告書ベースのGeneralQuestionCardとは元資料が異なるため、混同しないよう別コンポーネントとしている。
+ * Phase302：答弁要約等の本文はこのカードでは表示しないため、ビルド時に必要な項目だけを取り出した
+ * VerifiedSpeechListItem（src/lib/questionsArchive.ts）を受け取る（表示内容は従来と同一）。
  */
 export function VerifiedSpeechCard({
   speech,
@@ -18,7 +20,10 @@ export function VerifiedSpeechCard({
   memberHref,
   sessionTitle,
 }: {
-  speech: CouncilSpeech;
+  speech: Pick<
+    VerifiedSpeechListItem,
+    "id" | "memberId" | "date" | "speechType" | "summaryStatus" | "topics" | "shortSummary" | "questionItemCount" | "firstSourceUrl"
+  >;
   memberName: string;
   memberHref: string;
   sessionTitle: string;
@@ -26,7 +31,7 @@ export function VerifiedSpeechCard({
   const detailHref = `/members/${speech.memberId}/questions/${speech.id}`;
 
   return (
-    <li className="rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
+    <li className="cv-auto rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant">
           <span>{speech.date ? formatJapaneseDate(speech.date) : "発言日確認中"}</span>
@@ -71,12 +76,12 @@ export function VerifiedSpeechCard({
       {speech.shortSummary && (
         <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">{humanizeDataNote(speech.shortSummary)}</p>
       )}
-      <p className="mt-1 text-xs text-on-surface-variant">質問項目 {speech.questionItems.length}件</p>
+      <p className="mt-1 text-xs text-on-surface-variant">質問項目 {speech.questionItemCount}件</p>
 
-      {speech.summarySources.length > 0 && speech.summarySources[0]?.sourceUrl && (
+      {speech.firstSourceUrl && (
         <div className="mt-3">
           <a
-            href={speech.summarySources[0].sourceUrl}
+            href={speech.firstSourceUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="公式会議録を新しいタブで開く"

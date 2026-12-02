@@ -10,8 +10,14 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
 import { getSeoForPath } from "../lib/seo";
 import { UPDATE_HISTORY_CATEGORY_CLASS, sortUpdateHistoryByDateDesc } from "../lib/updateHistory";
+import dataCorrectionsData from "../data/dataCorrections.json";
+import type { DataCorrection } from "../types/dataCorrection";
+import { DataCorrectionLog } from "../components/DataCorrectionLog";
+import { groupDataCorrectionsByUpdateId, sortDataCorrections } from "../lib/dataCorrections";
 
 const history = updateHistoryData as UpdateHistoryEntry[];
+const corrections = sortDataCorrections(dataCorrectionsData as DataCorrection[]);
+const correctionIdsByUpdateId = groupDataCorrectionsByUpdateId(corrections);
 
 // 88件（2026-08時点）を1ページに全件表示すると、スマートフォンでスクロールが
 // 極端に長くなるため、20件ずつページ分割して表示する。
@@ -42,6 +48,8 @@ export function UpdatesPage() {
         </p>
       </div>
 
+      <DataCorrectionLog entries={corrections} />
+
       <p className="text-sm text-on-surface-variant">
         {sorted.length}件中、全{totalPages}ページ中{page}ページ目を表示
       </p>
@@ -60,6 +68,16 @@ export function UpdatesPage() {
                 </span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-on-surface">{entry.description}</p>
+              {correctionIdsByUpdateId.has(entry.id) && (
+                <p className="mt-2 text-sm">
+                  <a
+                    href={`#correction-${correctionIdsByUpdateId.get(entry.id)?.[0]}`}
+                    className="inline-flex min-h-11 items-center text-primary underline underline-offset-2"
+                  >
+                    訂正前と訂正後の値を「データの訂正記録」で見る
+                  </a>
+                </p>
+              )}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {entry.targetPages.map((p) => (
                   <span

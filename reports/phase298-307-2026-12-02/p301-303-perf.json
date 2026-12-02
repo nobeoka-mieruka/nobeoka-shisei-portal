@@ -1,0 +1,968 @@
+{
+  "phase": "301-303",
+  "date": "2026-12-02",
+  "baseline": "HEAD 0eb0d5cf build",
+  "conditions": {
+    "network": "latency 150ms, down 1638.4kbps, up 750kbps (Lighthouse mobile slow 4G相当)",
+    "cpu": "4x slowdown",
+    "cache": "disabled, fresh context per run",
+    "compression": "brotli q9 (Cloudflare相当の圧縮配信を模擬)",
+    "runs": 3,
+    "waitAfter": "ページ本体の遅延チャンク取得完了→networkidle→1500ms"
+  },
+  "phase301": {
+    "cause": "Google Fonts(Noto Sans JP 4ウェイト×約120 unicode-range)のCSS適用時の全文書再レイアウト(CPU4倍で/ 約1.1s, /questions/ 約2.6s, /members/m01/ 約2.2s)と、初回訪問のフォント転送(/ 943KB・40req, /questions/ 1871KB・66req, /members/m01/ 1216KB・51req)による帯域競合",
+    "traceVariantsTbtApproxMs": {
+      "home": {
+        "current": [
+          2594,
+          2263
+        ],
+        "twoWeights": [
+          1591,
+          1662
+        ],
+        "system": [
+          1115,
+          1006
+        ]
+      },
+      "questions": {
+        "current": [
+          5077,
+          4930,
+          5135,
+          4823
+        ],
+        "twoWeights": [
+          4934,
+          1348
+        ],
+        "system": [
+          2479,
+          2507,
+          1982,
+          2088
+        ],
+        "cv": [
+          2752,
+          3266
+        ],
+        "systemCv": [
+          1560,
+          1536
+        ]
+      },
+      "memberM01": {
+        "current": [
+          4181,
+          4363
+        ],
+        "system": [
+          1858,
+          1621
+        ],
+        "cv": [
+          1680,
+          1728
+        ],
+        "systemCv": [
+          856,
+          887
+        ]
+      }
+    },
+    "decision": "Google Fontsを外し端末の日本語ゴシック体（Noto Sans JP→Roboto→Noto Sans CJK JP→Hiragino Sans→Hiragino Kaku Gothic ProN→system-ui）。一般質問カードにcontent-visibility:auto",
+    "evidence": [
+      "display=optionalのため初回訪問は従来もフォールバック描画（1280px無制限でもYu Gothic UIで描画）",
+      "Android標準はNoto Sans CJK JP（同一デザイン）、Apple端末はヒラギノ",
+      "サイズ・行間・ウェイト・色は不変",
+      "CLSが0に改善",
+      "外部接続とCSP許可を削減"
+    ]
+  },
+  "pageJsClosure": {
+    "before": {
+      "GeneralQuestionsPage-": {
+        "files": 13,
+        "rawKB": 5482.9,
+        "brKB": 646.8,
+        "top": [
+          [
+            "councilSpeechSummaries-Brius47_.js",
+            4759
+          ],
+          [
+            "councilSessions-DM6crvoa.js",
+            237
+          ],
+          [
+            "generalQuestions-1qPelTfW.js",
+            165
+          ],
+          [
+            "archiveMemberProfiles-Cm7SO6J1.js",
+            157
+          ],
+          [
+            "formerMembers-0UXG7j1D.js",
+            119
+          ],
+          [
+            "GeneralQuestionsPage-D9MSTaes.js",
+            28
+          ],
+          [
+            "citizenTermLabels-CeZqVkNP.js",
+            10
+          ],
+          [
+            "Pagination-B039e_N-.js",
+            2
+          ]
+        ]
+      },
+      "MemberDetailPage-": {
+        "files": 51,
+        "rawKB": 10415.1,
+        "brKB": 978,
+        "top": [
+          [
+            "councilSpeechSummaries-Brius47_.js",
+            4759
+          ],
+          [
+            "billVotes-BaCST1Fv.js",
+            2856
+          ],
+          [
+            "seoDetail-DqWCBOMF.js",
+            553
+          ],
+          [
+            "councilActivityBarometer-COedld_z.js",
+            361
+          ],
+          [
+            "committees-CSygVuP5.js",
+            333
+          ],
+          [
+            "councilSessions-DM6crvoa.js",
+            237
+          ],
+          [
+            "generalQuestions-1qPelTfW.js",
+            165
+          ],
+          [
+            "archiveMemberProfiles-Cm7SO6J1.js",
+            157
+          ]
+        ]
+      }
+    },
+    "after": {
+      "GeneralQuestionsPage-": {
+        "files": 9,
+        "rawKB": 630.1,
+        "brKB": 87.3,
+        "top": [
+          [
+            "GeneralQuestionsPage-XdkbV1ac.js",
+            447
+          ],
+          [
+            "generalQuestions-1qPelTfW.js",
+            165
+          ],
+          [
+            "citizenTermLabels-CeZqVkNP.js",
+            10
+          ],
+          [
+            "Pagination-B039e_N-.js",
+            2
+          ],
+          [
+            "UpcomingSessionsNotice-ER4i3GMK.js",
+            2
+          ],
+          [
+            "Breadcrumbs-D_PQPGBx.js",
+            1
+          ],
+          [
+            "CorrectionRequestButton-PKOwf9LC.js",
+            1
+          ],
+          [
+            "CsvDownloadButton-CH6i5L78.js",
+            1
+          ]
+        ]
+      },
+      "MemberDetailPage-+_virtual_member-detail_m01-": {
+        "files": 22,
+        "rawKB": 192.2,
+        "brKB": 46.2,
+        "top": [
+          [
+            "_virtual_member-detail_m01-CArk4Aha.js",
+            75
+          ],
+          [
+            "MemberDetailPage-D58e1l-s.js",
+            68
+          ],
+          [
+            "councilActivityRecord-b9B7-IrE.js",
+            13
+          ],
+          [
+            "citizenTermLabels-CeZqVkNP.js",
+            10
+          ],
+          [
+            "brokenSourceLinks-DTEpGeOr.js",
+            10
+          ],
+          [
+            "billVotes-D5QEI5hd.js",
+            3
+          ],
+          [
+            "SnsLinks-pyzhnJio.js",
+            2
+          ],
+          [
+            "Breadcrumbs-D_PQPGBx.js",
+            1
+          ]
+        ]
+      },
+      "MemberDetailPage-+_virtual_member-detail_m17-": {
+        "files": 22,
+        "rawKB": 202.9,
+        "brKB": 47.1,
+        "top": [
+          [
+            "_virtual_member-detail_m17-BSSPg6V_.js",
+            86
+          ],
+          [
+            "MemberDetailPage-D58e1l-s.js",
+            68
+          ],
+          [
+            "councilActivityRecord-b9B7-IrE.js",
+            13
+          ],
+          [
+            "citizenTermLabels-CeZqVkNP.js",
+            10
+          ],
+          [
+            "brokenSourceLinks-DTEpGeOr.js",
+            10
+          ],
+          [
+            "billVotes-D5QEI5hd.js",
+            3
+          ],
+          [
+            "SnsLinks-pyzhnJio.js",
+            2
+          ],
+          [
+            "Breadcrumbs-D_PQPGBx.js",
+            1
+          ]
+        ]
+      },
+      "MemberDetailPage-+_virtual_member-detail_fm01-": {
+        "files": 22,
+        "rawKB": 126.1,
+        "brKB": 34.9,
+        "top": [
+          [
+            "MemberDetailPage-D58e1l-s.js",
+            68
+          ],
+          [
+            "councilActivityRecord-b9B7-IrE.js",
+            13
+          ],
+          [
+            "citizenTermLabels-CeZqVkNP.js",
+            10
+          ],
+          [
+            "brokenSourceLinks-DTEpGeOr.js",
+            10
+          ],
+          [
+            "_virtual_member-detail_fm01-U1q22ttO.js",
+            9
+          ],
+          [
+            "billVotes-D5QEI5hd.js",
+            3
+          ],
+          [
+            "SnsLinks-pyzhnJio.js",
+            2
+          ],
+          [
+            "Breadcrumbs-D_PQPGBx.js",
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "prerenderDiff": {
+    "beforeCount": 2340,
+    "afterCount": 2341,
+    "identicalAfterNormalize": 2315,
+    "differingCount": 25,
+    "differingByKind": {
+      "bodyText": 25
+    },
+    "differingFiles": [
+      "data-status/index.html",
+      "editorial-policy/index.html",
+      "index.html",
+      "political-funds/index.html",
+      "political-funds/pf-org-002/index.html",
+      "political-funds/pf-org-003/index.html",
+      "political-funds/pf-org-004/index.html",
+      "political-funds/pf-org-005/index.html",
+      "political-funds/pf-org-006/index.html",
+      "political-funds/pf-org-007/index.html",
+      "political-funds/pf-org-008/index.html",
+      "political-funds/pf-org-009/index.html",
+      "political-funds/pf-org-010/index.html",
+      "political-funds/pf-org-011/index.html",
+      "political-funds/pf-org-012/index.html",
+      "political-funds/pf-org-013/index.html",
+      "political-funds/pf-org-014/index.html",
+      "political-funds/pf-org-015/index.html",
+      "political-funds/pf-org-016/index.html",
+      "political-funds/pf-org-017/index.html",
+      "political-funds/pf-org-018/index.html",
+      "political-funds/pf-org-019/index.html",
+      "political-funds/pf-org-020/index.html",
+      "political-funds/pf-org-021/index.html",
+      "updates/index.html"
+    ],
+    "note": "差分25件は他worker並行編集（政治資金・更新履歴・編集方針・data-status）由来。/questions/・/members/*は完全一致（cv-autoクラスとGoogle Fonts linkの除去を正規化）"
+  },
+  "perfMedians": [
+    {
+      "page": "/",
+      "width": 375,
+      "label": "before",
+      "fcp": 996,
+      "lcp": 1736,
+      "cls": 0.0013,
+      "dcl": 1912.6,
+      "load": 2112.7,
+      "pageChunkStartMs": 202.8,
+      "jsDoneMs": 1785.7,
+      "tbt": 1012,
+      "scriptMs": 238.7,
+      "longFrameMs": 2407.5,
+      "longTaskTotal": 1162,
+      "transferKB": 358.4,
+      "jsTransferKB": 126.1,
+      "fontTransferKB": 119,
+      "errors": 1
+    },
+    {
+      "page": "/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1004,
+      "lcp": 1788,
+      "cls": 0,
+      "dcl": 1902,
+      "load": 1909.6,
+      "pageChunkStartMs": 194.8,
+      "jsDoneMs": 1471.2,
+      "tbt": 114,
+      "scriptMs": 210,
+      "longFrameMs": 1445.7,
+      "longTaskTotal": 214,
+      "transferKB": 239.3,
+      "jsTransferKB": 126.2,
+      "fontTransferKB": 0,
+      "errors": 1
+    },
+    {
+      "page": "/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1024,
+      "lcp": 1864,
+      "cls": 0.0005,
+      "dcl": 1948.4,
+      "load": 2102,
+      "pageChunkStartMs": 190,
+      "jsDoneMs": 1794.7,
+      "tbt": 1079,
+      "scriptMs": 268.6,
+      "longFrameMs": 2576.5,
+      "longTaskTotal": 1279,
+      "transferKB": 358.4,
+      "jsTransferKB": 126.1,
+      "fontTransferKB": 119,
+      "errors": 1
+    },
+    {
+      "page": "/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1008,
+      "lcp": 1780,
+      "cls": 0,
+      "dcl": 1864.5,
+      "load": 1870,
+      "pageChunkStartMs": 192,
+      "jsDoneMs": 1464.6,
+      "tbt": 111,
+      "scriptMs": 239.9,
+      "longFrameMs": 1410.7,
+      "longTaskTotal": 211,
+      "transferKB": 239.3,
+      "jsTransferKB": 126.2,
+      "fontTransferKB": 0,
+      "errors": 1
+    },
+    {
+      "page": "/questions/",
+      "width": 375,
+      "label": "before",
+      "fcp": 1000,
+      "lcp": 2696,
+      "cls": 0.2002,
+      "dcl": 5263.6,
+      "load": 12846.3,
+      "pageChunkStartMs": 5541.8,
+      "jsDoneMs": 15350.1,
+      "tbt": 144,
+      "scriptMs": 350.4,
+      "longFrameMs": 5201.3,
+      "longTaskTotal": 344,
+      "transferKB": 2773,
+      "jsTransferKB": 775.7,
+      "fontTransferKB": 1871.5,
+      "errors": 0
+    },
+    {
+      "page": "/questions/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1032,
+      "lcp": 2044,
+      "cls": 0,
+      "dcl": 2169.2,
+      "load": 2175.2,
+      "pageChunkStartMs": 2338.7,
+      "jsDoneMs": 4136.6,
+      "tbt": 204,
+      "scriptMs": 452.6,
+      "longFrameMs": 1958.5,
+      "longTaskTotal": 454,
+      "transferKB": 478.4,
+      "jsTransferKB": 352.8,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/questions/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1028,
+      "lcp": 2740,
+      "cls": 0.0097,
+      "dcl": 2833.4,
+      "load": 12958.5,
+      "pageChunkStartMs": 5498.5,
+      "jsDoneMs": 15441.7,
+      "tbt": 2595,
+      "scriptMs": 394.1,
+      "longFrameMs": 5160.5,
+      "longTaskTotal": 2795,
+      "transferKB": 2772.8,
+      "jsTransferKB": 775.7,
+      "fontTransferKB": 1871.4,
+      "errors": 0
+    },
+    {
+      "page": "/questions/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1032,
+      "lcp": 2140,
+      "cls": 0,
+      "dcl": 2231,
+      "load": 2239.3,
+      "pageChunkStartMs": 2411.7,
+      "jsDoneMs": 4184,
+      "tbt": 218,
+      "scriptMs": 468.7,
+      "longFrameMs": 2021.9,
+      "longTaskTotal": 468,
+      "transferKB": 478.4,
+      "jsTransferKB": 352.8,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/members/m01/",
+      "width": 375,
+      "label": "before",
+      "fcp": 1108,
+      "lcp": 2448,
+      "cls": 0.0009,
+      "dcl": 4373.5,
+      "load": 10107.3,
+      "pageChunkStartMs": 4654.9,
+      "jsDoneMs": 13653.3,
+      "tbt": 151,
+      "scriptMs": 441.2,
+      "longFrameMs": 4320,
+      "longTaskTotal": 401,
+      "transferKB": 2463.7,
+      "jsTransferKB": 1115.1,
+      "fontTransferKB": 1216.4,
+      "errors": 0
+    },
+    {
+      "page": "/members/m01/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1064,
+      "lcp": 2336,
+      "cls": 0,
+      "dcl": 2434.7,
+      "load": 2439.7,
+      "pageChunkStartMs": 2605.2,
+      "jsDoneMs": 3586.9,
+      "tbt": 109,
+      "scriptMs": 208.5,
+      "longFrameMs": 1970.1,
+      "longTaskTotal": 209,
+      "transferKB": 309.1,
+      "jsTransferKB": 177.1,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/members/m01/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1056,
+      "lcp": 2428,
+      "cls": 0.0011,
+      "dcl": 4319.7,
+      "load": 10117.2,
+      "pageChunkStartMs": 4450.3,
+      "jsDoneMs": 13608.3,
+      "tbt": 156,
+      "scriptMs": 435.5,
+      "longFrameMs": 4107,
+      "longTaskTotal": 406,
+      "transferKB": 2463.8,
+      "jsTransferKB": 1115.1,
+      "fontTransferKB": 1216.5,
+      "errors": 0
+    },
+    {
+      "page": "/members/m01/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1072,
+      "lcp": 2380,
+      "cls": 0,
+      "dcl": 2464.3,
+      "load": 2469.5,
+      "pageChunkStartMs": 2636.8,
+      "jsDoneMs": 3600.1,
+      "tbt": 118,
+      "scriptMs": 212.6,
+      "longFrameMs": 2005.5,
+      "longTaskTotal": 218,
+      "transferKB": 309.1,
+      "jsTransferKB": 177.1,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/members/m17/",
+      "width": 375,
+      "label": "before",
+      "fcp": 1092,
+      "lcp": 2476,
+      "cls": 0.0037,
+      "dcl": 2611.2,
+      "load": 11596.3,
+      "pageChunkStartMs": 4703.4,
+      "jsDoneMs": 14802.8,
+      "tbt": 2016,
+      "scriptMs": 448.8,
+      "longFrameMs": 4402.4,
+      "longTaskTotal": 2278,
+      "transferKB": 2660.7,
+      "jsTransferKB": 1115.1,
+      "fontTransferKB": 1416,
+      "errors": 0
+    },
+    {
+      "page": "/members/m17/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1056,
+      "lcp": 2412,
+      "cls": 0,
+      "dcl": 2534.5,
+      "load": 2538.7,
+      "pageChunkStartMs": 2690.7,
+      "jsDoneMs": 3671.7,
+      "tbt": 109,
+      "scriptMs": 254.2,
+      "longFrameMs": 2113.2,
+      "longTaskTotal": 230,
+      "transferKB": 307.4,
+      "jsTransferKB": 178,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/members/m17/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1076,
+      "lcp": 2488,
+      "cls": 0.0011,
+      "dcl": 2635.6,
+      "load": 11562,
+      "pageChunkStartMs": 4624.2,
+      "jsDoneMs": 14767.3,
+      "tbt": 1987,
+      "scriptMs": 405.2,
+      "longFrameMs": 4274.7,
+      "longTaskTotal": 2237,
+      "transferKB": 2660.7,
+      "jsTransferKB": 1115.1,
+      "fontTransferKB": 1416.1,
+      "errors": 0
+    },
+    {
+      "page": "/members/m17/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1100,
+      "lcp": 2532,
+      "cls": 0,
+      "dcl": 2640.1,
+      "load": 2650.4,
+      "pageChunkStartMs": 2806.1,
+      "jsDoneMs": 3769.1,
+      "tbt": 106,
+      "scriptMs": 244.1,
+      "longFrameMs": 2188,
+      "longTaskTotal": 206,
+      "transferKB": 307.4,
+      "jsTransferKB": 178,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/members/fm01/",
+      "width": 375,
+      "label": "before",
+      "fcp": 1044,
+      "lcp": 1524,
+      "cls": 0,
+      "dcl": 1908.4,
+      "load": 2121.5,
+      "pageChunkStartMs": 2059.3,
+      "jsDoneMs": 11521.6,
+      "tbt": 790,
+      "scriptMs": 331.5,
+      "longFrameMs": 2097.2,
+      "longTaskTotal": 990,
+      "transferKB": 2188.8,
+      "jsTransferKB": 1115.1,
+      "fontTransferKB": 965.7,
+      "errors": 0
+    },
+    {
+      "page": "/members/fm01/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1008,
+      "lcp": 1484,
+      "cls": 0,
+      "dcl": 1592,
+      "load": 1668.2,
+      "pageChunkStartMs": 1751.4,
+      "jsDoneMs": 2643.9,
+      "tbt": 90,
+      "scriptMs": 189.8,
+      "longFrameMs": 1150.3,
+      "longTaskTotal": 190,
+      "transferKB": 273.6,
+      "jsTransferKB": 165.8,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/members/fm01/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1036,
+      "lcp": 1536,
+      "cls": 0.0009,
+      "dcl": 1892.7,
+      "load": 2082.9,
+      "pageChunkStartMs": 2012.9,
+      "jsDoneMs": 11495.7,
+      "tbt": 760,
+      "scriptMs": 273.8,
+      "longFrameMs": 2003.5,
+      "longTaskTotal": 960,
+      "transferKB": 2188.8,
+      "jsTransferKB": 1115.1,
+      "fontTransferKB": 965.7,
+      "errors": 0
+    },
+    {
+      "page": "/members/fm01/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1060,
+      "lcp": 1564,
+      "cls": 0,
+      "dcl": 1663,
+      "load": 1666.7,
+      "pageChunkStartMs": 1860.5,
+      "jsDoneMs": 2768.9,
+      "tbt": 109,
+      "scriptMs": 205.3,
+      "longFrameMs": 1230.5,
+      "longTaskTotal": 209,
+      "transferKB": 273.6,
+      "jsTransferKB": 165.8,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/bills/votes/",
+      "width": 375,
+      "label": "before",
+      "fcp": 1076,
+      "lcp": 1736,
+      "cls": 0.0239,
+      "dcl": 1898,
+      "load": 2108.6,
+      "pageChunkStartMs": 2034.9,
+      "jsDoneMs": 6663.5,
+      "tbt": 978,
+      "scriptMs": 206.4,
+      "longFrameMs": 2374.8,
+      "longTaskTotal": 1128,
+      "transferKB": 1289.8,
+      "jsTransferKB": 256.5,
+      "fontTransferKB": 923.3,
+      "errors": 0
+    },
+    {
+      "page": "/bills/votes/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1008,
+      "lcp": 1640,
+      "cls": 0,
+      "dcl": 1769.6,
+      "load": 1776.5,
+      "pageChunkStartMs": 1950.1,
+      "jsDoneMs": 2796.2,
+      "tbt": 137,
+      "scriptMs": 238.4,
+      "longFrameMs": 1339.2,
+      "longTaskTotal": 244,
+      "transferKB": 366.4,
+      "jsTransferKB": 256.6,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/bills/votes/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1000,
+      "lcp": 1904,
+      "cls": 0.0111,
+      "dcl": 1877.3,
+      "load": 2098.5,
+      "pageChunkStartMs": 2017.8,
+      "jsDoneMs": 3375.1,
+      "tbt": 935,
+      "scriptMs": 210.6,
+      "longFrameMs": 2287.2,
+      "longTaskTotal": 1085,
+      "transferKB": 1290,
+      "jsTransferKB": 256.5,
+      "fontTransferKB": 923.5,
+      "errors": 0
+    },
+    {
+      "page": "/bills/votes/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1032,
+      "lcp": 1712,
+      "cls": 0,
+      "dcl": 1803.6,
+      "load": 1808.9,
+      "pageChunkStartMs": 1957.6,
+      "jsDoneMs": 2796.5,
+      "tbt": 112,
+      "scriptMs": 205.6,
+      "longFrameMs": 1346.6,
+      "longTaskTotal": 212,
+      "transferKB": 366.4,
+      "jsTransferKB": 256.6,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/finance/",
+      "width": 375,
+      "label": "before",
+      "fcp": 1028,
+      "lcp": 2172,
+      "cls": 0.0576,
+      "dcl": 3950.2,
+      "load": 8074.7,
+      "pageChunkStartMs": 4081.9,
+      "jsDoneMs": 7943.3,
+      "tbt": 93,
+      "scriptMs": 202,
+      "longFrameMs": 3510.9,
+      "longTaskTotal": 193,
+      "transferKB": 1402.4,
+      "jsTransferKB": 208.3,
+      "fontTransferKB": 1067.7,
+      "errors": 0
+    },
+    {
+      "page": "/finance/",
+      "width": 375,
+      "label": "after",
+      "fcp": 1024,
+      "lcp": 2140,
+      "cls": 0,
+      "dcl": 2241.9,
+      "load": 2249.2,
+      "pageChunkStartMs": 2413.2,
+      "jsDoneMs": 3036.3,
+      "tbt": 113,
+      "scriptMs": 204.6,
+      "longFrameMs": 1775.7,
+      "longTaskTotal": 213,
+      "transferKB": 334.6,
+      "jsTransferKB": 208.4,
+      "fontTransferKB": 0,
+      "errors": 0
+    },
+    {
+      "page": "/finance/",
+      "width": 1280,
+      "label": "before",
+      "fcp": 1024,
+      "lcp": 2192,
+      "cls": 0.2406,
+      "dcl": 3789.5,
+      "load": 7977.7,
+      "pageChunkStartMs": 4058,
+      "jsDoneMs": 7901.1,
+      "tbt": 98,
+      "scriptMs": 207.6,
+      "longFrameMs": 3596.1,
+      "longTaskTotal": 248,
+      "transferKB": 1402.3,
+      "jsTransferKB": 208.3,
+      "fontTransferKB": 1067.6,
+      "errors": 0
+    },
+    {
+      "page": "/finance/",
+      "width": 1280,
+      "label": "after",
+      "fcp": 1036,
+      "lcp": 2152,
+      "cls": 0,
+      "dcl": 2243.3,
+      "load": 2251.8,
+      "pageChunkStartMs": 2418.8,
+      "jsDoneMs": 3044.1,
+      "tbt": 123,
+      "scriptMs": 221.5,
+      "longFrameMs": 1796.2,
+      "longTaskTotal": 223,
+      "transferKB": 334.6,
+      "jsTransferKB": 208.4,
+      "fontTransferKB": 0,
+      "errors": 0
+    }
+  ],
+  "verification": {
+    "typecheck": "pass",
+    "lint": "pass (warnings only)",
+    "test": "test-human-action-ledgerの既知1件のみ失敗（TASKS.md等由来）、後続6テスト個別成功、test-seo-module-split 107 pass",
+    "build": "pass (validate:seo 0, validate:content 0, bundle-size OK)",
+    "bundleBudget": "変更なし（JS -0.1%、CSS +0.4%のため引き下げ・引き上げとも行わず）",
+    "auditHydration": "75URL hydration=0 console=0 queryNotApplied=0",
+    "viewports": "375/390/430/768/1280 × 5ページ 横スクロール0・コンソールエラー0",
+    "searchCounts": {
+      "防災": 121,
+      "給食": 28,
+      "下水道": 25,
+      "答弁": 421,
+      "市長": 321,
+      "note": "改善前distと一致"
+    },
+    "clientNavigation": "/→m02、/questions/→m20、戻る、/members/zzz(noindex) OK"
+  },
+  "changedFiles": [
+    "index.html",
+    "src/index.css",
+    "public/_headers",
+    "src/components/questions/GeneralQuestionCard.tsx",
+    "src/components/questions/VerifiedSpeechCard.tsx",
+    "src/pages/GeneralQuestionsPage.tsx",
+    "src/lib/questionsArchive.ts (new)",
+    "src/pages/MemberDetailPage.tsx",
+    "src/lib/memberDetailData.ts (new)",
+    "src/lib/councilActivityProfileShared.ts (new)",
+    "src/lib/councilActivityProfile.ts",
+    "src/components/council/CouncilActivityProfileChart.tsx",
+    "vite.config.ts",
+    "vite.analyze.config.ts",
+    "src/types/virtual-modules.d.ts",
+    "scripts/test-seo-module-split.mjs",
+    "scripts/test-council-activity-profile.mjs"
+  ],
+  "remaining": [
+    "/questions/のHTML約400KBの初回レイアウト（約1.5-2s@4xCPU）",
+    "全ページ初回シェーピング約0.4-0.5s",
+    "TASK-221 modulepreload（議員別データチャンク）",
+    "検索本文の遅延読込前は本文一致を含まない（表示で明示）",
+    "cv-autoの他一覧への展開",
+    "本番CSP・実機書体確認"
+  ]
+}

@@ -243,5 +243,108 @@ ok(
   /check-question-transcript-publication\.mjs[\s\S]{0,200}?continue-on-error:\s*true/.test(dailyText),
 );
 
+/* --- Phase300/306：自動PRの安全性（自動承認・自動マージ禁止、最小権限、インジェクション対策） --- */
+const stripComments = (text) =>
+  text
+    .split(/\r?\n/)
+    .filter((l) => !/^\s*#/.test(l))
+    .join("\n");
+
+/** トップレベル（jobs: より前）と、ジョブごとの本文（コメント行を除く）に分ける。 */
+function splitJobs(text) {
+  const lines = text.split(/\r?\n/);
+  const jobsLine = lines.findIndex((l) => /^jobs:\s*$/.test(l));
+  const topLevel = stripComments(lines.slice(0, jobsLine).join("\n"));
+  const jobs = {};
+  let currentJob = null;
+  for (const line of lines.slice(jobsLine + 1)) {
+    const m = line.match(/^ {2}([A-Za-z0-9_-]+):\s*$/);
+    if (m) {
+      currentJob = m[1];
+      jobs[currentJob] = [];
+    } else if (currentJob) {
+      jobs[currentJob].push(line);
+    }
+  }
+  const jobTexts = Object.fromEntries(Object.entries(jobs).map(([k, v]) => [k, stripComments(v.join("\n"))]));
+  return { topLevel, jobs: jobTexts };
+}
+
+for (const file of workflowFiles) {
+  const text = readFileSync(join(WORKFLOW_DIR, file), "utf8");
+  const code = stripComments(text);
+  ok(`${file}: pull_request_target を使っていない（forkのコードを書き込み権限付きで実行しない）`, !/pull_request_target/.test(code));
+  ok(`${file}: PRを自動マージしない（gh pr merge / --auto を使わない）`, !/gh pr merge|gh\s+pr\s+[^\n]*--auto\b|enable-?auto-?merge/i.test(code));
+  ok(`${file}: PRを自動承認しない（gh pr review を使わない）`, !/gh pr review|reviews.*APPROVE/i.test(code));
+  ok(`${file}: ワークフロー全体に write-all / permissions: write を与えていない`, !/permissions:\s*write-all/.test(code));
+
+  // スクリプトインジェクション対策：run: の本文へ、利用者が入力できる値を ${{ }} で直接展開しない。
+  const offenders = [];
+  for (const step of splitSteps(text)) {
+    const runIndex = step.lines.findIndex((l) => /^\s+run:/.test(l));
+    if (runIndex === -1) continue;
+    // run: 以降で、同じ深さの次のキー（env: 等）が来るまでを run の本文とみなす。
+    const runIndent = step.lines[runIndex].match(/^(\s*)/)[1].length;
+    const runLines = [step.lines[runIndex]];
+    for (const l of step.lines.slice(runIndex + 1)) {
+      if (l.trim() !== "" && l.match(/^(\s*)/)[1].length <= runIndent) break;
+      runLines.push(l);
+    }
+    const runText = runLines.join("\n");
+    if (/\$\{\{\s*(github\.event\.(inputs|pull_request|issue|comment|head_commit|review)|inputs\.|github\.head_ref)/.test(runText)) {
+      offenders.push(step.name);
+    }
+  }
+  ok(
+    `${file}: 利用者入力・イベント本文を run: へ直接展開していない（env経由で渡す）${offenders.length ? ` — ${offenders.join(" / ")}` : ""}`,
+    offenders.length === 0,
+  );
+}
+
+/* sync-council-data.yml：自動PRの最小権限・重複防止・CI起動 */
+{
+  const file = "sync-council-data.yml";
+  const text = readFileSync(join(WORKFLOW_DIR, file), "utf8");
+  const { topLevel, jobs } = splitJobs(text);
+  ok(`${file}: ワークフロー全体の既定権限は contents: read`, /^permissions:\s*\n\s+contents:\s*read\s*$/m.test(topLevel));
+  ok(`${file}: ワークフロー全体の既定権限に write が無い`, !/:\s*write\b/.test(topLevel));
+  ok(`${file}: 巡回ジョブ（sync）がある`, "sync" in jobs);
+  ok(`${file}: 巡回ジョブに write 権限が無い`, !/:\s*write\b/.test(jobs.sync ?? ""));
+  ok(`${file}: 巡回ジョブはトークンを.git/configへ残さない`, /persist-credentials:\s*false/.test(jobs.sync ?? ""));
+  ok(`${file}: 巡回ジョブでブランチ作成・pushをしない`, !/git checkout -b|git push/.test(jobs.sync ?? ""));
+  for (const [name, body] of Object.entries(jobs)) {
+    if (!/:\s*write\b/.test(body)) continue;
+    ok(
+      `${file}: write権限を持つジョブ「${name}」は、ジョブ単位でopt-in変数により保護されている`,
+      new RegExp(`^ {4}if:.*${OPT_IN_EXPRESSION.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "m").test(body),
+    );
+    ok(`${file}: write権限を持つジョブ「${name}」は依存パッケージ（npm ci）を実行しない`, !/npm ci|npm install/.test(body));
+  }
+  const openPr = jobs["open-pr"] ?? "";
+  ok(`${file}: PR作成専用ジョブ（open-pr）がある`, openPr.length > 0);
+  ok(`${file}: 自動PRのブランチ名は固定（日時付きブランチを毎回作らない）`, /BOT_BRANCH:\s*bot\/sync-council-data\s*$/m.test(text) && !/bot\/sync-council-data-\$\(date/.test(text));
+  ok(`${file}: 既存の自動PRがあれば作り直さず本文を更新する（gh pr edit）`, /gh pr list[\s\S]{0,300}?--state open/.test(openPr) && /gh pr edit/.test(openPr));
+  ok(`${file}: forkからの同名ブランチPRを対象にしない（isCrossRepository == false）`, /isCrossRepository == false/.test(openPr) && /isCrossRepository == false/.test(jobs.sync ?? ""));
+  ok(`${file}: PR作成・更新後に PR checks を workflow_dispatch で起動する`, /gh workflow run pr-checks\.yml --ref/.test(openPr));
+  ok(`${file}: workflow_dispatch に必要な actions: write は open-pr ジョブにだけ与える`, /actions:\s*write/.test(openPr) && !/actions:\s*write/.test(jobs.sync ?? ""));
+  ok(`${file}: 検証（npm run check）を通過した後にだけPR用データを渡す`, /npm run check/.test(jobs.sync ?? "") && /needs:\s*sync/.test(openPr));
+  ok(`${file}: PR用データは許可したファイル以外を拒否する`, /想定外のファイル/.test(openPr));
+  ok(`${file}: 自動PRの作成履歴をArtifactへ保存する`, /bot-pr-history-/.test(openPr) && /record-history\.mjs/.test(openPr));
+  ok(`${file}: 巡回スクリプトの異常終了を tee で握りつぶさない（pipefail）`, /set -o pipefail[\s\S]{0,300}?sync-council-data\.mjs[^\n]*\| tee/.test(jobs.sync ?? ""));
+}
+
+/* pr-checks.yml：PR上の検証（人のPRは pull_request、botのPRは workflow_dispatch） */
+{
+  const file = "pr-checks.yml";
+  const text = readFileSync(join(WORKFLOW_DIR, file), "utf8");
+  const code = stripComments(text);
+  ok(`${file}: pull_request と workflow_dispatch で起動できる`, /^\s{2}pull_request:/m.test(code) && /^\s{2}workflow_dispatch:/m.test(code));
+  ok(`${file}: write 権限を持たない`, !/:\s*write\b/.test(code));
+  ok(`${file}: Secrets を使わない`, !/secrets\./.test(code));
+  for (const cmd of ["npm run validate:data", "npm run typecheck", "npm run lint", "npm test", "npm run build"]) {
+    ok(`${file}: ${cmd} を実行する`, code.includes(cmd));
+  }
+}
+
 console.log(`[test-workflow-branch-policy] ${checks} checks, ${failures} failures`);
 if (failures > 0) process.exit(1);

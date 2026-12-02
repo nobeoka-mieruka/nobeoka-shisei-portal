@@ -150,7 +150,13 @@ export function EditorialPolicyPage() {
         <Section id="correction-policy" title="訂正・更新方針">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>誤りが確認された場合は、速やかに修正します。</li>
-            <li>重要な訂正は、更新履歴にも掲載します。</li>
+            <li>
+              重要な訂正は、更新履歴にも掲載します。訂正前と訂正後の値、理由、確認した一次資料、影響したページは、更新履歴ページの
+              <Link to="/updates#corrections" className="text-primary underline underline-offset-2">
+                データの訂正記録
+              </Link>
+              にまとめています。当サイトの転記・集計などの誤りと、公式資料そのものの訂正・差し替えは区別して示します。
+            </li>
             <li>情報提供があった場合でも、公式資料や一次情報を確認したうえで反映します。即時には反映されないことがあります。</li>
             <li>根拠が確認できない情報は掲載しません。</li>
             <li>古い情報には、確認日または更新日を表示します。</li>

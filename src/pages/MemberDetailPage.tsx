@@ -1,45 +1,16 @@
-import { useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { use, useMemo, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 import { useHydratedSearchParams } from "../hooks/useHydratedSearchParams";
 import membersData from "../data/members.json";
-import formerMembersData from "../data/formerMembers.json";
-import archiveMemberProfilesData from "../data/archiveMemberProfiles.json";
-import archiveMemberTermsData from "../data/archiveMemberTerms.json";
-import generalQuestionsData from "../data/generalQuestions.json";
-import billVotesData from "../data/billVotes.json";
-import billProposalRolesData from "../data/billProposalRoles.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
-import memberSpeechAnalysisData from "../data/memberSpeechAnalysis.json";
-import councilSessionsData from "../data/councilSessions.json";
-import citySpecialPostsData from "../data/citySpecialPosts.json";
-import type {
-  BillCategory,
-  CouncilMember,
-  FormerMember,
-  GeneralQuestionItem,
-  BillVoteItem,
-  CouncilSpeechSummaryData,
-  MemberSpeechAnalysisData,
-  CouncilSession,
-  CitySpecialPost,
-} from "../types";
-import type { ArchiveMemberProfile, ArchiveMemberTerm } from "../types/historicalArchive";
+// Phase303：議員1名分の表示データ（一般質問・発言要約・議案表決・議会活動プロフィール・SEO情報など）は、
+// ビルド時に src/lib/memberDetailData.ts で議員ごとに算出し、開いた議員の分だけを読み込む。
+import memberDetailLoaders from "virtual:member-detail-loaders";
+import type { BillCategory, CouncilMember } from "../types";
+import type { CurrentMemberDetailData, FormerMemberDetailData, MemberDetailData } from "../lib/memberDetailData";
 import { formatFactionOfficersNote, getFaction, getFactionOfficerRole } from "../lib/factions";
-import { getCommitteeByName } from "../lib/committees";
-import {
-  archiveCoverageRangeLabel,
-  councilSpeechCoverage,
-  findMemberSpeechRecord,
-  isArchiveSpeech,
-  publicSpeeches,
-  aggregateMemberTopics,
-  aggregateYearlySpeechCounts,
-  findMemberSpeechAnalysis,
-} from "../lib/councilSpeeches";
 import {
   councilSessionPhaseForSessionName,
   questionTranscriptConfirmedForSessionName,
-  scheduledQuestionSessions,
 } from "../lib/generalQuestionStats";
 import { questionDateLabelPrefix } from "../lib/councilSessionSchedule";
 import { CouncilSessionStatusBadge } from "../components/council/CouncilSessionStatusBadge";
@@ -49,13 +20,6 @@ import { YearlySpeechTrendChart } from "../components/council/YearlySpeechTrendC
 import { MemberSpeechAnalysisStatusBadge } from "../components/council/MemberSpeechAnalysisStatusBadge";
 import { CouncilActivityRecordSection } from "../components/council/CouncilActivityRecordSection";
 import { CouncilActivityProfileChart } from "../components/council/CouncilActivityProfileChart";
-import { buildCouncilActivityProfile } from "../lib/councilActivityProfile";
-import membersDataForProfile from "../data/members.json";
-import {
-  activityTargetPeriodLabel,
-  debateTargetPeriodLabel,
-  getMemberActivityRecord,
-} from "../lib/councilActivityBarometer";
 import { councilSpeechPeriod } from "../config/councilSpeechPeriod";
 import { Avatar } from "../components/Avatar";
 import { FactionChip } from "../components/FactionChip";
@@ -65,7 +29,6 @@ import { BackLink } from "../components/BackLink";
 import { EmptyState } from "../components/EmptyState";
 import { FilterSelect } from "../components/FilterSelect";
 import { VotingRecordsSection } from "../components/VotingRecordsSection";
-import { publicBills } from "../lib/billVotes";
 import { SourceList } from "../components/SourceList";
 import { LastUpdatedInfo } from "../components/LastUpdatedInfo";
 import { LastUpdated } from "../components/LastUpdated";
@@ -76,12 +39,10 @@ import { JsonLd } from "../components/JsonLd";
 import { GlobeIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
-import { getSeoForPath } from "../lib/seoDetail";
+import { notFound, type SeoResult } from "../lib/seo";
 import { buildCompareSearchParams } from "../lib/archiveCompare";
-import { personSlug } from "../lib/people";
+import { personSlug } from "../lib/personSlug";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
-import { relatedRecordsIndex } from "../lib/relatedRecords";
-import { electionResultsForPerson, formatElectionDate } from "../lib/elections";
 import { VoteScopeNote } from "../components/bills/VoteScopeNote";
 
 /** TASK-018：一般質問・議案表決・活動レポートを日付順に統合表示するための年表イベント1件分。 */
@@ -96,44 +57,25 @@ interface MemberTimelineEvent {
 }
 
 const members = membersData as CouncilMember[];
-const formerMembers = formerMembersData as FormerMember[];
-const archiveMemberProfiles = archiveMemberProfilesData as ArchiveMemberProfile[];
-const archiveMemberTerms = archiveMemberTermsData as ArchiveMemberTerm[];
-const councilSessions = councilSessionsData as CouncilSession[];
-const generalQuestions = generalQuestionsData as GeneralQuestionItem[];
-// Phase221：会期の状態は、質問1件の予定日ではなく会期全体の日程から判定する
-// （一般質問一覧・質問詳細と同じ集計関数を使い、ページ間で表示が食い違わないようにする）。
-const scheduledSessionByName = new Map(scheduledQuestionSessions(generalQuestions).map((s) => [s.sessionName, s]));
-const billVotes = publicBills(billVotesData as BillVoteItem[]);
-const publicBillVoteById = new Map(billVotes.map((b) => [b.id, b]));
 
-/** 会議録で提出者（提案理由の説明者）を確認できた議員提出議案（billProposalRoles.json、verifiedのみ）。 */
-interface BillProposalRole {
-  recordId: string;
-  billId: string;
-  recordType: string;
-  personId: string;
-  role: string;
-  date: string;
-  verificationStatus: string;
+type MemberDetailLoad = MemberDetailData | { kind: "notFound"; seo: SeoResult };
+
+// 議員ID → 読み込み中／読み込み済みのデータ。React の use() に同じPromiseを渡し続けるために保持する。
+// プリレンダリング（SSR）では読み込み完了まで待ってからHTMLを確定し、ブラウザでは
+// ハイドレーション時に同じデータを読み込むまでプリレンダリング済みHTMLをそのまま表示し続ける。
+const memberDetailCache = new Map<string, Promise<MemberDetailLoad>>();
+function loadMemberDetail(id: string): Promise<MemberDetailLoad> {
+  let promise = memberDetailCache.get(id);
+  if (!promise) {
+    const loader = Object.prototype.hasOwnProperty.call(memberDetailLoaders, id) ? memberDetailLoaders[id] : undefined;
+    // 該当する議員がいないIDは、以前と同じ「見つかりません」表示（noindex）にする。
+    promise = loader
+      ? loader().then((m) => m.default)
+      : Promise.resolve({ kind: "notFound" as const, seo: notFound(`/members/${id}`, "議員情報") });
+    memberDetailCache.set(id, promise);
+  }
+  return promise;
 }
-const billProposalRoles = (billProposalRolesData as { roles: BillProposalRole[] }).roles;
-// 議員別の賛否内訳（memberVotes）が1件でも登録されている議案数。2026-08時点で記名投票1件
-// （27名分）のみ登録済みのため、その27名はレーダーチャートの「議案等の意思表示」に実値が入り、
-// それ以外の議員は対象記録なし（missing）として扱われる（議員個人が非公開なのではなく、
-// サイト側にこのデータをまだ十分収録できていないため）。
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
-const memberSpeechAnalysisList = (memberSpeechAnalysisData as MemberSpeechAnalysisData).members;
-const citySpecialPosts = citySpecialPostsData as CitySpecialPost[];
-// councilSessions.jsonは既に「現在の議員任期（令和5年5月〜）」の会期のみを収録しているため、
-// 収録対象期間（councilSpeechPeriod.from）より前の会期は構造上含まれていない。
-const allSessionIdsInPeriod = (councilSessionsData as CouncilSession[]).map((s) => s.id);
-
-// Phase219：収録範囲の説明を固定文字列で持たず、実データから組み立てる（旧任期以前の
-// アーカイブ発言を表示している議員ページに、現任期専用の説明が出ないようにするため）。
-const archiveRangeLabel = archiveCoverageRangeLabel(
-  councilSpeechCoverage(speechSummaryData.members, councilSessions),
-);
 
 const PLACEHOLDER_PROFILE = "情報確認中";
 
@@ -141,12 +83,21 @@ const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function MemberDetailPage() {
-  const { id } = useParams<{ id: string }>();
-  const location = useLocation();
+  const { id = "" } = useParams<{ id: string }>();
+  const data = use(loadMemberDetail(id));
+  return <MemberDetailView data={data} />;
+}
+
+const EMPTY_SPEECHES: CurrentMemberDetailData["publishedMemberSpeeches"] = [];
+const EMPTY_BILL_VOTES: CurrentMemberDetailData["memberAllBillVotes"] = [];
+
+function MemberDetailView({ data }: { data: MemberDetailLoad }) {
   const [searchParams, setSearchParams] = useHydratedSearchParams();
-  const member = members.find((m) => m.id === id);
-  const formerMember = !member ? formerMembers.find((m) => m.id === id) : undefined;
-  const seo = getSeoForPath(location.pathname);
+  const current: CurrentMemberDetailData | undefined = data.kind === "member" ? data : undefined;
+  const member = current ? members.find((m) => m.id === current.id) : undefined;
+  const formerData: FormerMemberDetailData | undefined = data.kind === "former" ? data : undefined;
+  const formerMember = formerData?.formerMember;
+  const seo = data.seo;
   // Phase221：日本標準時の「今日」はハイドレーション完了後にだけ確定する
   // （プリレンダリング済みHTMLにビルド日時の判定結果を焼き付けないため）。
   const selectedTopic = searchParams.get("questionTopic") ?? "";
@@ -158,30 +109,20 @@ export function MemberDetailPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const memberQuestions = member
-    ? generalQuestions
-        .filter((q) => q.memberId === member.id)
-        .sort((a, b) => b.questionDate.localeCompare(a.questionDate))
-    : [];
+  const memberQuestions = current?.memberQuestions ?? [];
   // 議選委員等、市議会議員が兼務する特別職・行政委員会委員の役職（公式資料で同一人物と確認できたもののみ）。
-  const memberSpecialPosts = member ? citySpecialPosts.filter((p) => p.relatedMemberId === member.id) : [];
-  const speechRecord = member ? findMemberSpeechRecord(speechSummaryData.members, member.id) : undefined;
-  const publishedMemberSpeeches = publicSpeeches(speechRecord);
-  const topicAggregates = useMemo(() => aggregateMemberTopics(publishedMemberSpeeches), [publishedMemberSpeeches]);
-  const yearlyCounts = useMemo(
-    () => aggregateYearlySpeechCounts(publishedMemberSpeeches, allSessionIdsInPeriod),
-    [publishedMemberSpeeches],
-  );
+  const memberSpecialPosts = current?.memberSpecialPosts ?? [];
+  const speechRecord = current?.speechRecord ?? undefined;
+  const publishedMemberSpeeches = current?.publishedMemberSpeeches ?? EMPTY_SPEECHES;
+  // テーマ別・年別の集計は、ビルド時に同じ関数（aggregateMemberTopics・aggregateYearlySpeechCounts）で算出済み。
+  const topicAggregates = current?.topicAggregates ?? [];
+  const yearlyCounts = current?.yearlyCounts ?? [];
   const hasPendingSpeech = publishedMemberSpeeches.some((s) => s.summaryStatus !== "verified");
   const displayedSpeeches = selectedTopic
     ? publishedMemberSpeeches.filter((s) => s.topics.includes(selectedTopic))
     : publishedMemberSpeeches;
-  const memberAnalysis = member ? findMemberSpeechAnalysis(memberSpeechAnalysisList, member.id) : undefined;
-  const memberAllBillVotes = member
-    ? billVotes
-        .filter((b) => b.memberVotes.some((v) => v.memberId === member.id))
-        .sort((a, b) => (b.votingDate ?? "").localeCompare(a.votingDate ?? ""))
-    : [];
+  const memberAnalysis = current?.memberAnalysis ?? undefined;
+  const memberAllBillVotes = current?.memberAllBillVotes ?? EMPTY_BILL_VOTES;
   const memberVoteCounts = member
     ? memberAllBillVotes.reduce(
         (acc, b) => {
@@ -258,9 +199,8 @@ export function MemberDetailPage() {
 
   usePageTitle(seo);
 
-  if (formerMember) {
-    const formerSpeechRecord = findMemberSpeechRecord(speechSummaryData.members, formerMember.id);
-    const formerSpeeches = publicSpeeches(formerSpeechRecord);
+  if (formerData && formerMember) {
+    const formerSpeeches = formerData.formerSpeeches;
     return (
       <div className="space-y-4 px-4 py-4 sm:px-6">
         <Breadcrumbs items={seo.breadcrumbs} />
@@ -301,14 +241,13 @@ export function MemberDetailPage() {
           ) : (
             <ul className="space-y-2">
               {formerSpeeches.map((s) => {
-                const session = councilSessions.find((cs) => cs.id === s.sessionId);
                 return (
                   <li key={s.id}>
                     <Link
                       to={`/members/${formerMember.id}/questions/${s.id}`}
                       className={`block rounded-lg bg-surface-container-high p-3 text-sm text-primary underline ${linkClass}`}
                     >
-                      {session?.title ?? s.sessionId}
+                      {s.sessionTitle}
                       {s.date && `（${formatJapaneseDate(s.date)}）`}の{s.speechType}
                     </Link>
                   </li>
@@ -325,7 +264,7 @@ export function MemberDetailPage() {
     );
   }
 
-  if (!member) {
+  if (!member || !current) {
     return (
       <div className="px-4 py-6 sm:px-6">
         <BackLink to="/" label="議員一覧に戻る" />
@@ -340,24 +279,14 @@ export function MemberDetailPage() {
   // 会派内の役職（団長・幹事長等）。名簿に記載が無い議員は null（推測で補わない）。
   const factionOfficerRole = getFactionOfficerRole(member.factionId, member.id);
   const isProfileConfirmed = member.profile !== PLACEHOLDER_PROFILE;
-  const memberArchiveProfile = archiveMemberProfiles.find((p) => p.legacyMemberId === member.id);
-  const memberArchiveTerms = memberArchiveProfile
-    ? archiveMemberTerms
-        .filter((t) => t.memberProfileId === memberArchiveProfile.id)
-        .sort((a, b) => b.termStart.localeCompare(a.termStart))
-    : [];
+  const memberArchiveTerms = current.memberArchiveTerms;
   const mainThemes = Array.from(new Set(memberQuestions.flatMap((q) => q.topics)));
   const latestQuestions = memberQuestions.slice(0, 3);
   // 横断リンク（確認済みIDの明示的な関係だけを使う）：
   // ・選挙：選挙結果の候補者に、この議員のIDが紐付けられている選挙
   // ・提出した議案：会議録で提出者と確認できたもので、議案ページが公開されているもの
-  const memberElections = electionResultsForPerson(member.id);
-  const submittedBills = billProposalRoles
-    .filter((r) => r.personId === member.id && r.role === "submitter" && r.verificationStatus === "verified")
-    .flatMap((r) => {
-      const bill = publicBillVoteById.get(r.billId);
-      return bill ? [{ role: r, bill }] : [];
-    });
+  const memberElections = current.memberElections;
+  const submittedBills = current.submittedBills;
 
   // 公開記録による議会活動。議員の能力・優劣を示すものではなく、会議録で確認できた事実だけを数える。
   // 旧任期の発言（speech.term:"previous"、TASK-005系）を現職memberIdへ追加した場合でも、
@@ -365,15 +294,10 @@ export function MemberDetailPage() {
   // 値は councilActivityBarometer の getMemberActivityRecord を唯一の情報源とする。
   // 以前はこのページで同じ計算を別に書いていたため、議員活動のページと値が食い違い、
   // 議長を対象外にする扱いも反映されていなかった。
-  const activityRecord = getMemberActivityRecord(member);
+  // Phase303：getMemberActivityRecord・buildCouncilActivityProfile はビルド時に同じ引数で実行済み。
+  const activityRecord = current.activityRecord;
   // 7軸のプロフィール。数値は activityRecord から取り、二重に計算しない。
-  const activityProfile = buildCouncilActivityProfile(
-    member,
-    activityRecord,
-    activityTargetPeriodLabel(),
-    (membersDataForProfile as unknown[]).length,
-    debateTargetPeriodLabel(),
-  );
+  const activityProfile = current.activityProfile;
 
   return (
     <div className="space-y-4 px-4 py-4 sm:px-6">
@@ -468,7 +392,7 @@ export function MemberDetailPage() {
 
       <CouncilActivityRecordSection
         record={activityRecord}
-        targetPeriodLabel={activityTargetPeriodLabel()}
+        targetPeriodLabel={current.activityTargetPeriodLabel}
         updatedAt={member.updatedAt ?? member.verifiedAt}
       />
 
@@ -577,7 +501,7 @@ export function MemberDetailPage() {
                       to={`/elections/${e.id}`}
                       className={`inline-flex min-h-11 items-center text-sm break-words text-primary underline ${linkClass}`}
                     >
-                      {e.electionDatePrecision === "month" ? formatElectionDate(e) : formatJapaneseDate(e.electionDate)}　{e.electionName}
+                      {e.dateLabel}　{e.electionName}
                     </Link>
                   </li>
                 ))}
@@ -654,11 +578,11 @@ export function MemberDetailPage() {
         {member.committees.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {member.committees.map((committee) => {
-              const matched = getCommitteeByName(committee);
-              return matched ? (
+              const matchedId = current.committeeIdsByName[committee];
+              return matchedId ? (
                 <Link
                   key={committee}
-                  to={`/committees/${matched.id}`}
+                  to={`/committees/${matchedId}`}
                   className="inline-flex min-h-11 items-center rounded-full bg-surface-container-high px-3 py-1 text-sm text-on-surface-variant transition hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   {committee}
@@ -727,7 +651,7 @@ export function MemberDetailPage() {
                     </span>
                     <CouncilSessionStatusBadge
                       session={
-                        scheduledSessionByName.get(q.sessionName) ?? {
+                        current.questionSessionsByName[q.sessionName] ?? {
                           phase: councilSessionPhaseForSessionName(q.sessionName),
                           firstQuestionDate: q.questionDate,
                           lastQuestionDate: q.questionDate,
@@ -769,8 +693,8 @@ export function MemberDetailPage() {
               </p>
               <p className="mt-1 text-xs text-on-surface-variant">
                 収録対象：令和5年5月15日（令和5年第1回臨時会、現在の議員任期における最初の本会議）以降に開催された本会議
-                {publishedMemberSpeeches.some(isArchiveSpeech) &&
-                  `。この議員のページには、現任期より前に開催された本会議の記録（旧任期以前の一般質問アーカイブ${archiveRangeLabel ? `。現在の収録範囲：${archiveRangeLabel}` : ""}）も含みます`}
+                {current.hasArchiveSpeech &&
+                  `。この議員のページには、現任期より前に開催された本会議の記録（旧任期以前の一般質問アーカイブ${current.archiveRangeLabel ? `。現在の収録範囲：${current.archiveRangeLabel}` : ""}）も含みます`}
               </p>
 
               {speechRecord && (
@@ -1006,9 +930,9 @@ export function MemberDetailPage() {
                       >
                         質問・答弁の詳細を見る
                       </Link>
-                      {relatedRecordsIndex.speechToQuestion[s.id] && (
+                      {s.relatedQuestionId && (
                         <Link
-                          to={`/questions/${relatedRecordsIndex.speechToQuestion[s.id].questionId}`}
+                          to={`/questions/${s.relatedQuestionId}`}
                           className={`ml-4 mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary underline ${linkClass}`}
                         >
                           同じ質問の一般質問ページ

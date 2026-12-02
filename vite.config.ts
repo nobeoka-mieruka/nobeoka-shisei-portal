@@ -48,7 +48,111 @@ export function homeSummaryPlugin(): Plugin {
   }
 }
 
+/**
+ * Phase302・303：ビルド時にNode上で関数を実行し、結果（JSON）だけを仮想モジュールとして埋め込む汎用プラグイン。
+ * homeSummaryPlugin と同じ仕組み（runnerImport）を、複数の仮想モジュール・接頭辞付きIDへ広げたもの。
+ *
+ * - sourceFile のモジュールはビルド1回につき1度だけ読み込み、各仮想モジュールの生成に使い回す。
+ * - クライアント用ビルドとプリレンダリング用SSRビルドの両方がこの設定を読むため、
+ *   プリレンダリング済みHTMLとハイドレーション時のデータは一致する。
+ * - 開発サーバーでは入力データ・関数の変更時に仮想モジュールを作り直してページを再読込みする。
+ */
+interface BuildTimeModuleOptions<M> {
+  name: string
+  /** projectRoot からの相対パス。 */
+  sourceFile: string
+  /** 仮想モジュールIDなら生成用のキー（任意の文字列）を、対象外なら undefined を返す。 */
+  match(id: string): string | undefined
+  /** 読み込んだ sourceFile のモジュールとキーから、仮想モジュールのソースコードを返す。 */
+  render(module: M, key: string): string
+}
+
+export function buildTimeModulePlugin<M>(options: BuildTimeModuleOptions<M>): Plugin {
+  const sourceFile = path.join(projectRoot, options.sourceFile)
+  let loaded: Promise<{ module: M; dependencies: Set<string> }> | undefined
+  const loadedIds = new Set<string>()
+  const getModule = () => {
+    // configFile:false … このvite.config.ts自身を再読込みしない（プラグインの再帰実行を防ぐ）。
+    loaded ??= runnerImport<M>(sourceFile, { configFile: false, root: projectRoot, logLevel: 'error' }).then(
+      ({ module, dependencies }) => ({
+        module,
+        dependencies: new Set(dependencies.map((d) => path.resolve(projectRoot, d))),
+      }),
+    )
+    return loaded
+  }
+  return {
+    name: options.name,
+    resolveId(id) {
+      return options.match(id) === undefined ? undefined : '\0' + id
+    },
+    async load(id) {
+      if (!id.startsWith('\0')) return undefined
+      const key = options.match(id.slice(1))
+      if (key === undefined) return undefined
+      const { module, dependencies } = await getModule()
+      for (const dep of dependencies) this.addWatchFile(dep)
+      loadedIds.add(id)
+      return options.render(module, key)
+    },
+    // 開発サーバー：入力データ・関数が変わったら仮想モジュールを作り直してページを再読込みする。
+    async hotUpdate({ file, server }) {
+      if (!loaded) return
+      const { dependencies } = await loaded
+      if (!dependencies.has(path.resolve(file))) return
+      loaded = undefined
+      for (const id of loadedIds) {
+        const mod = this.environment.moduleGraph.getModuleById(id)
+        if (mod) this.environment.moduleGraph.invalidateModule(mod)
+      }
+      server.ws.send({ type: 'full-reload' })
+    },
+  }
+}
+
+/**
+ * Phase302：/questions/ の確認済み一般質問アーカイブ（src/lib/questionsArchive.ts）。
+ * councilSpeechSummaries.json（約4.7MB）をブラウザへ送らず、一覧・絞り込みに必要な値だけを埋め込む。
+ * キーワード検索用の本文（質問項目の件名・要旨）は別の仮想モジュールにし、ページ側で遅延読み込みする。
+ */
+export function questionsArchivePlugin(): Plugin {
+  type M = { computeQuestionsArchive(): unknown; computeQuestionsArchiveSearchTexts(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-questions-archive',
+    sourceFile: 'src/lib/questionsArchive.ts',
+    match: (id) =>
+      id === 'virtual:questions-archive' ? 'list' : id === 'virtual:questions-archive-search' ? 'search' : undefined,
+    render: (m, key) =>
+      `export default ${JSON.stringify(key === 'list' ? m.computeQuestionsArchive() : m.computeQuestionsArchiveSearchTexts())}`,
+  })
+}
+
+/**
+ * Phase303：/members/:id の議員詳細（src/lib/memberDetailData.ts）。
+ * 議員ごとに表示に必要なデータだけを算出して `virtual:member-detail:<id>` に分け、
+ * `virtual:member-detail-loaders` が id → 動的import の対応表を持つ（ページは開いた議員の分だけ読み込む）。
+ */
+export function memberDetailPlugin(): Plugin {
+  type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
+  const prefix = 'virtual:member-detail:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-member-detail',
+    sourceFile: 'src/lib/memberDetailData.ts',
+    match: (id) =>
+      id === 'virtual:member-detail-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .memberDetailIds()
+          .map((memberId) => `  ${JSON.stringify(memberId)}: () => import(${JSON.stringify(prefix + memberId)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildMemberDetailData(key))}`
+    },
+  })
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), homeSummaryPlugin()],
+  plugins: [react(), tailwindcss(), homeSummaryPlugin(), questionsArchivePlugin(), memberDetailPlugin()],
 })

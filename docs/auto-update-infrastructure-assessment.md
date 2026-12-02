@@ -83,3 +83,45 @@ OCR：`ocr-pdf-page-windows.ps1`／`ocr-batch-pdf-windows.ps1`（WinRT、Windows
 
 **今回のセッションでは、上記1-3のコード実装は行っていない**（既存の正常な自動更新・
 GitHub Actionsを壊すリスクを避けるため、設計提案のみに留めた）。
+
+## 5. 自動PRの運用・障害時の復旧（Phase300・Phase306、2026-12-02追記）
+
+### 5.1 仕組み（sync-council-data.yml）
+
+| 項目 | 内容 |
+|---|---|
+| 有効化条件 | リポジトリ設定「Allow GitHub Actions to create and approve pull requests」＋リポジトリ変数 `BOT_PULL_REQUESTS_ENABLED=true`。未設定なら従来どおりブランチもPRも作らず、ジョブ要約とArtifactだけを残す |
+| ブランチ | 固定名 `bot/sync-council-data`。未マージの自動PRがあれば同じブランチ・同じPRへ差分を集約する（日時付きブランチを毎回作らない） |
+| 新規PRの条件 | 実質的な変更（新規・内容変更・削除）がある時だけ。確認日時（lastCheckedAt）だけの更新では作らない。手動実行の `pr_mode=always` は例外 |
+| 巡回の基準 | 未マージの自動PRがあれば、そのブランチの `councilWatchedDocuments.json`（初回検出日・削除検知回数を引き継ぐ）。ただしPR作成後に main 側で同ファイルが変更されていれば main を優先 |
+| 権限 | 巡回ジョブ `sync`：contents read・pull-requests read（npm ci・ビルドを実行するため書き込み権限なし、トークンを.git/configへ残さない）／PR専用ジョブ `open-pr`：contents write・pull-requests write・actions write（npm ciは実行しない） |
+| 検証 | `npm run check`（validate:data・typecheck・lint・build）が成功した場合だけPR用データを `open-pr` へ渡す。PR上では `pr-checks.yml`（validate:data・typecheck・lint・test・build）を bot が workflow_dispatch で起動する（GITHUB_TOKENのPRには pull_request イベントのワークフローが起動しないため）。人が作るPRは pull_request で同じ検証が走る |
+| PR本文 | `scripts/auto-update/bot-pr/build-sync-pr-body.mjs`：差分要約・資料ごとの公式出典URL（許可ドメインのみ）・検証結果・取得失敗／構造変化の疑い・マージ前チェックリスト |
+| 履歴 | Artifact `bot-pr-history-<run_id>`（90日）とジョブ要約。PR更新時はPRへコメントを追加 |
+| 禁止事項 | 自動承認・自動マージ（`gh pr merge`・`--auto`・`gh pr review` は使わない。`scripts/test-workflow-branch-policy.mjs` で回帰テスト）。GREENでも人が確認してマージする |
+
+### 5.2 PR本文だけを確認する（データに差分が無くてもよい検証方法）
+
+Actions 画面または `gh workflow run sync-council-data.yml -f force=true -f pr_mode=preview` で実行すると、
+120時間ゲートを無視して巡回し、PR本文をジョブ要約と Artifact（`sync-council-data-report` 内の `pr-body.md`・`pr-meta.json`）に残す。
+ブランチ・PRは作らない。ローカルでは次で本文だけを作れる（データは書き換えない）：
+
+```bash
+git show origin/main:src/data/councilWatchedDocuments.json > /tmp/main-watched.json
+node scripts/auto-update/bot-pr/build-sync-pr-body.mjs --report=reports/sync-council-data-report.json \
+  --base=/tmp/main-watched.json --current=src/data/councilWatchedDocuments.json --out-dir=/tmp/bot-pr
+```
+
+### 5.3 障害時の復旧
+
+| 症状 | 対応 |
+|---|---|
+| 自動PRの内容が誤っている | PRをマージせずにクローズする。次回の巡回は main を基準にやり直す（クローズ済みPRのブランチは再利用されても main を取り込み、内容は最新の巡回結果で置き換えられる）。不要ならブランチを削除する：`git push origin --delete bot/sync-council-data` |
+| 誤った自動PRをマージしてしまった | `scripts/auto-update/integration/rollback-policy.md` §2 の手順で `git revert`（force push しない） |
+| 「対象外のファイルが衝突しました」で open-pr が失敗 | 自動PRをクローズし、ブランチ `bot/sync-council-data` を削除してから再実行する（次回は新しいブランチで作り直す） |
+| 「PR作成に失敗」 | Settings > Actions > General の「Allow GitHub Actions to create and approve pull requests」を確認。今回新しく作ったブランチは自動で削除される（push時のSHAと一致する場合のみ） |
+| PR checks が起動しない | Actions 画面で「PR checks」を `bot/sync-council-data` に対して手動実行（`gh workflow run pr-checks.yml --ref bot/sync-council-data`） |
+| 巡回スクリプトが異常終了 | ジョブが失敗として通知される（pipefail）。ログと Artifact `sync-council-data-report` の `sync-output.log` を確認 |
+| 「構造変化の疑い（削除検知を停止）」の警告 | 公式サイトの一覧ページの構造変更・障害の可能性。データの削除検知は止めてあるので、ページを目視確認し、必要なら `scripts/sync-council-data.mjs` の解析を修正する |
+| 120時間ゲートの状態がおかしい | Actions のキャッシュ `sync-council-data-state-*` を削除する（`gh cache list` → `gh cache delete <id>`）か、`force=true` で手動実行 |
+| 自動PRを止めたい | `gh variable set BOT_PULL_REQUESTS_ENABLED --body false`（または変数を削除）。以後はブランチ・PRを作らない既定動作に戻る |

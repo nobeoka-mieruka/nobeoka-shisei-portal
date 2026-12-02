@@ -6,3 +6,30 @@ declare module "virtual:home-summary" {
   const summary: import("../lib/homeSummary").HomeSummary;
   export default summary;
 }
+
+/**
+ * Phase302：vite.config.ts の questionsArchivePlugin がビルド時に生成する仮想モジュール。
+ * 中身は src/lib/questionsArchive.ts の computeQuestionsArchive() の戻り値（JSON化したもの）。
+ */
+declare module "virtual:questions-archive" {
+  const archive: import("../lib/questionsArchive").QuestionsArchiveSummary;
+  export default archive;
+}
+
+/**
+ * Phase302：キーワード検索用の本文（computeQuestionsArchiveSearchTexts()）。
+ * i番目が virtual:questions-archive の speeches[i] に対応する。初回表示には使わず、遅延読み込みする。
+ */
+declare module "virtual:questions-archive-search" {
+  const searchTexts: string[][];
+  export default searchTexts;
+}
+
+/**
+ * Phase303：vite.config.ts の memberDetailPlugin が生成する、議員ID → 議員別データの動的importの対応表。
+ * 各議員のデータは src/lib/memberDetailData.ts の buildMemberDetailData(id) の戻り値（JSON化したもの）。
+ */
+declare module "virtual:member-detail-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/memberDetailData").MemberDetailData }>>;
+  export default loaders;
+}

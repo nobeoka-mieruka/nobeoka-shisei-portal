@@ -198,5 +198,21 @@
     "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/soshiki-12-78.xml",
     "existingImplementation": null,
     "notes": "Phase295（2026-12-02）で追加。延岡市公式サイトが配信する監査委員事務局のRSS（/soshiki/78/ のページに掲載）。定期監査報告書（/soshiki/78/31306.html）・財政援助団体等監査報告書（1208.html）などの新規掲載・更新で内容が変わる。監査結果を収録する欄は現時点でサイトに無い（Phase287 W06）ため、検知した内容は人が確認し、必要に応じて報告・タスク化する。"
+  },
+  {
+    "id": "council-newsletter",
+    "category": "publication",
+    "categoryLabel": "のべおか市議会だより（最新号・バックナンバー）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1457.html",
+    "existingImplementation": null,
+    "notes": "Phase305（2026-12-02）で追加。延岡市議会「のべおか市議会だより（最新号）を掲載しました」ページ。generalQuestions.json の newsletterUrl・billVotes.json の関連資料（例：第109号 attachment/29534.pdf）の掲載元。新しい号（第28回定例会〔12月定例会〕の内容は次号以降の見込み）の掲載でページの内容が変わる。12月定例会以前は、市議会だよりの新しい号を検知する仕組みが無かった（sync-council-data.mjs・update-council-documents の対象外）。検知のみで、号の内容の反映は人が紙面を確認してから行う。2026-12-02に2回取得し、HTTP 200と正規化ハッシュが一致することを確認した（最新号は第109号、ページ更新日2026年11月2日）。"
+  },
+  {
+    "id": "council-news-rss",
+    "category": "publication",
+    "categoryLabel": "延岡市議会の新着情報（RSS）",
+    "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/site-26.xml",
+    "existingImplementation": null,
+    "notes": "Phase305（2026-12-02）で追加。延岡市公式サイトが配信する延岡市議会の新着情報RSS（議会トップページ /site/gikai/ に掲載）。会議日程（6758.html）、議案等審議結果（1456.html）、質問通告書（1416.html）、市議会だより（1457.html）、YouTube配信（28033.html）、意見書・決議（19435.html）、議員の訃報などの掲載・更新で内容が変わる。会議日程・審議結果・通告書・意見書は既存の仕組み（sync-council-data.mjs・update-council-documents）が個別に取り込むため、本対象は取り込みではなく、議会サイト全体の更新を見落とさないための補助（12月定例会の確定日程・録画配信・閉会後の資料の掲載に気づくため）。YouTube配信ページ（28033.html）は単独では監視していない。2026-12-02に2回取得し、HTTP 200と正規化ハッシュが一致することを確認した（最新項目は2026-12-01の質問通告書）。"
   }
 ]

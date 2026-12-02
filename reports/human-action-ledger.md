@@ -11,7 +11,7 @@
 | 指標 | 件数 |
 | --- | ---: |
 | validate:data errors | 0 |
-| validate:data warnings | 26 |
+| validate:data warnings | 28 |
 | 未完了タスク | 12 |
 | うち一次資料の公開待ち（自動再確認対象） | 1 |
 | うち人手対応が必要 | 11 |

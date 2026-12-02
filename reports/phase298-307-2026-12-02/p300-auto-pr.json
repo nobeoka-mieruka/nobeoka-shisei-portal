@@ -1,0 +1,77 @@
+{
+  "phase": "300",
+  "title": "自動PR作成機能の有効化（ローカル実装）",
+  "baseDate": "2026-12-02",
+  "status": "implemented-locally-awaiting-push-and-repo-settings",
+  "repoStateObserved": {
+    "visibility": "public",
+    "allowAutoMerge": false,
+    "deleteBranchOnMerge": false,
+    "mainBranchProtection": "none",
+    "defaultWorkflowPermissions": "read",
+    "canApprovePullRequestReviews": false,
+    "botPullRequestsEnabledVariable": "unset",
+    "existingBotBranches": 0
+  },
+  "design": {
+    "workflow": ".github/workflows/sync-council-data.yml",
+    "branch": "bot/sync-council-data",
+    "duplicatePrevention": [
+      "固定ブランチ名",
+      "同一リポジトリの開いている自動PR（isCrossRepository == false）があれば gh pr edit で本文更新・集約コメント、新規PRは作らない",
+      "未マージPRのブランチ内容を巡回の基準にする（mainで同ファイルが変更されていればmain優先）",
+      "既存ブランチは git merge origin/main で最新化（force push なし）",
+      "新規PRは実質的な変更（新規・内容変更・削除）がある時だけ",
+      "資料の重複登録防止は既存の 種別＋原文URL 照合と SHA-256 ハッシュ比較を流用"
+    ],
+    "prBodyGenerator": "scripts/auto-update/bot-pr/build-sync-pr-body.mjs",
+    "prBodySections": ["自動承認・自動マージしない旨", "実行情報", "更新差分の要約", "新規・変更された資料（公式資料リンク）", "カテゴリ別結果", "取得失敗・構造変化の疑い", "公式出典URL", "データ検証結果", "対象外カテゴリ", "変更対象ファイル", "マージ前チェックリスト"],
+    "permissions": {
+      "workflowDefault": { "contents": "read" },
+      "sync": { "contents": "read", "pull-requests": "read", "persistCredentials": false },
+      "open-pr": { "contents": "write", "pull-requests": "write", "actions": "write", "jobLevelOptIn": "vars.BOT_PULL_REQUESTS_ENABLED == 'true'", "runsNpmCi": false },
+      "pr-checks": { "contents": "read" }
+    },
+    "ci": {
+      "workflow": ".github/workflows/pr-checks.yml",
+      "triggers": ["pull_request (main)", "workflow_dispatch"],
+      "steps": ["npm run validate:data", "npm run typecheck", "npm run lint", "npm test", "npm run build"],
+      "botTrigger": "open-pr ジョブが gh workflow run pr-checks.yml --ref bot/sync-council-data を実行"
+    },
+    "history": "Artifact bot-pr-history-<run_id>（90日）＋ジョブ要約＋PR更新時のコメント（scripts/auto-update/bot-pr/record-history.mjs）",
+    "errorNotification": ["巡回スクリプト異常終了はpipefailでジョブ失敗", "取得失敗・構造変化は ::warning:: とPR本文", "PR作成失敗は ::error:: とジョブ要約"],
+    "prModes": { "auto": "実質的な変更がある時だけ新規PR（既存PRには集約）", "preview": "本文のみ作成しジョブ要約とArtifactへ（ブランチ・PRなし）", "always": "確認日時のみの更新でもPRを作成・更新" },
+    "unchanged": ["GREEN/YELLOW/RED判定基準", "auto-update-dryrun.yml の gate", "自動承認・自動マージは行わない"]
+  },
+  "parentCommands": [
+    "（commit・push：workflowスコープ付きトークン）",
+    "gh api -X PUT repos/nobeoka-mieruka/nobeoka-shisei-portal/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true",
+    "gh api repos/nobeoka-mieruka/nobeoka-shisei-portal/actions/permissions/workflow",
+    "gh variable set BOT_PULL_REQUESTS_ENABLED --body true --repo nobeoka-mieruka/nobeoka-shisei-portal",
+    "gh workflow run sync-council-data.yml --ref main -f force=true -f pr_mode=preview",
+    "gh run list --workflow sync-council-data.yml --limit 1",
+    "gh run watch <run-id>",
+    "gh run download <run-id> -n sync-council-data-report",
+    "gh workflow run sync-council-data.yml --ref main -f force=true -f pr_mode=always",
+    "gh pr list --head bot/sync-council-data --state open",
+    "gh pr view <PR番号> --json title,body,headRefName,autoMergeRequest,reviewDecision",
+    "gh run list --workflow pr-checks.yml --branch bot/sync-council-data --limit 3",
+    "gh pr checks <PR番号>",
+    "gh run download <run-id> -n bot-pr-history-<run-id>",
+    "（任意）gh pr close <PR番号> --delete-branch"
+  ],
+  "verification": {
+    "testWorkflowBranchPolicy": { "checks": 107, "failures": 0, "newRulesFailOnPreviousHead": 17 },
+    "testBotPrSafety": { "checks": 8, "failures": 0 },
+    "testMonitoringPhase295": "53 passed",
+    "testQuestionNoticeLifecycle": "32 passed",
+    "actionlint": "1.7.12, 0 findings (shellcheck unavailable)",
+    "bashSyntaxOfRunBlocks": "0 errors",
+    "openPrBranchSimulation": ["created", "unchanged (no push)", "updated after main moved (merge)", "allowed-file conflict resolved", "other-file conflict aborted with failure"],
+    "localPrBodyPreview": "HEAD~3 vs current: added 18, changed 16 (src/data not modified)",
+    "validateData": "errors=0",
+    "typecheck": "pass",
+    "lint": "0 errors (existing warnings only)",
+    "build": "not run (instructed)"
+  }
+}
