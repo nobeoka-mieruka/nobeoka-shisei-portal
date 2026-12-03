@@ -72,7 +72,7 @@ FCP は全ページ約1.0秒で同等。/questions/・/members/* のプリレン
 
 ## 6. 未解決・ユーザー判断事項
 
-- **workflow スコープ**：別ターミナルで `gh auth refresh -h github.com -s workflow` を実行（端末認証）。その後、親が .github/workflows の変更を push し、Actions の「PRの作成を許可」設定（`can_approve_pull_request_reviews=true`、既定権限は read のまま）・`BOT_PULL_REQUESTS_ENABLED=true` を設定して、実際の自動PR作成と pr-checks の起動を確認する。
+- **workflow スコープ**：2026-12-03に解決。自動PR #1 の作成・PR checks成功・集約を確認（p300-auto-pr.md §6）。PR #1 は人が確認してマージまたはクローズする。
 - **政治資金の未登録候補7団体**（公式記載上の関連あり、承認範囲外のため未登録）：山本あけみ後援会（m25）、後藤もりみつ後援会（m12）、中島よしはる後援会（m15）、みねだ克明後援会（m23）、吉田茂仁後援会（m26）、松本てつや後援会（fm07）、三上毅後援会（fm04、解散）。根拠不足5団体・政党支部の扱いも判断待ち。
 - **ブランチ保護**：main にブランチ保護が無く、pr-checks を必須チェックにするには設定が必要。
 - 提案（未実施）：会期中の巡回間隔短縮（Phase305）、update-council-documents の権限分離・action の SHA 固定（Phase306）、TASK-221（modulepreload）、他の長い一覧への content-visibility 展開。

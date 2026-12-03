@@ -105,3 +105,15 @@
 - open-pr のブランチ処理をローカルの bare リポジトリ＋gh スタブで模擬：新規作成→`created`、同一内容→`unchanged`（push なし）、main 進行後→merge して `updated`、main 側で対象ファイル変更→衝突を巡回結果で解決、対象外ファイルの衝突→中止して失敗、のすべてが想定どおり
 - `npm run validate:data`：errors=0、`npm run typecheck`：成功、`npm run lint`：エラー0（既存の警告のみ）
 - `npm run build` は指示により未実行（PR checks で実行される）
+
+## 6. 実地検証の結果（2026-12-03、親）
+
+- 認証：nobeoka-mieruka に workflow スコープを付与（端末認証）。agate0354-admin の設定は変更していない。トークンは出力していない。
+- push：`3b99e285`（.github/workflows の4ファイルのみ。actionlint 0件、test-bot-pr-safety 8件・test-workflow-branch-policy 107件成功）。
+- 設定変更：Actions のワークフロー権限 `can_approve_pull_request_reviews` false→true（GitHub の「Actions によるPR作成・承認を許可」。既定権限は read のまま。ワークフロー側で承認・マージ操作は使わない）。リポジトリ変数 `BOT_PULL_REQUESTS_ENABLED=true`。
+- preview（run 47000637619）：成功。substantive=false（確認日時のみ97件）、PRは作成せず、履歴 action=preview。
+- always（run 47001063352）：成功。PR #1（bot/sync-council-data、作成者 github-actions、変更2ファイル：councilWatchedDocuments.json・sync-council-data-report.json、確認日時の更新のみ）。autoMergeRequest=null、レビュー0件。履歴 action=created ci=dispatched。
+- PR checks（run 47001394105、workflow_dispatch）：成功。PR先頭コミット 7d8ac1c8 のチェックとして記録。
+- 重複防止（run 47001728225）：未マージのPR #1 を巡回の基準にし、新しいPRは作られず同じPRを更新（action=updated）。PRは #1 の1件のみ。
+- 補足：bot 作成PRで pull_request イベントの PR checks も起動したが、GitHub の仕様で「action_required」（管理者の実行承認待ち）。workflow_dispatch 側で検証済みのため承認は不要。
+- PR #1 は実データ（確認日時）のみで、人による確認後にマージまたはクローズする（自動では行わない）。

@@ -11594,6 +11594,6 @@ BLOCKED理由・再開条件：
 
 ### TASK-223 自動更新・政治資金・高速化・信頼性強化（2026-12-02、Phase298〜307）
 
-状態：IN_PROGRESS（2026-12-02、ユーザー指示）
+状態：DONE（2026-12-03。workflow権限取得後に 3b99e285 をpush、Actionsの「PR作成を許可」とBOT_PULL_REQUESTS_ENABLED=true を設定。preview→always の実行で自動PR #1 を作成（確認日時のみの更新、自動マージなし）、PR checks 成功、再実行で同じPRへ集約。詳細は reports/phase298-307-2026-12-02/p300-auto-pr.md §6）
 優先度：A
 内容：Phase298＝GitHub認証・ワークフロー修正の反映、Phase299＝政治資金の追加調査（いのはなさとし後援会・うちだりさ後援会は公式資料で関連を確認できた場合のみ登録、他の未登録団体・過去年度の照合）、Phase300＝自動PR作成（BOT_PULL_REQUESTS_ENABLED、自動承認・自動マージなし）、Phase301＝TASK-222、Phase302＝一般質問ページ高速化、Phase303＝議員詳細ページ高速化、Phase304＝データ訂正履歴・政治資金の整合性監査、Phase305＝12月定例会の監視強化、Phase306＝自動更新の安全性監査、Phase307＝統合・最終品質監査。成果は `reports/phase298-307-2026-12-02/`。TASK-217・219は公式資料公開までWAITING_EXTERNAL。
