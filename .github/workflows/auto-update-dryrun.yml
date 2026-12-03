@@ -87,9 +87,14 @@ jobs:
 
       - name: Resolve run parameters
         id: params
+        # Phase306：入力値は環境変数で渡し、許可値だけを通す（スクリプトインジェクション対策）。
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TARGET: ${{ github.event.inputs.target }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TARGET="${{ github.event.inputs.target }}"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TARGET="$INPUT_TARGET"
+            case "$TARGET" in all|bills|questions|finance|population) ;; *) echo "::error::不正なtarget入力です"; exit 1 ;; esac
           else
             TARGET="all"
           fi

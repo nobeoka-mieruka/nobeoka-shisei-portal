@@ -11,6 +11,18 @@ name: Sync council data (5-day check)
 # このファイル自体はactions/cacheで実行間を跨いで保持する（Gitへはコミットしない）。
 #
 # cronはUTC基準のため、日本時間 午前3時30分ごろ（UTC 18:30、前日）に設定している。
+#
+# 【Phase300：自動PR（リポジトリ変数 BOT_PULL_REQUESTS_ENABLED=true のときだけ有効）】
+# - ブランチ名は固定（bot/sync-council-data）。未マージの自動PRがあれば、新しいPRを作らず
+#   同じブランチ・同じPRへ差分を集約する（巡回の基準データも、そのPRブランチの内容を使う）。
+# - 新しいPRを作るのは「実質的な変更」（新規・内容変更・削除）がある時だけ。確認日時だけの更新では作らない
+#   （手動実行で pr_mode=always を選んだ場合を除く）。
+# - PR本文：更新差分の要約・公式出典URL・データ検証結果（scripts/auto-update/bot-pr/build-sync-pr-body.mjs）。
+# - 自動承認・自動マージはしない（gh pr merge / --auto / gh pr review を使わない）。GREENでも人が確認してマージする。
+# - GITHUB_TOKEN で作ったPRには pull_request イベントのワークフローが起動しないため、PR作成・更新後に
+#   PR checks（.github/workflows/pr-checks.yml）を workflow_dispatch でbotブランチに対して起動する。
+# - 書き込み権限は、PR作成専用の open-pr ジョブにだけ与える（巡回ジョブは読み取りのみ）。
+# - 作成・更新の履歴は Artifact（bot-pr-history-<run_id>）とジョブ要約に残す。
 on:
   schedule:
     - cron: "30 18 * * *"
@@ -20,19 +32,39 @@ on:
         description: "120時間ゲートを無視して即時実行する"
         type: boolean
         default: false
+      pr_mode:
+        description: "自動PRの扱い（auto=実質的な変更がある時だけ／preview=本文だけ作りPRは作らない／always=確認日時のみの更新でもPRを作成・更新）"
+        type: choice
+        options:
+          - auto
+          - preview
+          - always
+        default: auto
 
+# 既定は読み取りのみ。必要な権限はジョブ単位で与える。
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: sync-council-data
   cancel-in-progress: false
 
+env:
+  BOT_BRANCH: bot/sync-council-data
+  WATCHED_JSON: src/data/councilWatchedDocuments.json
+  SYNC_REPORT: reports/sync-council-data-report.json
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      # 未マージの自動PRがあるか（差分を集約するか）を調べるためだけに使う。
+      pull-requests: read
+    outputs:
+      open_pr: ${{ steps.prbody.outputs.open_pr }}
+      pr_open: ${{ steps.base.outputs.pr_open }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,6 +73,8 @@ jobs:
           # 浅いclone（デフォルト）だと未変更ファイルの履歴を辿れずlastmodがビルド実行日に
           # フォールバックしてしまう問題があった（詳細はupdate-council-documents.yml参照）。
           fetch-depth: 0
+          # Phase306：このジョブはnpm ci・ビルドを実行するため、トークンを.git/configへ残さない。
+          persist-credentials: false
 
       - name: Restore sync state
         uses: actions/cache/restore@v4
@@ -59,11 +93,54 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Keep the main version of the watched list (PR本文の差分比較用)
+        run: |
+          mkdir -p "$RUNNER_TEMP/bot-pr"
+          git show "HEAD:$WATCHED_JSON" > "$RUNNER_TEMP/bot-pr/main-watched.json"
+
+      # 未マージの自動PRがある場合は、そのブランチの councilWatchedDocuments.json を巡回の基準にする
+      # （前回検出した新規資料の初回検出日・削除検知の連続回数を引き継ぎ、同じPRへ差分を集約するため）。
+      # ただし、PRブランチ作成後に main 側でこのファイルが変更されていた場合は、main の内容を優先する
+      # （人がmainで直した内容をbotが巻き戻さないため）。他リポジトリ（fork）からのPRは対象にしない。
+      - name: Use the pending bot PR as the crawl base (差分を同じPRへ集約)
+        id: base
+        if: vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          CRAWL_BASE=main
+          PR_OPEN=false
+          PR_NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BOT_BRANCH" --base main --state open \
+            --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            PR_OPEN=true
+            git fetch --no-tags origin "+refs/heads/$BOT_BRANCH:refs/remotes/origin/$BOT_BRANCH"
+            MERGE_BASE="$(git merge-base HEAD "origin/$BOT_BRANCH")"
+            if git diff --quiet "$MERGE_BASE" HEAD -- "$WATCHED_JSON"; then
+              git show "origin/$BOT_BRANCH:$WATCHED_JSON" > "$RUNNER_TEMP/bot-pr/pending-watched.json"
+              node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$RUNNER_TEMP/bot-pr/pending-watched.json"
+              cp "$RUNNER_TEMP/bot-pr/pending-watched.json" "$WATCHED_JSON"
+              CRAWL_BASE=pending-pr
+              echo "未マージの自動PR #$PR_NUMBER のブランチ内容を巡回の基準にします（差分を同じPRへ集約）。"
+            else
+              echo "::notice::自動PR #$PR_NUMBER の作成後に main 側で $WATCHED_JSON が変更されているため、main の内容を基準に巡回します。"
+            fi
+          fi
+          echo "crawl_base=$CRAWL_BASE" >> "$GITHUB_OUTPUT"
+          echo "pr_open=$PR_OPEN" >> "$GITHUB_OUTPUT"
+
+      # Phase306：pipefail を付け、巡回スクリプトの異常終了（SYNC_RAN=error）を tee で握りつぶさない
+      # （以前は失敗してもステップが成功扱いになり、通知が出なかった）。
+      # 入力値は ${{ }} を run: へ直接展開せず、環境変数経由で渡す（スクリプトインジェクション対策）。
       - name: Run council data sync
         id: sync
+        env:
+          FORCE_INPUT: ${{ github.event.inputs.force }}
         run: |
+          set -o pipefail
           FORCE_FLAG=""
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+          if [ "$FORCE_INPUT" = "true" ]; then
             FORCE_FLAG="--force"
           fi
           node scripts/sync-council-data.mjs $FORCE_FLAG | tee sync-output.log
@@ -73,7 +150,9 @@ jobs:
             echo "ran=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # 検証（validate:data・typecheck・lint・build）が成功した場合だけ、後続のPR作成へ進む。
       - name: Validate / typecheck / lint / build
+        id: check
         if: steps.sync.outputs.ran == 'true'
         run: npm run check
 
@@ -92,11 +171,68 @@ jobs:
         id: diff
         if: steps.sync.outputs.ran == 'true'
         run: |
-          if git status --porcelain -- src/data/councilWatchedDocuments.json | grep -q .; then
+          if git status --porcelain -- "$WATCHED_JSON" | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      # 取得失敗・構造変化の疑いは、PRの有無にかかわらず実行画面の注釈として通知する。
+      - name: Warn about fetch errors and listing anomalies
+        if: steps.sync.outputs.ran == 'true'
+        run: |
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync(process.env.SYNC_REPORT, "utf8"));
+            for (const c of r.categories ?? []) {
+              if (c.status !== "ok") console.log(`::warning::${c.categoryLabel ?? c.category}: 取得できませんでした（${c.status}）`);
+              else if ((c.errors ?? 0) > 0) console.log(`::warning::${c.categoryLabel}: 資料の取得失敗 ${c.errors}件`);
+              if (c.anomaly) console.log(`::warning::${c.categoryLabel}: 構造変化の疑い（削除検知を停止）`);
+            }
+          '
+
+      # PR本文（差分要約・公式出典URL・検証結果）を作り、PRを作成／更新するかを判定する。
+      # pr_mode=preview の手動実行では、データに差分が無くても本文を作ってジョブ要約とArtifactに残す
+      # （ブランチ・PRは作らない。PR本文の検証用）。
+      - name: Build PR body and decide whether to open or update the PR
+        id: prbody
+        if: steps.sync.outputs.ran == 'true' && (steps.diff.outputs.changed == 'true' || github.event.inputs.pr_mode == 'preview')
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CRAWL_BASE: ${{ steps.base.outputs.crawl_base || 'main' }}
+          PR_OPEN: ${{ steps.base.outputs.pr_open || 'false' }}
+          PR_MODE: ${{ github.event.inputs.pr_mode || 'auto' }}
+          BOT_PR_ENABLED: ${{ vars.BOT_PULL_REQUESTS_ENABLED }}
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/bot-pr"
+          node scripts/auto-update/bot-pr/build-sync-pr-body.mjs \
+            --report="$SYNC_REPORT" \
+            --base="$OUT/main-watched.json" \
+            --current="$WATCHED_JSON" \
+            --checks="validate:data・typecheck・lint・build（npm run check）=$CHECK_OUTCOME" \
+            --run-url="$RUN_URL" \
+            --crawl-base="$CRAWL_BASE" \
+            --pr-open="$PR_OPEN" \
+            --out-dir="$OUT"
+          SUBSTANTIVE="$(node -p 'require(process.argv[1]).substantive' "$OUT/pr-meta.json")"
+          OPEN_PR=false
+          if [ "$BOT_PR_ENABLED" = "true" ] && [ "$PR_MODE" != "preview" ]; then
+            if [ "$SUBSTANTIVE" = "true" ] || [ "$PR_OPEN" = "true" ] || [ "$PR_MODE" = "always" ]; then
+              OPEN_PR=true
+            fi
+          fi
+          echo "open_pr=$OPEN_PR" >> "$GITHUB_OUTPUT"
+          # open-pr ジョブへ渡すのは、許可した2ファイルと本文・メタ情報だけ。
+          mkdir -p "$OUT/payload/src/data" "$OUT/payload/reports"
+          cp "$WATCHED_JSON" "$OUT/payload/$WATCHED_JSON"
+          cp "$SYNC_REPORT" "$OUT/payload/$SYNC_REPORT"
+          cp "$OUT/pr-body.md" "$OUT/pr-meta.json" "$OUT/payload/"
+          {
+            echo "## 自動PR本文（open_pr=$OPEN_PR、pr_mode=$PR_MODE）"
+            echo ""
+            cat "$OUT/pr-body.md"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # Phase253：PR作成が許可されていない状態でブランチだけを作らないようにする。
       # リポジトリ設定（Settings > Actions > General > Workflow permissions >
@@ -112,70 +248,39 @@ jobs:
             echo ""
             echo "ActionsによるPull Request作成が許可されていないため、ブランチを作らずに検出結果だけを残しています。"
             echo "巡回結果は、この実行の Artifacts（sync-council-data-report）から取得できます。"
-            echo "変更内容を取り込む場合は、ローカルで \`npm run sync:council-data\` 相当の巡回を実行し、人が確認したうえでコミットしてください。"
+            echo "変更内容を取り込む場合は、ローカルで \`node scripts/sync-council-data.mjs --force\` を実行し、人が確認したうえでコミットしてください。"
             echo ""
             echo "PR方式を使う場合は、リポジトリ設定でActionsのPull Request作成を許可したうえで、"
             echo "リポジトリ変数 BOT_PULL_REQUESTS_ENABLED=true を設定してください。"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Create branch, commit and open Pull Request (opt-in)
-        if: steps.sync.outputs.ran == 'true' && steps.diff.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+      - name: Upload PR payload for the opt-in PR job
+        if: steps.prbody.outputs.open_pr == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-council-data-pr-payload
+          path: ${{ runner.temp }}/bot-pr/payload
+          if-no-files-found: error
+          retention-days: 7
+
+      # PRを作らなかった場合（preview・実質的な変更なし）の履歴。PRを作る場合は open-pr ジョブが記録する。
+      - name: Record bot PR history (no PR in this run)
+        id: nopr_history
+        if: steps.prbody.outcome == 'success' && steps.prbody.outputs.open_pr != 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          BRANCH="bot/sync-council-data-$(date -u +%Y%m%d%H%M%S)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add src/data/councilWatchedDocuments.json reports/sync-council-data-report.json
-          git commit -m "chore: 延岡市議会の資料自動巡回（$(date -u +%Y-%m-%d)）"
-          git push origin "$BRANCH"
+          BOT_PR_DIR: ${{ runner.temp }}/bot-pr
+          BOT_PR_ACTION: ${{ github.event.inputs.pr_mode == 'preview' && 'preview' || 'skipped' }}
+          BOT_PR_BRANCH: ${{ env.BOT_BRANCH }}
+          BOT_PR_NOTE: ${{ vars.BOT_PULL_REQUESTS_ENABLED != 'true' && 'BOT_PULL_REQUESTS_ENABLED が未設定のためPRは作成しない設定です' || '' }}
+        run: node scripts/auto-update/bot-pr/record-history.mjs
 
-          node -e '
-            const r = require("./reports/sync-council-data-report.json");
-            const lines = [];
-            lines.push("## 延岡市議会 自動巡回結果");
-            lines.push("");
-            lines.push(`- 実行日時: ${r.runAt}`);
-            lines.push(`- 前回正常実行日時: ${r.lastSuccessfulRunAt ?? "記録なし"}`);
-            lines.push(`- 確認したページ数: ${r.categories.filter(c => c.status === "ok").length}`);
-            const sum = (key) => r.categories.reduce((s, c) => s + (c[key] ?? 0), 0);
-            lines.push(`- 新規: ${sum("new")} / 更新: ${sum("updated")} / 変更なし: ${sum("unchanged")}`);
-            lines.push(`- 削除疑い: ${sum("removedSuspected") + sum("urlChangeSuspected")} / 取得失敗: ${sum("errors")} / 要確認: ${sum("needsReview")}`);
-            lines.push(`- 429/403/5xx: ${r.fetchStats?.count429 ?? 0}/${r.fetchStats?.count403 ?? 0}/${r.fetchStats?.count5xx ?? 0}`);
-            lines.push("");
-            lines.push("### カテゴリ別");
-            lines.push("");
-            lines.push("| カテゴリ | 検出 | 新規 | 更新 | 変更なし | エラー |");
-            lines.push("|---|---|---|---|---|---|");
-            for (const c of r.categories.filter(c => c.status === "ok")) {
-              lines.push(`| ${c.categoryLabel} | ${c.detected ?? "-"} | ${c.new ?? "-"} | ${c.updated ?? "-"} | ${c.unchanged ?? "-"} | ${c.errors ?? 0} |`);
-            }
-            lines.push("");
-            lines.push("### 対象外・未確認のカテゴリ");
-            for (const c of r.unavailableCategories ?? []) {
-              lines.push(`- **${c.categoryLabel}**（${c.status}）: ${c.note}`);
-            }
-            lines.push("");
-            lines.push("### 変更ファイル一覧");
-            lines.push("- src/data/councilWatchedDocuments.json");
-            lines.push("- reports/sync-council-data-report.json");
-            lines.push("");
-            lines.push("### 原文URL一覧");
-            for (const c of r.categories.filter(c => c.status === "ok")) {
-              lines.push(`- ${c.categoryLabel}: ${c.pageUrl}`);
-            }
-            lines.push("");
-            lines.push("人が内容を確認し、問題なければマージしてください。本番ブランチへの自動push・自動デプロイは行っていません。");
-            require("fs").writeFileSync("pr-body.md", lines.join("\n"));
-          '
-
-          gh pr create \
-            --title "chore: 延岡市議会の資料自動巡回（$(date -u +%Y-%m-%d)）" \
-            --body-file pr-body.md \
-            --base main \
-            --head "$BRANCH"
+      - name: Upload bot PR history (no PR in this run)
+        if: steps.nopr_history.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bot-pr-history-${{ github.run_id }}
+          path: ${{ runner.temp }}/bot-pr/history-*.json
+          retention-days: 90
 
       - name: Upload sync report
         if: always()
@@ -185,5 +290,206 @@ jobs:
           path: |
             reports/sync-council-data-report.json
             sync-output.log
+            ${{ runner.temp }}/bot-pr/pr-body.md
+            ${{ runner.temp }}/bot-pr/pr-meta.json
           if-no-files-found: ignore
           retention-days: 90
+
+  # Phase300：opt-in時だけ動く、PR作成・更新専用のジョブ。書き込み権限はこのジョブにだけ与える。
+  # npm ci 等の外部コードは実行しない（書き込みトークンを持つ環境で依存パッケージを動かさない）。
+  open-pr:
+    needs: sync
+    if: ${{ needs.sync.outputs.open_pr == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      # PR checks（pr-checks.yml）を workflow_dispatch で起動するため。
+      actions: write
+    outputs:
+      pr_url: ${{ steps.pr.outputs.pr_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download PR payload
+        uses: actions/download-artifact@v4
+        with:
+          name: sync-council-data-pr-payload
+          path: ${{ runner.temp }}/payload
+
+      # 巡回ジョブから受け取るのは、許可した2ファイルと本文・メタ情報だけ。JSONとして読めることも確認する。
+      - name: Validate PR payload
+        env:
+          PAYLOAD_DIR: ${{ runner.temp }}/payload
+        run: |
+          set -euo pipefail
+          for f in "$WATCHED_JSON" "$SYNC_REPORT" pr-meta.json; do
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$PAYLOAD_DIR/$f"
+          done
+          test -s "$PAYLOAD_DIR/pr-body.md"
+          UNEXPECTED="$(cd "$PAYLOAD_DIR" && find . -type f ! -path "./$WATCHED_JSON" ! -path "./$SYNC_REPORT" ! -name pr-body.md ! -name pr-meta.json)"
+          if [ -n "$UNEXPECTED" ]; then
+            echo "::error::PR用データに想定外のファイルが含まれています: $UNEXPECTED"
+            exit 1
+          fi
+
+      # 【有効化の手順】
+      #   1. Settings > Actions > General > Workflow permissions で
+      #      「Allow GitHub Actions to create and approve pull requests」を有効にする。
+      #   2. リポジトリ変数 BOT_PULL_REQUESTS_ENABLED = true を追加する。
+      # 重複防止：ブランチ名は固定。既にブランチがあれば main を取り込んだうえで同じブランチへ追加コミットし、
+      # 開いている自動PRがあればその本文を更新する（新しいPRは作らない）。--force は使わない。
+      # PR作成に失敗した場合は、このジョブが今回新しく作ったブランチだけを、リモートのHEADが
+      # たった今pushしたSHAと一致する場合に限って削除する。
+      - name: Create or update the bot branch and Pull Request (opt-in)
+        id: pr
+        if: needs.sync.outputs.open_pr == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAYLOAD_DIR: ${{ runner.temp }}/payload
+        run: |
+          set -euo pipefail
+          BRANCH="$BOT_BRANCH"
+          TITLE="$(node -p 'require(process.argv[1]).title' "$PAYLOAD_DIR/pr-meta.json")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          CREATED_BRANCH=false
+          if git ls-remote --exit-code --heads origin "$BRANCH" > /dev/null; then
+            git fetch --no-tags origin "+refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            if ! git merge --no-edit origin/main; then
+              # 衝突が許されるのは、このPRが扱う2ファイルだけ（今回の巡回結果で置き換える）。
+              cp "$PAYLOAD_DIR/$WATCHED_JSON" "$WATCHED_JSON"
+              cp "$PAYLOAD_DIR/$SYNC_REPORT" "$SYNC_REPORT"
+              git add -- "$WATCHED_JSON" "$SYNC_REPORT"
+              if git diff --name-only --diff-filter=U | grep -q .; then
+                git merge --abort
+                echo "::error::自動PRブランチ $BRANCH と main の統合で、対象外のファイルが衝突しました。手動で確認してください。"
+                exit 1
+              fi
+              git commit --no-edit
+            fi
+          else
+            git checkout -b "$BRANCH"
+            CREATED_BRANCH=true
+          fi
+          cp "$PAYLOAD_DIR/$WATCHED_JSON" "$WATCHED_JSON"
+          cp "$PAYLOAD_DIR/$SYNC_REPORT" "$SYNC_REPORT"
+          git add -- "$WATCHED_JSON" "$SYNC_REPORT"
+          ACTION=updated
+          if git diff --cached --quiet; then
+            ACTION=unchanged
+          else
+            git commit -m "$TITLE"
+          fi
+          if [ "$CREATED_BRANCH" = "true" ] || [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$BRANCH")" ]; then
+            git push origin "$BRANCH"
+          fi
+          PUSHED_SHA="$(git rev-parse HEAD)"
+          echo "commit=$PUSHED_SHA" >> "$GITHUB_OUTPUT"
+          PR_NUMBER="$(gh pr list --head "$BRANCH" --base main --state open \
+            --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --title "$TITLE" --body-file "$PAYLOAD_DIR/pr-body.md"
+          else
+            set +e
+            gh pr create \
+              --title "$TITLE" \
+              --body-file "$PAYLOAD_DIR/pr-body.md" \
+              --base main \
+              --head "$BRANCH"
+            PR_STATUS=$?
+            set -e
+            if [ "$PR_STATUS" -ne 0 ]; then
+              if [ "$CREATED_BRANCH" = "true" ]; then
+                REMOTE_SHA="$(git ls-remote origin "refs/heads/$BRANCH" | awk '{print $1}')"
+                if [ "$REMOTE_SHA" = "$PUSHED_SHA" ]; then
+                  git push origin --delete "$BRANCH"
+                  echo "::warning::PR作成に失敗したため、このジョブが作成したブランチ $BRANCH を削除しました（内容はArtifactsに残っています）。リポジトリ設定でActionsのPR作成が許可されているか確認してください。"
+                else
+                  echo "::warning::PR作成に失敗しましたが、ブランチ $BRANCH の内容がpush時から変化しているため削除しませんでした。手動で確認してください。"
+                fi
+              fi
+              exit "$PR_STATUS"
+            fi
+            ACTION=created
+            PR_NUMBER="$(gh pr list --head "$BRANCH" --base main --state open \
+              --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')"
+          fi
+          PR_URL="$(gh pr view "$PR_NUMBER" --json url --jq .url)"
+          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN で作成・更新したPRでは pull_request イベントのワークフローが起動しない。
+      # workflow_dispatch は GITHUB_TOKEN からでも起動できるため、botブランチを対象に PR checks を起動する
+      # （結果はPRのコミットに対するチェックとして表示される）。
+      - name: Start PR checks on the bot branch
+        id: ci
+        if: steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
+          PR_ACTION: ${{ steps.pr.outputs.action }}
+          PAYLOAD_DIR: ${{ runner.temp }}/payload
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECKS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/pr-checks.yml
+        run: |
+          set -uo pipefail
+          if gh workflow run pr-checks.yml --ref "$BOT_BRANCH"; then
+            echo "ci=dispatched" >> "$GITHUB_OUTPUT"
+            CI_TEXT="PR checks を起動しました（${CHECKS_URL}）"
+          else
+            echo "ci=dispatch-failed" >> "$GITHUB_OUTPUT"
+            echo "::warning::PR checks の起動に失敗しました。Actions画面から pr-checks.yml を $BOT_BRANCH に対して手動実行してください。"
+            CI_TEXT="PR checks の起動に失敗しました。Actions画面から手動で実行してください（${CHECKS_URL}）"
+          fi
+          if [ "$PR_ACTION" != "created" ]; then
+            COUNTS="$(node -p 'const m=require(process.argv[1]);`新規${m.counts.added}・変更${m.counts.changed}・削除${m.counts.removed}・確認日時のみ${m.counts.checkOnly}`' "$PAYLOAD_DIR/pr-meta.json")"
+            printf '%s\n' \
+              "自動巡回の結果をこのPRへ集約しました（${PR_ACTION}）。" \
+              "" \
+              "- main との差分: ${COUNTS}" \
+              "- 実行ログ: ${RUN_URL}" \
+              "- ${CI_TEXT}" \
+              "" \
+              "PR本文を最新の巡回結果で更新しています。自動マージはしません。" > "$RUNNER_TEMP/pr-comment.md"
+            gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/pr-comment.md" || echo "::warning::PRへのコメント追加に失敗しました。"
+          fi
+
+      - name: Record bot PR history
+        if: always()
+        env:
+          BOT_PR_DIR: ${{ runner.temp }}/bot-pr-history
+          BOT_PR_META: ${{ runner.temp }}/payload/pr-meta.json
+          BOT_PR_ACTION: ${{ steps.pr.outputs.action || 'failed' }}
+          BOT_PR_BRANCH: ${{ env.BOT_BRANCH }}
+          BOT_PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
+          BOT_PR_URL: ${{ steps.pr.outputs.pr_url }}
+          BOT_PR_COMMIT: ${{ steps.pr.outputs.commit }}
+          BOT_PR_CI: ${{ steps.ci.outputs.ci || 'not-dispatched' }}
+        run: node scripts/auto-update/bot-pr/record-history.mjs
+
+      - name: Upload bot PR history
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bot-pr-history-${{ github.run_id }}
+          path: ${{ runner.temp }}/bot-pr-history/history-*.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Notify PR job failure
+        if: failure()
+        run: |
+          {
+            echo "## 自動PRの作成・更新に失敗しました"
+            echo ""
+            echo "巡回結果は Artifacts（sync-council-data-report・sync-council-data-pr-payload）に残っています。"
+            echo "復旧手順は docs/auto-update-infrastructure-assessment.md の「自動PRの運用・障害時の復旧」を参照してください。"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::自動PRの作成・更新に失敗しました（ジョブ要約を確認してください）。"

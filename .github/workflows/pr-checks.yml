@@ -1,0 +1,80 @@
+name: PR checks
+
+# Phase300：Pull Request上でのデータ検証（validate:data・typecheck・lint・test・build）。
+#
+# - 人が作るPR：pull_request イベントで自動実行する。
+# - 自動巡回のbotが作るPR（sync-council-data.yml の open-pr ジョブ）：GITHUB_TOKEN で作成・更新したPRでは
+#   pull_request イベントのワークフローが起動しないため、botがPR作成・更新後に
+#   `gh workflow run pr-checks.yml --ref bot/sync-council-data` で起動する（workflow_dispatch）。
+#   結果はブランチ先頭コミットのチェックとしてPRに表示される。
+#
+# 安全上の方針（Phase306）：
+# - pull_request_target は使わない（fork からのPRのコードを書き込み権限付きで実行しないため）。
+# - 権限は読み取りのみ。Secretsは使わない。デプロイ・push・PR操作はしない。
+# - 失敗しても自動でマージ・クローズ等はしない（人がChecksを見て判断する）。
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # scripts/lib/lastmod.mjs が git log でページ更新日を求めるため全履歴を取得する。
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate data
+        run: npm run validate:data
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build (includes prerender + SEO checks)
+        run: npm run build
+
+      - name: Summarize
+        if: always()
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          {
+            echo "## PR checks"
+            echo ""
+            echo "- 起動元イベント: $EVENT_NAME"
+            echo "- 対象: $REF_NAME（$HEAD_SHA）"
+            echo "- 実行内容: validate:data → typecheck → lint → test → build（失敗した時点で以降は未実行）"
+            echo "- この結果に関わらず、自動マージ・自動承認は行いません。"
+          } >> "$GITHUB_STEP_SUMMARY"
