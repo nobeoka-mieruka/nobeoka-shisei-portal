@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-10-23T21:53:28.667Z",
+  "checkedAt": "2026-12-03T20:05:01.653Z",
   "anyTransition": true,
   "results": [
     {
@@ -15,9 +15,9 @@
     {
       "taskId": "TASK-016B",
       "action": "transitioned_to_review_required",
-      "reason": "監視対象（election-fund-report）のコンテンツハッシュが変化しました（旧: 00e2dec7dad6c51ca8cb0e8ed49d606a97afbd3661c83b5ac0e44fdedeabab77 → 新: 1314e14e781c0d8742cc5776e51927d5c412059a1baaee2eca97823e249161a7）。内容の確認・承認（lastAcknowledgedHashの更新）は人が行ってください。",
-      "previousHash": "00e2dec7dad6c51ca8cb0e8ed49d606a97afbd3661c83b5ac0e44fdedeabab77",
-      "newHash": "1314e14e781c0d8742cc5776e51927d5c412059a1baaee2eca97823e249161a7"
+      "reason": "監視対象（election-fund-report）のコンテンツハッシュが変化しました（旧: 7cb3b47e68291c4fb79540522279b91e6c2803566b615cb5c9aef9cf0f5f0f86 → 新: 00e2dec7dad6c51ca8cb0e8ed49d606a97afbd3661c83b5ac0e44fdedeabab77）。内容の確認・承認（lastAcknowledgedHashの更新）は人が行ってください。",
+      "previousHash": "7cb3b47e68291c4fb79540522279b91e6c2803566b615cb5c9aef9cf0f5f0f86",
+      "newHash": "00e2dec7dad6c51ca8cb0e8ed49d606a97afbd3661c83b5ac0e44fdedeabab77"
     },
     {
       "taskId": "TASK-023",
@@ -34,5 +34,8 @@
       "action": "no_change",
       "reason": "前回承認済みハッシュと一致（変化なし）"
     }
-  ]
+  ],
+  "notifiedHashes": {
+    "TASK-016B": "00e2dec7dad6c51ca8cb0e8ed49d606a97afbd3661c83b5ac0e44fdedeabab77"
+  }
 }
