@@ -52919,6 +52919,54 @@
     ]
   },
   {
+    "id": "political-fund-pf-org-029",
+    "type": "political-fund",
+    "title": "後藤もりみつ後援会（政治資金収支報告書）",
+    "description": "後援会「後藤もりみつ後援会」（代表者：後藤 司光）の政治資金収支報告書です。",
+    "url": "/political-funds/pf-org-029",
+    "keywords": [
+      "後藤もりみつ後援会",
+      "後援会",
+      "後藤 司光",
+      "後藤 司光",
+      "令和7年分",
+      "令和6年分",
+      "令和5年分",
+      "令和4年分"
+    ],
+    "sourceId": "pf-org-029",
+    "sourceRefs": [
+      {
+        "label": "政治資金収支報告書（公表ページ）",
+        "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/176.pdf"
+      }
+    ]
+  },
+  {
+    "id": "political-fund-pf-org-030",
+    "type": "political-fund",
+    "title": "中島よしはる後援会（政治資金収支報告書）",
+    "description": "後援会「中島よしはる後援会」（代表者：中島 誠治）の政治資金収支報告書です。",
+    "url": "/political-funds/pf-org-030",
+    "keywords": [
+      "中島よしはる後援会",
+      "後援会",
+      "中島 誠治",
+      "中島 誠治",
+      "令和7年分",
+      "令和6年分",
+      "令和5年分",
+      "令和4年分"
+    ],
+    "sourceId": "pf-org-030",
+    "sourceRefs": [
+      {
+        "label": "政治資金収支報告書（公表ページ）",
+        "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/304.pdf"
+      }
+    ]
+  },
+  {
     "id": "election-election-mayor-1971",
     "type": "election",
     "title": "延岡市長選挙（1971-01-17）",
@@ -60678,6 +60726,20 @@
         "url": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1456.html"
       }
     ]
+  },
+  {
+    "id": "update-u224",
+    "type": "update",
+    "title": "政治資金収支報告書に後藤もりみつ後援会・中島よしはる後援会を追加しました（令和4〜7年分）",
+    "description": "宮崎県選挙管理委員会の公表資料から、後藤もりみつ後援会（代表者 後藤司光氏）と中島よしはる後援会（代表者 中島誠治氏）の2団体を追加し、それぞれ令和4年分〜令和…",
+    "url": "/updates",
+    "keywords": [
+      "データ更新",
+      "政治資金収支報告書",
+      "政治資金収支報告書 団体詳細"
+    ],
+    "date": "2026-12-04",
+    "sourceId": "u224"
   },
   {
     "id": "update-u223",
