@@ -132,18 +132,30 @@ check("会議録照合済みの会期の質問レコードには、全件に会�
   assert.equal(missing.length, 0, `会議録照合済み会期なのに会議録リンクがない質問が${missing.length}件あります（${missing.map((q) => q.id).join("、")}）`);
 });
 
-check("令和8年9月定例会（2026-09）は閉会済みとして登録され、会議録は未公開（予定と確認済みを混ぜていない）", () => {
-  // 会期の閉会は、延岡市議会「第27回延岡市議会（定例会）での議案審議等結果（令和8年9月18日現在）」
-  // （attachment/29070.pdf）で確認済み。会議録本文はまだ公開されていないため、
-  // 会議録ベースの登録件数は0件のままでなければならない（通告書ベースの予定13件を混ぜない）。
+check("令和8年9月定例会（2026-09）は、会議録の公開後も質問・答弁の照合登録が終わるまでは確認済みにしない（予定と確認済みを混ぜていない）", () => {
+  // 第27回定例会の会議録は2026-12-03に公開を検知し、2026-12-04に一般質問3日間の発言者一覧で
+  // 13件の議員・質問日・質問順が一致することを確認した。ただし質問項目ごとの質問・答弁の要約
+  // （councilSpeechSummaries.json）はまだ登録していないため、transcriptAvailable（＝本サイトで
+  // 会議録本文を確認済み）はfalseのまま、statusは公開待ち（transcriptUnavailable）ではなく
+  // 要確認（needsReview）。会議録ベースの登録件数は0件のままでなければならない。
   const sept = questionCollectionStatus.sessions.find((s) => s.sessionId === "2026-09");
   assert.ok(sept, "questionCollectionStatus.jsonに2026-09が登録されていません");
   assert.equal(sept.sessionTitle, "令和8年9月定例会");
-  assert.equal(sept.transcriptAvailable, false, "2026-09の会議録はまだ公開されていないはずです");
-  assert.equal(sept.status, "transcriptUnavailable", `2026-09のstatusが想定と異なります: ${sept.status}`);
-  assert.equal(sept.registeredSpeakerCount, 0, "会議録が未公開なのに登録質問者数が0件ではありません");
-  assert.equal(sept.registeredQuestionCount, 0, "会議録が未公開なのに登録質問項目数が0件ではありません");
+  const septQuestions = generalQuestions.filter((q) => q.id.startsWith("gq2026-09-"));
+  assert.equal(septQuestions.length, 13, "2026-09の質問レコードが13件ではありません（予定版と実績版の二重登録をしていないか確認）");
+  if (sept.transcriptAvailable === true) return; // 照合登録の完了後は、上の「全件に会議録リンク」の検査が効く
+  assert.equal(sept.status, "needsReview", `2026-09のstatusが想定と異なります（会議録は公開済みで照合待ち）: ${sept.status}`);
+  assert.equal(sept.registeredSpeakerCount, 0, "照合登録前なのに登録質問者数が0件ではありません");
+  assert.equal(sept.registeredQuestionCount, 0, "照合登録前なのに登録質問項目数が0件ではありません");
   assert.equal(sept.expectedSpeakerCount, null, "公式側の質問者数は未確認のためnullのままにしてください");
+  for (const q of septQuestions) {
+    assert.ok(!q.transcriptUrl, `${q.id}に会議録リンクがありますが、答弁の要約が未登録のため確認済み扱いにできません`);
+    assert.match(
+      q.notes ?? "",
+      /【2026-12-04】.*会議録（第\d号、令和8年9月\d+日、R0809\d{2}A）で、.+議員がこの日\d人目（会期を通じて\d+番目）に登壇/,
+      `${q.id}の注記に、会議録で議員・質問日・質問順を確認した記録がありません`,
+    );
+  }
 });
 
 check("会議録確認済みの会期の質問レコードは、いずれも新規IDではなく質問通告書由来の既存IDのまま更新されている（二重登録していない）", () => {

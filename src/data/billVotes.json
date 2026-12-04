@@ -47366,7 +47366,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47375,13 +47375,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-05",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された契約議案「工事請負契約の締結（西階公園陸上競技場フィールド・走路改修工事）」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-05",
+    "summary": "令和8年9月定例会に提出された契約議案「工事請負契約の締結（西階公園陸上競技場フィールド・走路改修工事）」です。議決結果は「原案可決」です。付託委員会は厚生教育委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "当初の出典としていた延岡市の審議結果PDFが市のホームページで差し替えられ、開けなくなったため、同じ会期の他の議案と同じ最新の審議結果（令和8年9月18日現在）を出典に改めました。最新の審議結果にも「議案第48号 工事請負契約の締結（西階公園陸上競技場フィールド・走路改修工事） 原案可決 8月28日」と記載されていることを確認しており、件名・議決結果・議決日は変更していません。 延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（8月28日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "当初の出典としていた延岡市の審議結果PDFが市のホームページで差し替えられ、開けなくなったため、同じ会期の他の議案と同じ最新の審議結果（令和8年9月18日現在）を出典に改めました。最新の審議結果にも「議案第48号 工事請負契約の締結（西階公園陸上競技場フィールド・走路改修工事） 原案可決 8月28日」と記載されていることを確認しており、件名・議決結果・議決日は変更していません。 延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（8月28日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080828A、令和8年8月28日）で、同日の本会議で厚生教育委員会に付託され、休憩中の委員会審査を経て、委員長報告（原案可決）のとおり簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=11314）。会議録には議員個人の賛否の記録はない。",
+    "committee": "厚生教育委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-gian-29",
@@ -47395,7 +47399,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47404,13 +47408,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市一般会計補正予算」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市一般会計補正予算」です。議決結果は「原案可決」です。付託委員会は予算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、予算審査特別委員会の委員長報告（原案可決）のとおり、議案第29〜33号・第49号の6件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=21370）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "予算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-30",
@@ -47424,7 +47439,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47433,13 +47448,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市国民健康保険特別会計補正予算」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市国民健康保険特別会計補正予算」です。議決結果は「原案可決」です。付託委員会は予算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、予算審査特別委員会の委員長報告（原案可決）のとおり、議案第29〜33号・第49号の6件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=21370）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "予算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-31",
@@ -47453,7 +47479,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47462,13 +47488,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市介護保険特別会計補正予算」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市介護保険特別会計補正予算」です。議決結果は「原案可決」です。付託委員会は予算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、予算審査特別委員会の委員長報告（原案可決）のとおり、議案第29〜33号・第49号の6件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=21370）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "予算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-32",
@@ -47482,7 +47519,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47491,13 +47528,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市水道事業会計補正予算」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市水道事業会計補正予算」です。議決結果は「原案可決」です。付託委員会は予算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、予算審査特別委員会の委員長報告（原案可決）のとおり、議案第29〜33号・第49号の6件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=21370）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "予算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-33",
@@ -47511,7 +47559,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47520,13 +47568,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市下水道事業会計補正予算」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市下水道事業会計補正予算」です。議決結果は「原案可決」です。付託委員会は予算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、予算審査特別委員会の委員長報告（原案可決）のとおり、議案第29〜33号・第49号の6件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=21370）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "予算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-34",
@@ -47540,7 +47599,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47549,13 +47608,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市行政手続条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市行政手続条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-35",
@@ -47569,7 +47639,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47578,13 +47648,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市道の駅北川はゆま条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市道の駅北川はゆま条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-36",
@@ -47598,7 +47679,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47607,13 +47688,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市営農飲雑用水供給施設条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市営農飲雑用水供給施設条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。付託委員会は産業建設委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、産業建設委員会の委員長報告（原案可決）のとおり、2件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=31244）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "産業建設委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-37",
@@ -47627,7 +47719,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47636,10 +47728,10 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市家庭的保育事業等の設備及び運営に関する基準を定める条例等の一部を改正する条例の制定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市家庭的保育事業等の設備及び運営に関する基準を定める条例等の一部を改正する条例の制定」です。議決結果は「原案可決」です。付託委員会は厚生教育委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
     "relatedBillIds": [
@@ -47647,7 +47739,18 @@
     ],
     "revisionOfBillId": "2025-12-gian-82",
     "relationStatus": "suggested",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、厚生教育委員会の委員長報告（原案可決）のとおり、4件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=37166）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "厚生教育委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-38",
@@ -47661,7 +47764,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47670,10 +47773,10 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市立学校設置条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市立学校設置条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。付託委員会は厚生教育委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
     "relatedBillIds": [
@@ -47681,7 +47784,18 @@
     ],
     "revisionOfBillId": "2025-12-gian-83",
     "relationStatus": "suggested",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、厚生教育委員会の委員長報告（原案可決）のとおり、4件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=37166）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "厚生教育委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-39",
@@ -47695,7 +47809,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47704,10 +47818,10 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市都市公園条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市都市公園条例の一部を改正する条例の制定」です。議決結果は「原案可決」です。付託委員会は厚生教育委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
     "relatedBillIds": [
@@ -47719,7 +47833,18 @@
     ],
     "revisionOfBillId": "2026-03-gian-155",
     "relationStatus": "suggested",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、厚生教育委員会の委員長報告（原案可決）のとおり、4件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=37166）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "厚生教育委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-40",
@@ -47733,7 +47858,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47742,13 +47867,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「槇峰辺地に係る総合整備計画の策定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「槇峰辺地に係る総合整備計画の策定」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-41",
@@ -47762,7 +47898,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47771,13 +47907,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「藤の木辺地に係る総合整備計画の策定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「藤の木辺地に係る総合整備計画の策定」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-42",
@@ -47791,7 +47938,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47800,13 +47947,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「松瀬辺地に係る総合整備計画の策定」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「松瀬辺地に係る総合整備計画の策定」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-43",
@@ -47820,7 +47978,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47829,13 +47987,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「下鹿川辺地に係る総合整備計画の変更」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「下鹿川辺地に係る総合整備計画の変更」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-44",
@@ -47849,7 +48018,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47858,13 +48027,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「三椪辺地に係る総合整備計画の変更」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「三椪辺地に係る総合整備計画の変更」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-45",
@@ -47878,7 +48058,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47887,13 +48067,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「下塚辺地（北川町）に係る総合整備計画の変更」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「下塚辺地（北川町）に係る総合整備計画の変更」です。議決結果は「原案可決」です。付託委員会は総務政策委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、総務政策委員会の委員長報告（原案可決）のとおり、8件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=27214）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "総務政策委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-46",
@@ -47907,7 +48098,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47916,13 +48107,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された契約議案「工事請負契約の締結（令和5年災第235号下祝子稲葉崎線道路災害復旧工事）」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された契約議案「工事請負契約の締結（令和5年災第235号下祝子稲葉崎線道路災害復旧工事）」です。議決結果は「原案可決」です。付託委員会は産業建設委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、産業建設委員会の委員長報告（原案可決）のとおり、2件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=31244）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "産業建設委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-47",
@@ -47936,7 +48138,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47945,13 +48147,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された契約議案「工事請負契約の締結（延岡市旧清掃工場煙突解体工事）」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された契約議案「工事請負契約の締結（延岡市旧清掃工場煙突解体工事）」です。議決結果は「原案可決」です。付託委員会は厚生教育委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、厚生教育委員会の委員長報告（原案可決）のとおり、4件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=37166）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "厚生教育委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-49",
@@ -47965,7 +48178,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -47974,13 +48187,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市一般会計補正予算（二次分）」です。議決結果は「原案可決」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された予算議案「令和8年度延岡市一般会計補正予算（二次分）」です。議決結果は「原案可決」です。付託委員会は予算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、予算審査特別委員会の委員長報告（原案可決）のとおり、議案第29〜33号・第49号の6件一括の簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=21370）。提案理由の説明は令和8年9月8日の本会議（R080908A）。会議録には議員個人の賛否の記録はない。",
+    "committee": "予算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080908A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ]
   },
   {
     "id": "2026-09-gian-50",
@@ -47994,7 +48218,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48003,13 +48227,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された人事議案「教育委員会委員の選任（廣池加代子氏）」です。議決結果は「同意」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された人事議案「教育委員会委員の選任（廣池加代子氏）」です。議決結果は「同意」です。付託委員会は付託なし（本会議で即日議決）です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、委員会への付託を省略したうえで、簡易採決（異議なし）で選任に同意されたことを確認した（発言位置 pos=9994）。会議録には議員個人の賛否の記録はない。",
+    "committee": "付託なし（本会議で即日議決）",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-gian-51",
@@ -48023,7 +48251,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48032,13 +48260,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された人事議案「公平委員会委員の選任（高橋一善氏）」です。議決結果は「同意」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された人事議案「公平委員会委員の選任（高橋一善氏）」です。議決結果は「同意」です。付託委員会は付託なし（本会議で即日議決）です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、委員会への付託を省略したうえで、簡易採決（異議なし）で選任に同意されたことを確認した（発言位置 pos=11634）。会議録には議員個人の賛否の記録はない。",
+    "committee": "付託なし（本会議で即日議決）",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-gian-52",
@@ -48052,7 +48284,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48061,13 +48293,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「人権擁護委員候補者の推薦（甲斐典子氏）」です。議決結果は「同意」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「人権擁護委員候補者の推薦（甲斐典子氏）」です。議決結果は「同意」です。付託委員会は付託なし（本会議で即日議決）です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、委員会への付託を省略したうえで、議案第52号・第53号の2件一括の簡易採決（異議なし）で推薦に同意されたことを確認した（発言位置 pos=13906）。会議録には議員個人の賛否の記録はない。",
+    "committee": "付託なし（本会議で即日議決）",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-gian-53",
@@ -48081,7 +48317,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48090,13 +48326,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された議案「人権擁護委員候補者の推薦（久峩一晋氏）」です。議決結果は「同意」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された議案「人権擁護委員候補者の推薦（久峩一晋氏）」です。議決結果は「同意」です。付託委員会は付託なし（本会議で即日議決）です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案同意」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、委員会への付託を省略したうえで、議案第52号・第53号の2件一括の簡易採決（異議なし）で推薦に同意されたことを確認した（発言位置 pos=13906）。会議録には議員個人の賛否の記録はない。",
+    "committee": "付託なし（本会議で即日議決）",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-gian-54",
@@ -48109,7 +48349,7 @@
     "category": "条例",
     "memberVotes": [],
     "proposerType": "committee",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48118,13 +48358,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された条例議案「延岡市議会議員の請負の状況の公表に関する条例の制定」です。議決結果は「原案可決」です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された条例議案「延岡市議会議員の請負の状況の公表に関する条例の制定」です。議決結果は「原案可決」です。付託委員会は議会運営委員会です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。"
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、議会運営委員会委員長が提案理由を説明し、簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=38800）。会議録には議員個人の賛否の記録はない。",
+    "committee": "議会運営委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-ikensho-9",
@@ -48137,7 +48381,7 @@
     "category": "意見書",
     "memberVotes": [],
     "proposerType": "committee",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48146,20 +48390,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された意見書「働く者の声を尊重した労働時間法制の実現とＩＬＯ三者構成原則の堅持を求める意見書（案）」です。議決結果は「原案可決」です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された意見書「働く者の声を尊重した労働時間法制の実現とＩＬＯ三者構成原則の堅持を求める意見書（案）」です。議決結果は「原案可決」です。付託委員会は議会運営委員会です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。",
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、議会運営委員会委員長が提案理由を説明し、意見書第9号・第10号の2件一括の簡易採決（異議なし）で原案のとおり決定されたことを確認した（発言位置 pos=55234）。会議録には議員個人の賛否の記録はない。",
     "relatedDocumentUrls": [
       {
         "title": "意見書の本文（延岡市議会「意見書・決議」ページ掲載PDF）",
         "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29210.pdf",
         "sourceType": "意見書本文"
       }
-    ]
+    ],
+    "committee": "議会運営委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-ikensho-10",
@@ -48172,7 +48420,7 @@
     "category": "意見書",
     "memberVotes": [],
     "proposerType": "committee",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48181,20 +48429,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された意見書「少人数学級の推進及び義務教育費国庫負担制度の拡充を求める意見書（案）」です。議決結果は「原案可決」です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された意見書「少人数学級の推進及び義務教育費国庫負担制度の拡充を求める意見書（案）」です。議決結果は「原案可決」です。付託委員会は議会運営委員会です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。",
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、議会運営委員会委員長が提案理由を説明し、意見書第9号・第10号の2件一括の簡易採決（異議なし）で原案のとおり決定されたことを確認した（発言位置 pos=55234）。会議録には議員個人の賛否の記録はない。",
     "relatedDocumentUrls": [
       {
         "title": "意見書の本文（延岡市議会「意見書・決議」ページ掲載PDF）",
         "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29213.pdf",
         "sourceType": "意見書本文"
       }
-    ]
+    ],
+    "committee": "議会運営委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-ketsugi-10",
@@ -48207,7 +48459,7 @@
     "category": "決議",
     "memberVotes": [],
     "proposerType": "committee",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48216,20 +48468,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-09-18",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決議「2029年度「全国豊かな海づくり大会」の延岡市開催を求める決議（案）」です。議決結果は「原案可決」です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-09-18",
+    "summary": "令和8年9月定例会に提出された決議「2029年度「全国豊かな海づくり大会」の延岡市開催を求める決議（案）」です。議決結果は「原案可決」です。付託委員会は議会運営委員会です。委員会提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
     "publicationStatus": "published",
-    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。",
+    "verificationNote": "延岡市の審議結果PDF（令和8年9月18日現在、attachment/29070.pdf）が令和8年10月5日現在の版（attachment/29234.pdf）に差し替えられ、旧URLは開けなくなったため、出典を新しい版に改めました（2026-10-09確認）。新しい版にも件名・議決結果（「原案可決」）・議決日（9月18日）が同じ内容で記載されていることを本文で照合しており、登録内容は変更していません。 【2026-12-04】令和8年第27回定例会の会議録（R080918A、令和8年9月18日）で、議会運営委員会委員長が提案理由を説明し、簡易採決（異議なし）で原案のとおり決定されたことを確認した（発言位置 pos=58082）。会議録には議員個人の賛否の記録はない。",
     "relatedDocumentUrls": [
       {
         "title": "決議の本文（延岡市議会「意見書・決議」ページ掲載PDF）",
         "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29212.pdf",
         "sourceType": "決議本文"
       }
-    ]
+    ],
+    "committee": "議会運営委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-gian-22",
@@ -48243,7 +48499,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48252,12 +48508,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市一般会計歳入歳出決算の認定」です。議決結果は「認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市一般会計歳入歳出決算の認定」です。議決結果は「認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（認定）のとおり、簡易採決（異議なし）で認定されたことを確認した（発言位置 pos=10576）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-23",
@@ -48271,7 +48539,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48280,12 +48548,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市国民健康保険特別会計歳入歳出決算の認定」です。議決結果は「認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市国民健康保険特別会計歳入歳出決算の認定」です。議決結果は「認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（認定）のとおり、3件一括の簡易採決（異議なし）で認定されたことを確認した（発言位置 pos=10878）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-24",
@@ -48299,7 +48579,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48308,12 +48588,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市食肉センター特別会計歳入歳出決算の認定」です。議決結果は「認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市食肉センター特別会計歳入歳出決算の認定」です。議決結果は「認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（認定）のとおり、3件一括の簡易採決（異議なし）で認定されたことを確認した（発言位置 pos=10878）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-25",
@@ -48327,7 +48619,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48336,12 +48628,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市介護保険特別会計歳入歳出決算の認定」です。議決結果は「認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市介護保険特別会計歳入歳出決算の認定」です。議決結果は「認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（認定）のとおり、3件一括の簡易採決（異議なし）で認定されたことを確認した（発言位置 pos=10878）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-26",
@@ -48355,7 +48659,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48364,12 +48668,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市後期高齢者医療特別会計歳入歳出決算の認定」です。議決結果は「認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市後期高齢者医療特別会計歳入歳出決算の認定」です。議決結果は「認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "起立多数",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（認定）について起立による採決が行われ、起立多数で認定されたことを確認した（発言位置 pos=11288）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-27",
@@ -48383,7 +48699,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48392,12 +48708,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市水道事業会計剰余金の処分及び決算の認定」です。議決結果は「原案可決及び認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市水道事業会計剰余金の処分及び決算の認定」です。議決結果は「原案可決及び認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（原案可決及び認定）のとおり、2件一括の簡易採決（異議なし）で原案可決及び認定されたことを確認した（発言位置 pos=11606）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-28",
@@ -48411,7 +48739,7 @@
     "memberVotes": [],
     "proposerType": "mayor",
     "proposer": "市長",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48420,12 +48748,24 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市下水道事業会計剰余金の処分及び決算の認定」です。議決結果は「原案可決及び認定」です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された決算議案「令和7年度延岡市下水道事業会計剰余金の処分及び決算の認定」です。議決結果は「原案可決及び認定」です。付託委員会は決算審査特別委員会です。市長提出の案件です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "決算審査特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "relatedDocumentUrls": [
+      {
+        "title": "議案の提案理由の説明（会議録）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0",
+        "sourceType": "会議録"
+      }
+    ],
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、決算審査特別委員会の委員長報告（原案可決及び認定）のとおり、2件一括の簡易採決（異議なし）で原案可決及び認定されたことを確認した（発言位置 pos=11606）。提案理由の説明は令和8年8月28日の本会議（R080828A）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-09-gian-55",
@@ -48438,7 +48778,7 @@
     "category": "条例",
     "memberVotes": [],
     "proposerType": "committee",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48447,10 +48787,10 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-12-02",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "延岡市議会の議員定数を27人から26人に減らす条例改正です。次回の市議会一般選挙から適用されます。9月定例会に委員会から提出され、令和8年10月5日に原案可決されました。のべおか市議会だより第109号は「議員全員の賛成により可決」と伝えています（採決方法と議員ごとの賛否は、会議録の公開後に確認します）。",
-    "summaryGeneratedAt": "2026-12-02",
+    "summary": "延岡市議会の議員定数を27人から26人に減らす条例改正です。次回の市議会一般選挙から適用されます。9月定例会に委員会から提出され、令和8年10月5日に原案可決されました。のべおか市議会だより第109号は「議員全員の賛成により可決」と伝えています。会議録でも、異議なしの簡易採決で可決されたことを確認しています（議員ごとの賛否の記録はありません）。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "manual",
     "sourceTextVerifiedAt": "2026-12-02",
     "publicationStatus": "published",
@@ -48461,7 +48801,11 @@
         "sourceType": "市議会だより"
       }
     ],
-    "verificationNote": "【2026-12-02】のべおか市議会だより第109号（令和8年11月1日発行、attachment/29534.pdf）8ページの紙面画像で、議員定数を現行の27人から26人にすること、次回の市議会一般選挙から適用されること、9月定例会に条例改正案が提出され「議員全員の賛成により可決」されたことを確認し、要約を事実の記載に改めた。件名・議決結果・議決日（10月5日）は議案等審議結果（10月5日現在）と同じで変更していない。市議会だよりは会議録ではなく採決方法（起立・簡易採決等）を記載していないため、voteMethodは未設定のまま。既存ルール（可決や全員賛成の記載から議員個人の賛否を展開しない）に従い、議員別の賛否は登録せず、個人の賛否の開示状況は「未確認」のまま。条例の公布日・施行日・条例番号は未確認。本文の確認日（2026-12-02）は、議会が発行する公式広報（市議会だより）の本文を確認した日であり、議案書・会議録の提案理由説明は未確認（会議録公開後に再確認する）。"
+    "verificationNote": "【2026-12-02】のべおか市議会だより第109号（令和8年11月1日発行、attachment/29534.pdf）8ページの紙面画像で、議員定数を現行の27人から26人にすること、次回の市議会一般選挙から適用されること、9月定例会に条例改正案が提出され「議員全員の賛成により可決」されたことを確認し、要約を事実の記載に改めた。件名・議決結果・議決日（10月5日）は議案等審議結果（10月5日現在）と同じで変更していない。市議会だよりは会議録ではなく採決方法（起立・簡易採決等）を記載していないため、voteMethodは未設定のままとしていた（2026-12-04に会議録で確認し登録）。既存ルール（可決や全員賛成の記載から議員個人の賛否を展開しない）に従い、議員別の賛否は登録せず、個人の賛否の開示状況は「未確認」のまま。条例の公布日・施行日・条例番号は未確認。本文の確認日（2026-12-02）は、議会が発行する公式広報（市議会だより）の本文を確認した日であり、議案書・会議録の提案理由説明は未確認（会議録公開後に再確認する）。 【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、議会のあり方検討特別委員会委員長が提案理由を説明し、委員会への付託なしで簡易採決（異議なし）で可決されたことを確認した（発言位置 pos=17266）。会議録には議員個人の賛否の記録はない。",
+    "committee": "議会のあり方検討特別委員会",
+    "voteMethod": "簡易採決",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE"
   },
   {
     "id": "2026-09-chinjo-7",
@@ -48474,7 +48818,7 @@
     "category": "陳情",
     "memberVotes": [],
     "proposerType": "other",
-    "individualVoteDisclosureStatus": "unconfirmed",
+    "individualVoteDisclosureStatus": "notDisclosed",
     "sessionId": "2026-09",
     "sourceDocumentId": "2026-09-results-3",
     "sourceFilePath": "/council-documents/2026/2026-09/results/deliberation-results-03.pdf",
@@ -48483,12 +48827,17 @@
     "extractionSource": "automatic",
     "extractionConfidence": 0.95,
     "extractedAt": "2026-10-09",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "verificationStatus": "verified",
-    "summary": "令和8年9月定例会に提出された陳情「延岡市議会議員定数削減に関する陳情」です。議決結果は「採択」です。詳細な内容は出典PDFでご確認ください。",
-    "summaryGeneratedAt": "2026-10-09",
+    "summary": "令和8年9月定例会に提出された陳情「延岡市議会議員定数削減に関する陳情」です。議決結果は「採択」です。付託委員会は議会のあり方検討特別委員会です。詳細な内容は出典PDFでご確認ください。",
+    "summaryGeneratedAt": "2026-12-04",
     "summarySource": "template",
-    "publicationStatus": "published"
+    "publicationStatus": "published",
+    "committee": "議会のあり方検討特別委員会",
+    "voteMethod": "採決なし",
+    "transcriptUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0",
+    "trustLevel": "OFFICIAL_ARCHIVE",
+    "verificationNote": "【2026-12-04】令和8年第27回定例会の会議録（R081005A、令和8年10月5日）で、議会のあり方検討特別委員会に付託されていた本陳情について、同じ趣旨の議案第55号が可決されたため、議長が採決を行わずに「採択されたものと決定」と宣告されたことを確認した（発言位置 pos=17619）。会議録には議員個人の賛否の記録はない。"
   },
   {
     "id": "2026-12-gian-73",
