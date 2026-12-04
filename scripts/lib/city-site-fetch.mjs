@@ -11,6 +11,9 @@
  * - 429はRetry-Afterを尊重し、指数バックオフで再試行する。
  * - 403は連続再試行しない（1回失敗したら即座に諦める）。
  * - 5xxは最大2回まで再試行する。
+ * - 通信エラー（タイムアウト・接続切断・名前解決失敗）は1回だけ再試行する。ただし通信エラーが
+ *   続けて CIRCUIT_BREAKER_LIMIT 回起きた後は、サイト全体の障害とみなして再試行しない
+ *   （障害時に巡回全体の実行時間が膨らみ、ジョブのタイムアウトで結果が残らなくなるのを防ぐ）。
  * - 直近の巡回設定は初期並列数2〜3（本モジュールは直列前提のため、呼び出し側で
  *   Promise.allを使わず順次awaitすることで実質的に並列数1として扱う）。
  */
@@ -33,6 +36,8 @@ const USER_AGENT =
 const DISPATCH_INTERVAL_MS = 500;
 const TIMEOUT_MS = 15000;
 const BACKOFF_DELAYS_MS = [2000, 5000];
+const NETWORK_RETRY_DELAY_MS = 3000;
+export const CIRCUIT_BREAKER_LIMIT = 3;
 /**
  * Phase306：1レスポンスあたりの上限サイズ。延岡市議会・市の公開PDFは大きいものでも数十MB未満のため、
  * これを超える応答は「想定外の内容（誤ったURL・巨大ファイルへの差し替え等）」として取り込まない。
@@ -40,7 +45,15 @@ const BACKOFF_DELAYS_MS = [2000, 5000];
  */
 export const MAX_RESPONSE_BYTES = 80 * 1024 * 1024;
 
-export const stats = { checked: 0, count429: 0, count403: 0, count5xx: 0, errors: 0 };
+export const stats = { checked: 0, count429: 0, count403: 0, count5xx: 0, errors: 0, networkRetries: 0 };
+
+/** 続けて起きた通信エラーの回数（成功した応答で0に戻る）。 */
+let consecutiveNetworkFailures = 0;
+
+/** テスト用：通信エラーの連続回数を0に戻す。 */
+export function resetNetworkFailureState() {
+  consecutiveNetworkFailures = 0;
+}
 
 let lastDispatchAt = 0;
 
@@ -94,10 +107,13 @@ export function sha256OfBufferForDiff(buffer) {
 /**
  * 許可ドメイン・タイムアウト・429/403/5xx処理付きのfetch。
  * @param {string} url
- * @param {{maxRetries5xx?: number}} [options]
+ * @param {{maxRetries5xx?: number, maxRetriesNetwork?: number, networkRetryDelayMs?: number}} [options]
  */
 export async function fetchCitySite(url, options = {}) {
   const maxRetries5xx = options.maxRetries5xx ?? 2;
+  const maxRetriesNetwork = options.maxRetriesNetwork ?? 1;
+  const networkRetryDelayMs = options.networkRetryDelayMs ?? NETWORK_RETRY_DELAY_MS;
+  let attemptNetwork = 0;
   if (!isAllowedUrl(url)) {
     throw new Error(`許可されていないドメインです（取得を中止しました）: ${url}`);
   }
@@ -116,10 +132,18 @@ export async function fetchCitySite(url, options = {}) {
       });
     } catch (e) {
       clearTimeout(timer);
+      consecutiveNetworkFailures++;
+      if (attemptNetwork < maxRetriesNetwork && consecutiveNetworkFailures < CIRCUIT_BREAKER_LIMIT) {
+        attemptNetwork++;
+        stats.networkRetries++;
+        await new Promise((r) => setTimeout(r, networkRetryDelayMs));
+        continue;
+      }
       stats.errors++;
       throw new Error(`ネットワークエラー: ${e.message}`);
     }
     clearTimeout(timer);
+    consecutiveNetworkFailures = 0;
 
     if (!isAllowedUrl(res.url || url)) {
       stats.errors++;

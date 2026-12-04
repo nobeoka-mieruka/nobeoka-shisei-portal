@@ -22,7 +22,15 @@
  *     --base=/tmp/main-councilWatchedDocuments.json \
  *     --current=src/data/councilWatchedDocuments.json \
  *     --checks=validate:data=success,typecheck=success,lint=success,build=success \
- *     --run-url=https://github.com/... --crawl-base=main --pr-open=false --out-dir=.bot-pr
+ *     --run-url=https://github.com/... --crawl-base=main --pr-open=false --out-dir=.bot-pr \
+ *     [--pending=/tmp/pending-councilWatchedDocuments.json] [--pr-mode=auto] [--bot-enabled=true]
+ *
+ * 【PRを作る／更新する判定（decidePrAction）】
+ * - pr_mode=preview：作らない（本文だけ作る）。pr_mode=always：検証用に必ず作る・更新する。
+ * - pr_mode=auto（定期実行）：
+ *   - 未マージの自動PRが無い：main と比べて実質的な変更（新規・内容変更・削除・削除疑い）がある時だけ作る。
+ *   - 未マージの自動PRがある：そのPRブランチの内容と比べて実質的な変更がある時だけ追加コミットする。
+ *     確認日時（lastCheckedAt）だけの更新では、新規PRも既存PRへの追加コミットも行わない。
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -100,7 +108,10 @@ export function diffWatchedRecords(baseRecords, currentRecords) {
   return { added, removed, changed, checkOnly };
 }
 
-/** 実質的な変更（新規・内容変更・削除）があるか。確認日時のみの更新は含めない。 */
+/**
+ * 実質的な変更（新規・内容変更・削除）があるか。確認日時のみの更新は含めない。
+ * 削除疑い（status・missingStreak の変化）は「内容変更」として数えるため、ここに含まれる。
+ */
 export function isSubstantive(diff) {
   return diff.added.length + diff.changed.length + diff.removed.length > 0;
 }
@@ -260,6 +271,39 @@ export function buildPrBody({ report, diff, checks, runUrl, crawlBase, prOpen, g
   return body;
 }
 
+/**
+ * PRを作成・更新するかを決める（GitHub操作はしない。判定だけ）。
+ * @param {{botEnabled: boolean, prMode: string, prOpen: boolean, substantiveVsMain: boolean, substantiveVsPending: boolean|null}} p
+ * @returns {{openPr: boolean, reason: string}}
+ */
+export function decidePrAction({ botEnabled, prMode, prOpen, substantiveVsMain, substantiveVsPending }) {
+  if (!botEnabled) return { openPr: false, reason: "bot-pr-disabled" };
+  const mode = ["auto", "preview", "always"].includes(prMode) ? prMode : "auto";
+  if (mode === "preview") return { openPr: false, reason: "preview" };
+  if (mode === "always") return { openPr: true, reason: "always-manual" };
+  if (prOpen) {
+    // 既存PRの内容と比較できない場合（PRブランチの内容を読めなかった等）は、main との比較で判定する。
+    const changedSincePr = typeof substantiveVsPending === "boolean" ? substantiveVsPending : substantiveVsMain;
+    return changedSincePr
+      ? { openPr: true, reason: "substantive-since-pending-pr" }
+      : { openPr: false, reason: "no-substantive-change-since-pending-pr" };
+  }
+  return substantiveVsMain
+    ? { openPr: true, reason: "substantive-vs-main" }
+    : { openPr: false, reason: "check-only-or-no-change" };
+}
+
+/** 判定理由を、実行履歴・ジョブ要約に載せる日本語へ変換する。 */
+export const DECISION_REASON_TEXT = {
+  "bot-pr-disabled": "BOT_PULL_REQUESTS_ENABLED が未設定のためPRは作成しない設定です",
+  preview: "プレビュー実行のためPRは作成しません",
+  "always-manual": "手動実行（pr_mode=always、検証用）のためPRを作成・更新します",
+  "substantive-since-pending-pr": "未マージの自動PRの内容から実質的な変更があるため、同じPRへ追加します",
+  "no-substantive-change-since-pending-pr": "未マージの自動PRの内容から実質的な変更が無い（確認日時のみ）ため、PRへ追加コミットしません",
+  "substantive-vs-main": "実質的な変更があるため、PRを作成します",
+  "check-only-or-no-change": "確認日時だけの更新（または変更なし）のため、PRを作成しません",
+};
+
 export function buildPrTitle({ diff, date }) {
   const suffix = isSubstantive(diff) ? `新規${diff.added.length}・変更${diff.changed.length + diff.removed.length}` : "確認日時の更新のみ";
   return `chore: 延岡市議会の資料自動巡回（${date}、${suffix}）`;
@@ -285,6 +329,16 @@ function main() {
   const base = readJsonOr(args.base, []);
   const current = readJsonOr(args.current ?? "src/data/councilWatchedDocuments.json", []);
   const diff = diffWatchedRecords(base, current);
+  const pending = args.pending ? readJsonOr(args.pending, null) : null;
+  const diffVsPending = Array.isArray(pending) ? diffWatchedRecords(pending, current) : null;
+  const prOpen = args["pr-open"] === "true";
+  const decision = decidePrAction({
+    botEnabled: args["bot-enabled"] === "true",
+    prMode: args["pr-mode"] ?? "auto",
+    prOpen,
+    substantiveVsMain: isSubstantive(diff),
+    substantiveVsPending: diffVsPending ? isSubstantive(diffVsPending) : null,
+  });
   const checks = parseChecks(args.checks);
   const generatedAt = new Date().toISOString();
   const body = buildPrBody({
@@ -293,7 +347,7 @@ function main() {
     checks,
     runUrl: args["run-url"],
     crawlBase: args["crawl-base"],
-    prOpen: args["pr-open"] === "true",
+    prOpen,
     generatedAt,
   });
   const title = buildPrTitle({ diff, date: generatedAt.slice(0, 10) });
@@ -304,6 +358,10 @@ function main() {
     generatedAt,
     title,
     substantive: isSubstantive(diff),
+    substantiveSincePendingPr: diffVsPending ? isSubstantive(diffVsPending) : null,
+    openPr: decision.openPr,
+    decisionReason: decision.reason,
+    decisionText: DECISION_REASON_TEXT[decision.reason] ?? decision.reason,
     counts: {
       added: diff.added.length,
       changed: diff.changed.length,
@@ -315,9 +373,9 @@ function main() {
     problemCategories: (report.categories ?? []).filter((c) => c.status !== "ok" || (c.errors ?? 0) > 0 || c.anomaly).map((c) => c.category),
   };
   writeFileSync(join(outDir, "pr-meta.json"), `${JSON.stringify(meta, null, 2)}\n`, "utf8");
-  console.log(`[build-sync-pr-body] substantive=${meta.substantive} added=${meta.counts.added} changed=${meta.counts.changed} removed=${meta.counts.removed} checkOnly=${meta.counts.checkOnly}`);
+  console.log(`[build-sync-pr-body] open_pr=${meta.openPr} reason=${meta.decisionReason} substantive=${meta.substantive} sincePendingPr=${meta.substantiveSincePendingPr} added=${meta.counts.added} changed=${meta.counts.changed} removed=${meta.counts.removed} checkOnly=${meta.counts.checkOnly}`);
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `substantive=${meta.substantive}\nchecks_passed=${meta.checksPassed}\n`);
+    appendFileSync(process.env.GITHUB_OUTPUT, `substantive=${meta.substantive}\nchecks_passed=${meta.checksPassed}\nopen_pr=${meta.openPr}\ndecision_reason=${meta.decisionReason}\n`);
   }
 }
 
