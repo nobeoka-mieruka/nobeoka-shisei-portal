@@ -363,6 +363,18 @@ for (const file of workflowFiles) {
   ok(`${file}: ダウンロードした配布物を sha256sum -c で照合する`, (code.match(/sha256sum -c -/g) ?? []).length === 2);
   ok(`${file}: 照合前に set -euo pipefail で失敗を止める`, /set -euo pipefail[\s\S]*?sha256sum -c -/.test(code));
   ok(`${file}: actionlint を実行する`, /^\s*run:\s*actionlint\b/m.test(code));
+  ok(
+    `${file}: 失敗にする ShellCheck の基準（ジョブ全体）を warning より緩めていない`,
+    /^\s{6}SHELLCHECK_OPTS:\s*"--severity=(warning|error)"/m.test(code),
+  );
+  {
+    const blocking = splitSteps(text).find((s) => /actionlint \(all workflows/.test(s.name));
+    ok(`${file}: 失敗にする actionlint のステップがある`, Boolean(blocking));
+    ok(
+      `${file}: 失敗にする actionlint のステップは continue-on-error・|| で失敗を握りつぶさない`,
+      Boolean(blocking) && !/continue-on-error/.test(blocking.body) && !/\|\|/.test(blocking.body),
+    );
+  }
   ok(`${file}: リポジトリ内の *.sh を ShellCheck で検査する`, /git ls-files '\*\.sh'[\s\S]*?shellcheck "\$\{files\[@\]\}"/.test(code));
   ok(`${file}: インストール先は一時ディレクトリで、sudo を使わない`, code.includes("$RUNNER_TEMP/lint-tools") && !/\bsudo\b/.test(code));
 }

@@ -14,6 +14,10 @@ name: Workflow lint
 #                       （GitHub Releases が表示する asset の sha256 digest）
 # バージョンを上げるときは、URL と SHA-256 の両方を公式の配布ページの値に更新する。
 #
+# 失敗にする基準：ShellCheck は warning 以上（SHELLCHECK_OPTS=--severity=warning）。
+# style・info の指摘は、別ステップで一覧を出すだけにする（失敗にはしない）。既存ワークフローに
+# style・info が6件あり（2026-12-04時点）、PR #3・#4 のマージ後に別途整理する。
+#
 # 外部サービスやトークンは使わない。権限は contents: read のみ。
 # Windows 側（開発端末）のアプリ制御ポリシーには一切関与しない（検査は Ubuntu ランナー上だけで行う）。
 
@@ -41,6 +45,7 @@ jobs:
       ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
       SHELLCHECK_VERSION: "0.11.0"
       SHELLCHECK_SHA256: "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+      SHELLCHECK_OPTS: "--severity=warning"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -80,6 +85,13 @@ jobs:
 
       - name: actionlint (all workflows, with ShellCheck on run scripts)
         run: actionlint -color
+
+      - name: ShellCheck style/info report (non-blocking)
+        if: always()
+        continue-on-error: true
+        env:
+          SHELLCHECK_OPTS: "--severity=style"
+        run: actionlint -color || echo "::notice::ShellCheck の style・info の指摘があります（失敗にはしていません）。"
 
       - name: ShellCheck (repository *.sh)
         run: |
