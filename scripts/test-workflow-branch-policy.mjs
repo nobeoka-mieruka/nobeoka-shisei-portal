@@ -346,5 +346,38 @@ for (const file of workflowFiles) {
   }
 }
 
+/* workflow-lint.yml：actionlint と ShellCheck を固定版・SHA-256照合つきで実行する */
+{
+  const file = "workflow-lint.yml";
+  const text = readFileSync(join(WORKFLOW_DIR, file), "utf8");
+  const code = stripComments(text);
+  ok(`${file}: pull_request と workflow_dispatch で起動できる`, /^\s{2}pull_request:/m.test(code) && /^\s{2}workflow_dispatch:/m.test(code));
+  ok(`${file}: write 権限を持たない`, !/:\s*write\b/.test(code));
+  ok(`${file}: Secrets を使わない`, !/secrets\./.test(code));
+  ok(`${file}: checkout で認証情報を残さない`, /persist-credentials:\s*false/.test(code));
+  for (const [tool, repo] of [["ACTIONLINT", "rhysd/actionlint"], ["SHELLCHECK", "koalaman/shellcheck"]]) {
+    ok(`${file}: ${tool} のバージョンを固定している`, new RegExp(`${tool}_VERSION:\\s*"\\d+\\.\\d+\\.\\d+"`).test(code));
+    ok(`${file}: ${tool} の SHA-256 を固定している`, new RegExp(`${tool}_SHA256:\\s*"[0-9a-f]{64}"`).test(code));
+    ok(`${file}: ${tool} を公式の GitHub Releases から取得する`, code.includes(`https://github.com/${repo}/releases/download/`));
+  }
+  ok(`${file}: ダウンロードした配布物を sha256sum -c で照合する`, (code.match(/sha256sum -c -/g) ?? []).length === 2);
+  ok(`${file}: 照合前に set -euo pipefail で失敗を止める`, /set -euo pipefail[\s\S]*?sha256sum -c -/.test(code));
+  ok(`${file}: actionlint を実行する`, /^\s*run:\s*actionlint\b/m.test(code));
+  ok(
+    `${file}: 失敗にする ShellCheck の基準（ジョブ全体）を warning より緩めていない`,
+    /^\s{6}SHELLCHECK_OPTS:\s*"--severity=(warning|error)"/m.test(code),
+  );
+  {
+    const blocking = splitSteps(text).find((s) => /actionlint \(all workflows/.test(s.name));
+    ok(`${file}: 失敗にする actionlint のステップがある`, Boolean(blocking));
+    ok(
+      `${file}: 失敗にする actionlint のステップは continue-on-error・|| で失敗を握りつぶさない`,
+      Boolean(blocking) && !/continue-on-error/.test(blocking.body) && !/\|\|/.test(blocking.body),
+    );
+  }
+  ok(`${file}: リポジトリ内の *.sh を ShellCheck で検査する`, /git ls-files '\*\.sh'[\s\S]*?shellcheck "\$\{files\[@\]\}"/.test(code));
+  ok(`${file}: インストール先は一時ディレクトリで、sudo を使わない`, code.includes("$RUNNER_TEMP/lint-tools") && !/\bsudo\b/.test(code));
+}
+
 console.log(`[test-workflow-branch-policy] ${checks} checks, ${failures} failures`);
 if (failures > 0) process.exit(1);
