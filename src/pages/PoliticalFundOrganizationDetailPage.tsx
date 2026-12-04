@@ -1,10 +1,15 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import { getPoliticalFundOrganization, reportsForOrganization, formatPoliticalFundYen } from "../lib/politicalFunds";
-import membersData from "../data/members.json";
-import formerMembersData from "../data/formerMembers.json";
-import archiveMemberProfilesData from "../data/archiveMemberProfiles.json";
-import type { CouncilMember, FormerMember, PoliticalFundIncomeBreakdown, PoliticalFundExpenditureBreakdown } from "../types";
-import type { ArchiveMemberProfile } from "../types/historicalArchive";
+import { POLITICAL_FUND_EXPENDITURE_LABELS, POLITICAL_FUND_INCOME_LABELS } from "../lib/politicalFundLabels";
+import { politicalFundDataset } from "../lib/politicalFundProfile";
+import {
+  isOrganizationDissolved,
+  linkedPoliticianIdsFor,
+  organizationFact,
+  derivePoliticalFundProfileStatus,
+} from "../lib/politicalFundProfileCore";
+import { POLITICIAN_ROLE_LABELS, getPolitician, type PoliticianSummary } from "../lib/politicalFundPoliticians";
+import { formatJapaneseDate } from "../config/site";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
@@ -13,42 +18,55 @@ import { LastUpdatedInfo } from "../components/LastUpdatedInfo";
 import { EmptyState } from "../components/EmptyState";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { findMemberOrFormerLink } from "../lib/councilSpeeches";
 import { getSeoForPath } from "../lib/seoDetail";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 
-const members = membersData as CouncilMember[];
-const formerMembers = formerMembersData as FormerMember[];
-const archiveMemberProfiles = archiveMemberProfilesData as ArchiveMemberProfile[];
 
 /** 提出先（disclosureAuthority）ごとの、収支報告書を公表している公式サイトのトップページ。 */
 const DISCLOSURE_AUTHORITY_PAGE_URL: Record<string, string> = {
   宮崎県選挙管理委員会: "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
 };
 
-const INCOME_LABELS: Record<keyof PoliticalFundIncomeBreakdown, string> = {
-  membershipFees: "個人の負担する党費又は会費",
-  donationsFromIndividuals: "個人からの寄附",
-  donationsFromOrganizations: "法人その他の団体からの寄附",
-  donationsFromPoliticalOrganizations: "政治団体からの寄附",
-  businessIncome: "機関紙誌の発行その他の事業による収入",
-  loans: "借入金",
-  grantsFromHeadquartersOrBranches: "本部又は支部から供与された交付金",
-  other: "その他の収入",
-};
+const INCOME_LABELS = POLITICAL_FUND_INCOME_LABELS;
+const EXPENDITURE_LABELS = POLITICAL_FUND_EXPENDITURE_LABELS;
 
-const EXPENDITURE_LABELS: Record<keyof PoliticalFundExpenditureBreakdown, string> = {
-  personnelExpenses: "人件費",
-  utilityExpenses: "光熱水費",
-  equipmentExpenses: "備品・消耗品費",
-  officeExpenses: "事務所費",
-  organizationActivityExpenses: "組織活動費",
-  electionExpenses: "選挙関係費",
-  publicationExpenses: "機関紙誌の発行その他の事業費",
-  researchExpenses: "調査研究費",
-  donationsAndGrantsPaid: "寄附・交付金",
-  other: "その他の経費",
-};
+const relatedLinkClass =
+  "inline-flex min-h-11 items-center rounded-full bg-surface-container-high px-4 py-2 text-sm font-medium text-on-surface transition hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+/** Phase309：関連する政治家（IDで紐付いたもの）のプロフィール・経歴・在任期間・一般質問・議案への導線。 */
+function RelatedPoliticianLinks({ politician }: { politician: PoliticianSummary }) {
+  const { status } = derivePoliticalFundProfileStatus(politicalFundDataset, politician.id);
+  const links: { to: string; label: string }[] = [
+    { to: politician.profileHref, label: "プロフィール" },
+    { to: `${politician.profileHref}#political-funds`, label: "プロフィール内の政治資金" },
+  ];
+  if (politician.role === "current-member") {
+    links.push({ to: `${politician.profileHref}#career`, label: "経歴" });
+    links.push({ to: `${politician.profileHref}#tenure`, label: "在任期間・選挙結果" });
+  } else {
+    links.push({ to: `${politician.profileHref}#tenure`, label: "在任期間" });
+  }
+  if (politician.questionsHref) links.push({ to: politician.questionsHref, label: "一般質問" });
+  else if (!politician.isMayor) links.push({ to: `${politician.profileHref}#questions`, label: "一般質問" });
+  if (!politician.isMayor) links.push({ to: `${politician.profileHref}#bill-votes`, label: "議案・採決記録" });
+  else if (politician.isCurrent) links.push({ to: "/mayor", label: "市長提出議案・公約" });
+  return (
+    <div className="rounded-lg border border-outline-variant p-3">
+      <p className="text-sm font-medium text-on-surface">
+        {politician.name}
+        <span className="ml-2 text-xs text-on-surface-variant">（{POLITICIAN_ROLE_LABELS[politician.role]}）</span>
+      </p>
+      <p className="mt-0.5 text-xs text-on-surface-variant">政治資金の収録状況：{status}</p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {links.map((l) => (
+          <Link key={l.to + l.label} to={l.to} className={relatedLinkClass}>
+            {l.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function BreakdownList({
   breakdown,
@@ -96,14 +114,13 @@ export function PoliticalFundOrganizationDetailPage() {
   }
 
   const reports = reportsForOrganization(organization.id);
-  // 現職・元議員のどちらでも正しい詳細ページへ遷移できるよう、既存の共通ヘルパーで解決する
-  // （元議員を/members/:idへ直接リンクすると、プリレンダリング対象外のため本番で404になる既知の不具合を避ける）。
-  const relatedMemberLink = findMemberOrFormerLink(
-    organization.relatedMemberId ?? undefined,
-    members,
-    formerMembers,
-    archiveMemberProfiles,
-  );
+  // Phase309：関連する政治家は、ID（relatedMemberId と politicalFundSurveyStatus.json の organizationLinks）だけで引く。
+  // 氏名の文字列一致では結び付けない。
+  const relatedPoliticians = linkedPoliticianIdsFor(politicalFundDataset, organization.id)
+    .map((pid) => getPolitician(pid))
+    .filter((p): p is PoliticianSummary => !!p);
+  const dissolved = isOrganizationDissolved(politicalFundDataset, organization.id);
+  const fact = organizationFact(politicalFundDataset, organization.id);
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-4 sm:px-6">
@@ -120,23 +137,30 @@ export function PoliticalFundOrganizationDetailPage() {
           {organization.name}
         </h1>
         <p className="mt-1 text-sm text-on-primary-container/80">代表者：{organization.representativeName ?? "確認中"}</p>
-        {relatedMemberLink ? (
-          <Link
-            to={relatedMemberLink.href}
-            className="mt-2 inline-flex min-h-11 items-center text-sm text-on-primary-container underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            関連する{relatedMemberLink.isFormer ? "元議員" : "議員"}ページを見る
-          </Link>
-        ) : (
-          organization.relatedPersonName && (
-            <p className="mt-1 text-sm text-on-primary-container/80">関連する氏名（参考）：{organization.relatedPersonName}</p>
-          )
+        {relatedPoliticians.length === 0 && organization.relatedPersonName && (
+          <p className="mt-1 text-sm text-on-primary-container/80">関連する氏名（参考）：{organization.relatedPersonName}</p>
         )}
+        <p className="mt-1 text-sm text-on-primary-container/80">
+          現存／解散：{dissolved ? `解散済み${fact?.dissolvedOn ? `（${formatJapaneseDate(fact.dissolvedOn)}）` : ""}` : "解散の記録は当サイトに登録されていません"}
+        </p>
       </div>
 
       <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
         出典：{organization.disclosureAuthority}の公表資料／当サイトは公式サイトではありません。掲載内容は公表資料の記載をそのまま整理したもので、金額の多い・少ないについての評価や順位付けは行っていません。
       </p>
+
+      {relatedPoliticians.length > 0 && (
+        <SectionCard title="関連する政治家">
+          <p className="mb-2 text-xs leading-relaxed text-on-surface-variant">
+            公式資料で本人との関係を確認できた政治家です。この団体の収支は政治団体の収支であり、政治家本人の個人的な収入・資産ではありません。
+          </p>
+          <div className="space-y-2">
+            {relatedPoliticians.map((p) => (
+              <RelatedPoliticianLinks key={p.id} politician={p} />
+            ))}
+          </div>
+        </SectionCard>
+      )}
 
       <SectionCard title="団体情報">
         <dl className="divide-y divide-outline-variant text-sm">
@@ -175,7 +199,7 @@ export function PoliticalFundOrganizationDetailPage() {
         ) : (
           <ul className="space-y-4">
             {reports.map((report) => (
-              <li key={report.id} className="rounded-lg border border-outline-variant p-3 sm:p-4">
+              <li key={report.id} id={report.id} className="scroll-mt-20 rounded-lg border border-outline-variant p-3 sm:p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-medium text-on-surface">{report.fiscalYear}</p>
                   <span className="shrink-0 rounded-full bg-surface-container-high px-2.5 py-0.5 text-xs font-semibold text-on-surface">

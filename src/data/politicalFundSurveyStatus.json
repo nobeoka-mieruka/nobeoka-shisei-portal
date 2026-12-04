@@ -1,0 +1,107 @@
+{
+  "_comment": "Phase309（TASK-231）：政治家ごとの政治資金の調査状況（手入力）。politicians は政治家ID（members.json・formerMembers.json・archiveMayors.json のid）をキーにし、IDで紐付いた政治団体が無い政治家の状態（関連団体調査中・関連団体未確認・資料公開期間終了）だけを記録する。団体が紐付いた政治家の状態はデータから自動で導く。organizationLinks は relatedMemberId で表せない政治家（市長等）と団体のIDによる紐付けで、公式資料で本人との関係を確認できたものだけを登録する。organizationFacts は団体の解散等の補足。未確認の団体名・個人の住所・電話番号は書かない。検証は scripts/validate-data.mjs。",
+  "politicians": {
+    "m02": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和5年分",
+        "令和6年分",
+        "令和7年分"
+      ],
+      "note": "関連する可能性のある政治団体の収支報告書を確認しましたが、本人と団体の関係を示す公式資料（資金管理団体の届出、公式な連絡先との一致等）を確認できていないため、登録していません。",
+      "checkedAt": "2026-12-04",
+      "sourceRef": "reports/political-funds-candidates-2026-12-04.md（UNR-PF-299-01）"
+    },
+    "m12": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和5年分",
+        "令和6年分",
+        "令和7年分"
+      ],
+      "note": "関連する可能性のある政治団体の収支報告書を確認しましたが、氏名の一致以外に本人と団体の関係を示す公式資料を確認できていないため、登録していません。",
+      "checkedAt": "2026-12-04",
+      "sourceRef": "reports/political-funds-candidates-2026-12-04.md（UNR-PF-20261204-01）"
+    },
+    "m15": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和5年分",
+        "令和6年分",
+        "令和7年分"
+      ],
+      "note": "関連する可能性のある政治団体の収支報告書を確認しましたが、本人と団体の直接の関係を示す公式資料（資金管理団体の届出、公式な連絡先との一致等）を確認できていないため、登録していません。",
+      "checkedAt": "2026-12-04",
+      "sourceRef": "reports/political-funds-candidates-2026-12-04.md（UNR-PF-20261204-02）"
+    },
+    "fm03": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和5年分"
+      ],
+      "note": "関連する可能性のある政治団体（解散団体）の報告書がありますが、本人と団体の関係はまだ公式資料で確認できていません。",
+      "checkedAt": "2026-12-02",
+      "sourceRef": "reports/phase298-307-2026-12-02/p299-political-funds.json（candidatesUnresolved）"
+    },
+    "fm06": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和5年分"
+      ],
+      "note": "関連する可能性のある政治団体（解散団体）の報告書がありますが、本人と団体の関係はまだ公式資料で確認できていません。",
+      "checkedAt": "2026-12-02",
+      "sourceRef": "reports/phase298-307-2026-12-02/p299-political-funds.json（candidatesUnresolved）"
+    },
+    "fm08": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和7年分"
+      ],
+      "note": "関連する可能性のある政治団体の報告書がありますが、本人と団体の関係はまだ公式資料で確認できていません。",
+      "checkedAt": "2026-12-02",
+      "sourceRef": "reports/phase298-307-2026-12-02/p299-political-funds.json（candidatesUnresolved）"
+    },
+    "fm10": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和5年分"
+      ],
+      "note": "関連する可能性のある政治団体（解散団体）の報告書がありますが、本人と団体の関係はまだ公式資料で確認できていません。",
+      "checkedAt": "2026-12-02",
+      "sourceRef": "reports/phase298-307-2026-12-02/p299-political-funds.json（candidatesUnresolved）"
+    },
+    "fm14": {
+      "status": "関連団体調査中",
+      "checkedYears": [
+        "令和7年分"
+      ],
+      "note": "関連する可能性のある政治団体の報告書がありますが、本人と団体の関係はまだ公式資料で確認できていません。",
+      "checkedAt": "2026-12-02",
+      "sourceRef": "reports/phase298-307-2026-12-02/p299-political-funds.json（candidatesUnresolved）"
+    },
+    "mayor-03": {
+      "status": "関連団体調査中",
+      "checkedYears": [],
+      "note": "関連する可能性のある政治団体（解散団体）が公表されていますが、報告書の内容と本人との関係はまだ確認していません。",
+      "checkedAt": "2026-12-02",
+      "sourceRef": "reports/phase298-307-2026-12-02/p299-political-funds.json（candidatesUnresolved）"
+    }
+  },
+  "organizationLinks": [
+    {
+      "politicianId": "mayor-01",
+      "organizationId": "pf-org-001",
+      "relation": "資金管理団体（届出者：本人、公職の種類：延岡市長）",
+      "basis": "令和7年分の収支報告書（宮崎県選挙管理委員会、令和8年11月30日公表）の1ページに、資金管理団体の指定「有」、公職の種類「延岡市長（現職）」、届出をした者として本人の氏名が記載されています。",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "organizationFacts": {
+    "pf-org-028": {
+      "dissolved": true,
+      "dissolvedOn": "2023-05-23",
+      "basis": "宮崎県公報（令和5年9月19日第442号、宮崎県選挙管理委員会告示第47号）の解散届の告示、および宮崎県選挙管理委員会の解散団体の収支報告書の公表による。",
+      "checkedAt": "2026-12-04"
+    }
+  }
+}
