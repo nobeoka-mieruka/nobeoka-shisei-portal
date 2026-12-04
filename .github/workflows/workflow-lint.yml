@@ -1,0 +1,93 @@
+name: Workflow lint
+
+# ワークフロー（.github/workflows/*.yml）とシェルスクリプトの静的検査。
+#
+# - actionlint：ワークフローの構文・式・権限などの誤りを検出する。run: の中のシェルは
+#   PATH 上の ShellCheck で検査される。
+# - ShellCheck：リポジトリ内の *.sh を検査する。
+#
+# どちらも公式の GitHub Releases から、バージョンを固定してダウンロードする。
+# 配布元が公表している SHA-256 と照合し、一致しなければ失敗させる（改ざん・取り違え防止）。
+#   actionlint 1.7.12 : https://github.com/rhysd/actionlint/releases/tag/v1.7.12
+#                       （actionlint_1.7.12_checksums.txt の linux_amd64 の値）
+#   ShellCheck 0.11.0 : https://github.com/koalaman/shellcheck/releases/tag/v0.11.0
+#                       （GitHub Releases が表示する asset の sha256 digest）
+# バージョンを上げるときは、URL と SHA-256 の両方を公式の配布ページの値に更新する。
+#
+# 外部サービスやトークンは使わない。権限は contents: read のみ。
+# Windows 側（開発端末）のアプリ制御ポリシーには一切関与しない（検査は Ubuntu ランナー上だけで行う）。
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workflow-lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    env:
+      ACTIONLINT_VERSION: "1.7.12"
+      ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+      SHELLCHECK_VERSION: "0.11.0"
+      SHELLCHECK_SHA256: "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install pinned ShellCheck and actionlint (official releases, SHA-256 verified)
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/lint-tools"
+          mkdir -p "$tools/bin"
+          cd "$tools"
+
+          sc_tar="shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.xz"
+          curl -fsSL --retry 3 -o "$sc_tar" \
+            "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/${sc_tar}"
+          echo "${SHELLCHECK_SHA256}  ${sc_tar}" | sha256sum -c -
+          tar -xJf "$sc_tar"
+          install -m 0755 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck" "$tools/bin/shellcheck"
+
+          al_tar="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          curl -fsSL --retry 3 -o "$al_tar" \
+            "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${al_tar}"
+          echo "${ACTIONLINT_SHA256}  ${al_tar}" | sha256sum -c -
+          tar -xzf "$al_tar" actionlint
+          install -m 0755 actionlint "$tools/bin/actionlint"
+
+          # ランナーに入っている別バージョンの shellcheck より、固定版を優先する。
+          echo "$tools/bin" >> "$GITHUB_PATH"
+
+      - name: Show tool versions
+        run: |
+          set -euo pipefail
+          command -v shellcheck actionlint
+          shellcheck --version
+          actionlint -version
+
+      - name: actionlint (all workflows, with ShellCheck on run scripts)
+        run: actionlint -color
+
+      - name: ShellCheck (repository *.sh)
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(git ls-files '*.sh')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "検査対象の *.sh はありません。"
+            exit 0
+          fi
+          printf '検査対象: %s\n' "${files[@]}"
+          shellcheck "${files[@]}"
