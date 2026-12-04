@@ -66,7 +66,13 @@ import { classifyItem, checkCircuitBreaker } from "../core/classify.mjs";
 import { validateEntry } from "../core/validate.mjs";
 import { writeRunReport, updateStatus, ROOT } from "../core/report.mjs";
 import { parseSoundnessRatioPage } from "../../lib/soundness-ratio-page.mjs";
-import { classifyBudgetListing } from "../../lib/budget-listing.mjs";
+import {
+  evaluateBudgetListingPage as evaluateBudgetListingPageCore,
+  extractLinks,
+  planBudgetListingChecks,
+  resolveUrl,
+  SUB_LISTING_SOURCE_TYPE,
+} from "./budget-listing-check.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const TARGET = "finance";
@@ -146,11 +152,6 @@ function extractMainContentText(html) {
   return text.slice(start, end);
 }
 
-function extractLinks(html) {
-  const matches = [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>([^<]*)<\/a>/g)];
-  return matches.map((m) => ({ href: m[1], text: m[2].replace(/\s+/g, " ").trim() })).filter((l) => l.text);
-}
-
 /** リンクテキストから「令和N年度〜」パターンの年度（西暦）を抽出し、最新（最大）年度とそのリンクを返す。 */
 function findLatestYearLink(links, pattern) {
   const matched = [];
@@ -164,10 +165,6 @@ function findLatestYearLink(links, pattern) {
   // 同一年度で異なるURLが複数存在する場合のみ「重複」とみなす（同一URLへの重複リンクは無害）。
   const distinctHrefsAtMax = new Set(atMax.map((m) => m.href));
   return { matched, latest: atMax[0], duplicateAtLatest: distinctHrefsAtMax.size > 1 };
-}
-
-function resolveUrl(href, base) {
-  return new URL(href, base).toString();
 }
 
 /** 本番データ（読み取り専用）から、当初予算・最終予算のいずれかが登録済みの最新fiscalYearを取得する。 */
@@ -401,113 +398,18 @@ async function evaluateBinaryHashTarget({ url, sourceType, stateKey, state, ackn
 
 const BUDGET_REVISIONS_PATH = join(ROOT, "src", "data", "budgetRevisions.json");
 
-/**
- * 年度の予算ページから、企業会計等の別ページ（リンク文言「掲載はこちら」、同一ホストのHTML）を探す。
- * 令和8年度は「企業会計 掲載はこちら」→ soshiki/55/48610.html（水道・下水道の予算書）。
- */
-function findSubListingUrls(html, baseUrl) {
-  return extractLinks(html)
-    .filter((l) => l.text.includes("掲載はこちら") && /\.html$/.test(l.href))
-    .map((l) => resolveUrl(l.href, baseUrl))
-    .filter((u, i, arr) => arr.indexOf(u) === i && new URL(u).host === new URL(baseUrl).host);
-}
-
-async function evaluateBudgetListingPage(url, fiscalYear, startedAt, { sourceType: sourceTypeOverride, collectSubListings = false } = {}) {
-  const sourceType = sourceTypeOverride ?? "年度の予算ページ（延岡市公式、当初予算・補正予算の資料一覧。段階ごとの登録漏れ検知）";
-  let html;
-  let status = null;
-  try {
-    const buffer = await fetchCitySiteBuffer(url);
-    html = buffer.toString("utf8");
-    status = 200;
-  } catch (e) {
-    const result = classifyItem({
-      schemaValid: true,
-      schemaErrors: [],
-      outcome: "error",
-      isOfficialPrimarySource: true,
-      reachable: false,
-      httpStatus: null,
-      requiresHumanReview: true,
-      humanReviewReason: `取得失敗: ${e.message}`,
-      anomalyDetected: false,
-    });
-    return {
-      sourceUrl: url,
-      sourceType,
-      sessionId: null,
-      outcome: "error",
-      lastCheckedAt: startedAt,
-      httpStatus: null,
-      contentHash: null,
-      parserVersion: PARSER_VERSION,
-      extractionStatus: `fetch_failed: ${e.message}`,
-      validationStatus: "schema_invalid",
-      validationErrors: [e.message],
-      level: result.level,
-      reason: result.reason,
-    };
-  }
-  const links = extractLinks(html).map((l) => ({ text: l.text, url: resolveUrl(l.href, url) }));
+/** 予算ページ1件の段階検知（TASK-227で budget-listing-check.mjs へ切り出し。本番データは読み取りのみ）。 */
+function evaluateBudgetListingPage(url, fiscalYear, startedAt, { sourceType, collectSubListings = false } = {}) {
+  // 本番データは読み取りのみ（書き込まない）。予算ページが404でも登録済みデータは削除・変更しない。
   const revisions = JSON.parse(readFileSync(BUDGET_REVISIONS_PATH, "utf8"));
-  const registeredUrls = new Set(revisions.flatMap((r) => r.sources.map((s) => s.url)));
-  const { stages, unregistered, duplicates } = classifyBudgetListing(links, registeredUrls);
-  const structureBroken = stages.length === 0;
-  const outcome = structureBroken ? "error" : unregistered.length > 0 ? "new" : "unchanged";
-  const validation = validateEntry(
-    { sourceUrl: url, outcome },
-    { allowedHosts: CITY_SITE_ALLOWED_HOSTS, requireSessionId: false, requiredFields: ["outcome"] },
-  );
-  const result = classifyItem({
-    schemaValid: validation.valid && !structureBroken,
-    schemaErrors: structureBroken ? ["資料リンク（「○○（概要書）」「○○（予算書）」）が1件も見つかりませんでした（ページ構造変化の可能性）"] : validation.errors,
-    outcome,
-    isOfficialPrimarySource: true,
-    reachable: true,
-    httpStatus: status,
-    requiresHumanReview: outcome === "new",
-    humanReviewReason:
-      outcome === "new"
-        ? `budgetRevisions.json に未登録の段階を検出：${unregistered.map((s) => `${s.stageLabel}（${s.kind}${s.round > 1 ? `・${s.round}次分` : ""}・${s.accountScope}）`).join("、")}。概要書・予算書を開いて補正前・補正額・補正後・議案番号を確認してから登録すること。`
-        : undefined,
-    // 同じ段階・同じ資料種別に別のPDFが複数ある場合は差し替え・重複掲載の疑い（誤った資料を登録しないためRED）。
-    anomalyDetected: duplicates.length > 0,
-    anomalyReason:
-      duplicates.length > 0
-        ? `同じ段階に同じ種類の資料が複数掲載されています（重複・差し替えの疑い）：${duplicates.map((s) => s.stageLabel).join("、")}`
-        : undefined,
-  });
-  const subListingUrls = collectSubListings ? findSubListingUrls(html, url) : [];
-  return {
-    subListingUrls,
-    sourceUrl: url,
-    sourceType,
-    sessionId: null,
-    outcome,
-    lastCheckedAt: startedAt,
-    httpStatus: status,
-    contentHash: sha256OfBufferForDiff(Buffer.from(stages.map((s) => `${s.stageLabel}:${s.documents.map((d) => d.url).join(",")}`).join("|"), "utf8")),
+  return evaluateBudgetListingPageCore(url, fiscalYear, startedAt, {
+    fetchBuffer: fetchCitySiteBuffer,
+    revisions,
+    allowedHosts: CITY_SITE_ALLOWED_HOSTS,
     parserVersion: PARSER_VERSION,
-    extractionStatus: `年度=${fiscalYear ?? "不明"} 段階=${stages.length}件（未登録${unregistered.length}件）`,
-    validationStatus: validation.valid && !structureBroken ? "schema_valid" : "schema_invalid",
-    validationErrors: validation.errors,
-    level: result.level,
-    reason: result.reason,
-    // 人間確認用の候補。数値は資料を開いて確認するまで入れない（null）。
-    ...(unregistered.length > 0
-      ? {
-          updateCandidates: unregistered.map((s) => ({
-            fiscalYear,
-            label: s.stageLabel,
-            documents: s.documents,
-            beforeThousandYen: null,
-            supplementaryThousandYen: null,
-            afterThousandYen: null,
-            billNumber: null,
-          })),
-        }
-      : {}),
-  };
+    sourceType,
+    collectSubListings,
+  });
 }
 
 function formatExtracted(ratio) {
@@ -648,15 +550,19 @@ async function main() {
   //    資料リンクを「段階名」ごとにまとめ、budgetRevisions.json に未登録の段階を検出する。
   //    9月補正と9月補正（2次分）のように同じ月に複数の補正があっても、段階名（リンク文言）で区別するため
   //    上書き・取り違えは起きない。資料の中身（PDF）は開かない＝新しい段階は必ずYELLOW（人が概要書と照合して登録）。
-  if (!budgetResult.fetchError && budgetResult.latestUrl) {
-    const { subListingUrls, ...listingEntry } = await evaluateBudgetListingPage(budgetResult.latestUrl, budgetResult.detectedLatestYear, startedAt, {
-      collectSubListings: true,
+  //    TASK-227：財政課トップの取得失敗・年度リンク0件のときも、登録済みの予算ページと企業会計ページを
+  //    直接確認する（評価を省略しない）。404ならREDで理由を明記し、登録済みの予算データは削除・変更しない。
+  const listingPlan = planBudgetListingChecks(budgetResult, JSON.parse(readFileSync(BUDGET_REVISIONS_PATH, "utf8")));
+  for (const target of listingPlan) {
+    const { subListingUrls, ...listingEntry } = await evaluateBudgetListingPage(target.url, target.fiscalYear, startedAt, {
+      sourceType: target.sourceType,
+      collectSubListings: target.collectSubListings,
     });
     entries.push(listingEntry);
     // Phase265：企業会計（水道・下水道）の予算書は別ページに掲載されるため、1階層だけたどって同じ判定を行う。
     for (const subUrl of subListingUrls) {
-      const { subListingUrls: _ignored, ...subEntry } = await evaluateBudgetListingPage(subUrl, budgetResult.detectedLatestYear, startedAt, {
-        sourceType: "年度の予算ページからリンクされた資料一覧（延岡市公式、企業会計等の予算書。段階ごとの登録漏れ検知）",
+      const { subListingUrls: _ignored, ...subEntry } = await evaluateBudgetListingPage(subUrl, target.fiscalYear, startedAt, {
+        sourceType: SUB_LISTING_SOURCE_TYPE,
       });
       entries.push(subEntry);
     }

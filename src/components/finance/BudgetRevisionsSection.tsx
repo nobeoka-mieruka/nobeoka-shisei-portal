@@ -3,6 +3,8 @@ import { SectionCard } from "../SectionCard";
 import { GlobeIcon } from "../icons";
 import { formatJapaneseDate, toEraFiscalYearLabel } from "../../config/site";
 import { TRUST_LEVEL_LABEL } from "../../lib/councilGlossary";
+import { budgetListingDisplay } from "../../lib/budgetListingStatus";
+import { isKnownBrokenSourceLink } from "../../lib/brokenSourceLinks";
 import {
   budgetBill,
   budgetRevisionsForYear,
@@ -432,6 +434,7 @@ function RevisionProjects({ revision, collapsed }: { revision: BudgetRevision; c
           公表機関：延岡市
           {revision.sources[0].documentDate && `／資料の作成日：${formatJapaneseDate(revision.sources[0].documentDate)}`}
           ／当サイト確認日：{formatJapaneseDate(revision.sources[0].retrievedAt)}
+          {revision.sources[0].lastCheckedAt && `／公式サイトでの閲覧確認日：${formatJapaneseDate(revision.sources[0].lastCheckedAt)}`}
           ／資料区分：延岡市公式（{TRUST_LEVEL_LABEL[revision.sources[0].trustLevel] ?? revision.sources[0].trustLevel}）
         </p>
       </div>
@@ -449,6 +452,8 @@ export function BudgetRevisionsSection({ fiscalYear }: { fiscalYear: number }) {
   if (revisions.length === 0) return null;
   const eraYear = toEraFiscalYearLabel(fiscalYear);
   const withProjects = revisions.filter((r) => r.projects.length > 0).reverse();
+  // TASK-227：掲載ページが公式サイト上で閲覧できない場合はリンクにせず、文字で状態と確認日を示す（データ・URLは保持）。
+  const listing = budgetListingDisplay(revisions[0].listingPageStatus, isKnownBrokenSourceLink(revisions[0].listingPageUrl));
 
   return (
     <>
@@ -458,16 +463,22 @@ export function BudgetRevisionsSection({ fiscalYear }: { fiscalYear: number }) {
           特別会計・企業会計の補正は一般会計に含めていません。
         </p>
         <RevisionTimeline revisions={revisions} />
-        <p className="mt-2 text-xs text-on-surface-variant">
+        <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
           資料の掲載ページ：
-          <a
-            href={revisions[0].listingPageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex min-h-11 items-center text-primary underline ${linkClass}`}
-          >
-            延岡市「{eraYear}予算」
-          </a>
+          {listing.linkable ? (
+            <a
+              href={revisions[0].listingPageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`延岡市「${eraYear}予算」（外部サイトが新しいタブで開きます）`}
+              className={`inline-flex min-h-11 items-center text-primary underline ${linkClass}`}
+            >
+              延岡市「{eraYear}予算」
+            </a>
+          ) : (
+            <span>延岡市「{eraYear}予算」</span>
+          )}
+          {listing.statusText && <span className="break-words">{listing.statusText}</span>}
         </p>
       </SectionCard>
 

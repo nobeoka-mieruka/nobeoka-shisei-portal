@@ -11597,3 +11597,8 @@ BLOCKED理由・再開条件：
 状態：DONE（2026-12-03。workflow権限取得後に 3b99e285 をpush、Actionsの「PR作成を許可」とBOT_PULL_REQUESTS_ENABLED=true を設定。preview→always の実行で自動PR #1 を作成（確認日時のみの更新、自動マージなし）、PR checks 成功、再実行で同じPRへ集約。詳細は reports/phase298-307-2026-12-02/p300-auto-pr.md §6）
 優先度：A
 内容：Phase298＝GitHub認証・ワークフロー修正の反映、Phase299＝政治資金の追加調査（いのはなさとし後援会・うちだりさ後援会は公式資料で関連を確認できた場合のみ登録、他の未登録団体・過去年度の照合）、Phase300＝自動PR作成（BOT_PULL_REQUESTS_ENABLED、自動承認・自動マージなし）、Phase301＝TASK-222、Phase302＝一般質問ページ高速化、Phase303＝議員詳細ページ高速化、Phase304＝データ訂正履歴・政治資金の整合性監査、Phase305＝12月定例会の監視強化、Phase306＝自動更新の安全性監査、Phase307＝統合・最終品質監査。成果は `reports/phase298-307-2026-12-02/`。TASK-217・219は公式資料公開までWAITING_EXTERNAL。
+
+### TASK-227 進捗メモ（2026-12-04、本ブランチ。タスク本体は PR #7 の TASKS.md に登録）
+
+状態：WAITING_EXTERNAL のまま（12月補正の議決・2次分予算書の掲載待ち）。予算ページ 48542.html は 2026-12-04 に同じURLで再掲載（HTTP 200）を確認。
+完了：①掲載ページが閲覧できない場合はリンクにせず確認日と状態を文字で表示（個々のPDFリンクは継続）、②budgetRevisions.json に listingPageStatus（最終確認日・一時的な404の期間）と出典PDFの lastCheckedAt／httpStatus を追加し validate:data で検査、③出典PDF等25件の閲覧可否を確認（24件200。未登録の6月補正（概要書）48542_130421_misc.pdf のみ404）、④update-finance.mjs で年度リンク0件・取得失敗でも登録済みの予算ページと企業会計ページを確認し、404はREDで理由とデータ保持を明記（test-budget-listing-404.mjs）、⑤企業会計12月補正（1次）29914.pdf（議案第60・61号）と一般会計等12月補正 29932／29933、2次分概要書 30071（議案第82〜87号）を公式PDFで確認。いずれも案のためデータ未登録（TASK-217で議決後に登録）。詳細は reports/task-227-budget-page-404-2026-12-04.md。

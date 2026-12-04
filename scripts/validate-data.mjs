@@ -1385,6 +1385,29 @@ try {
       if (!isInt(r.round) || r.round < 1) err(tag, `roundは1以上の整数にしてください: ${r.round}`);
       if (r.kind === "initial" && r.sequence !== 0) err(tag, "当初予算のsequenceは0にしてください");
       if (!URL_RE.test(r.listingPageUrl ?? "")) err(tag, `listingPageUrlの形式が不正です: ${r.listingPageUrl}`);
+      // TASK-227：予算ページの閲覧可否の最終確認。閲覧できない場合もURL・データは削除せず、状態と確認日で表す。
+      const todayJst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const lp = r.listingPageStatus;
+      if (!lp || typeof lp !== "object") err(tag, "listingPageStatus（予算ページの閲覧可否の最終確認）がありません");
+      else {
+        if (!["available", "unavailable"].includes(lp.code)) err(tag, `listingPageStatus.codeが未定義です: ${lp.code}`);
+        if (!DATE_RE.test(lp.lastCheckedAt ?? "")) err(tag, `listingPageStatus.lastCheckedAtの形式が不正です: ${lp.lastCheckedAt}`);
+        else if (lp.lastCheckedAt > todayJst) err(tag, `listingPageStatus.lastCheckedAtが未来の日付です: ${lp.lastCheckedAt}`);
+        if (lp.httpStatus !== null && !(isInt(lp.httpStatus) && lp.httpStatus >= 100 && lp.httpStatus <= 599)) err(tag, `listingPageStatus.httpStatusが不正です: ${lp.httpStatus}`);
+        if (lp.code === "available" && lp.httpStatus !== 200) err(tag, "listingPageStatus.codeがavailableなのにhttpStatusが200ではありません");
+        if (lp.code === "unavailable" && lp.httpStatus === 200) err(tag, "listingPageStatus.codeがunavailableなのにhttpStatusが200です");
+        for (const [k, p] of (lp.unavailablePeriods ?? []).entries()) {
+          const pTag = `${tag} (listingPageStatus.unavailablePeriods[${k}])`;
+          for (const key of ["firstObservedAt", "lastObservedAt"]) {
+            if (!DATE_RE.test(p[key] ?? "")) err(pTag, `${key}の形式が不正です: ${p[key]}`);
+          }
+          if (p.firstObservedAt > p.lastObservedAt) err(pTag, "firstObservedAtがlastObservedAtより後です");
+          if (p.resolvedAt !== null && (!DATE_RE.test(p.resolvedAt ?? "") || p.resolvedAt < p.lastObservedAt)) err(pTag, `resolvedAtが不正です: ${p.resolvedAt}`);
+          if (p.resolvedAt === null && lp.code === "available") err(pTag, "未解消（resolvedAt=null）の期間がありますが、codeがavailableです");
+          if (p.resolvedAt !== null && p.resolvedAt > lp.lastCheckedAt) err(pTag, "resolvedAtが最終確認日より後です");
+          if (isBlank(p.note)) err(pTag, "noteが空です");
+        }
+      }
 
       if (!Array.isArray(r.sources) || r.sources.length === 0) err(tag, "sourcesが空です");
       for (const [i, s] of (r.sources ?? []).entries()) {
@@ -1395,6 +1418,14 @@ try {
         if (!isInt(s.pdfPage) || s.pdfPage < 1) err(sTag, `pdfPageが不正です: ${s.pdfPage}`);
         if (s.documentDate !== null && !DATE_RE.test(s.documentDate ?? "")) err(sTag, `documentDateの形式が不正です: ${s.documentDate}`);
         if (!DATE_RE.test(s.retrievedAt ?? "")) err(sTag, `retrievedAtの形式が不正です: ${s.retrievedAt}`);
+        if (s.lastCheckedAt !== undefined) {
+          if (!DATE_RE.test(s.lastCheckedAt ?? "")) err(sTag, `lastCheckedAtの形式が不正です: ${s.lastCheckedAt}`);
+          else if (s.lastCheckedAt > todayJst) err(sTag, `lastCheckedAtが未来の日付です: ${s.lastCheckedAt}`);
+          else if (DATE_RE.test(s.retrievedAt ?? "") && s.lastCheckedAt < s.retrievedAt) err(sTag, "lastCheckedAt（閲覧可否の確認日）がretrievedAt（照合日）より前です");
+          if (!("httpStatus" in s)) err(sTag, "lastCheckedAtがある出典にはhttpStatusも記録してください");
+        }
+        if ("httpStatus" in s && s.lastCheckedAt === undefined) err(sTag, "httpStatusがある出典にはlastCheckedAtも記録してください");
+        if ("httpStatus" in s && s.httpStatus !== null && !(isInt(s.httpStatus) && s.httpStatus >= 100 && s.httpStatus <= 599)) err(sTag, `httpStatusが不正です: ${s.httpStatus}`);
         checkTrustLevel({ err }, s.trustLevel, sTag);
       }
       const checkSourceIndex = (index, where) => {
