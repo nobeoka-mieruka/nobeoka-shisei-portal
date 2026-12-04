@@ -13,7 +13,7 @@
 import { readFileSync } from "node:fs";
 import { htmlCellToText, normalizeNoticeMemberName } from "./sync-council-data.mjs";
 import { matchSpeakerToMember } from "./lib/minutes-source.mjs";
-import { evaluateBlockedWatch, notifiedHashesFromReport } from "./check-blocked-resume.mjs";
+import { evaluateBlockedWatch, notifiedHashesFromReport, OBSERVATION_LIMIT } from "./check-blocked-resume.mjs";
 import {
   REPORT_STALE_HOURS,
   choosePreviousState,
@@ -83,6 +83,35 @@ const state = (hash, lastStatus = "changed") => ({ targets: [{ targetId: "t1", l
   check("再通知でも status は review_required のまま（ready にしない）", list[0].status === "review_required");
   check("再通知で lastTransitionAt・lastNotifiedHash を更新する", list[0].lastTransitionAt === "2026-12-04T00:00:00.000Z" && list[0].lastNotifiedHash === SECOND);
   check("再通知でも lastAcknowledgedHash は書き換えない", list[0].lastAcknowledgedHash === ACK);
+}
+{
+  // 2026-12-04 の PR #11 と同じ流れ：承認済み ACK → 12/3 に FIRST（通知）→ 12/4 に ACK へ戻る。
+  const list = [baseEntry()];
+  evaluateBlockedWatch({ watchList: list, crawlerState: state(FIRST), checkedAt: "2026-12-03T00:00:00.000Z" });
+  check("初めての変化は first_change として記録し通知する", list[0].hashObservations?.at(-1)?.kind === "first_change" && list[0].hashObservations.at(-1).notified === true);
+
+  const back = evaluateBlockedWatch({ watchList: list, crawlerState: state(ACK), checkedAt: "2026-12-04T00:00:00.000Z" });
+  check("確認済みの内容へ戻ったら通知しない（anyTransition=false）", !back.anyTransition && back.results[0].action === "returned_to_acknowledged");
+  check("確認済みへの復帰は記録だけ残す（anyRecord=true、監査記録に残る）", back.anyRecord && list[0].hashObservations.at(-1).kind === "returned_to_acknowledged" && list[0].hashObservations.at(-1).notified === false);
+  check("確認済みへの復帰でも status は人が確認するまで review_required のまま", list[0].status === "review_required");
+  check("最後に人が確認したハッシュと、直近の取得ハッシュを区別して持つ", list[0].lastAcknowledgedHash === ACK && list[0].lastObservedHash === ACK && list[0].lastNotifiedHash === FIRST);
+  check("確認済みへの復帰では lastTransitionAt（通知時刻）を更新しない", list[0].lastTransitionAt === "2026-12-03T00:00:00.000Z");
+
+  const stay = evaluateBlockedWatch({ watchList: list, crawlerState: state(ACK), checkedAt: "2026-12-05T00:00:00.000Z" });
+  check("確認済みの内容のままなら、次の回は何も記録しない（同じ記録を繰り返さない）", !stay.anyTransition && !stay.anyRecord && stay.results[0].action === "already_flagged");
+
+  const flap = evaluateBlockedWatch({ watchList: list, crawlerState: state(FIRST), checkedAt: "2026-12-06T00:00:00.000Z" });
+  check("以前に通知した内容へ戻った（表示の揺れ）ら再通知しない", !flap.anyTransition && flap.anyRecord && flap.results[0].action === "returned_to_seen");
+
+  const fresh = evaluateBlockedWatch({ watchList: list, crawlerState: state(SECOND), checkedAt: "2026-12-07T00:00:00.000Z" });
+  check("まだ見たことのない内容へ変わったら再通知する（未確認の新しい変化）", fresh.anyTransition && fresh.results[0].action === "renotified_review_required" && list[0].hashObservations.at(-1).kind === "unacknowledged_change");
+  check("lastAcknowledgedHash は最後まで書き換えない", list[0].lastAcknowledgedHash === ACK);
+
+  const many = [baseEntry()];
+  for (let i = 0; i < 30; i++) {
+    evaluateBlockedWatch({ watchList: many, crawlerState: state(String(i % 10).repeat(64)), checkedAt: `2026-12-${String(i + 1).padStart(2, "0")}T00:00:00.000Z` });
+  }
+  check("監査記録（hashObservations）は上限件数を超えない", many[0].hashObservations.length <= OBSERVATION_LIMIT);
 }
 {
   // lastNotifiedHash の無い既存エントリ（2026-10-23 に遷移した TASK-016B と同じ形）

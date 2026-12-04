@@ -4216,6 +4216,28 @@ try {
     if (w.status === "blocked" && w.lastTransitionAt != null) {
       warn(tag, "status=blockedですがlastTransitionAtが設定されたままです（review_requiredから戻す際はnullへリセットしてください）");
     }
+    // 監視スクリプトが残すハッシュの記録（最後に人が確認した lastAcknowledgedHash とは別物）。
+    for (const field of ["lastAcknowledgedHash", "lastNotifiedHash", "lastObservedHash"]) {
+      const v = w[field];
+      if (v != null && !/^[0-9a-f]{64}$/.test(v)) err(tag, `${field}の形式が不正です（sha256の16進64桁）: ${v}`);
+    }
+    if (w.hashObservations != null) {
+      if (!Array.isArray(w.hashObservations)) err(tag, "hashObservationsが配列ではありません");
+      else {
+        if (w.hashObservations.length > 20) err(tag, `hashObservationsが上限（20件）を超えています: ${w.hashObservations.length}`);
+        const KINDS = new Set(["first_change", "unacknowledged_change", "returned_to_acknowledged", "returned_to_seen"]);
+        for (const o of w.hashObservations) {
+          if (!KINDS.has(o?.kind)) err(tag, `hashObservationsのkindが未定義です: ${o?.kind}`);
+          if (!/^[0-9a-f]{64}$/.test(o?.hash ?? "")) err(tag, `hashObservationsのhashの形式が不正です: ${o?.hash}`);
+          if (Number.isNaN(Date.parse(o?.at ?? ""))) err(tag, `hashObservationsのatの形式が不正です: ${o?.at}`);
+          if (typeof o?.notified !== "boolean") err(tag, "hashObservationsのnotifiedが真偽値ではありません");
+          // 確認済みへの復帰・既知の内容への復帰は、通知しない記録として残す（警告を繰り返さない）。
+          if ((o?.kind === "returned_to_acknowledged" || o?.kind === "returned_to_seen") && o.notified !== false) {
+            err(tag, `${o.kind} は通知しない記録です（notified=false にしてください）`);
+          }
+        }
+      }
+    }
   }
 } catch (e) {
   if (e?.code === "ENOENT") warn("blockedTaskWatch.json", "読み込めませんでした（存在しない場合はスキップ）");
