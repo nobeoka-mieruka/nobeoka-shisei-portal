@@ -1,0 +1,3283 @@
+{
+ "generatedAt": "2026-12-04",
+ "description": "政治資金収支報告書の照合用の政治家辞書。読みはリポジトリ内データ（nameKana）のみを使用し、推測で補っていない。",
+ "counts": {
+  "mayors": 14,
+  "currentMembers": 25,
+  "formerMembers": 59,
+  "total": 98
+ },
+ "note": "m22（松田満男）は formerMembers.json に元議員として収録（members.json には無い）。mayor.json の現職市長は archiveMayors.json の mayor-01 と同一人物。",
+ "politicians": [
+  {
+   "id": "mayor-01",
+   "role": "現職市長",
+   "name": "三浦 久知",
+   "nameKana": "みうら ひさとも",
+   "variants": [
+    {
+     "text": "三浦久知",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みうらひさとも",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミウラヒサトモ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "三浦ひさとも",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みうら久知",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "2025-07-20",
+     "termEnd": null
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-02",
+   "role": "歴代市長",
+   "name": "首藤 正治",
+   "nameKana": "すどう まさはる",
+   "variants": [
+    {
+     "text": "首藤正治",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "すどうまさはる",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "スドウマサハル",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "首藤まさはる",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "すどう正治",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "2006-02-06",
+     "termEnd": "2010-02-05"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "2010-02-06",
+     "termEnd": "2014-02-05"
+    },
+    {
+     "termNumber": 3,
+     "termStart": "2014-02-06",
+     "termEnd": "2018-02-05"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-03",
+   "role": "歴代市長",
+   "name": "読谷山 洋司",
+   "nameKana": "よみやま ようじ",
+   "variants": [
+    {
+     "text": "読谷山洋司",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "よみやまようじ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヨミヤマヨウジ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "読谷山ようじ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "よみやま洋司",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "2018-02-06",
+     "termEnd": "2022-02-05"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "2022-02-06",
+     "termEnd": "2025-06-30"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-04",
+   "role": "歴代市長",
+   "name": "仲田 又次郎",
+   "nameKana": "なかた またじろう",
+   "variants": [
+    {
+     "text": "仲田又次郎",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "なかたまたじろう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ナカタマタジロウ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "仲田またじろう",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "なかた又次郎",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1933-04-15",
+     "termEnd": "1937-01-06"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1948-07-16",
+     "termEnd": "1952-06-19"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-05",
+   "role": "歴代市長",
+   "name": "鈴木 憲太郎",
+   "nameKana": "すずき けんたろう",
+   "variants": [
+    {
+     "text": "鈴木憲太郎",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "すずきけんたろう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "スズキケンタロウ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "鈴木けんたろう",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "すずき憲太郎",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1937-03-06",
+     "termEnd": "1937-04-14"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1937-05-16",
+     "termEnd": "1937-06-15"
+    },
+    {
+     "termNumber": 3,
+     "termStart": "1946-03-29",
+     "termEnd": "1947-03-22"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-06",
+   "role": "歴代市長",
+   "name": "大島 文彦",
+   "nameKana": "おおしま ふみひこ",
+   "variants": [
+    {
+     "text": "大島文彦",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おおしまふみひこ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オオシマフミヒコ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "大島ふみひこ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おおしま文彦",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "大嶋文彦",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "大嶋ふみひこ",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1937-09-26",
+     "termEnd": "1941-09-25"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-07",
+   "role": "歴代市長",
+   "name": "三浦 虎雄",
+   "nameKana": "みうら とらお",
+   "variants": [
+    {
+     "text": "三浦虎雄",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みうらとらお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミウラトラオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "三浦とらお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みうら虎雄",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1941-10-22",
+     "termEnd": "1942-04-25"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1942-05-19",
+     "termEnd": "1946-03-06"
+    },
+    {
+     "termNumber": 3,
+     "termStart": "1952-07-11",
+     "termEnd": "1956-03-27"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-08",
+   "role": "歴代市長",
+   "name": "佐藤 千吉郎",
+   "nameKana": null,
+   "variants": [
+    {
+     "text": "佐藤千吉郎",
+     "type": "氏名（データ上の表記）"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1947-04-16",
+     "termEnd": "1948-06-06"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-09",
+   "role": "歴代市長",
+   "name": "青木 善祐",
+   "nameKana": "あおき よしすけ",
+   "variants": [
+    {
+     "text": "青木善祐",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "あおきよしすけ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "アオキヨシスケ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "青木よしすけ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "あおき善祐",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1956-04-21",
+     "termEnd": "1960-04-18"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-10",
+   "role": "歴代市長",
+   "name": "折小野 良一",
+   "nameKana": "おりおの りょういち",
+   "variants": [
+    {
+     "text": "折小野良一",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おりおのりょういち",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オリオノリョウイチ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "折小野りょういち",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おりおの良一",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1960-04-19",
+     "termEnd": "1964-04-18"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1964-04-19",
+     "termEnd": "1966-12-01"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-11",
+   "role": "歴代市長",
+   "name": "房野 博",
+   "nameKana": null,
+   "variants": [
+    {
+     "text": "房野博",
+     "type": "氏名（データ上の表記）"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1967-01-22",
+     "termEnd": "1971-01-21"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1971-01-22",
+     "termEnd": "1975-01-21"
+    },
+    {
+     "termNumber": 3,
+     "termStart": "1975-01-22",
+     "termEnd": "1978-10-05"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-12",
+   "role": "歴代市長",
+   "name": "早生 隆彦",
+   "nameKana": null,
+   "variants": [
+    {
+     "text": "早生隆彦",
+     "type": "氏名（データ上の表記）"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1978-11-05",
+     "termEnd": "1982-11-04"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1982-11-05",
+     "termEnd": "1986-11-04"
+    },
+    {
+     "termNumber": 3,
+     "termStart": "1986-11-05",
+     "termEnd": "1990-11-04"
+    },
+    {
+     "termNumber": 4,
+     "termStart": "1990-11-05",
+     "termEnd": "1994-01-11"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-13",
+   "role": "歴代市長",
+   "name": "櫻井 哲雄",
+   "nameKana": "さくらい てつお",
+   "variants": [
+    {
+     "text": "櫻井哲雄",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さくらいてつお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サクライテツオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "櫻井てつお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さくらい哲雄",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "桜井哲雄",
+     "type": "新字体"
+    },
+    {
+     "text": "桜井てつお",
+     "type": "新字体"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "1994-02-06",
+     "termEnd": "1998-02-05"
+    },
+    {
+     "termNumber": 2,
+     "termStart": "1998-02-06",
+     "termEnd": "2002-02-05"
+    },
+    {
+     "termNumber": 3,
+     "termStart": "2002-02-06",
+     "termEnd": "2006-02-05"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "mayor-14",
+   "role": "歴代市長",
+   "name": "山本 一丸",
+   "nameKana": "やまもと かずまる",
+   "variants": [
+    {
+     "text": "山本一丸",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "やまもとかずまる",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヤマモトカズマル",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "山本かずまる",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "やまもと一丸",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "terms": [
+    {
+     "termNumber": 1,
+     "termStart": "2025-07-01",
+     "termEnd": "2025-07-19"
+    }
+   ],
+   "termSource": "src/data/archiveMayorTerms.json",
+   "dataSource": "src/data/archiveMayors.json"
+  },
+  {
+   "id": "m01",
+   "role": "現職議員",
+   "name": "稲田 雅之",
+   "nameKana": "いなだ まさゆき",
+   "variants": [
+    {
+     "text": "稲田雅之",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "いなだまさゆき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "イナダマサユキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "稲田まさゆき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "いなだ雅之",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 6,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m02",
+   "role": "現職議員",
+   "name": "猪之鼻 哲",
+   "nameKana": "いのはな さとし",
+   "variants": [
+    {
+     "text": "猪之鼻哲",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "いのはなさとし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "イノハナサトシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "猪之鼻さとし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "いのはな哲",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m03",
+   "role": "現職議員",
+   "name": "上杉 泰洋",
+   "nameKana": "うえすぎ やすひろ",
+   "variants": [
+    {
+     "text": "上杉泰洋",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "うえすぎやすひろ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ウエスギヤスヒロ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "上杉やすひろ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "うえすぎ泰洋",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 4,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m04",
+   "role": "現職議員",
+   "name": "小野 正二",
+   "nameKana": "おの しょうじ",
+   "variants": [
+    {
+     "text": "小野正二",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おのしょうじ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オノショウジ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "小野しょうじ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おの正二",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 4,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m05",
+   "role": "現職議員",
+   "name": "小野 挙",
+   "nameKana": "おの たかし",
+   "variants": [
+    {
+     "text": "小野挙",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おのたかし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オノタカシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "小野たかし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おの挙",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m06",
+   "role": "現職議員",
+   "name": "甲斐 行雄",
+   "nameKana": "かい いくお",
+   "variants": [
+    {
+     "text": "甲斐行雄",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かいいくお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カイイクオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "甲斐いくお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かい行雄",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 3,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m07",
+   "role": "現職議員",
+   "name": "甲斐 忠篤",
+   "nameKana": "かい ただあつ",
+   "variants": [
+    {
+     "text": "甲斐忠篤",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かいただあつ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カイタダアツ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "甲斐ただあつ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かい忠篤",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m08",
+   "role": "現職議員",
+   "name": "甲斐 正幸",
+   "nameKana": "かい まさゆき",
+   "variants": [
+    {
+     "text": "甲斐正幸",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かいまさゆき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カイマサユキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "甲斐まさゆき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かい正幸",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 4,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m09",
+   "role": "現職議員",
+   "name": "梶本 英一",
+   "nameKana": "かじもと えいいち",
+   "variants": [
+    {
+     "text": "梶本英一",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かじもとえいいち",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カジモトエイイチ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "梶本えいいち",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かじもと英一",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m10",
+   "role": "現職議員",
+   "name": "河野 治満",
+   "nameKana": "かわの はるみつ",
+   "variants": [
+    {
+     "text": "河野治満",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かわのはるみつ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カワノハルミツ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "河野はるみつ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かわの治満",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 6,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m11",
+   "role": "現職議員",
+   "name": "北林 幹雄",
+   "nameKana": "きたばやし みきお",
+   "variants": [
+    {
+     "text": "北林幹雄",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "きたばやしみきお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "キタバヤシミキオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "北林みきお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "きたばやし幹雄",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 3,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m12",
+   "role": "現職議員",
+   "name": "後藤 司光",
+   "nameKana": "ごとう もりみつ",
+   "variants": [
+    {
+     "text": "後藤司光",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ごとうもりみつ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ゴトウモリミツ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "後藤もりみつ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ごとう司光",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m13",
+   "role": "現職議員",
+   "name": "小御門 綾",
+   "nameKana": "こみかど あや",
+   "variants": [
+    {
+     "text": "小御門綾",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "こみかどあや",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "コミカドアヤ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "小御門あや",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "こみかど綾",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m14",
+   "role": "現職議員",
+   "name": "柴 浩信",
+   "nameKana": "しば ひろのぶ",
+   "variants": [
+    {
+     "text": "柴浩信",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "しばひろのぶ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "シバヒロノブ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "柴ひろのぶ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "しば浩信",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m15",
+   "role": "現職議員",
+   "name": "中島 誠治",
+   "nameKana": "なかしま よしはる",
+   "variants": [
+    {
+     "text": "中島誠治",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "なかしまよしはる",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ナカシマヨシハル",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "中島よしはる",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "なかしま誠治",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "中嶋誠治",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "中嶋よしはる",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m16",
+   "role": "現職議員",
+   "name": "中城 あかね",
+   "nameKana": "なかじょう あかね",
+   "variants": [
+    {
+     "text": "中城あかね",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "なかじょうあかね",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ナカジョウアカネ",
+     "type": "カタカナ氏名"
+    }
+   ],
+   "termCount": 6,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m17",
+   "role": "現職議員",
+   "name": "長友 幸子",
+   "nameKana": "ながとも さちこ",
+   "variants": [
+    {
+     "text": "長友幸子",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ながともさちこ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ナガトモサチコ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "長友さちこ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ながとも幸子",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 4,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m18",
+   "role": "現職議員",
+   "name": "早瀬 賢一",
+   "nameKana": "はやせ けんいち",
+   "variants": [
+    {
+     "text": "早瀬賢一",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "はやせけんいち",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ハヤセケンイチ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "早瀬けんいち",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "はやせ賢一",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 5,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m19",
+   "role": "現職議員",
+   "name": "比江島 久美子",
+   "nameKana": "ひえじま くみこ",
+   "variants": [
+    {
+     "text": "比江島久美子",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ひえじまくみこ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヒエジマクミコ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "比江島くみこ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ひえじま久美子",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "比江嶋久美子",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "比江嶋くみこ",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m20",
+   "role": "現職議員",
+   "name": "平田 信広",
+   "nameKana": "ひらた のぶひろ",
+   "variants": [
+    {
+     "text": "平田信広",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ひらたのぶひろ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヒラタノブヒロ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "平田のぶひろ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ひらた信広",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "平田信廣",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "ひらた信廣",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "termCount": 7,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m21",
+   "role": "現職議員",
+   "name": "前田 遼",
+   "nameKana": "まえだ りょう",
+   "variants": [
+    {
+     "text": "前田遼",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まえだりょう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マエダリョウ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "前田りょう",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まえだ遼",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m23",
+   "role": "現職議員",
+   "name": "峯田 克明",
+   "nameKana": "みねだ かつあき",
+   "variants": [
+    {
+     "text": "峯田克明",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みねだかつあき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミネダカツアキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "峯田かつあき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みねだ克明",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 2,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m24",
+   "role": "現職議員",
+   "name": "宮田 博徳",
+   "nameKana": "みやた ひろのり",
+   "variants": [
+    {
+     "text": "宮田博徳",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みやたひろのり",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミヤタヒロノリ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "宮田ひろのり",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みやた博徳",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m25",
+   "role": "現職議員",
+   "name": "山本 珠美",
+   "nameKana": "やまもと あけみ",
+   "variants": [
+    {
+     "text": "山本珠美",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "やまもとあけみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヤマモトアケミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "山本あけみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "やまもと珠美",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "m26",
+   "role": "現職議員",
+   "name": "吉田 茂仁",
+   "nameKana": "よしだ しげひと",
+   "variants": [
+    {
+     "text": "吉田茂仁",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "よしだしげひと",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヨシダシゲヒト",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "吉田しげひと",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "よしだ茂仁",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "termCount": 1,
+   "terms": null,
+   "dataSource": "src/data/members.json"
+  },
+  {
+   "id": "fm01",
+   "role": "元議員",
+   "name": "吉本 靖",
+   "nameKana": "よしもと やすし",
+   "variants": [
+    {
+     "text": "吉本靖",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "よしもとやすし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヨシモトヤスシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "吉本やすし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "よしもと靖",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-06",
+    "last": "2024-12",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm02",
+   "role": "元議員",
+   "name": "佐藤 誠",
+   "nameKana": "さとう まこと",
+   "variants": [
+    {
+     "text": "佐藤誠",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さとうまこと",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サトウマコト",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "佐藤まこと",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さとう誠",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-09",
+    "last": "2023-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm03",
+   "role": "元議員",
+   "name": "松田 和己",
+   "nameKana": "まつだ かずみ",
+   "variants": [
+    {
+     "text": "松田和己",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まつだかずみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マツダカズミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "松田かずみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まつだ和己",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2022-09",
+    "last": "2023-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm04",
+   "role": "元議員",
+   "name": "三上 毅",
+   "nameKana": "みかみ たけし",
+   "variants": [
+    {
+     "text": "三上毅",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みかみたけし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミカミタケシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "三上たけし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みかみ毅",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "三上武",
+     "type": "別表記：formerMembers.json の注記：外部サイトでの表記ゆれ（本人の公式表記は三上毅）。照合用のみ"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-06",
+    "last": "2023-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm05",
+   "role": "元議員",
+   "name": "白石 良盛",
+   "nameKana": "しらいし よしもり",
+   "variants": [
+    {
+     "text": "白石良盛",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "しらいしよしもり",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "シライシヨシモリ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "白石よしもり",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "しらいし良盛",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-06",
+    "last": "2023-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm06",
+   "role": "元議員",
+   "name": "田村 吉宏",
+   "nameKana": "たむら よしひろ",
+   "variants": [
+    {
+     "text": "田村吉宏",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "たむらよしひろ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "タムラヨシヒロ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "田村よしひろ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "たむら吉宏",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-09",
+    "last": "2023-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm07",
+   "role": "元議員",
+   "name": "松本 哲也",
+   "nameKana": "まつもと てつや",
+   "variants": [
+    {
+     "text": "松本哲也",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まつもとてつや",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マツモトテツヤ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "松本てつや",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まつもと哲也",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-06",
+    "last": "2022-12",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm08",
+   "role": "元議員",
+   "name": "下田 英樹",
+   "nameKana": "しもだ えいじゅ",
+   "variants": [
+    {
+     "text": "下田英樹",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "しもだえいじゅ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "シモダエイジュ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "下田えいじゅ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "しもだ英樹",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-09",
+    "last": "2022-12",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm09",
+   "role": "元議員",
+   "name": "松田 勝則",
+   "nameKana": "まつだ かつのり",
+   "variants": [
+    {
+     "text": "松田勝則",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まつだかつのり",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マツダカツノリ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "松田かつのり",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まつだ勝則",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-06",
+    "last": "2022-12",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm10",
+   "role": "元議員",
+   "name": "本部 仁俊",
+   "nameKana": "ほんぶ やすとし",
+   "variants": [
+    {
+     "text": "本部仁俊",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ほんぶやすとし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ホンブヤストシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "本部やすとし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ほんぶ仁俊",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "本部泰俊",
+     "type": "別表記：formerMembers.json の注記：外部サイトでの表記ゆれ（本サイトの表記は本部仁俊）。照合用のみ"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2019-06",
+    "last": "2020-12",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm11",
+   "role": "元議員",
+   "name": "佐藤 正人",
+   "nameKana": "さとう まさと",
+   "variants": [
+    {
+     "text": "佐藤正人",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さとうまさと",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サトウマサト",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "佐藤まさと",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さとう正人",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm12",
+   "role": "元議員",
+   "name": "猪股 秀明",
+   "nameKana": "いのまた ひであき",
+   "variants": [
+    {
+     "text": "猪股秀明",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "いのまたひであき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "イノマタヒデアキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "猪股ひであき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "いのまた秀明",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2000-09",
+    "last": "2000-09",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm13",
+   "role": "元議員",
+   "name": "坂本 純一",
+   "nameKana": "さかもと じゅんいち",
+   "variants": [
+    {
+     "text": "坂本純一",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さかもとじゅんいち",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サカモトジュンイチ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "坂本じゅんいち",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さかもと純一",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm14",
+   "role": "元議員",
+   "name": "後藤 哲朗",
+   "nameKana": "ごとう てつろう",
+   "variants": [
+    {
+     "text": "後藤哲朗",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ごとうてつろう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ゴトウテツロウ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "後藤てつろう",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ごとう哲朗",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2004-06",
+    "last": "2005-09",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm15",
+   "role": "元議員",
+   "name": "福良 博",
+   "nameKana": "ふくら ひろし",
+   "variants": [
+    {
+     "text": "福良博",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ふくらひろし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "フクラヒロシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "福良ひろし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ふくら博",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm16",
+   "role": "元議員",
+   "name": "甲斐 武",
+   "nameKana": "かい たけし",
+   "variants": [
+    {
+     "text": "甲斐武",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かいたけし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カイタケシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "甲斐たけし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かい武",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm17",
+   "role": "元議員",
+   "name": "湯浅 啓祐",
+   "nameKana": "ゆあさ けいすけ",
+   "variants": [
+    {
+     "text": "湯浅啓祐",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ゆあさけいすけ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ユアサケイスケ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "湯浅けいすけ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ゆあさ啓祐",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm18",
+   "role": "元議員",
+   "name": "西原 茂樹",
+   "nameKana": "にしはら しげき",
+   "variants": [
+    {
+     "text": "西原茂樹",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "にしはらしげき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ニシハラシゲキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "西原しげき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "にしはら茂樹",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2000-09",
+    "last": "2012-09",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm19",
+   "role": "元議員",
+   "name": "高橋 匠",
+   "nameKana": "たかはし たくみ",
+   "variants": [
+    {
+     "text": "高橋匠",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "たかはしたくみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "タカハシタクミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "高橋たくみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "たかはし匠",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "髙橋匠",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "髙橋たくみ",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm20",
+   "role": "元議員",
+   "name": "牧 定七",
+   "nameKana": "まき さだしち",
+   "variants": [
+    {
+     "text": "牧定七",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まきさだしち",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マキサダシチ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "牧さだしち",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まき定七",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm21",
+   "role": "元議員",
+   "name": "高橋 勝",
+   "nameKana": "たかはし まさる",
+   "variants": [
+    {
+     "text": "高橋勝",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "たかはしまさる",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "タカハシマサル",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "高橋まさる",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "たかはし勝",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "髙橋勝",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "髙橋まさる",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm22",
+   "role": "元議員",
+   "name": "稲田 和利",
+   "nameKana": "いなだ かずとし",
+   "variants": [
+    {
+     "text": "稲田和利",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "いなだかずとし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "イナダカズトシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "稲田かずとし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "いなだ和利",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm23",
+   "role": "元議員",
+   "name": "新名 種歳",
+   "nameKana": "にいな たねとし",
+   "variants": [
+    {
+     "text": "新名種歳",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "にいなたねとし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ニイナタネトシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "新名たねとし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "にいな種歳",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm24",
+   "role": "元議員",
+   "name": "山田 良市",
+   "nameKana": "やまだ りょういち",
+   "variants": [
+    {
+     "text": "山田良市",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "やまだりょういち",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヤマダリョウイチ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "山田りょういち",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "やまだ良市",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm25",
+   "role": "元議員",
+   "name": "下清水 一正",
+   "nameKana": "しもしみず かずまさ",
+   "variants": [
+    {
+     "text": "下清水一正",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "しもしみずかずまさ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "シモシミズカズマサ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "下清水かずまさ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "しもしみず一正",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm26",
+   "role": "元議員",
+   "name": "佐藤 道男",
+   "nameKana": "さとう みちお",
+   "variants": [
+    {
+     "text": "佐藤道男",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さとうみちお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サトウミチオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "佐藤みちお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さとう道男",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm27",
+   "role": "元議員",
+   "name": "大西 幸二",
+   "nameKana": "おおにし こうじ",
+   "variants": [
+    {
+     "text": "大西幸二",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おおにしこうじ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オオニシコウジ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "大西こうじ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おおにし幸二",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm28",
+   "role": "元議員",
+   "name": "宮原 則秋",
+   "nameKana": "みやはら のりあき",
+   "variants": [
+    {
+     "text": "宮原則秋",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みやはらのりあき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミヤハラノリアキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "宮原のりあき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みやはら則秋",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm29",
+   "role": "元議員",
+   "name": "川口 大海",
+   "nameKana": "かわぐち ひろみ",
+   "variants": [
+    {
+     "text": "川口大海",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かわぐちひろみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カワグチヒロミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "川口ひろみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かわぐち大海",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm30",
+   "role": "元議員",
+   "name": "甲斐 英孝",
+   "nameKana": "かい よしたか",
+   "variants": [
+    {
+     "text": "甲斐英孝",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かいよしたか",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カイヨシタカ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "甲斐よしたか",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かい英孝",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm31",
+   "role": "元議員",
+   "name": "内田 喜基",
+   "nameKana": "うちだ よしもと",
+   "variants": [
+    {
+     "text": "内田喜基",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "うちだよしもと",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ウチダヨシモト",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "内田よしもと",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "うちだ喜基",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm32",
+   "role": "元議員",
+   "name": "戸田 行徳",
+   "nameKana": "とだ ゆきのり",
+   "variants": [
+    {
+     "text": "戸田行徳",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "とだゆきのり",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "トダユキノリ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "戸田ゆきのり",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "とだ行徳",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm33",
+   "role": "元議員",
+   "name": "甲斐 勝吉",
+   "nameKana": "かい かつよし",
+   "variants": [
+    {
+     "text": "甲斐勝吉",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かいかつよし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カイカツヨシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "甲斐かつよし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かい勝吉",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm34",
+   "role": "元議員",
+   "name": "熊本 貞司",
+   "nameKana": "くまもと ていし",
+   "variants": [
+    {
+     "text": "熊本貞司",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "くまもとていし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "クマモトテイシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "熊本ていし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "くまもと貞司",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm35",
+   "role": "元議員",
+   "name": "松崎 吟子",
+   "nameKana": "まつざき ぎんこ",
+   "variants": [
+    {
+     "text": "松崎吟子",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まつざきぎんこ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マツザキギンコ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "松崎ぎんこ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まつざき吟子",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "松﨑吟子",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "松﨑ぎんこ",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm36",
+   "role": "元議員",
+   "name": "新井 敏文",
+   "nameKana": "あらい としふみ",
+   "variants": [
+    {
+     "text": "新井敏文",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "あらいとしふみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "アライトシフミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "新井としふみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "あらい敏文",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm37",
+   "role": "元議員",
+   "name": "小川 善太郎",
+   "nameKana": "おがわ ぜんたろう",
+   "variants": [
+    {
+     "text": "小川善太郎",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おがわぜんたろう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オガワゼンタロウ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "小川ぜんたろう",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おがわ善太郎",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm38",
+   "role": "元議員",
+   "name": "黒田 忠巳",
+   "nameKana": "くろだ ただみ",
+   "variants": [
+    {
+     "text": "黒田忠巳",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "くろだただみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "クロダタダミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "黒田ただみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "くろだ忠巳",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm39",
+   "role": "元議員",
+   "name": "貫 慶雄",
+   "nameKana": "ぬき けいお",
+   "variants": [
+    {
+     "text": "貫慶雄",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ぬきけいお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヌキケイオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "貫けいお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "ぬき慶雄",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm40",
+   "role": "元議員",
+   "name": "太田 龍",
+   "nameKana": "おおた りゅう",
+   "variants": [
+    {
+     "text": "太田龍",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おおたりゅう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オオタリュウ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "太田りゅう",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おおた龍",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "太田竜",
+     "type": "新字体"
+    },
+    {
+     "text": "おおた竜",
+     "type": "新字体"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2004-06",
+    "last": "2019-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm41",
+   "role": "元議員",
+   "name": "田口 雄二",
+   "nameKana": "たぐち ゆうじ",
+   "variants": [
+    {
+     "text": "田口雄二",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "たぐちゆうじ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "タグチユウジ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "田口ゆうじ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "たぐち雄二",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm42",
+   "role": "元議員",
+   "name": "吉井 茂広",
+   "nameKana": "よしい しげひろ",
+   "variants": [
+    {
+     "text": "吉井茂広",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "よしいしげひろ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヨシイシゲヒロ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "吉井しげひろ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "よしい茂広",
+     "type": "ひらがな姓＋名"
+    },
+    {
+     "text": "吉井茂廣",
+     "type": "旧字体・異体字"
+    },
+    {
+     "text": "よしい茂廣",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm43",
+   "role": "元議員",
+   "name": "金子 盛光",
+   "nameKana": "かねこ もりみつ",
+   "variants": [
+    {
+     "text": "金子盛光",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かねこもりみつ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カネコモリミツ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "金子もりみつ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "かねこ盛光",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm44",
+   "role": "元議員",
+   "name": "木原 万里子",
+   "nameKana": "きはら まりこ",
+   "variants": [
+    {
+     "text": "木原万里子",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "きはらまりこ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "キハラマリコ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "木原まりこ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "きはら万里子",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm45",
+   "role": "元議員",
+   "name": "白石 武仁",
+   "nameKana": "しらいし たけひと",
+   "variants": [
+    {
+     "text": "白石武仁",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "しらいしたけひと",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "シライシタケヒト",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "白石たけひと",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "しらいし武仁",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2007-06",
+    "last": "2007-06",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm46",
+   "role": "元議員",
+   "name": "佐藤 大志",
+   "nameKana": "さとう ふとし",
+   "variants": [
+    {
+     "text": "佐藤大志",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さとうふとし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サトウフトシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "佐藤ふとし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さとう大志",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm47",
+   "role": "元議員",
+   "name": "うちだ りさ",
+   "nameKana": "うちだ りさ",
+   "variants": [
+    {
+     "text": "うちだりさ",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "ウチダリサ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "内田理佐",
+     "type": "別表記：formerMembers.json の注記：漢字氏名「内田理佐」（宮崎県議会公式サイトで確認）"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm48",
+   "role": "元議員",
+   "name": "酒井 一孝",
+   "nameKana": "さかい かずたか",
+   "variants": [
+    {
+     "text": "酒井一孝",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さかいかずたか",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サカイカズタカ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "酒井かずたか",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さかい一孝",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm49",
+   "role": "元議員",
+   "name": "矢野 せんいちろう",
+   "nameKana": "やの せんいちろう",
+   "variants": [
+    {
+     "text": "矢野せんいちろう",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "やのせんいちろう",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヤノセンイチロウ",
+     "type": "カタカナ氏名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2013-06",
+    "last": "2013-06",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm50",
+   "role": "元議員",
+   "name": "大金 賢二",
+   "nameKana": "おおがね けんじ",
+   "variants": [
+    {
+     "text": "大金賢二",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おおがねけんじ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オオガネケンジ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "大金けんじ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おおがね賢二",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm51",
+   "role": "元議員",
+   "name": "小田 忠良",
+   "nameKana": "おだ ただよし",
+   "variants": [
+    {
+     "text": "小田忠良",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "おだただよし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "オダタダヨシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "小田ただよし",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "おだ忠良",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm52",
+   "role": "元議員",
+   "name": "かつらぎ 隆信",
+   "nameKana": "かつらぎ たかのぶ",
+   "variants": [
+    {
+     "text": "かつらぎ隆信",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "かつらぎたかのぶ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "カツラギタカノブ",
+     "type": "カタカナ氏名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm53",
+   "role": "元議員",
+   "name": "三宅 為二",
+   "nameKana": "みやけ ためじ",
+   "variants": [
+    {
+     "text": "三宅為二",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "みやけためじ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ミヤケタメジ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "三宅ためじ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "みやけ為二",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm54",
+   "role": "元議員",
+   "name": "矢野 仁祺",
+   "nameKana": "やの ひとき",
+   "variants": [
+    {
+     "text": "矢野仁祺",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "やのひとき",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ヤノヒトキ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "矢野ひとき",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "やの仁祺",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2011-03",
+    "last": "2011-03",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm55",
+   "role": "元議員",
+   "name": "上田 みとし",
+   "nameKana": "うえだ みとし",
+   "variants": [
+    {
+     "text": "上田みとし",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "うえだみとし",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "ウエダミトシ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "上田美利",
+     "type": "別表記：formerMembers.json の注記：漢字氏名「上田美利」（非公式サイト記載。照合用のみ）"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm56",
+   "role": "元議員",
+   "name": "佐藤 つとむ",
+   "nameKana": "さとう つとむ",
+   "variants": [
+    {
+     "text": "佐藤つとむ",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さとうつとむ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サトウツトム",
+     "type": "カタカナ氏名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm57",
+   "role": "元議員",
+   "name": "高木 ますお",
+   "nameKana": "たかき ますお",
+   "variants": [
+    {
+     "text": "高木ますお",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "たかきますお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "タカキマスオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "髙木ますお",
+     "type": "旧字体・異体字"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2008-09",
+    "last": "2008-09",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "fm58",
+   "role": "元議員",
+   "name": "佐藤 裕臣",
+   "nameKana": "さとう ひろおみ",
+   "variants": [
+    {
+     "text": "佐藤裕臣",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "さとうひろおみ",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "サトウヒロオミ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "佐藤ひろおみ",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "さとう裕臣",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": null,
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  },
+  {
+   "id": "m22",
+   "role": "元議員",
+   "name": "松田 満男",
+   "nameKana": "まつだ みつお",
+   "variants": [
+    {
+     "text": "松田満男",
+     "type": "氏名（データ上の表記）"
+    },
+    {
+     "text": "まつだみつお",
+     "type": "ひらがな氏名"
+    },
+    {
+     "text": "マツダミツオ",
+     "type": "カタカナ氏名"
+    },
+    {
+     "text": "松田みつお",
+     "type": "姓＋ひらがな名"
+    },
+    {
+     "text": "まつだ満男",
+     "type": "ひらがな姓＋名"
+    }
+   ],
+   "servedSessionsRange": {
+    "first": "2020-06",
+    "last": "2025-12",
+    "note": "会議録で確認できた出席定例会の範囲（在任期間そのものではない）"
+   },
+   "terms": null,
+   "dataSource": "src/data/formerMembers.json"
+  }
+ ]
+}

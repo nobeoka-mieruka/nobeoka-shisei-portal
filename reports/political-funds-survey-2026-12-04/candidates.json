@@ -1,0 +1,746 @@
+{
+ "checkedAt": "2026-12-04",
+ "standard": "reports/political-funds-candidates-2026-12-04.md 8.2（A：資金管理団体の届出者＋公職、C：所在地（番地まで）・電話番号と本人の公式連絡先の一致。氏名一致のみは不十分＝UNR）",
+ "privacy": "番地・号・電話番号・個人寄附者名は記録しない。照合結果（一致/不一致/照合不能）のみ記録。",
+ "method": [
+  "politicians.json の表記ゆれで団体名を照合（raw match）",
+  "延岡関係の団体名（延岡・北浦・北川・北部地区等を含む）17団体の令和7年分（なければ最新）1ページ目を目視し、代表者・会計責任者を辞書と照合",
+  "候補の1ページ目をPDFから画像化して目視（OCRのみに依存しない）"
+ ],
+ "limitations": [
+  "団体名に氏名を含まず、延岡の地名も含まない団体（例：「〇〇を支える会」で氏名なし）は網羅的に確認できていない（約2,000件のPDFの代表者欄は未確認）",
+  "令和4年分以前の定期公表は404で未確認"
+ ],
+ "candidates": [
+  {
+   "id": "CAND-01",
+   "orgName": "よみやま洋司後援会",
+   "politicianId": "mayor-03",
+   "politicianName": "読谷山 洋司",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "解散団体（令和7年8月4日公表分）",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/100528/100528_20250705202424-1.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "解散団体（令和7年8月4日公表分）/定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/100528/100528_20250705201411-1.pdf",
+     "altPdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/552.pdf",
+     "page1Viewed": false
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/582.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "岡田明利",
+   "treasurer": "今井厚子",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市高千穂通",
+   "evidence": {
+    "A": "なし（資金管理団体の指定「無」）",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "読谷山洋司氏本人の公式連絡先（番地・電話番号）を示す公式資料を本調査では取得していない"
+    }
+   },
+   "classification": "UNR（団体名の一致のみ）",
+   "sameNameRisk": "低（氏名表記「よみやま洋司」は固有性が高いが、本人との関係を示す記載はない）",
+   "notes": "令和7年分は解散団体として公表（令和7年8月4日公表分）。令和6年分の解散公表版と定期公表版はファイルサイズが同一。"
+  },
+  {
+   "id": "CAND-02",
+   "orgName": "輝くふるさとをよみやま洋司とつくる会",
+   "politicianId": "mayor-03",
+   "politicianName": "読谷山 洋司",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "解散団体（令和7年8月4日公表分）",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/100528/100528_20250705202259-1.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "解散団体/定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/100528/100528_20250705201302-1.pdf",
+     "altPdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/079.pdf",
+     "page1Viewed": false
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/084.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "今井悠生",
+   "treasurer": "今井厚子",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市出北",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "同上"
+    }
+   },
+   "classification": "UNR（団体名の一致のみ）",
+   "sameNameRisk": "低",
+   "notes": "令和7年分は解散団体として公表。"
+  },
+  {
+   "id": "CAND-03",
+   "orgName": "いのはなさとし後援会",
+   "politicianId": "m02",
+   "politicianName": "猪之鼻 哲",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/025.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/024.pdf",
+     "page1Viewed": false
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/025.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "増田卓朗",
+   "treasurer": "矢野正道",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市伊達町1丁目",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "不一致（町名・丁目・番地は同じだが号が異なる）",
+     "phone": "不一致",
+     "basis": "延岡市議会 議員紹介ページ https://www.city.nobeoka.miyazaki.jp/site/gikai/1397.html （2026-12-04取得、2022-07-01アーカイブも同じ住所）"
+    }
+   },
+   "classification": "UNR（団体名の一致のみ。所在地は号まで一致しない）",
+   "sameNameRisk": "低",
+   "notes": "統一基準では号まで一致しない所在地は根拠にしない（UNR-PF-299-01 と同じ扱い）。"
+  },
+  {
+   "id": "CAND-04",
+   "orgName": "松田和己後援会",
+   "politicianId": "fm03",
+   "politicianName": "松田 和己",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体（解散）",
+   "reports": [
+    {
+     "year": "令和5年分",
+     "kind": "解散団体（令和6年2月29日公表分）/再掲",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/86401/86401_20240220162105-1.pdf",
+     "altPdfUrl": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118113742-1.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "金子祐三",
+   "treasurer": "長友春巳",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市出北6丁目",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "在任（2022-09〜2023-03の会議録出席）期間の延岡市議会議員紹介ページのアーカイブを確認できていない"
+    }
+   },
+   "classification": "UNR（団体名の一致のみ）",
+   "sameNameRisk": "中（同姓の松田満男・松田勝則が別人として存在。氏名は一致）",
+   "notes": "事務担当者欄に同姓の別人の氏名（本人ではない）。"
+  },
+  {
+   "id": "CAND-05",
+   "orgName": "田村よしひろ後援会",
+   "politicianId": "fm06",
+   "politicianName": "田村 吉宏",
+   "relationType": "支援対象者（団体名に氏名）／事務担当者欄に同名",
+   "category": "その他の政治団体（解散）",
+   "reports": [
+    {
+     "year": "令和5年分",
+     "kind": "解散団体（令和6年2月29日公表分）/再掲",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/86401/86401_20240220162409-1.pdf",
+     "altPdfUrl": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118112639-1.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "田村祐子",
+   "treasurer": "田村祐子",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市桜ケ丘1丁目",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "延岡市議会の旧議員紹介ページ（2022-07-01アーカイブ候補 site/gikai/1399.html・1421.html）がインターネットアーカイブの429（アクセス集中）で取得できなかった"
+    }
+   },
+   "classification": "UNR（事務担当者欄の氏名一致のみ）→ TODO：アーカイブの再取得後にCを再照合",
+   "sameNameRisk": "低〜中",
+   "notes": "事務担当者の氏名が本人と同じ「田村吉宏」。事務担当者は公職の記載欄ではないため根拠Aにはならない。"
+  },
+  {
+   "id": "CAND-06",
+   "orgName": "下田えいじゅ後援会",
+   "politicianId": "fm08",
+   "politicianName": "下田 英樹",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/217.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/211.pdf",
+     "page1Viewed": false
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表（差替え版）",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/93594/93594_20250309105851-1.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "佐伯卓信",
+   "treasurer": "工藤稔晃",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市富美山町",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "不一致（町名は同じだが番地が異なる）",
+     "phone": "不一致",
+     "basis": "延岡市議会 旧議員紹介ページ「下田 英樹(しもだ えいじゅ)」 https://web.archive.org/web/20220701174740/https://www.city.nobeoka.miyazaki.jp/site/gikai/1452.html"
+    }
+   },
+   "classification": "UNR（団体名の一致のみ）",
+   "sameNameRisk": "低（「えいじゅ」は本人の読みと一致）",
+   "notes": ""
+  },
+  {
+   "id": "CAND-07",
+   "orgName": "本部やすとし後援会",
+   "politicianId": "fm10",
+   "politicianName": "本部 仁俊",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体（解散）",
+   "reports": [
+    {
+     "year": "令和5年分",
+     "kind": "解散団体（令和6年11月29日公表の再掲。原公表ページ kaisan/2023/20231114174628.html は404）",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118113654-1.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "赤坂彦四郎",
+   "treasurer": "本部ますみ",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市塩浜町4丁目",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "一致（番地まで）",
+     "phone": "一致",
+     "basis": "延岡市議会 旧議員紹介ページ「本部 仁俊(ほんぶ やすとし)」 https://www.city.nobeoka.miyazaki.jp/site/gikai/1448.html のインターネットアーカイブ（2022年7月1日保存分、CDXで特定）"
+    }
+   },
+   "classification": "C（所在地・電話番号が本人の公式連絡先と一致）",
+   "sameNameRisk": "低（団体名のひらがな名が本人の読みと一致し、公式連絡先も一致）",
+   "notes": "令和5年7月31日の宣誓書（解散時、代表者記入）。収支はすべて0円。"
+  },
+  {
+   "id": "CAND-08",
+   "orgName": "ごとう哲朗後援会",
+   "politicianId": "fm14",
+   "politicianName": "後藤 哲朗",
+   "relationType": "支援対象者（団体名に氏名）",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/174.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/169.pdf",
+     "page1Viewed": false
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/172.pdf",
+     "page1Viewed": false
+    }
+   ],
+   "representative": "田中昇",
+   "treasurer": "後藤延子",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市別府町",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "元議員 fm14 の公式連絡先（議員紹介ページ等）を確認できる資料がない（本サイトの記録は2004〜2005年の会議録のみ）"
+    }
+   },
+   "classification": "UNR（団体名の一致のみ）",
+   "sameNameRisk": "高（fm14 との同一人物性も未確認）",
+   "notes": "自由民主党宮崎県延岡市第二支部（代表者 後藤哲朗）の所在地・事務担当者電話番号が本後援会と同じだが、いずれも本人の公式連絡先ではないため根拠にしない。"
+  },
+  {
+   "id": "CAND-09",
+   "orgName": "延岡じっとしちょ連",
+   "politicianId": "fm09",
+   "politicianName": "松田 勝則",
+   "relationType": "資金管理団体の指定者（届出者）／代表者",
+   "category": "その他の政治団体（資金管理団体一覧に掲載）",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/346.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20251113170724-1.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/357.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "松田勝則",
+   "treasurer": "松田悦子",
+   "fundManagement": {
+    "designated": true,
+    "publicOffice": "延岡市議会議員（候補者等）",
+    "notifier": "松田勝則"
+   },
+   "location": "延岡市（町名・丁目は手書きで判読が不確実。「北一ケ岡」等と読めるが要再確認）",
+   "evidence": {
+    "A": "あり（令和5・6・7年分とも、資金管理団体の届出をした者「松田勝則」、公職の種類「延岡市議会議員」、現職・候補者等の別は「候補者等」に丸）",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "旧議員紹介ページのアーカイブ（候補 1399/1421）が429で取得できず未照合"
+    }
+   },
+   "classification": "A（資金管理団体の届出者＋公職）",
+   "sameNameRisk": "低（延岡市議会議員の公職と届出者氏名が一致。延岡市議会の名簿で同姓同名は fm09 のみ）",
+   "notes": "公職の区分は「候補者等」。団体名に本人の氏名を含まないため、氏名照合では検出されず、延岡関係団体の代表者確認で発見した。"
+  },
+  {
+   "id": "CAND-10",
+   "orgName": "延岡市の夜明けを見る会",
+   "listedNames": [
+    "延岡市の夜明けを見る会",
+    "延岡の夜明けを見る会（令和5年分の掲載名）"
+   ],
+   "politicianId": "m03",
+   "politicianName": "上杉 泰洋",
+   "relationType": "代表者",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/347.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/339.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/358.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "上杉泰洋",
+   "treasurer": "上杉聖次",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市土々呂町2丁目",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "一致（番地まで。令和5・6・7年分）",
+     "phone": "一致（令和6年分の事務担当者電話番号と2022-07-01アーカイブの議員紹介ページ。現行ページの電話番号とは不一致）",
+     "basis": "延岡市議会 議員紹介ページ https://www.city.nobeoka.miyazaki.jp/site/gikai/1447.html （2026-12-04取得）および2022-07-01アーカイブ"
+    }
+   },
+   "classification": "C（所在地が本人の公式連絡先と番地まで一致）",
+   "sameNameRisk": "低",
+   "notes": "団体名に氏名を含まないため、延岡関係団体の代表者確認で発見。"
+  },
+  {
+   "id": "CAND-11",
+   "orgName": "自由民主党宮崎県延岡市第三支部",
+   "politicianId": "fm47",
+   "politicianName": "うちだ りさ（内田理佐）",
+   "relationType": "政党支部の役職者（代表者）",
+   "category": "政党の支部（自由民主党）",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1085.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和6年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/documents/1087.pdf",
+     "page1Viewed": true
+    },
+    {
+     "year": "令和5年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/documents/1087.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "内田理佐",
+   "treasurer": "黒木真由美",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市出北1丁目",
+   "evidence": {
+    "A": "なし（政党の支部。資金管理団体の指定「無」）",
+    "C": {
+     "address": "一致（番地まで。令和5・6・7年分）",
+     "phone": "一致（令和6・7年分。令和5年分は別の番号）",
+     "basis": "宮崎県議会 議員紹介ページ https://www.pref.miyazaki.lg.jp/gikai/about/members/50on/uchida_risa.html （2026-12-04取得）"
+    }
+   },
+   "classification": "C（所在地・電話番号が本人の公式連絡先と一致）",
+   "sameNameRisk": "低（fm47 の漢字氏名は formerMembers.json 注記で「内田理佐」）",
+   "notes": "本人の後援会（既存 pf-org-022 うちだりさ後援会）とは別の政党支部。本サイトに政党支部を収録するかは方針判断が必要（人手確認）。"
+  },
+  {
+   "id": "CAND-12",
+   "orgName": "自由民主党延岡支部",
+   "politicianId": "m01",
+   "politicianName": "稲田 雅之",
+   "relationType": "政党支部の役職者（会計責任者）",
+   "category": "政党の支部（自由民主党）",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1044.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "上田美利",
+   "treasurer": "稲田雅之",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市川原崎町",
+   "evidence": {
+    "A": "なし",
+    "C": {
+     "address": "不一致",
+     "phone": "不一致",
+     "basis": "延岡市議会 議員紹介ページ site/gikai/1440.html"
+    }
+   },
+   "classification": "UNR（会計責任者の氏名一致のみ。参考：延岡市議会のプロフィールに「自民党延岡支部幹事長」の記載）",
+   "sameNameRisk": "低〜中",
+   "notes": "代表者「上田美利」は fm55（上田みとし）の漢字氏名として非公式サイトに記載がある表記と同じだが、公式資料で同一人物と確認できないため照合不能。"
+  },
+  {
+   "id": "CAND-13",
+   "orgName": "自由民主党宮崎県延岡市第二支部",
+   "politicianId": "fm14",
+   "politicianName": "後藤 哲朗",
+   "relationType": "政党支部の役職者（代表者）",
+   "category": "政党の支部（自由民主党）",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1086.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "後藤哲朗",
+   "treasurer": "橋本学",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "宮崎県延岡市別府町",
+   "evidence": {
+    "A": "なし",
+    "C": {
+     "address": "照合不能",
+     "phone": "照合不能",
+     "basis": "CAND-08と同じ"
+    }
+   },
+   "classification": "UNR（代表者名の一致のみ）",
+   "sameNameRisk": "高",
+   "notes": ""
+  },
+  {
+   "id": "CAND-14",
+   "orgName": "自由民主党北川支部",
+   "politicianId": "m11",
+   "politicianName": "北林 幹雄",
+   "relationType": "政党支部の役職者（代表者）",
+   "category": "政党の支部（自由民主党）",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1020.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "北林幹雄",
+   "treasurer": "矢野光一",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市北川町川内名",
+   "evidence": {
+    "A": "なし",
+    "C": {
+     "address": "不一致（大字は同じだが番地が異なる）",
+     "phone": "照合未了（電話番号欄を未目視）",
+     "basis": "延岡市議会 議員紹介ページ site/gikai/1420.html"
+    }
+   },
+   "classification": "UNR（代表者名の一致のみ）",
+   "sameNameRisk": "低",
+   "notes": "既存 pf-org-010（北林幹雄後援会）とは別団体。"
+  },
+  {
+   "id": "CAND-15",
+   "orgName": "日本共産党宮崎県北部地区委員会",
+   "politicianId": "m20",
+   "politicianName": "平田 信広",
+   "relationType": "政党支部の役職者（代表者）",
+   "category": "政党の支部（日本共産党）",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1115.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "平田信広",
+   "treasurer": "本田宏",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市出北4丁目",
+   "evidence": {
+    "A": "なし",
+    "C": {
+     "address": "不一致",
+     "phone": "照合未了",
+     "basis": "延岡市議会 議員紹介ページ site/gikai/1444.html"
+    }
+   },
+   "classification": "UNR（代表者名の一致のみ）",
+   "sameNameRisk": "低",
+   "notes": "既存 pf-org-017（平田信広後援会）とは別団体。"
+  },
+  {
+   "id": "CAND-16",
+   "orgName": "宮崎民社協会延岡総支部",
+   "politicianId": "m18",
+   "politicianName": "早瀬 賢一",
+   "relationType": "役職者（会計責任者）",
+   "secondaryPoliticians": [
+    {
+     "id": "fm22",
+     "name": "稲田 和利",
+     "relationType": "代表者（同名）",
+     "C": "照合不能（公式連絡先なし）",
+     "sameNameRisk": "高"
+    }
+   ],
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/documents/114059/114059_20261124212934-1.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "稲田和利",
+   "treasurer": "早瀬賢一",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市出北2丁目",
+   "evidence": {
+    "A": "なし",
+    "C": {
+     "address": "不一致（m18）",
+     "phone": "照合未了",
+     "basis": "延岡市議会 議員紹介ページ site/gikai/1453.html"
+    }
+   },
+   "classification": "UNR（氏名一致のみ）",
+   "sameNameRisk": "中",
+   "notes": ""
+  },
+  {
+   "id": "CAND-17",
+   "orgName": "チーム延岡",
+   "politicianId": "mayor-01",
+   "politicianName": "三浦 久知",
+   "relationType": "代表者",
+   "category": "その他の政治団体",
+   "reports": [
+    {
+     "year": "令和7年分",
+     "kind": "定期公表",
+     "pdfUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/278.pdf",
+     "page1Viewed": true
+    }
+   ],
+   "representative": "三浦久知",
+   "treasurer": "佐藤翔平",
+   "fundManagement": {
+    "designated": false,
+    "publicOffice": null,
+    "notifier": null
+   },
+   "location": "延岡市古城町4丁目",
+   "evidence": {
+    "A": "なし（指定「無」）",
+    "C": {
+     "address": "照合不能（本人公式サイトに所在地の掲載なし）",
+     "phone": "不一致（本人公式サイト hisatomo-m.jp の電話番号と異なる）",
+     "basis": "https://hisatomo-m.jp/donation/ （2026-12-04取得）"
+    }
+   },
+   "classification": "UNR（代表者名の一致のみ。補足：会計責任者名・所在地の町丁目が既存 pf-org-001 と同じ）",
+   "sameNameRisk": "低",
+   "notes": "既存 pf-org-001 の根拠は資金管理団体の届出（A）。チーム延岡は別団体で、関係の根拠は代表者名のみ。"
+  },
+  {
+   "id": "CAND-X1",
+   "orgName": "後藤もりみつ後援会",
+   "politicianId": "m12",
+   "politicianName": "後藤 司光",
+   "relationType": "—",
+   "category": "その他の政治団体",
+   "reports": [],
+   "classification": "別PRで登録",
+   "notes": "別の作業者が登録中のため本調査では再判定しない。"
+  },
+  {
+   "id": "CAND-X2",
+   "orgName": "中島よしはる後援会",
+   "politicianId": "m15",
+   "politicianName": "中島 誠治",
+   "relationType": "—",
+   "category": "その他の政治団体",
+   "reports": [],
+   "classification": "別PRで登録",
+   "notes": "別の作業者が登録中のため本調査では再判定しない。"
+  }
+ ]
+}
