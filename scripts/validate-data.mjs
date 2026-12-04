@@ -1207,6 +1207,24 @@ try {
       const memberExists = (members ?? []).some((m) => m.id === r.memberId);
       if (!memberExists) err(tag, `memberIdが議員データに存在しません: ${r.memberId}`);
     }
+
+    // 版の差し替え（旧版→新版）の関連付けは双方向・同じ分類・ハッシュつきで記録する。
+    // 旧版は削除せず、出典情報とハッシュを残す。
+    if (r.supersededBy != null) {
+      const next = watched.find((x) => x.id === r.supersededBy);
+      if (!next) err(tag, `supersededBy が台帳に存在しません: ${r.supersededBy}`);
+      else {
+        if (next.supersedes !== r.id) err(tag, `supersededBy 先（${next.id}）の supersedes がこの資料を指していません`);
+        if (next.category !== r.category) err(tag, `supersededBy 先と分類が異なります: ${next.category}`);
+        if (next.id === r.id) err(tag, "supersededBy が自分自身を参照しています");
+      }
+      if (!/^[0-9a-f]{64}$/.test(r.fileHash ?? "")) err(tag, "差し替えられた旧版のハッシュ（fileHash）が残っていません");
+    }
+    if (r.supersedes != null) {
+      const prev = watched.find((x) => x.id === r.supersedes);
+      if (!prev) err(tag, `supersedes が台帳に存在しません: ${r.supersedes}`);
+      else if (prev.supersededBy !== r.id) err(tag, `supersedes 先（${prev.id}）の supersededBy がこの資料を指していません`);
+    }
   }
 } catch {
   warn("councilWatchedDocuments.json", "読み込めませんでした（存在しない場合はスキップ）");

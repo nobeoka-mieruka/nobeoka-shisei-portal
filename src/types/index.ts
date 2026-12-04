@@ -2163,6 +2163,8 @@ export interface CouncilSession {
   meetingDaysStatusCheckedAt?: string;
   /** 議会が公表した会議日程（予定）の資料。予定であり開催の記録ではないため、開催日には使わない。 */
   meetingDaysScheduleSourceUrl?: string;
+  /** meetingDaysScheduleSourceUrl の資料に記載された「○月○日現在」の日付（YYYY-MM-DD）。最新の日程案かどうかを示すために表示する。 */
+  meetingDaysScheduleAsOf?: string;
   /**
    * 延岡市議会YouTubeの録画配信（会期ごとの再生リスト）。市議会は「公式記録ではない」と明記しているため、
    * 会議録（meetingDays／meetingDaysStatus）とは別に管理し、会議録の代わりや議員個人の賛否の根拠には使わない。

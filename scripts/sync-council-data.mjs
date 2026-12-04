@@ -410,12 +410,15 @@ async function syncQuestionNotices({ records, report, members }) {
     return;
   }
   const detailUrl = resolveUrl(linkMatch[1]);
+  let detailError = "";
   const detailHtml = await fetchCitySiteText(detailUrl).catch((e) => {
     console.error(`[sync-council-data] 質問通告一覧の詳細ページ取得に失敗しました: ${e.message}`);
+    // 重要度判定（classify-sync-health.mjs）が通信エラーか否かを区別できるよう、エラー文言を残す。
+    detailError = e.message;
     return null;
   });
   if (!detailHtml) {
-    report.categories.push({ category: "question-notice", categoryLabel: "一般質問 質問通告一覧", pageUrl: indexUrl, detailUrl, status: "fetch-error" });
+    report.categories.push({ category: "question-notice", categoryLabel: "一般質問 質問通告一覧", pageUrl: indexUrl, detailUrl, status: "fetch-error", error: detailError || "詳細ページの本文が空でした" });
     return;
   }
   const detailBody = extractMainBody(detailHtml);
