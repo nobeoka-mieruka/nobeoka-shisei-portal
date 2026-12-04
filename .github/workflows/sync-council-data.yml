@@ -428,9 +428,11 @@ jobs:
               --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')"
           fi
           PR_URL="$(gh pr view "$PR_NUMBER" --json url --jq .url)"
-          echo "action=$ACTION" >> "$GITHUB_OUTPUT"
-          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
-          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+          {
+            echo "action=$ACTION"
+            echo "pr_number=$PR_NUMBER"
+            echo "pr_url=$PR_URL"
+          } >> "$GITHUB_OUTPUT"
 
       # GITHUB_TOKEN で作成・更新したPRでは pull_request イベントのワークフローが起動しない。
       # workflow_dispatch は GITHUB_TOKEN からでも起動できるため、botブランチを対象に PR checks を起動する
@@ -457,6 +459,8 @@ jobs:
           fi
           # 追加コミットが無かった場合（unchanged）は、PRへのコメントで通知を増やさない。
           if [ "$PR_ACTION" = "updated" ]; then
+            # ShellCheck SC2016（info）は意図どおり：${...} は node -p に渡す JavaScript のテンプレート文字列で、
+            # シェルに展開させないためにシングルクォートで囲んでいる（ダブルクォートにすると壊れる）。
             COUNTS="$(node -p 'const m=require(process.argv[1]);`新規${m.counts.added}・変更${m.counts.changed}・削除${m.counts.removed}・確認日時のみ${m.counts.checkOnly}`' "$PAYLOAD_DIR/pr-meta.json")"
             printf '%s\n' \
               "自動巡回の結果をこのPRへ集約しました（${PR_ACTION}）。" \

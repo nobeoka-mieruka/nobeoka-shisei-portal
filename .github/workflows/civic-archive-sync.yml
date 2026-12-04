@@ -151,13 +151,17 @@ jobs:
             case "$INPUT_MODE" in dry-run|rule-based|ai-enabled) ;; *) echo "::error::不正なmode入力です"; exit 1 ;; esac
             case "$INPUT_TARGET" in all|council|finance|people|policies) ;; *) echo "::error::不正なtarget入力です"; exit 1 ;; esac
             case "$INPUT_CREATE_PR" in true|false) ;; *) echo "::error::不正なcreate_pr入力です"; exit 1 ;; esac
-            echo "mode=$INPUT_MODE" >> "$GITHUB_OUTPUT"
-            echo "target=$INPUT_TARGET" >> "$GITHUB_OUTPUT"
-            echo "create_pr=$INPUT_CREATE_PR" >> "$GITHUB_OUTPUT"
+            {
+              echo "mode=$INPUT_MODE"
+              echo "target=$INPUT_TARGET"
+              echo "create_pr=$INPUT_CREATE_PR"
+            } >> "$GITHUB_OUTPUT"
           else
-            echo "mode=rule-based" >> "$GITHUB_OUTPUT"
-            echo "target=all" >> "$GITHUB_OUTPUT"
-            echo "create_pr=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "mode=rule-based"
+              echo "target=all"
+              echo "create_pr=false"
+            } >> "$GITHUB_OUTPUT"
           fi
 
       - name: Run archive crawler (real fetch + diff detection)
@@ -272,7 +276,8 @@ jobs:
           if [ "$CREATE_PR" = "true" ] && [ "$ARCHIVE_CHANGED" = "true" ]; then
             PR_PATHS="$PR_PATHS $ARCHIVE_PATHS"
           fi
-          PR_PATHS="$(echo $PR_PATHS)"
+          # 空白・改行を1つの空白にまとめ、前後の空白を除く（引用符なしの展開を使わない＝グロブ展開しない）。
+          PR_PATHS="$(printf '%s' "$PR_PATHS" | tr -s '[:space:]' ' ' | sed -e 's/^ //' -e 's/ $//')"
           echo "pr_paths=$PR_PATHS" >> "$GITHUB_OUTPUT"
           if [ -n "$PR_PATHS" ]; then
             echo "has_paths=true" >> "$GITHUB_OUTPUT"
@@ -471,6 +476,8 @@ jobs:
             CI_TEXT="PR checks の起動に失敗しました。Actions画面から手動で実行してください（${CHECKS_URL}）"
           fi
           if [ "$PR_ACTION" != "created" ]; then
+            # ShellCheck SC2016（info）は意図どおり：${...} は node -p に渡す JavaScript のテンプレート文字列で、
+            # シェルに展開させないためにシングルクォートで囲んでいる（ダブルクォートにすると壊れる）。
             COUNTS="$(node -p 'const m=require(process.argv[1]);`新規${m.counts.added}・変更${m.counts.changed}・削除${m.counts.removed}・確認日時のみ${m.counts.checkOnly}`' "$PAYLOAD_DIR/pr-meta.json")"
             printf '%s\n' \
               "自動更新の結果をこのPRへ集約しました（${PR_ACTION}）。" \

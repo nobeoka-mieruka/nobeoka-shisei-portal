@@ -377,6 +377,8 @@ jobs:
             CI_TEXT="PR checks の起動に失敗しました。Actions画面から手動で実行してください（${CHECKS_URL}）"
           fi
           if [ "$PR_ACTION" != "created" ]; then
+            # ShellCheck SC2016（info）は意図どおり：${...} は node -p に渡す JavaScript のテンプレート文字列で、
+            # シェルに展開させないためにシングルクォートで囲んでいる（ダブルクォートにすると壊れる）。
             COUNTS="$(node -p 'const m=require(process.argv[1]);`新規${m.counts.added}・変更${m.counts.changed}・削除${m.counts.removed}・確認日時のみ${m.counts.checkOnly}`' "$PAYLOAD_DIR/pr-meta.json")"
             printf '%s\n' \
               "自動更新の結果をこのPRへ集約しました（${PR_ACTION}）。" \
