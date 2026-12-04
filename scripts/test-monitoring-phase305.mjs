@@ -65,10 +65,34 @@ check("内容が変われば changed、同じなら unchanged と判定する", 
 console.log("B. 既存の監視（重複させない対象）");
 const results = targets.filter((t) => t.url === `${BASE}/site/gikai/1456.html`);
 check("議案等審議結果（1456.html）は既存実装の対象だけが指している", results.length >= 1 && results.every((t) => t.existingImplementation === "scripts/fetch-nobeoka-council-documents.mjs"));
-const schedule = watched.filter((r) => r.category === "session-schedule" && r.status === "published");
-const hasSchedule = (n) => schedule.some((r) => r.sourceUrl === `${BASE}/uploaded/attachment/${n}.pdf` && /^[0-9a-f]{64}$/.test(r.fileHash ?? ""));
-check("第28回の会議日程（案）29821.pdf がハッシュつきで台帳にある（差し替えを検知できる）", hasSchedule(29821));
-check("開催予定表（11月27日現在）29939.pdf がハッシュつきで台帳にある", hasSchedule(29939));
+// 会議日程・開催予定表は、市が新しい版を別URLで掲載し旧版を取り下げることがある（2026-12-04 に実際に発生：
+// 29821.pdf→30072.pdf、29939.pdf→30080.pdf。旧URLは404）。検査するのは次の2点：
+//  (1) 登録済みの版はハッシュつきで台帳に残る（404になっても削除しない。状態は published か url-change-suspected）
+//  (2) 旧版が掲載から外れた場合は、同じ表題の新しい版がハッシュつき・published で台帳にある（差し替えを検知できている）
+const scheduleAll = watched.filter((r) => r.category === "session-schedule");
+const HASH = /^[0-9a-f]{64}$/;
+const baseTitle = (t) => String(t ?? "").replace(/\s*\[PDFファイル／[^\]]*\]\s*$/, "").trim();
+const scheduleRecord = (n) => scheduleAll.find((r) => r.sourceUrl === `${BASE}/uploaded/attachment/${n}.pdf`);
+for (const [n, label] of [[29821, "第28回の会議日程（案）29821.pdf"], [29939, "開催予定表（11月27日現在）29939.pdf"]]) {
+  const rec = scheduleRecord(n);
+  check(`${label} がハッシュつきで台帳に残っている（掲載終了・404でも削除しない）`, Boolean(rec) && HASH.test(rec.fileHash ?? ""));
+  check(
+    `${label} の状態は掲載中・差し替え疑い・削除疑い・取得不能確定のいずれか（自動で削除・空欄化しない）`,
+    Boolean(rec) && ["published", "url-change-suspected", "removed-confirmed-suspected", "removed-confirmed"].includes(rec.status),
+    rec?.status,
+  );
+  if (rec && rec.status !== "published") {
+    const successor = scheduleAll.find(
+      (r) => r !== rec && r.status === "published" && HASH.test(r.fileHash ?? "") && baseTitle(r.title) === baseTitle(rec.title) && (r.firstDetectedAt ?? "") >= (rec.firstDetectedAt ?? ""),
+    );
+    check(`${label} が掲載から外れたので、同じ表題の新しい版がハッシュつきで台帳にある（差し替えを検知できている）`, Boolean(successor), successor?.sourceUrl);
+    check(
+      `${label} と新しい版が supersededBy／supersedes で双方向に関連付けられている`,
+      Boolean(successor) && rec.supersededBy === successor.id && successor.supersedes === rec.id,
+      `${rec.supersededBy} / ${successor?.supersedes}`,
+    );
+  }
+}
 const scheduleUrls = watched.filter((r) => r.category === "session-schedule").map((r) => r.sourceUrl);
 check("会議日程の資料はURLの重複登録がない", new Set(scheduleUrls).size === scheduleUrls.length);
 const watchedIds = watched.map((r) => r.id);
@@ -124,6 +148,18 @@ const sessionList = Array.isArray(sessions) ? sessions : (sessions.sessions ?? [
 const dec = sessionList.find((s) => s.id === "2026-12");
 check("会期 2026-12 が登録されている", Boolean(dec));
 const SCHEDULE_DRAFT_URL = `${BASE}/uploaded/attachment/29821.pdf`;
+{
+  // 会期ページが示す日程案は、台帳にある最新の掲載中の会議日程（案）であること（古い版や404の版を指さない）。
+  const latestDraft = scheduleAll
+    .filter((r) => r.status === "published" && /会議日程/.test(r.title) && /第28回/.test(r.title))
+    .sort((a, b) => String(b.firstDetectedAt).localeCompare(String(a.firstDetectedAt)))[0];
+  check(
+    "会期 2026-12 が示す会議日程（案）は、台帳で掲載中の最新版である",
+    Boolean(dec) && Boolean(latestDraft) && dec.meetingDaysScheduleSourceUrl === latestDraft.sourceUrl,
+    `${dec?.meetingDaysScheduleSourceUrl} / ${latestDraft?.sourceUrl}`,
+  );
+  check("会期 2026-12 の日程案に「○月○日現在」の日付がある", Boolean(dec) && /^\d{4}-\d{2}-\d{2}$/.test(dec.meetingDaysScheduleAsOf ?? ""));
+}
 const decHasDays = Boolean(dec) && (Boolean(dec.endDate) || (Array.isArray(dec.meetingDays) && dec.meetingDays.length > 0));
 check(
   "会期 2026-12 の開催日・会期末は、日程案（29821.pdf）だけを根拠に登録していない",
