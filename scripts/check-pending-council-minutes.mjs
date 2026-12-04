@@ -53,7 +53,14 @@ async function main() {
   // 確認・登録済みのため、「既知（対応済み）」の集合へ移した。これを更新しないと、対応済みの
   // 会期を毎日「新しい会期」として誤検出し、statusを不要にMANUAL_REVIEWへ倒してしまう。
   // 次に待っているのは令和8年9月定例会（第27回相当、議案第48号のvoteMethod・committee）。
-  const knownSessions = new Set(["令和 8年 第24回定例会", "令和 8年 第25回臨時会", "令和 8年 第26回定例会"]);
+  // 【2026-12-04更新（TASK-228）】第27回定例会（令和8年9月）も会議録で議案38件・一般質問13件の
+  // 登録を終えたため、既知（対応済み）の集合へ移した。
+  const knownSessions = new Set([
+    "令和 8年 第24回定例会",
+    "令和 8年 第25回臨時会",
+    "令和 8年 第26回定例会",
+    "令和 8年 第27回定例会",
+  ]);
   const newSessions = sessions.filter((s) => !knownSessions.has(s.label?.trim()));
 
   task004.lastCheckedAt = today;

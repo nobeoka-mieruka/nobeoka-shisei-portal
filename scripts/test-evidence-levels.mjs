@@ -44,8 +44,13 @@ console.log("\n事実確認レベルの故障注入テスト（実データを�
 
 // --- 1. 一般質問レコードだけ存在し会議録が無い場合、「実施確認済み」にならない ---
 check("通告だけの会期を『一般質問が行われた』と書かない（故障注入）", () => {
-  const target = sessions.find((s) => s.id === "2026-09");
-  assert.ok(target, "令和8年9月定例会が見つかりません");
+  // 対象は「通告ベースの質問はあるが、会議録で照合を終えていない会期」から選ぶ。令和8年9月定例会は
+  // 2026-12-04に会議録で照合を終えた（TASK-228）ため、その次の通告だけの会期（令和8年12月定例会等）が対象になる。
+  const confirmed = new Set(collectionStatus.sessions.filter((s) => s.transcriptAvailable === true).map((s) => s.sessionId));
+  const target = sessions.find(
+    (s) => !confirmed.has(s.id) && generalQuestions.some((q) => q.sessionName === s.title) && bills.some((b) => b.sessionId === s.id),
+  );
+  assert.ok(target, "通告だけの会期が見つかりません");
   const sessionBills = bills.filter((b) => b.sessionId === target.id);
   const scheduled = generalQuestions.filter((q) => q.sessionName === target.title).length;
   assert.ok(scheduled > 0, "この会期に通告ベースの質問がありません");
@@ -142,11 +147,22 @@ check("人口が未確認の年度を0人として扱わない", () => {
 
 // --- 会期の進行状態が、登録の有無ではなく会議録の確認済みかどうかで決まること ---
 check("会期の『開催済み』判定が、収録対象への登録ではなく会議録の確認済みかどうかで決まる", () => {
-  const registeredButNoTranscript = collectionStatus.sessions.filter((s) => s.transcriptAvailable !== true);
-  assert.ok(
-    registeredButNoTranscript.length > 0,
-    "会議録が未確認の登録済み会期が実データにありません（前提が変わった可能性）",
-  );
+  // 2026-12-04（TASK-228）で令和8年9月定例会も会議録照合を終え、登録済み14会期すべてが確認済みになった。
+  // 「未確認の会期があること」は前提にせず、確認済み扱いの会期は、その会期の質問レコードが
+  // 全件会議録リンクを持つ（＝確認済みの根拠がある）ことを実データで確かめる。
+  const sessionIdOfTitle = (title) => {
+    const m = String(title).match(/令和(\d+)年(\d{1,2})月定例会/);
+    return m ? `${2018 + Number(m[1])}-${m[2].padStart(2, "0")}` : null;
+  };
+  for (const s of collectionStatus.sessions.filter((x) => x.transcriptAvailable === true)) {
+    const qs = generalQuestions.filter((q) => sessionIdOfTitle(q.sessionName) === s.sessionId);
+    const withoutTranscript = qs.filter((q) => !q.transcriptUrl);
+    assert.equal(
+      withoutTranscript.length,
+      0,
+      `${s.sessionId} は会議録確認済みなのに、会議録リンクの無い質問があります: ${withoutTranscript.map((q) => q.id).join("、")}`,
+    );
+  }
   const src = readFileSync(join(ROOT, "src/lib/generalQuestionStats.ts"), "utf8");
   assert.match(
     src,

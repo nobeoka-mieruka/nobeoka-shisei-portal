@@ -208,6 +208,15 @@ check("TASK-004は会議録の公開待ち（SOURCE_NOT_PUBLISHED）ではなく
   if (awaitingSummaries) {
     assert.equal(task004.status, "MANUAL_REVIEW", "一般質問の照合が残っているのに、TASK-004がMANUAL_REVIEW以外になっています");
     assert.match(task004.reasonSummary, /一般質問13件/, "TASK-004の理由に、残っている一般質問13件の照合が書かれていません");
+  } else {
+    // 13件すべてに会議録リンクがあり、議員ページの発言記録に要約がある場合にだけ完了にできる。
+    const speeches = JSON.parse(readFileSync(join(ROOT, "src/data/councilSpeechSummaries.json"), "utf8")).members.flatMap((m) => m.speeches);
+    const withoutSummary = septQuestions.filter(
+      (q) => !speeches.some((s) => s.memberId === q.memberId && s.sessionId === "2026-09" && s.date === q.questionDate && s.questionItems.length > 0),
+    );
+    assert.equal(withoutSummary.length, 0, `会議録リンクはあるが要約が無い質問があります: ${withoutSummary.map((q) => q.id).join("、")}`);
+    assert.equal(task004.status, "COMPLETED", "一般質問13件の要約まで登録済みなのに、TASK-004が完了（COMPLETED）になっていません");
+    assert.equal(task004.blockedReasonCode, null, "完了したTASK-004に未解決の理由コードが残っています");
   }
 });
 

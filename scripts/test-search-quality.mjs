@@ -375,9 +375,14 @@ rankingCheck("主要な一覧ページが、それを指す検索語で上位3�
 console.log("\nPhase195-5：0件のときに、実際に結果が出る別の言い方を案内する");
 
 check("市民がよく使う言い換え語（0件になる語）から、結果が出る検索語を案内できる", () => {
-  const cases = ["議事録", "お年寄り"];
-  for (const query of cases) {
+  // 2026-12-04（TASK-228）：「議事録」は、令和8年9月定例会で小御門綾議員が熊本の「火の国会議」の議事録公開に
+  // 触れた質問の要約（会議録の原文どおり）に1件ヒットするようになったため、0件の例からは外した。
+  // ただし辞書の言い換え（議事録→会議録）が引き続き有効で、案内先が実際にヒットすることは下で確かめる。
+  const zeroCases = ["お年寄り"];
+  for (const query of zeroCases) {
     assert.equal(search(query).length, 0, `「${query}」が0件ではなくなっています（テストの前提を見直してください）`);
+  }
+  for (const query of [...zeroCases, "議事録"]) {
     const alternatives = getAlternativeQueries(searchIndex, query);
     assert.ok(alternatives.length > 0, `「${query}」の代替検索語が案内されません`);
     for (const a of alternatives) {
