@@ -336,9 +336,11 @@ jobs:
       - name: Publish dry-run report to job summary
         if: steps.diff.outputs.changed == 'true'
         run: |
-          cat /tmp/pr-body.md >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "> レポート本体は、この実行の Artifacts（auto-update-dryrun-reports）から取得できます。" >> "$GITHUB_STEP_SUMMARY"
+          {
+            cat /tmp/pr-body.md
+            echo ""
+            echo "> レポート本体は、この実行の Artifacts（auto-update-dryrun-reports）から取得できます。"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # 注意：この run: は必ずブロックスカラー（|）で書くこと。
       # 1行形式（run: echo "... dry-run: ..."）にすると、本文に含まれる「コロン＋空白」を
