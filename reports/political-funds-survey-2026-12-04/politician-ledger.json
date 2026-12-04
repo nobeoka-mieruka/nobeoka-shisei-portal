@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-04",
+ "checkedAt": "2026-12-05",
  "count": 98,
  "ledger": [
   {
@@ -387,7 +387,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -405,30 +406,36 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-002",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-002-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/023.pdf"
-    },
-    {
-     "organizationId": "pf-org-002",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-002-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/024.pdf"
     },
     {
      "organizationId": "pf-org-002",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-002-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/023.pdf"
+    },
+    {
+     "organizationId": "pf-org-002",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-002-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/024.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-002",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-002-r4",
+     "sourceUrl": "https://web.archive.org/web/20260714162734/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/025.pdf"
+    },
+    {
+     "organizationId": "pf-org-002",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-002-r3",
+     "sourceUrl": "https://web.archive.org/web/20240713093429/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/026.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-002：既存登録（src/data/politicalFundOrganizations.json）",
     "CAND-12：A=なし／C=所在地不一致・電話不一致"
@@ -437,8 +444,8 @@
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/023.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1044.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
     "自由民主党延岡支部：UNR（会計責任者の氏名一致のみ。参考：延岡市議会のプロフィールに「自民党延岡支部幹事長」の記載）"
    ]
@@ -487,50 +494,62 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
-     "candidateId": "CAND-10",
+     "organizationId": "pf-org-032",
      "name": "延岡市の夜明けを見る会",
+     "status": "登録済み（2026-12-05、TASK-230）",
      "relationType": "代表者",
      "classification": "C（所在地が本人の公式連絡先と番地まで一致）"
     }
    ],
-   "confirmedReports": [],
-   "missingOrUnregisteredReports": [
+   "confirmedReports": [
     {
-     "candidateId": "CAND-10",
+     "organizationId": "pf-org-032",
      "fiscalYear": "令和7年分",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "reportId": "pfr-pf-org-032-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/347.pdf"
     },
     {
-     "candidateId": "CAND-10",
+     "organizationId": "pf-org-032",
      "fiscalYear": "令和6年分",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "reportId": "pfr-pf-org-032-r6",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/339.pdf"
     },
     {
-     "candidateId": "CAND-10",
+     "organizationId": "pf-org-032",
      "fiscalYear": "令和5年分",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "reportId": "pfr-pf-org-032-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/358.pdf"
+    },
+    {
+     "organizationId": "pf-org-032",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-032-r3",
+     "sourceUrl": "https://web.archive.org/web/20250210072222/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/332.pdf"
+    }
+   ],
+   "missingOrUnregisteredReports": [
+    {
+     "organizationId": "pf-org-032",
+     "fiscalYear": "令和4年分",
+     "status": "公表資料で未発見：令和4年分の一覧（な行）にリンクはあるが、PDF（teiki/2022/sonota/documents/350.pdf）は県のサイトでHTTP 404、インターネットアーカイブにも保存なし"
     }
    ],
    "evidence": [
-    "CAND-10：A=なし（指定「無」）／C=所在地一致（番地まで。令和5・6・7年分）・電話一致（令和6年分の事務担当者電話番号と2022-07-01アーカイブの議員紹介ページ。現行ページの電話番号とは不一致）"
+    "pf-org-032（CAND-10）：A=なし（指定「無」）／C=所在地一致（番地まで。令和5・6・7年分）・電話一致（令和6年分の事務担当者電話番号と2022-07-01アーカイブの議員紹介ページ。現行ページの電話番号とは不一致）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/347.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/339.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/358.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
-   "unresolved": [
-    "延岡市の夜明けを見る会：C（所在地が本人の公式連絡先と番地まで一致）。src/data 未登録（登録判断待ち）"
-   ]
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
+   "unresolved": []
   },
   {
    "id": "m04",
@@ -541,7 +560,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -553,38 +573,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-003",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-003-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/068.pdf"
-    },
-    {
-     "organizationId": "pf-org-003",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-003-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/070.pdf"
     },
     {
      "organizationId": "pf-org-003",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-003-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/068.pdf"
+    },
+    {
+     "organizationId": "pf-org-003",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-003-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/072.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-003",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-003-r4",
+     "sourceUrl": "https://web.archive.org/web/20261031035302/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/069.pdf"
+    },
+    {
+     "organizationId": "pf-org-003",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-003-r3",
+     "sourceUrl": "https://web.archive.org/web/20240719070519/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/069.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-003：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/068.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -596,7 +622,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -608,38 +635,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-004",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-004-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/069.pdf"
-    },
-    {
-     "organizationId": "pf-org-004",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-004-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/071.pdf"
     },
     {
      "organizationId": "pf-org-004",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-004-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/069.pdf"
+    },
+    {
+     "organizationId": "pf-org-004",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-004-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/073.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-004",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-004-r4",
+     "sourceUrl": "https://web.archive.org/web/20260714161303/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/070.pdf"
+    },
+    {
+     "organizationId": "pf-org-004",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-004-r3",
+     "sourceUrl": "https://web.archive.org/web/20240713095028/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/070.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-004：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/069.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -651,7 +684,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -663,38 +697,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-005",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-005-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf"
-    },
-    {
-     "organizationId": "pf-org-005",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-005-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/073.pdf"
     },
     {
      "organizationId": "pf-org-005",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-005-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf"
+    },
+    {
+     "organizationId": "pf-org-005",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-005-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/075.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-005",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-005-r4",
+     "sourceUrl": "https://web.archive.org/web/20261031054908/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/072.pdf"
+    },
+    {
+     "organizationId": "pf-org-005",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-005-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419014246/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/072.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-005：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -706,7 +746,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -718,38 +759,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-006",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-006-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/072.pdf"
-    },
-    {
-     "organizationId": "pf-org-006",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-006-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/074.pdf"
     },
     {
      "organizationId": "pf-org-006",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-006-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/072.pdf"
+    },
+    {
+     "organizationId": "pf-org-006",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-006-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/076.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-006",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-006-r4",
+     "sourceUrl": "https://web.archive.org/web/20261031062442/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/073.pdf"
+    },
+    {
+     "organizationId": "pf-org-006",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-006-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419022409/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/073.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-006：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/072.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -761,7 +808,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -773,38 +821,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-007",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-007-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf"
-    },
-    {
-     "organizationId": "pf-org-007",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-007-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/077.pdf"
     },
     {
      "organizationId": "pf-org-007",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-007-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf"
+    },
+    {
+     "organizationId": "pf-org-007",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-007-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/080.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-007",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-007-r4",
+     "sourceUrl": "https://web.archive.org/web/20261031083822/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/077.pdf"
+    },
+    {
+     "organizationId": "pf-org-007",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-007-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419011235/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/077.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-007：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -816,7 +870,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -828,38 +883,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-008",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-008-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/082.pdf"
-    },
-    {
-     "organizationId": "pf-org-008",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-008-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/083.pdf"
     },
     {
      "organizationId": "pf-org-008",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-008-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/082.pdf"
+    },
+    {
+     "organizationId": "pf-org-008",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-008-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/087.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-008",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-008-r4",
+     "sourceUrl": "https://web.archive.org/web/20261031124757/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/084.pdf"
+    },
+    {
+     "organizationId": "pf-org-008",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-008-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419010733/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/082.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-008：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/082.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -871,7 +932,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -883,38 +945,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-009",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-009-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/105.pdf"
-    },
-    {
-     "organizationId": "pf-org-009",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-009-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/106.pdf"
     },
     {
      "organizationId": "pf-org-009",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-009-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/105.pdf"
+    },
+    {
+     "organizationId": "pf-org-009",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-009-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/108.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-009",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-009-r4",
+     "sourceUrl": "https://web.archive.org/web/20261031225932/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/107.pdf"
+    },
+    {
+     "organizationId": "pf-org-009",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-009-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419011057/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/101.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-009：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/105.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -926,7 +994,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -944,30 +1013,36 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-010",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-010-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/116.pdf"
-    },
-    {
-     "organizationId": "pf-org-010",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-010-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/119.pdf"
     },
     {
      "organizationId": "pf-org-010",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-010-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/116.pdf"
+    },
+    {
+     "organizationId": "pf-org-010",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-010-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/119.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-010",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-010-r4",
+     "sourceUrl": "https://web.archive.org/web/20261101044223/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/118.pdf"
+    },
+    {
+     "organizationId": "pf-org-010",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-010-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419020639/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/113.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-010：既存登録（src/data/politicalFundOrganizations.json）",
     "CAND-14：A=なし／C=所在地不一致（大字は同じだが番地が異なる）・電話照合未了（電話番号欄を未目視）"
@@ -976,8 +1051,8 @@
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/116.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1020.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
     "自由民主党北川支部：UNR（代表者名の一致のみ）"
    ]
@@ -991,7 +1066,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1001,14 +1077,45 @@
      "classification": "別PRで登録"
     }
    ],
-   "confirmedReports": [],
+   "confirmedReports": [
+    {
+     "organizationId": "pf-org-029",
+     "fiscalYear": "令和7年分",
+     "reportId": "pfr-pf-org-029-r7",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/176.pdf"
+    },
+    {
+     "organizationId": "pf-org-029",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-029-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/171.pdf"
+    },
+    {
+     "organizationId": "pf-org-029",
+     "fiscalYear": "令和5年分",
+     "reportId": "pfr-pf-org-029-r5",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/174.pdf"
+    },
+    {
+     "organizationId": "pf-org-029",
+     "fiscalYear": "令和4年分",
+     "reportId": "pfr-pf-org-029-r4",
+     "sourceUrl": "https://web.archive.org/web/20261102073902/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/167.pdf"
+    },
+    {
+     "organizationId": "pf-org-029",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-029-r3",
+     "sourceUrl": "https://web.archive.org/web/20250419010910/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/155.pdf"
+    }
+   ],
    "missingOrUnregisteredReports": [],
    "evidence": [
     "CAND-X1：A=—／C=所在地—・電話—"
    ],
    "sources": [],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
     "後藤もりみつ後援会：別PRで登録"
    ]
@@ -1034,15 +1141,15 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-011",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-011-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf"
-    },
-    {
-     "organizationId": "pf-org-011",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-011-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/181.pdf"
+    },
+    {
+     "organizationId": "pf-org-011",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-011-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf"
     },
     {
      "organizationId": "pf-org-011",
@@ -1055,7 +1162,7 @@
     {
      "organizationId": "pf-org-011",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "status": "公表資料で未発見：令和4年分の一覧（か行）にリンクはあるが、PDF（/documents/83448/83448_20231121183617-1.pdf）は県のサイトでHTTP 404、インターネットアーカイブにも保存なし"
     }
    ],
    "evidence": [
@@ -1065,7 +1172,7 @@
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf"
    ],
    "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1077,7 +1184,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1089,38 +1197,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-012",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-012-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/205.pdf"
-    },
-    {
-     "organizationId": "pf-org-012",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-012-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/211.pdf"
     },
     {
      "organizationId": "pf-org-012",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-012-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/205.pdf"
+    },
+    {
+     "organizationId": "pf-org-012",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-012-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/93594/93594_20241116114800-1.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-012",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-012-r4",
+     "sourceUrl": "https://web.archive.org/web/20261102225410/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/204.pdf"
+    },
+    {
+     "organizationId": "pf-org-012",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-012-r3",
+     "sourceUrl": "https://web.archive.org/web/20240624103959/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/195.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-012：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/205.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1132,7 +1246,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1142,14 +1257,39 @@
      "classification": "別PRで登録"
     }
    ],
-   "confirmedReports": [],
+   "confirmedReports": [
+    {
+     "organizationId": "pf-org-030",
+     "fiscalYear": "令和7年分",
+     "reportId": "pfr-pf-org-030-r7",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/304.pdf"
+    },
+    {
+     "organizationId": "pf-org-030",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-030-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/296.pdf"
+    },
+    {
+     "organizationId": "pf-org-030",
+     "fiscalYear": "令和5年分",
+     "reportId": "pfr-pf-org-030-r5",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/313.pdf"
+    },
+    {
+     "organizationId": "pf-org-030",
+     "fiscalYear": "令和4年分",
+     "reportId": "pfr-pf-org-030-r4",
+     "sourceUrl": "https://web.archive.org/web/20261105065004/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/307.pdf"
+    }
+   ],
    "missingOrUnregisteredReports": [],
    "evidence": [
     "CAND-X2：A=—／C=所在地—・電話—"
    ],
    "sources": [],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
     "中島よしはる後援会：別PRで登録"
    ]
@@ -1163,7 +1303,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1175,38 +1316,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-013",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-013-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/297.pdf"
-    },
-    {
-     "organizationId": "pf-org-013",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-013-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/305.pdf"
     },
     {
      "organizationId": "pf-org-013",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-013-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/297.pdf"
+    },
+    {
+     "organizationId": "pf-org-013",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-013-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/314.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-013",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-013-r4",
+     "sourceUrl": "https://web.archive.org/web/20261105075703/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/308.pdf"
+    },
+    {
+     "organizationId": "pf-org-013",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-013-r3",
+     "sourceUrl": "https://web.archive.org/web/20250210064028/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/295.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-013：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/297.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1218,7 +1365,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1230,38 +1378,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-014",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-014-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/299.pdf"
-    },
-    {
-     "organizationId": "pf-org-014",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-014-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/307.pdf"
     },
     {
      "organizationId": "pf-org-014",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-014-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/299.pdf"
+    },
+    {
+     "organizationId": "pf-org-014",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-014-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/317.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-014",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-014-r4",
+     "sourceUrl": "https://web.archive.org/web/20261105094953/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/312.pdf"
+    },
+    {
+     "organizationId": "pf-org-014",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-014-r3",
+     "sourceUrl": "https://web.archive.org/web/20250210053011/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/300.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-014：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/299.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1273,7 +1427,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1291,30 +1446,36 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-015",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-015-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20260109102356-1.pdf"
-    },
-    {
-     "organizationId": "pf-org-015",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-015-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/362.pdf"
     },
     {
      "organizationId": "pf-org-015",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-015-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20260109102356-1.pdf"
+    },
+    {
+     "organizationId": "pf-org-015",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-015-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/377.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-015",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-015-r4",
+     "sourceUrl": "https://web.archive.org/web/20261106175905/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/366.pdf"
+    },
+    {
+     "organizationId": "pf-org-015",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-015-r3",
+     "sourceUrl": "https://web.archive.org/web/20240720224713/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/343.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-015：既存登録（src/data/politicalFundOrganizations.json）",
     "CAND-16：A=なし／C=所在地不一致（m18）・電話照合未了"
@@ -1323,8 +1484,8 @@
     "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20260109102356-1.pdf",
     "https://www.pref.miyazaki.lg.jp/documents/114059/114059_20261124212934-1.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
     "宮崎民社協会延岡総支部：UNR（氏名一致のみ）"
    ]
@@ -1338,7 +1499,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1350,38 +1512,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-016",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-016-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/362.pdf"
-    },
-    {
-     "organizationId": "pf-org-016",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-016-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/367.pdf"
     },
     {
      "organizationId": "pf-org-016",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-016-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/362.pdf"
+    },
+    {
+     "organizationId": "pf-org-016",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-016-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/382.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-016",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-016-r4",
+     "sourceUrl": "https://web.archive.org/web/20261106215440/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/371.pdf"
+    },
+    {
+     "organizationId": "pf-org-016",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-016-r3",
+     "sourceUrl": "https://web.archive.org/web/20240720223653/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/348.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-016：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/362.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1393,7 +1561,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1411,30 +1580,36 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-017",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-017-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/385.pdf"
-    },
-    {
-     "organizationId": "pf-org-017",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-017-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/389.pdf"
     },
     {
      "organizationId": "pf-org-017",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-017-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/385.pdf"
+    },
+    {
+     "organizationId": "pf-org-017",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-017-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/405.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-017",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-017-r4",
+     "sourceUrl": "https://web.archive.org/web/20261110222750/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/394.pdf"
+    },
+    {
+     "organizationId": "pf-org-017",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-017-r3",
+     "sourceUrl": "https://web.archive.org/web/20240715145138/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/368.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-017：既存登録（src/data/politicalFundOrganizations.json）",
     "CAND-15：A=なし／C=所在地不一致・電話照合未了"
@@ -1443,8 +1618,8 @@
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/385.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1115.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
     "日本共産党宮崎県北部地区委員会：UNR（代表者名の一致のみ）"
    ]
@@ -1458,7 +1633,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1470,38 +1646,38 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-018",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-018-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/412.pdf"
-    },
-    {
-     "organizationId": "pf-org-018",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-018-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/414.pdf"
     },
     {
      "organizationId": "pf-org-018",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-018-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/412.pdf"
+    },
+    {
+     "organizationId": "pf-org-018",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-018-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/434.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-018",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-018-r4",
+     "sourceUrl": "https://web.archive.org/web/20261111161547/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/423.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-018：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/412.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1513,7 +1689,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1540,23 +1717,29 @@
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-024-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/460.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-024",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-024-r4",
+     "sourceUrl": "https://web.archive.org/web/20261112071019/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/451.pdf"
+    },
+    {
+     "organizationId": "pf-org-024",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-024-r3",
+     "sourceUrl": "https://web.archive.org/web/20240722022950/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/423.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-024：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/440.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1580,15 +1763,15 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-020",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-020-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/508.pdf"
-    },
-    {
-     "organizationId": "pf-org-020",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-020-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/512.pdf"
+    },
+    {
+     "organizationId": "pf-org-020",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-020-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/508.pdf"
     },
     {
      "organizationId": "pf-org-020",
@@ -1678,7 +1861,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1693,6 +1877,18 @@
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-026-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/578.pdf"
+    },
+    {
+     "organizationId": "pf-org-026",
+     "fiscalYear": "令和4年分",
+     "reportId": "pfr-pf-org-026-r4",
+     "sourceUrl": "https://web.archive.org/web/20261115100144/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/566.pdf"
+    },
+    {
+     "organizationId": "pf-org-026",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-026-r3",
+     "sourceUrl": "https://web.archive.org/web/20250321083340/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/537.pdf"
     }
    ],
    "missingOrUnregisteredReports": [
@@ -1705,11 +1901,6 @@
      "organizationId": "pf-org-026",
      "fiscalYear": "令和6年分",
      "status": "公表資料で未発見"
-    },
-    {
-     "organizationId": "pf-org-026",
-     "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
     }
    ],
    "evidence": [
@@ -1718,8 +1909,8 @@
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/578.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1731,7 +1922,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1743,38 +1935,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-021",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-021-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf"
-    },
-    {
-     "organizationId": "pf-org-021",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-021-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/555.pdf"
     },
     {
      "organizationId": "pf-org-021",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-021-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf"
+    },
+    {
+     "organizationId": "pf-org-021",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-021-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/581.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-021",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-021-r4",
+     "sourceUrl": "https://web.archive.org/web/20261115113157/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/569.pdf"
+    },
+    {
+     "organizationId": "pf-org-021",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-021-r3",
+     "sourceUrl": "https://web.archive.org/web/20250321081546/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/540.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-021：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1841,7 +2039,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1856,6 +2055,18 @@
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-028-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118103627-1.pdf"
+    },
+    {
+     "organizationId": "pf-org-028",
+     "fiscalYear": "令和4年分",
+     "reportId": "pfr-pf-org-028-r4",
+     "sourceUrl": "https://web.archive.org/web/20261112031851/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/443.pdf"
+    },
+    {
+     "organizationId": "pf-org-028",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-028-r3",
+     "sourceUrl": "https://web.archive.org/web/20240720231409/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/415.pdf"
     }
    ],
    "missingOrUnregisteredReports": [
@@ -1868,11 +2079,6 @@
      "organizationId": "pf-org-028",
      "fiscalYear": "令和6年分",
      "status": "公表資料で未発見"
-    },
-    {
-     "organizationId": "pf-org-028",
-     "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
     }
    ],
    "evidence": [
@@ -1881,8 +2087,8 @@
    "sources": [
     "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118103627-1.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -1949,7 +2155,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -1976,23 +2183,29 @@
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-027-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/448.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-027",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-027-r4",
+     "sourceUrl": "https://web.archive.org/web/20261112002615/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/438.pdf"
+    },
+    {
+     "organizationId": "pf-org-027",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-027-r3",
+     "sourceUrl": "https://web.archive.org/web/20240722004955/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/410.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-027：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/428.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   },
   {
@@ -2039,50 +2252,62 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
-     "candidateId": "CAND-09",
+     "organizationId": "pf-org-031",
      "name": "延岡じっとしちょ連",
+     "status": "登録済み（2026-12-05、TASK-230）",
      "relationType": "資金管理団体の指定者（届出者）／代表者",
      "classification": "A（資金管理団体の届出者＋公職）"
     }
    ],
-   "confirmedReports": [],
-   "missingOrUnregisteredReports": [
+   "confirmedReports": [
     {
-     "candidateId": "CAND-09",
+     "organizationId": "pf-org-031",
      "fiscalYear": "令和7年分",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "reportId": "pfr-pf-org-031-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/346.pdf"
     },
     {
-     "candidateId": "CAND-09",
+     "organizationId": "pf-org-031",
      "fiscalYear": "令和6年分",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "reportId": "pfr-pf-org-031-r6",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20251113170724-1.pdf"
     },
     {
-     "candidateId": "CAND-09",
+     "organizationId": "pf-org-031",
      "fiscalYear": "令和5年分",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "reportId": "pfr-pf-org-031-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/357.pdf"
+    },
+    {
+     "organizationId": "pf-org-031",
+     "fiscalYear": "令和4年分",
+     "reportId": "pfr-pf-org-031-r4",
+     "sourceUrl": "https://web.archive.org/web/20261106030641/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/349.pdf"
+    },
+    {
+     "organizationId": "pf-org-031",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-031-r3",
+     "sourceUrl": "https://web.archive.org/web/20240720225600/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/331.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
-    "CAND-09：A=あり（令和5・6・7年分とも、資金管理団体の届出をした者「松田勝則」、公職の種類「延岡市議会議員」、現職・候補者等の別は「候補者等」に丸）／C=所在地照合不能・電話照合不能"
+    "pf-org-031（CAND-09）：A=あり（令和5・6・7年分とも、資金管理団体の届出をした者「松田勝則」、公職の種類「延岡市議会議員」、現職・候補者等の別は「候補者等」に丸）／C=所在地照合不能・電話照合不能"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/346.pdf",
     "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20251113170724-1.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/357.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
-   "unresolved": [
-    "延岡じっとしちょ連：A（資金管理団体の届出者＋公職）。src/data 未登録（登録判断待ち）"
-   ]
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
+   "unresolved": []
   },
   {
    "id": "fm10",
@@ -2093,36 +2318,48 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
-     "candidateId": "CAND-07",
+     "organizationId": "pf-org-033",
      "name": "本部やすとし後援会",
+     "status": "登録済み（2026-12-05、TASK-230）",
      "relationType": "支援対象者（団体名に氏名）",
      "classification": "C（所在地・電話番号が本人の公式連絡先と一致）"
     }
    ],
-   "confirmedReports": [],
-   "missingOrUnregisteredReports": [
+   "confirmedReports": [
     {
-     "candidateId": "CAND-07",
-     "fiscalYear": "令和5年分（解散）",
-     "status": "提案値あり（proposed-reports.json、未登録）",
+     "organizationId": "pf-org-033",
+     "fiscalYear": "令和5年分",
+     "reportId": "pfr-pf-org-033-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118113654-1.pdf"
+    },
+    {
+     "organizationId": "pf-org-033",
+     "fiscalYear": "令和4年分",
+     "reportId": "pfr-pf-org-033-r4",
+     "sourceUrl": "https://web.archive.org/web/20261111121131/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/418.pdf"
+    },
+    {
+     "organizationId": "pf-org-033",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-033-r3",
+     "sourceUrl": "https://web.archive.org/web/20240723091647/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/392.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
-    "CAND-07：A=なし（指定「無」）／C=所在地一致（番地まで）・電話一致"
+    "pf-org-033（CAND-07）：A=なし（指定「無」）／C=所在地一致（番地まで）・電話一致"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118113654-1.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
-   "unresolved": [
-    "本部やすとし後援会：C（所在地・電話番号が本人の公式連絡先と一致）。src/data 未登録（登録判断待ち）"
-   ]
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
+   "unresolved": []
   },
   {
    "id": "fm11",
@@ -2958,7 +3195,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -2991,14 +3229,21 @@
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-022-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/documents/93588/93588_20250309105715-1.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-022",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-022-r4",
+     "sourceUrl": "https://web.archive.org/web/20260714160251/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/046.pdf"
     },
+    {
+     "organizationId": "pf-org-022",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-022-r3",
+     "sourceUrl": "https://web.archive.org/web/20240713091740/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/045.pdf"
+    }
+   ],
+   "missingOrUnregisteredReports": [
     {
      "candidateId": "CAND-11",
      "fiscalYear": "令和7年分",
@@ -3028,10 +3273,10 @@
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/documents/1087.pdf",
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/documents/1087.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": [
-    "自由民主党宮崎県延岡市第三支部：C（所在地・電話番号が本人の公式連絡先と一致）。src/data 未登録（登録判断待ち）"
+    "自由民主党宮崎県延岡市第三支部：C（所在地・電話番号が本人の公式連絡先と一致）。収録の判断待ち（政党支部）。src/data 未登録"
    ]
   },
   {
@@ -3285,7 +3530,8 @@
     "令和7年分",
     "令和6年分",
     "令和5年分",
-    "令和4年分（解散・追加公表分のみ）"
+    "令和4年分（定期公表はインターネットアーカイブ保存版。解散・追加公表分を含む）",
+    "令和3年分（定期公表はインターネットアーカイブ保存版）"
    ],
    "relatedOrganizations": [
     {
@@ -3297,38 +3543,44 @@
    "confirmedReports": [
     {
      "organizationId": "pf-org-019",
-     "fiscalYear": "令和6年分",
-     "reportId": "pfr-pf-org-019-r6",
-     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/420.pdf"
-    },
-    {
-     "organizationId": "pf-org-019",
      "fiscalYear": "令和7年分",
      "reportId": "pfr-pf-org-019-r7",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/424.pdf"
     },
     {
      "organizationId": "pf-org-019",
+     "fiscalYear": "令和6年分",
+     "reportId": "pfr-pf-org-019-r6",
+     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/420.pdf"
+    },
+    {
+     "organizationId": "pf-org-019",
      "fiscalYear": "令和5年分",
      "reportId": "pfr-pf-org-019-r5",
      "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/443.pdf"
-    }
-   ],
-   "missingOrUnregisteredReports": [
+    },
     {
      "organizationId": "pf-org-019",
      "fiscalYear": "令和4年分",
-     "status": "公表資料で未発見"
+     "reportId": "pfr-pf-org-019-r4",
+     "sourceUrl": "https://web.archive.org/web/20261111215631/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2022/sonota/documents/434.pdf"
+    },
+    {
+     "organizationId": "pf-org-019",
+     "fiscalYear": "令和3年分",
+     "reportId": "pfr-pf-org-019-r3",
+     "sourceUrl": "https://web.archive.org/web/20240722025107/https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/documents/408.pdf"
     }
    ],
+   "missingOrUnregisteredReports": [],
    "evidence": [
     "pf-org-019：既存登録（src/data/politicalFundOrganizations.json）"
    ],
    "sources": [
     "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/420.pdf"
    ],
-   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。",
-   "lastCheckedAt": "2026-12-04",
+   "scope": "宮崎県選挙管理委員会公表：定期公表 令和5〜7年分（全カテゴリ・全50音ページ）、解散団体・追加公表（令和6年2月〜令和8年10月公表分）。令和4年分以前の定期公表は404。 2026-12-05追記（Phase310）：令和4年分・令和3年分の定期公表は、インターネットアーカイブに保存された一覧ページとPDFで確認。令和2年分以前はPDFの保存がなく確認できない。",
+   "lastCheckedAt": "2026-12-05",
    "unresolved": []
   }
  ]
