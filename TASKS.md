@@ -160,7 +160,11 @@ NDLログイン確認が再開条件（`docs/ndl-search-research-plan.md`参照�
 
 ### TASK-004 議案賛否データの投入・品質向上
 
-状態：BLOCKED（2026-09-05最終確認。長らく残っていた「会議録未公開の2会期24件」は、令和8年5月
+状態：DONE（2026-12-04。(1) 提出者区分の残り1件＝2025-09-gian-69は2026-10-01に一次資料で確定済み。
+(2) 令和8年9月定例会（第27回）の会議録公開を受け、議案38件の採決方法・付託委員会をPR #5 で、一般質問13件の
+質問・答弁の要約をTASK-228で登録し、残課題は0件。blockedTaskClassification.jsonのTASK-004もCOMPLETED。
+令和8年12月定例会（第28回）の議案・一般質問は会議録公開後に別タスクで扱う。以下は当時の記録：
+旧状態（BLOCKED、2026-09-05最終確認）：長らく残っていた「会議録未公開の2会期24件」は、令和8年5月
 臨時会・6月定例会の会議録が会議録検索システムで公開されたことにより解消した（下記
 「2026-09-05実施分（第27段階）」参照）。committee確認率・voteMethod確認率はいずれも
 99.9%（1,177/1,178）。billVotes総数は1,178件。memberVotes545件は「起立採決等で個人名が
@@ -11597,3 +11601,9 @@ BLOCKED理由・再開条件：
 状態：DONE（2026-12-03。workflow権限取得後に 3b99e285 をpush、Actionsの「PR作成を許可」とBOT_PULL_REQUESTS_ENABLED=true を設定。preview→always の実行で自動PR #1 を作成（確認日時のみの更新、自動マージなし）、PR checks 成功、再実行で同じPRへ集約。詳細は reports/phase298-307-2026-12-02/p300-auto-pr.md §6）
 優先度：A
 内容：Phase298＝GitHub認証・ワークフロー修正の反映、Phase299＝政治資金の追加調査（いのはなさとし後援会・うちだりさ後援会は公式資料で関連を確認できた場合のみ登録、他の未登録団体・過去年度の照合）、Phase300＝自動PR作成（BOT_PULL_REQUESTS_ENABLED、自動承認・自動マージなし）、Phase301＝TASK-222、Phase302＝一般質問ページ高速化、Phase303＝議員詳細ページ高速化、Phase304＝データ訂正履歴・政治資金の整合性監査、Phase305＝12月定例会の監視強化、Phase306＝自動更新の安全性監査、Phase307＝統合・最終品質監査。成果は `reports/phase298-307-2026-12-02/`。TASK-217・219は公式資料公開までWAITING_EXTERNAL。
+
+### TASK-228 令和8年9月定例会の一般質問13件の質問・答弁の要約登録（TASK-004の残り）（2026-12-04）
+
+状態：DONE（2026-12-04。PR #5 の上に積んだブランチ feat/task-228-r8-09-general-questions。PR #5 のマージ後にレビュー）
+優先度：B
+内容：会議録（R080908A・R080909A・R080910A）の本文を発言単位で精読し、6月定例会（Phase256）と同じ方式・同じスキーマで、既存の質問レコード13件（gq2026-09-*）に対応する発言記録を councilSpeechSummaries.json へ登録（質問項目110件、やり取り526件うち再質問・再答弁306件、出典の発言位置465件。新しい質問レコードは作っていない）。質問レコードに最初の発言位置の会議録URL（transcriptUrl）を登録し、questionCollectionStatus.json の 2026-09 を transcriptAvailable=true・partial（13名・110項目）へ。通告のうち2項目（前田遼議員「観光誘客（2）」、吉田茂仁議員「豪雨災害」）は議長が持ち時間の終了を宣告しており未質問（R080908A pos=71381・134427）。答弁の「検討する」「進めたい」等は答弁時点の方針として要約し、実施済みとは扱っていない。あわせて会議録の会議日一覧（6日分）と会期決定の宣告（R080828A pos=6214「本日から十月五日までの三十九日間」）から 2026-09 の meetingDays・startDate・endDate・periodSourceRef を登録。check-pending-council-minutes.mjs の既知会期に第27回を追加、TASK-004 を DONE／COMPLETED に。更新履歴 u221。テスト：test-question-notice-lifecycle（13件すべての会議録URL・発言位置・要約の出典の照合）、test-bill-phase147-r1-recount（完了条件）、test-evidence-levels（通告だけの会期を実データから選ぶ）。
