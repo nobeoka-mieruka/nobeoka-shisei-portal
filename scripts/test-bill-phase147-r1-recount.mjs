@@ -147,16 +147,67 @@ check("R3（102件）・HOLD（69件）はPhase147〜152で一切データ変更
   assert.equal(holdBills.length, 69, `HOLDが69件ではありません（${holdBills.length}件）`);
 });
 
-check("令和8年5月臨時会・6月定例会（会議録未公開、3件）は、既存のブロックタスク管理（blockedTaskClassification.json、TASK-004）で監視対象として既に登録されている（Phase147で新しい大規模監視基盤を作らず、既存仕組みを再利用する方針）", () => {
+// Phase147当時、令和8年5月臨時会・6月定例会の3件は会議録が未公開で、TASK-004（SOURCE_NOT_PUBLISHED・
+// 自動再確認あり）で公開を待っていた。その後、会議録は公開され（第25回・第26回は2026-09-05、
+// 第27回は2026-12-03に検知）、議案の採決方法・付託委員会は会議録本文で確認・登録済みになった。
+// このため「公開待ちであること」ではなく、「公開された会議録で実際に解消されたこと」を検査する。
+// 値をただ書き換えたのではないことを保証するため、議決日の会議録（ファイル名の日付＝議決日）が
+// 根拠として結びついていることまで確かめる。
+const MINUTES_FILE_RE = /fileName=R(\d{2})(\d{2})(\d{2})A/;
+function minutesDateOf(url) {
+  const m = (url ?? "").match(MINUTES_FILE_RE);
+  if (!m) return null;
+  return `${2018 + Number(m[1])}-${m[2]}-${m[3]}`;
+}
+
+check("Phase147で会議録未公開だった3件（令和8年5月臨時会・6月定例会）は、公開後の会議録で採決方法・付託委員会を確認済みで、議決日の会議録URLが登録されている（sourceTextVerifiedAtは議案本文の確認日のため、会議録の採決確認だけでは設定しない）", () => {
+  const formerlyUnpublishedIds = ["2026-06-gian-21", "2026-05-extraordinary-gian-2", "2026-05-extraordinary-gian-3"];
+  for (const id of formerlyUnpublishedIds) {
+    const b = billById.get(id);
+    assert.ok(b, `${id}が見つかりません`);
+    assert.ok(b.voteMethod && b.committee, `${id}の採決方法・付託委員会が未登録です`);
+    assert.equal(minutesDateOf(b.transcriptUrl), b.votingDate, `${id}の会議録URLが議決日（${b.votingDate}）の会議録を指していません: ${b.transcriptUrl}`);
+    assert.ok(!b.sourceTextVerifiedAt, `${id}にsourceTextVerifiedAtが設定されています（会議録の採決確認と議案本文の確認を混同していないか確認）`);
+  }
+});
+
+check("令和8年9月定例会（第27回）の議案は全件、会議録本文で採決方法・付託委員会を確認済み：議案第48号は厚生教育委員会付託・簡易採決（8月28日の会議録）、議案第26号は起立採決（起立多数）、陳情第7号は採決なし（同一趣旨の議案第55号可決による採択の宣告）", () => {
+  const sessionBills = billVotes.filter((b) => b.sessionId === "2026-09");
+  assert.equal(sessionBills.length, 38, `令和8年9月定例会の議案が38件ではありません（${sessionBills.length}件）`);
+  for (const b of sessionBills) {
+    assert.ok(b.voteMethod && b.committee, `${b.id}の採決方法・付託委員会が未登録です`);
+    assert.equal(minutesDateOf(b.transcriptUrl), b.votingDate, `${b.id}の会議録URLが議決日（${b.votingDate}）の会議録を指していません: ${b.transcriptUrl}`);
+    assert.match(b.verificationNote ?? "", /【2026-12-04】令和8年第27回定例会の会議録（R08\d{4}A、[^）]+）で、.+（発言位置 pos=\d+）/, `${b.id}に会議録の確認箇所（ファイル名・発言位置）の記録がありません`);
+    // 簡易採決・起立採決・採決なしでは議員の氏名が記録されないため、個人別賛否は「公表なし」。
+    assert.equal(b.individualVoteDisclosureStatus, "notDisclosed", `${b.id}の個人別賛否の開示状況がnotDisclosedではありません`);
+    assert.equal(b.memberVotes.length, 0, `${b.id}に議員別の賛否が登録されています（簡易採決等から個人の賛否を推測していないか確認）`);
+  }
+  const gian48 = billById.get("2026-09-gian-48");
+  assert.equal(gian48.committee, "厚生教育委員会");
+  assert.equal(gian48.voteMethod, "簡易採決");
+  assert.match(gian48.transcriptUrl, /fileName=R080828A/);
+  assert.equal(billById.get("2026-09-gian-26").voteMethod, "起立多数");
+  assert.equal(billById.get("2026-09-chinjo-7").voteMethod, "採決なし");
+  assert.equal(billById.get("2026-09-gian-50").committee, "付託なし（本会議で即日議決）");
+});
+
+check("TASK-004は会議録の公開待ち（SOURCE_NOT_PUBLISHED）ではなくなった。一般質問13件の会議録照合（質問・答弁の要約登録）が残っている間は完了（COMPLETED）にしない", () => {
   const blocked = JSON.parse(readFileSync(join(ROOT, "src/data/blockedTaskClassification.json"), "utf8"));
   const task004 = blocked.find((t) => t.taskId === "TASK-004");
-  assert.ok(task004, "TASK-004（令和8年5月臨時会・6月定例会の会議録未公開）がblockedTaskClassification.jsonに見つかりません");
-  assert.equal(task004.blockedReasonCode, "SOURCE_NOT_PUBLISHED", "TASK-004のblockedReasonCodeがSOURCE_NOT_PUBLISHEDではありません");
-  assert.equal(task004.autoRecheck, true, "TASK-004のautoRecheckがtrueではありません（会議録公開後の自動再確認が設定されていません）");
-  const unpublishedIds = ["2026-06-gian-21", "2026-05-extraordinary-gian-2", "2026-05-extraordinary-gian-3"];
-  for (const id of unpublishedIds) {
-    const b = billById.get(id);
-    assert.ok(b && !b.sourceTextVerifiedAt, `${id}は会議録未公開のはずが、sourceTextVerifiedAtが設定されています（未公開を欠損資料と誤って断定していないか確認）`);
+  assert.ok(task004, "TASK-004がblockedTaskClassification.jsonに見つかりません");
+  assert.notEqual(task004.status, "WAITING_EXTERNAL", "会議録は公開済みなのに、TASK-004が公開待ち（WAITING_EXTERNAL）のままです");
+  assert.notEqual(task004.blockedReasonCode, "SOURCE_NOT_PUBLISHED", "会議録は公開済みなのに、TASK-004の理由が未公開（SOURCE_NOT_PUBLISHED）のままです");
+  assert.equal(task004.autoRecheck, false, "公開の検知は済んでいるため、TASK-004の自動再確認は止まっているはずです");
+  // 議案側の残りは0件（未登録は会議録未公開の新しい会期＝第28回の議案だけ）。
+  const missing = billVotes.filter((b) => !b.voteMethod || !b.committee).map((b) => b.id);
+  assert.ok(missing.every((id) => id.startsWith("2026-12-")), `第28回より前の会期で採決方法・付託委員会が未登録の議案があります: ${missing.join("、")}`);
+  const questions = JSON.parse(readFileSync(join(ROOT, "src/data/generalQuestions.json"), "utf8"));
+  const septQuestions = questions.filter((q) => q.id.startsWith("gq2026-09-"));
+  assert.equal(septQuestions.length, 13, "令和8年9月定例会の一般質問（予定）が13件ではありません（予定版と実績版の二重登録をしていないか確認）");
+  const awaitingSummaries = septQuestions.some((q) => !q.transcriptUrl);
+  if (awaitingSummaries) {
+    assert.equal(task004.status, "MANUAL_REVIEW", "一般質問の照合が残っているのに、TASK-004がMANUAL_REVIEW以外になっています");
+    assert.match(task004.reasonSummary, /一般質問13件/, "TASK-004の理由に、残っている一般質問13件の照合が書かれていません");
   }
 });
 

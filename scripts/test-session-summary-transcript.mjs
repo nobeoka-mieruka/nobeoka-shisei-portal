@@ -46,7 +46,7 @@ console.log(
 
 check("会議録を確認できていない会期の要約に「一般質問も行われました」が入っていない", () => {
   const offenders = sessions.filter(
-    (s) => !transcriptConfirmed.has(s.id) && /一般質問も行われました/.test(s.summary ?? ""),
+    (s) => !transcriptConfirmed.has(s.id) && /一般質問(?:・[^。]*)?も行われました/.test(s.summary ?? ""),
   );
   assert.equal(
     offenders.length,
@@ -89,8 +89,8 @@ check("会議録が未確認の会期を確認済み扱いにすると断定表�
   const scheduled = generalQuestions.filter((q) => q.sessionName === target.title).length;
   const broken = buildSessionSummary(target, sessionBills, scheduled, { generalQuestionsHeld: true });
   const correct = buildSessionSummary(target, sessionBills, scheduled, { generalQuestionsHeld: false });
-  assert.match(broken.summary, /一般質問も行われました/, "確認済み扱いにしても断定表現になりませんでした");
-  assert.doesNotMatch(correct.summary, /一般質問も行われました/, "未確認扱いなのに断定表現が入っています");
+  assert.match(broken.summary, /一般質問(?:・[^。]*)?も行われました/, "確認済み扱いにしても断定表現になりませんでした");
+  assert.doesNotMatch(correct.summary, /一般質問(?:・[^。]*)?も行われました/, "未確認扱いなのに断定表現が入っています");
   assert.equal(correct.summary, target.summary, "登録済みの要約が、未確認扱いで生成した要約と一致しません");
 });
 

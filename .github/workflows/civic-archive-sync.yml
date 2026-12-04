@@ -17,11 +17,18 @@ name: Civic archive crawler (5-day check)
 # 試みるが、現時点では外部プロバイダー接続を実装していないため常にskippedになる。
 # 有料外部APIを無断で呼び出すことはない）。
 #
-# 変更があった場合でも、create_pr=trueが明示された場合のみbotブランチ経由でPull Requestを
-# 作成する（.github/workflows/sync-council-data.ymlと同じ方式）。本番ブランチへ直接pushしない。
-# 5日ごとの定期実行（cronスケジュール）では、workflow_dispatchの入力を受け取れないため、
+# 巡回・AI候補データ（archive*.json 等）に変更があった場合でも、create_pr=trueが明示された場合のみ
+# Pull Requestへ含める。5日ごとの定期実行（cronスケジュール）では、workflow_dispatchの入力を受け取れないため、
 # mode=rule-based（安全・外部API不使用）で固定実行し、create_prは明示的な手動実行でのみtrueにできる
-# （定期実行では既定でPRを作成しない、最も保守的な既定値）。
+# （定期実行では既定で巡回・AI候補データをPRに含めない、最も保守的な既定値）。
+#
+# 【2026-12-04：main への直接pushを廃止し、自動PRへ一本化】
+# 以前は BLOCKED監視の状態変化（blockedTaskWatch.json の review_required 遷移）だけ、検証後に
+# main へ直接 commit・push していた。現在は main へは一切pushせず、sync-council-data.yml と同じ
+# 自動PR方式（固定ブランチ bot/civic-archive-sync・1本のPRへ集約・書き込み権限は open-pr ジョブだけ・
+# PR checks（npm test を含む）を bot ブランチで起動・自動承認／自動マージなし）で反映する。
+# 確認日時（checkedAt・lastCheckedAt 等）だけの変化ではPRを作らない（scripts/auto-update/bot-pr/data-pr.mjs）。
+# 詳細：reports/direct-push-migration-2026-12-04.md
 #
 # 5日間隔の実現方法は sync-council-data.yml と同じ考え方：毎日起動した上で、
 # 前回正常実行から120時間（5日）以上経過している場合のみ本処理を実行する。
@@ -63,8 +70,8 @@ on:
         type: boolean
         default: false
 
-# Phase306：既定は読み取りのみとし、書き込み権限は crawl ジョブ単位で与える
-# （このジョブはBLOCKED監視の状態変化をmainへ直接push、opt-in時はPRを作成するため write が必要）。
+# 既定は読み取りのみ。書き込み権限は PR作成専用の open-pr ジョブにだけ与える
+# （crawl ジョブは npm ci を実行するため読み取りのみ）。
 permissions:
   contents: read
 
@@ -72,12 +79,33 @@ concurrency:
   group: civic-archive-sync
   cancel-in-progress: false
 
+env:
+  BOT_BRANCH: bot/civic-archive-sync
+  # BLOCKED監視の状態変化（mode・create_pr に関わらず、変化があればPRへ含める）。
+  BLOCKED_PATHS: >-
+    src/data/blockedTaskWatch.json
+    reports/blocked-resume-check-report.json
+  # 巡回・AI候補データ（create_pr=true の手動実行のときだけPRへ含める）。
+  ARCHIVE_PATHS: >-
+    src/data/archiveCrawlerState.json
+    src/data/archiveAiJobs.json
+    src/data/archiveAiCategoryCandidates.json
+    src/data/archiveRelationCandidates.json
+    src/data/archiveEntityExtractionCandidates.json
+    src/data/archiveAiSummaries.json
+    src/data/adminReviewQueue.json
+    src/data/searchIndex.json
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      # 未マージの自動PRがあるか（差分を集約するか）を調べるためだけに使う。
+      pull-requests: read
+    outputs:
+      open_pr: ${{ steps.prbody.outputs.open_pr }}
+      pr_paths: ${{ steps.paths.outputs.pr_paths }}
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -87,6 +115,8 @@ jobs:
           # 浅いclone（デフォルト）だと未変更ファイルの履歴を辿れずlastmodがビルド実行日に
           # フォールバックしてしまう問題があった（詳細はupdate-council-documents.yml参照）。
           fetch-depth: 0
+          # このジョブは npm ci・ビルドを実行するため、トークンを.git/configへ残さない。
+          persist-credentials: false
 
       - name: Restore crawler gate state
         uses: actions/cache/restore@v4
@@ -165,31 +195,30 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
-      # 状態変化（review_requiredへの遷移）があった場合のみ、フルの検証ゲートを通したうえで
-      # 直接mainへcommit・pushする（civic-archive-sync.ymlの他のcommit経路とは異なり、
-      # PRを経由しない。blockedTaskWatch.jsonの変更は「人による内容確認が必要」という
-      # メタ情報の更新のみで、実データ（人物経歴・金額・日付等）は一切書き換えないため、
-      # 低リスクと判断した）。
+      # 状態変化（review_requiredへの遷移）があった場合は、検証ゲートを通したうえで自動PRへ含める
+      # （以前は main へ直接pushしていたが廃止。PRへ反映する処理は後段の「Build PR body ...」と open-pr ジョブ）。
+      # npm test はここでは実行せず、PR上の PR checks（pr-checks.yml）で実行する
+      # （main 側の無関係なテスト失敗で、要人手確認の通知PRまで止まらないようにするため）。
       - name: Full validation gate (only if a BLOCKED task signal changed)
+        id: blocked_gate
         if: steps.blocked_resume.outputs.changed == 'true'
         run: |
           npm run validate:data
           npm run typecheck
           npm run lint
-          npm test
           npm run build
           npm run validate:seo
           npm run validate:content
           node scripts/release-check.mjs
 
-      - name: Commit and push blocked-resume state (only if validation passed)
+      - name: Notify BLOCKED task signal (main への反映は自動PRのマージ後)
         if: steps.blocked_resume.outputs.changed == 'true'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data/blockedTaskWatch.json reports/blocked-resume-check-report.json
-          git commit -m "chore: BLOCKEDタスクの一次資料に変化を検知（review_required、要人手確認）"
-          git push origin HEAD:main
+          {
+            echo "## BLOCKEDタスクの一次資料に変化を検知しました（review_required、要人手確認）"
+            echo ""
+            echo "blockedTaskWatch.json の状態変化は、自動PR（$BOT_BRANCH）として提案します。main へは直接反映しません。"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Generate search index
         run: npm run generate:search
@@ -221,47 +250,153 @@ jobs:
       - name: Check for data changes
         id: diff
         run: |
-          if git status --porcelain -- src/data/archiveCrawlerState.json src/data/archiveAiJobs.json src/data/archiveAiCategoryCandidates.json src/data/archiveRelationCandidates.json src/data/archiveEntityExtractionCandidates.json src/data/archiveAiSummaries.json src/data/adminReviewQueue.json src/data/searchIndex.json | grep -q .; then
+          # shellcheck disable=SC2086
+          if git status --porcelain -- $ARCHIVE_PATHS | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # 今回のPRに含めるファイルを決める：BLOCKED監視の状態変化は常に、巡回・AI候補データは create_pr=true のときだけ。
+      - name: Decide which files may go into the bot PR
+        id: paths
+        env:
+          BLOCKED_CHANGED: ${{ steps.blocked_resume.outputs.changed }}
+          ARCHIVE_CHANGED: ${{ steps.diff.outputs.changed }}
+          CREATE_PR: ${{ steps.params.outputs.create_pr }}
+        run: |
+          PR_PATHS=""
+          if [ "$BLOCKED_CHANGED" = "true" ]; then
+            PR_PATHS="$BLOCKED_PATHS"
+          fi
+          if [ "$CREATE_PR" = "true" ] && [ "$ARCHIVE_CHANGED" = "true" ]; then
+            PR_PATHS="$PR_PATHS $ARCHIVE_PATHS"
+          fi
+          PR_PATHS="$(echo $PR_PATHS)"
+          echo "pr_paths=$PR_PATHS" >> "$GITHUB_OUTPUT"
+          if [ -n "$PR_PATHS" ]; then
+            echo "has_paths=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_paths=false" >> "$GITHUB_OUTPUT"
+          fi
+
       # Phase253：PR作成が許可されていない状態でブランチだけを作らないようにする（理由は
       # sync-council-data.yml・auto-update-dryrun.yml の同名ステップのコメントと同じ）。
       - name: Notify detected changes without creating a branch (PR作成が無効な場合)
-        if: steps.params.outputs.create_pr == 'true' && steps.diff.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED != 'true'
+        if: steps.paths.outputs.has_paths == 'true' && vars.BOT_PULL_REQUESTS_ENABLED != 'true'
         run: |
           {
-            echo "## 自動巡回・AI候補生成：変更を検出しました（ブランチは作成していません）"
+            echo "## 自動巡回・BLOCKED監視：変更を検出しました（ブランチは作成していません）"
             echo ""
             echo "ActionsによるPull Request作成が許可されていないため、ブランチを作らずに検出結果だけを残しています。"
-            echo "状態ファイルは、この実行の Artifacts（archive-crawler-state）から取得できます。"
+            echo "main へは反映していません。状態ファイルは、この実行の Artifacts（archive-crawler-state）から取得できます。"
             echo ""
             echo "PR方式を使う場合は、リポジトリ設定でActionsのPull Request作成を許可したうえで、"
             echo "リポジトリ変数 BOT_PULL_REQUESTS_ENABLED=true を設定してください。"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Create branch, commit and open Pull Request (opt-in)
-        if: steps.params.outputs.create_pr == 'true' && steps.diff.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+      # 未マージの自動PRがあれば、そのブランチの内容と比べて「前回のPRから実質的な変更があるか」を判定する。
+      - name: Look up the pending bot PR
+        id: base
+        if: steps.paths.outputs.has_paths == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PR_OPEN=false
+          PR_CONFLICTING=false
+          PENDING_REF=""
+          PR_JSON="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BOT_BRANCH" --base main --state open \
+            --json number,isCrossRepository,mergeable --jq '[.[] | select(.isCrossRepository == false)][0] // empty')"
+          if [ -n "$PR_JSON" ]; then
+            PR_OPEN=true
+            MERGEABLE="$(printf '%s' "$PR_JSON" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).mergeable')"
+            if [ "$MERGEABLE" = "CONFLICTING" ]; then
+              PR_CONFLICTING=true
+            fi
+            git fetch --no-tags origin "+refs/heads/$BOT_BRANCH:refs/remotes/origin/$BOT_BRANCH"
+            PENDING_REF="origin/$BOT_BRANCH"
+          fi
+          {
+            echo "pr_open=$PR_OPEN"
+            echo "pr_conflicting=$PR_CONFLICTING"
+            echo "pending_ref=$PENDING_REF"
+          } >> "$GITHUB_OUTPUT"
+
+      # 確認日時（checkedAt・lastCheckedAt 等）・ジョブの開始／完了時刻だけの変化ではPRを作らない。
+      - name: Build PR body and decide whether to open or update the PR
+        id: prbody
+        if: steps.paths.outputs.has_paths == 'true'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PR_PATHS: ${{ steps.paths.outputs.pr_paths }}
+          PR_OPEN: ${{ steps.base.outputs.pr_open || 'false' }}
+          PR_CONFLICTING: ${{ steps.base.outputs.pr_conflicting || 'false' }}
+          PENDING_REF: ${{ steps.base.outputs.pending_ref }}
+          BOT_PR_ENABLED: ${{ vars.BOT_PULL_REQUESTS_ENABLED }}
+          BLOCKED_CHANGED: ${{ steps.blocked_resume.outputs.changed }}
+          BLOCKED_GATE: ${{ steps.blocked_gate.outcome }}
           AI_MODE: ${{ steps.params.outputs.mode }}
           AI_TARGET: ${{ steps.params.outputs.target }}
         run: |
-          set -e
-          BRANCH="bot/civic-archive-sync-$(date -u +%Y%m%d%H%M%S)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add src/data/archiveCrawlerState.json src/data/archiveAiJobs.json src/data/archiveAiCategoryCandidates.json src/data/archiveRelationCandidates.json src/data/archiveEntityExtractionCandidates.json src/data/archiveAiSummaries.json src/data/adminReviewQueue.json src/data/searchIndex.json
-          git commit -m "chore: 自動巡回・AI候補生成の更新（$(date -u +%Y-%m-%d)、mode=${AI_MODE}）"
-          git push origin "$BRANCH"
-          gh pr create \
-            --title "chore: 自動巡回・AI候補生成の更新（$(date -u +%Y-%m-%d)）" \
-            --body "実行日時: $(date -u +%Y-%m-%dT%H:%M:%SZ) ／ mode=${AI_MODE} target=${AI_TARGET}。詳細はワークフロー実行ログ・GitHub Actions Summaryを参照してください。人が内容を確認し、問題なければマージしてください。本番ブランチへの自動push・自動デプロイは行っていません。" \
-            --base main \
-            --head "$BRANCH"
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/bot-pr"
+          mkdir -p "$OUT"
+          NOTES="$OUT/notes.md"
+          {
+            echo "- AI処理モード: mode=${AI_MODE} target=${AI_TARGET}"
+            if [ "$BLOCKED_CHANGED" = "true" ]; then
+              echo "- BLOCKEDタスクの一次資料に変化を検知しました（blockedTaskWatch.json が review_required へ遷移）。内容の解釈・登録は人が行ってください（ready へは自動で変更しません）。"
+            fi
+          } > "$NOTES"
+          node scripts/auto-update/bot-pr/data-pr.mjs \
+            --paths="$PR_PATHS" \
+            --base-ref=HEAD \
+            --pending-ref="$PENDING_REF" \
+            --pr-open="$PR_OPEN" \
+            --pr-conflicting="$PR_CONFLICTING" \
+            --bot-enabled="$BOT_PR_ENABLED" \
+            --pr-mode=auto \
+            --extra-volatile-keys=startedAt,completedAt,createdAt \
+            --title="chore: 自動巡回・BLOCKED監視の更新" \
+            --label="自動巡回（BLOCKED監視・AI候補生成）の更新" \
+            --checks="blocked-resume-gate=${BLOCKED_GATE:-skipped}" \
+            --run-url="$RUN_URL" \
+            --notes-file="$NOTES" \
+            --out-dir="$OUT"
+          {
+            echo "## 自動PR本文"
+            echo ""
+            cat "$OUT/pr-body.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload PR payload for the opt-in PR job
+        if: steps.prbody.outputs.open_pr == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: civic-archive-sync-pr-payload
+          path: ${{ runner.temp }}/bot-pr/payload
+          if-no-files-found: error
+          retention-days: 7
+
+      # PRを作らなかった場合（確認日時のみ・PR無効）の履歴。PRを作る場合は open-pr ジョブが記録する。
+      - name: Record bot PR history (no PR in this run)
+        id: nopr_history
+        if: steps.prbody.outcome == 'success' && steps.prbody.outputs.open_pr != 'true'
+        env:
+          BOT_PR_DIR: ${{ runner.temp }}/bot-pr
+          BOT_PR_ACTION: skipped
+          BOT_PR_BRANCH: ${{ env.BOT_BRANCH }}
+          BOT_PR_NOTE: ${{ steps.prbody.outputs.decision_reason }}
+        run: node scripts/auto-update/bot-pr/record-history.mjs
+
+      - name: Upload bot PR history (no PR in this run)
+        if: steps.nopr_history.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bot-pr-history-${{ github.run_id }}
+          path: ${{ runner.temp }}/bot-pr/history-*.json
+          retention-days: 90
 
       - name: Upload run artifacts
         if: always()
@@ -274,3 +409,109 @@ jobs:
             src/data/adminReviewQueue.json
           if-no-files-found: ignore
           retention-days: 30
+
+  # PR作成・更新専用のジョブ。書き込み権限はこのジョブにだけ与える（sync-council-data.yml の open-pr と同じ方式）。
+  # npm ci 等の外部コードは実行しない（書き込みトークンを持つ環境で依存パッケージを動かさない）。
+  # main へは push しない（push先は固定botブランチだけ。scripts/auto-update/bot-pr/apply-data-pr.sh）。
+  open-pr:
+    needs: crawl
+    if: ${{ needs.crawl.outputs.open_pr == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # 今回のPRに含めてよいファイル（crawl ジョブが BLOCKED_PATHS／ARCHIVE_PATHS から選んだもの）。
+      ALLOWED_PATHS: ${{ needs.crawl.outputs.pr_paths }}
+    permissions:
+      contents: write
+      pull-requests: write
+      # PR checks（pr-checks.yml）を workflow_dispatch で起動するため。
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download PR payload
+        uses: actions/download-artifact@v4
+        with:
+          name: civic-archive-sync-pr-payload
+          path: ${{ runner.temp }}/payload
+
+      # 許可パス以外のファイル・シンボリックリンクを含む payload は拒否する（想定外のファイル）。
+      # 既存の自動PRがあれば main を取り込んだうえで同じブランチへ追加コミットし、PR本文を更新する。--force は使わない。
+      - name: Create or update the bot branch and Pull Request (opt-in)
+        id: pr
+        if: needs.crawl.outputs.open_pr == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAYLOAD_DIR: ${{ runner.temp }}/payload
+        run: bash scripts/auto-update/bot-pr/apply-data-pr.sh
+
+      # GITHUB_TOKEN で作成・更新したPRでは pull_request イベントのチェックが自動では走らない（または承認待ちになる）ため、
+      # botブランチを対象に PR checks（npm test を含む）を workflow_dispatch で起動する。
+      - name: Start PR checks on the bot branch
+        id: ci
+        if: steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
+          PR_ACTION: ${{ steps.pr.outputs.action }}
+          PAYLOAD_DIR: ${{ runner.temp }}/payload
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECKS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/pr-checks.yml
+        run: |
+          set -uo pipefail
+          if gh workflow run pr-checks.yml --ref "$BOT_BRANCH"; then
+            echo "ci=dispatched" >> "$GITHUB_OUTPUT"
+            CI_TEXT="PR checks を起動しました（${CHECKS_URL}）"
+          else
+            echo "ci=dispatch-failed" >> "$GITHUB_OUTPUT"
+            echo "::warning::PR checks の起動に失敗しました。Actions画面から pr-checks.yml を $BOT_BRANCH に対して手動実行してください。"
+            CI_TEXT="PR checks の起動に失敗しました。Actions画面から手動で実行してください（${CHECKS_URL}）"
+          fi
+          if [ "$PR_ACTION" != "created" ]; then
+            COUNTS="$(node -p 'const m=require(process.argv[1]);`新規${m.counts.added}・変更${m.counts.changed}・削除${m.counts.removed}・確認日時のみ${m.counts.checkOnly}`' "$PAYLOAD_DIR/pr-meta.json")"
+            printf '%s\n' \
+              "自動更新の結果をこのPRへ集約しました（${PR_ACTION}）。" \
+              "" \
+              "- main との差分（ファイル数）: ${COUNTS}" \
+              "- 実行ログ: ${RUN_URL}" \
+              "- ${CI_TEXT}" \
+              "" \
+              "PR本文を最新の結果で更新しています。自動マージはしません。" > "$RUNNER_TEMP/pr-comment.md"
+            gh pr comment "$PR_NUMBER" --body-file "$RUNNER_TEMP/pr-comment.md" || echo "::warning::PRへのコメント追加に失敗しました。"
+          fi
+
+      - name: Record bot PR history
+        if: always()
+        env:
+          BOT_PR_DIR: ${{ runner.temp }}/bot-pr-history
+          BOT_PR_META: ${{ runner.temp }}/payload/pr-meta.json
+          BOT_PR_ACTION: ${{ steps.pr.outputs.action || 'failed' }}
+          BOT_PR_BRANCH: ${{ env.BOT_BRANCH }}
+          BOT_PR_NUMBER: ${{ steps.pr.outputs.pr_number }}
+          BOT_PR_URL: ${{ steps.pr.outputs.pr_url }}
+          BOT_PR_COMMIT: ${{ steps.pr.outputs.commit }}
+          BOT_PR_CI: ${{ steps.ci.outputs.ci || 'not-dispatched' }}
+        run: node scripts/auto-update/bot-pr/record-history.mjs
+
+      - name: Upload bot PR history
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bot-pr-history-${{ github.run_id }}
+          path: ${{ runner.temp }}/bot-pr-history/history-*.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Notify PR job failure
+        if: failure()
+        run: |
+          {
+            echo "## 自動PRの作成・更新に失敗しました"
+            echo ""
+            echo "結果は Artifacts（civic-archive-sync-pr-payload）に残っています。main へは反映していません。"
+            echo "復旧手順は reports/direct-push-migration-2026-12-04.md の「障害時の対応」を参照してください。"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::自動PRの作成・更新に失敗しました（ジョブ要約を確認してください）。"

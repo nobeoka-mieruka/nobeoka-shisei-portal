@@ -52,8 +52,8 @@ check("通告だけの会期を『一般質問が行われた』と書かない�
 
   const broken = buildSessionSummary(target, sessionBills, scheduled, { generalQuestionsHeld: true });
   const correct = buildSessionSummary(target, sessionBills, scheduled, { generalQuestionsHeld: false });
-  assert.match(broken.summary, /一般質問も行われました/, "確認済み扱いにしても断定表現になりませんでした");
-  assert.doesNotMatch(correct.summary, /一般質問も行われました/, "未確認なのに実施を断定しています");
+  assert.match(broken.summary, /一般質問(?:・[^。]*)?も行われました/, "確認済み扱いにしても断定表現になりませんでした");
+  assert.doesNotMatch(correct.summary, /一般質問(?:・[^。]*)?も行われました/, "未確認なのに実施を断定しています");
   assert.equal(correct.summary, target.summary, "登録済みの要約が、未確認扱いで生成した要約と一致しません");
 });
 
