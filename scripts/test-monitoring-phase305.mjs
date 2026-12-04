@@ -113,7 +113,9 @@ check("日次ワークフローが議案等審議結果を再取得する", dail
 check("日次ワークフローが会議録の公開を確認する", daily.includes("scripts/check-pending-council-minutes.mjs") && daily.includes("scripts/check-question-transcript-publication.mjs"));
 const watch = readJson("src/data/blockedTaskWatch.json");
 const t004 = watch.find((w) => w.taskId === "TASK-004");
-check("TASK-004（第27回会議録待ち）は既存の仕組みでの検知のまま", t004?.status === "blocked" && t004?.detectionMode === "existing-pipeline");
+// 第27回の会議録は2026-12-03に公開を検知済み（議案は2026-12-04に登録済み）。監視エントリ自体は
+// 新しいハッシュ監視を作らず、既存の仕組み（existing-pipeline）の扱いのまま残っていることを確かめる。
+check("TASK-004 の監視エントリは既存の仕組みでの検知のまま（ハッシュ監視を新設していない）", t004?.status === "blocked" && t004?.detectionMode === "existing-pipeline");
 
 // ---------------------------------------------------------------- E
 console.log("E. 未実施・未議決の情報を確定扱いしていない");
