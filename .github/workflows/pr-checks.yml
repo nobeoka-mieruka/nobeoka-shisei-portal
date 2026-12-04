@@ -7,6 +7,8 @@ name: PR checks
 #   pull_request イベントのワークフローが起動しないため、botがPR作成・更新後に
 #   `gh workflow run pr-checks.yml --ref bot/sync-council-data` で起動する（workflow_dispatch）。
 #   結果はブランチ先頭コミットのチェックとしてPRに表示される。
+#   2026-12-04 から update-council-documents.yml（bot/update-council-documents）・
+#   civic-archive-sync.yml（bot/civic-archive-sync）も main へ直接pushせず、同じ方式でこの検証を起動する。
 #
 # 安全上の方針（Phase306）：
 # - pull_request_target は使わない（fork からのPRのコードを書き込み権限付きで実行しないため）。
