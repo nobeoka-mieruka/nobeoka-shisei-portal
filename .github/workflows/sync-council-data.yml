@@ -15,12 +15,20 @@ name: Sync council data (5-day check)
 # 【Phase300：自動PR（リポジトリ変数 BOT_PULL_REQUESTS_ENABLED=true のときだけ有効）】
 # - ブランチ名は固定（bot/sync-council-data）。未マージの自動PRがあれば、新しいPRを作らず
 #   同じブランチ・同じPRへ差分を集約する（巡回の基準データも、そのPRブランチの内容を使う）。
-# - 新しいPRを作るのは「実質的な変更」（新規・内容変更・削除）がある時だけ。確認日時だけの更新では作らない
-#   （手動実行で pr_mode=always を選んだ場合を除く）。
+# - PRを作る・更新するのは「実質的な変更」（新規・内容変更・削除・削除疑い）がある時だけ。
+#   未マージの自動PRがある場合は、そのPRブランチの内容と比べて実質的な変更がある時だけ追加コミットする。
+#   確認日時（lastCheckedAt）だけの更新では、新規PRも既存PRへの追加コミットも行わない
+#   （手動実行で pr_mode=always を選んだ場合を除く。判定は build-sync-pr-body.mjs の decidePrAction）。
+# - 取得エラー・ページ構造の変化は classify-sync-health.mjs で重要度を判定する。critical の場合は
+#   notify-critical ジョブを失敗させて GitHub Actions の失敗通知を使う。一時的な通信エラーの場合は
+#   正常実行の記録を更新せず、翌日の定期実行で再確認する。
 # - PR本文：更新差分の要約・公式出典URL・データ検証結果（scripts/auto-update/bot-pr/build-sync-pr-body.mjs）。
 # - 自動承認・自動マージはしない（gh pr merge / --auto / gh pr review を使わない）。GREENでも人が確認してマージする。
-# - GITHUB_TOKEN で作ったPRには pull_request イベントのワークフローが起動しないため、PR作成・更新後に
-#   PR checks（.github/workflows/pr-checks.yml）を workflow_dispatch でbotブランチに対して起動する。
+# - GITHUB_TOKEN で作ったPRの pull_request 実行は、リポジトリの「初回投稿者の承認」設定により
+#   承認待ち（action_required）になる（2026-12-03 実測）。PR作成・更新後に PR checks
+#   （.github/workflows/pr-checks.yml）を workflow_dispatch でbotブランチに対して起動し、結果を確認用に残す。
+#   ただし workflow_dispatch の結果はPRのチェック一覧に表示されず、必須チェックにもならない
+#   （必須チェックとして扱うには、PR画面で人が「Approve workflows to run」を押す）。
 # - 書き込み権限は、PR作成専用の open-pr ジョブにだけ与える（巡回ジョブは読み取りのみ）。
 # - 作成・更新の履歴は Artifact（bot-pr-history-<run_id>）とジョブ要約に残す。
 on:
@@ -65,6 +73,7 @@ jobs:
     outputs:
       open_pr: ${{ steps.prbody.outputs.open_pr }}
       pr_open: ${{ steps.base.outputs.pr_open }}
+      health_level: ${{ steps.health.outputs.level }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -116,10 +125,11 @@ jobs:
           if [ -n "$PR_NUMBER" ]; then
             PR_OPEN=true
             git fetch --no-tags origin "+refs/heads/$BOT_BRANCH:refs/remotes/origin/$BOT_BRANCH"
+            # PRブランチの内容は、PRへ追加コミットするかの判定（確認日時だけの更新では追加しない）にも使う。
+            git show "origin/$BOT_BRANCH:$WATCHED_JSON" > "$RUNNER_TEMP/bot-pr/pending-watched.json"
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$RUNNER_TEMP/bot-pr/pending-watched.json"
             MERGE_BASE="$(git merge-base HEAD "origin/$BOT_BRANCH")"
             if git diff --quiet "$MERGE_BASE" HEAD -- "$WATCHED_JSON"; then
-              git show "origin/$BOT_BRANCH:$WATCHED_JSON" > "$RUNNER_TEMP/bot-pr/pending-watched.json"
-              node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$RUNNER_TEMP/bot-pr/pending-watched.json"
               cp "$RUNNER_TEMP/bot-pr/pending-watched.json" "$WATCHED_JSON"
               CRAWL_BASE=pending-pr
               echo "未マージの自動PR #$PR_NUMBER のブランチ内容を巡回の基準にします（差分を同じPRへ集約）。"
@@ -150,14 +160,23 @@ jobs:
             echo "ran=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # 取得エラー・ページ構造の変化の重要度を判定し、注釈（::warning / ::error）とジョブ要約で知らせる。
+      # critical の場合は、後段の notify-critical ジョブが失敗してGitHub Actionsの失敗通知が届く
+      # （PR作成は止めない。実質的な変更があれば、取得できたカテゴリ分はこれまでどおりPRにする）。
+      - name: Classify fetch errors and structure changes (重要度判定)
+        id: health
+        if: steps.sync.outputs.ran == 'true'
+        run: node scripts/auto-update/bot-pr/classify-sync-health.mjs --report="$SYNC_REPORT" --state=scripts/_sync-state.json
+
       # 検証（validate:data・typecheck・lint・build）が成功した場合だけ、後続のPR作成へ進む。
       - name: Validate / typecheck / lint / build
         id: check
         if: steps.sync.outputs.ran == 'true'
         run: npm run check
 
+      # 一時的な通信エラーがあった場合は、正常実行として記録しない（翌日の定期実行で再び巡回する）。
       - name: Mark this run as successful (for next run's 120-hour gate)
-        if: steps.sync.outputs.ran == 'true'
+        if: steps.sync.outputs.ran == 'true' && steps.health.outputs.retry_next_run != 'true'
         run: node scripts/sync-council-data.mjs --mark-success
 
       - name: Save sync state
@@ -176,19 +195,6 @@ jobs:
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
-
-      # 取得失敗・構造変化の疑いは、PRの有無にかかわらず実行画面の注釈として通知する。
-      - name: Warn about fetch errors and listing anomalies
-        if: steps.sync.outputs.ran == 'true'
-        run: |
-          node -e '
-            const r = JSON.parse(require("fs").readFileSync(process.env.SYNC_REPORT, "utf8"));
-            for (const c of r.categories ?? []) {
-              if (c.status !== "ok") console.log(`::warning::${c.categoryLabel ?? c.category}: 取得できませんでした（${c.status}）`);
-              else if ((c.errors ?? 0) > 0) console.log(`::warning::${c.categoryLabel}: 資料の取得失敗 ${c.errors}件`);
-              if (c.anomaly) console.log(`::warning::${c.categoryLabel}: 構造変化の疑い（削除検知を停止）`);
-            }
-          '
 
       # PR本文（差分要約・公式出典URL・検証結果）を作り、PRを作成／更新するかを判定する。
       # pr_mode=preview の手動実行では、データに差分が無くても本文を作ってジョブ要約とArtifactに残す
@@ -214,15 +220,14 @@ jobs:
             --run-url="$RUN_URL" \
             --crawl-base="$CRAWL_BASE" \
             --pr-open="$PR_OPEN" \
+            --pending="$OUT/pending-watched.json" \
+            --pr-mode="$PR_MODE" \
+            --bot-enabled="$BOT_PR_ENABLED" \
             --out-dir="$OUT"
-          SUBSTANTIVE="$(node -p 'require(process.argv[1]).substantive' "$OUT/pr-meta.json")"
-          OPEN_PR=false
-          if [ "$BOT_PR_ENABLED" = "true" ] && [ "$PR_MODE" != "preview" ]; then
-            if [ "$SUBSTANTIVE" = "true" ] || [ "$PR_OPEN" = "true" ] || [ "$PR_MODE" = "always" ]; then
-              OPEN_PR=true
-            fi
-          fi
-          echo "open_pr=$OPEN_PR" >> "$GITHUB_OUTPUT"
+          # open_pr・decision_reason は上のスクリプトが GITHUB_OUTPUT へ書く（判定は decidePrAction）。
+          # 確認日時だけの更新では、新規PRも既存PRへの追加コミットも行わない。
+          OPEN_PR="$(node -p 'require(process.argv[1]).openPr' "$OUT/pr-meta.json")"
+          DECISION_TEXT="$(node -p 'require(process.argv[1]).decisionText' "$OUT/pr-meta.json")"
           # open-pr ジョブへ渡すのは、許可した2ファイルと本文・メタ情報だけ。
           mkdir -p "$OUT/payload/src/data" "$OUT/payload/reports"
           cp "$WATCHED_JSON" "$OUT/payload/$WATCHED_JSON"
@@ -230,6 +235,8 @@ jobs:
           cp "$OUT/pr-body.md" "$OUT/pr-meta.json" "$OUT/payload/"
           {
             echo "## 自動PR本文（open_pr=$OPEN_PR、pr_mode=$PR_MODE）"
+            echo ""
+            echo "- PRの判定: $DECISION_TEXT"
             echo ""
             cat "$OUT/pr-body.md"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -271,7 +278,7 @@ jobs:
           BOT_PR_DIR: ${{ runner.temp }}/bot-pr
           BOT_PR_ACTION: ${{ github.event.inputs.pr_mode == 'preview' && 'preview' || 'skipped' }}
           BOT_PR_BRANCH: ${{ env.BOT_BRANCH }}
-          BOT_PR_NOTE: ${{ vars.BOT_PULL_REQUESTS_ENABLED != 'true' && 'BOT_PULL_REQUESTS_ENABLED が未設定のためPRは作成しない設定です' || '' }}
+          BOT_PR_NOTE: ${{ steps.prbody.outputs.decision_reason }}
         run: node scripts/auto-update/bot-pr/record-history.mjs
 
       - name: Upload bot PR history (no PR in this run)
@@ -448,7 +455,8 @@ jobs:
             echo "::warning::PR checks の起動に失敗しました。Actions画面から pr-checks.yml を $BOT_BRANCH に対して手動実行してください。"
             CI_TEXT="PR checks の起動に失敗しました。Actions画面から手動で実行してください（${CHECKS_URL}）"
           fi
-          if [ "$PR_ACTION" != "created" ]; then
+          # 追加コミットが無かった場合（unchanged）は、PRへのコメントで通知を増やさない。
+          if [ "$PR_ACTION" = "updated" ]; then
             COUNTS="$(node -p 'const m=require(process.argv[1]);`新規${m.counts.added}・変更${m.counts.changed}・削除${m.counts.removed}・確認日時のみ${m.counts.checkOnly}`' "$PAYLOAD_DIR/pr-meta.json")"
             printf '%s\n' \
               "自動巡回の結果をこのPRへ集約しました（${PR_ACTION}）。" \
@@ -493,3 +501,25 @@ jobs:
             echo "復旧手順は docs/auto-update-infrastructure-assessment.md の「自動PRの運用・障害時の復旧」を参照してください。"
           } >> "$GITHUB_STEP_SUMMARY"
           echo "::error::自動PRの作成・更新に失敗しました（ジョブ要約を確認してください）。"
+
+  # 取得エラー・ページ構造の変化が critical と判定された場合に、このジョブを失敗させて
+  # GitHub Actions の失敗通知（メール・通知画面）を使う。権限は一切持たない（判定結果を表示して終了するだけ）。
+  # 巡回ジョブ・PRジョブの後に置き、PR作成（実質的な変更がある場合）は妨げない。
+  notify-critical:
+    needs: [sync, open-pr]
+    if: ${{ always() && needs.sync.outputs.health_level == 'critical' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Fail to send the GitHub Actions failure notification
+        run: |
+          {
+            echo "## 巡回で人の確認が必要な問題を検出しました（critical）"
+            echo ""
+            echo "取得エラーまたはページ構造の変化が、再試行後も解消しませんでした。"
+            echo "内容は sync ジョブの要約「巡回の取得状況（重要度判定）」と Artifact（sync-council-data-report）を確認してください。"
+            echo "公式サイトの構成変更が原因の場合は、scripts/sync-council-data.mjs の一覧解析を人が確認・修正してください。"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::自動巡回で要確認の問題を検出しました（詳細は sync ジョブの要約を参照）。"
+          exit 1
