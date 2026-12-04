@@ -11,7 +11,7 @@ Rules followed: no direct commits to main, no auto-approval or auto-merge, no ch
 | 3 | #4 ci/direct-push-to-pr | main への直接pushを廃止し、自動PRへ移行（TASK-225） | 同上 | #3 と package.json |
 | 4 | #6 data/political-funds-candidates | 政治資金6団体・14件の追加（TASK-226） | 同上 | #5 と updateHistory ほか（生成ファイルは同期時に作り直す） |
 | 5 | #7（この記録） | TASKS・PROJECT_PLAN・調査台帳 | 同上 | #3 と TASKS.md の末尾 |
-| — | #2（bot、dry-run監査） | RED は市の予算ページの非公開が原因（TASK-227） | 承認待ち | なし。推奨は「記録としてマージ」または「クローズ」 |
+| — | #2（bot、dry-run監査） | RED は市の予算ページの一時的な非公開が原因（2026-12-04に再掲載。TASK-227） | 承認待ち | なし。監査結果は pr2-red-investigation.md 第6節に転記済み。PR #7 のマージ後にクローズする |
 
 - PR #5 のマージ後、残りのPRを main と同期します（コンフリクトの解消、生成ファイルの作り直し、CIの再実行）。
 - どのPRも、CIがすべて成功してから人がマージします。
@@ -55,5 +55,5 @@ Rules followed: no direct commits to main, no auto-approval or auto-merge, no ch
 
 - TASK-217：12月補正予算の議決（12/18採決予定）
 - TASK-219：第28回定例会の閉会後の資料
-- TASK-227：市の「令和8年度予算」ページの再掲載
+- TASK-227：12月補正（一般会計・企業会計）の12/18議決後の登録（予算ページは2026-12-04に再掲載済み）
 - 2026-12-gian-73：第28回定例会の会議録の公開
