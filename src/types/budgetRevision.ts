@@ -23,6 +23,13 @@ export interface BudgetSource {
   /** サイト運営者が資料を取得・照合した日（ISO形式）。 */
   retrievedAt: string;
   trustLevel: ArchiveSourceTrustLevel;
+  /**
+   * PDFが公式サイトで閲覧できるかを最後に確認した日（ISO形式、TASK-227）。retrievedAt（数値を照合した日）とは別。
+   * 確認していない出典は省略する。
+   */
+  lastCheckedAt?: string;
+  /** lastCheckedAt の確認時のHTTPステータス（lastCheckedAt と組で記録する）。 */
+  httpStatus?: number | null;
 }
 
 /**
@@ -163,7 +170,41 @@ export interface BudgetRevision {
   /** 事業グループごとの補正額合計（資料の「○○事業合計」欄。検算用）。 */
   projectGroupTotals: { group: string; supplementaryThousandYen: number }[];
   sources: BudgetSource[];
-  /** 延岡市公式サイトで資料を掲載しているページ（年度の予算ページ）。 */
+  /**
+   * 延岡市公式サイトで資料を掲載しているページ（年度の予算ページ）。
+   * 公式サイトで一時的に閲覧できなくなっても、出典の記録として元のURLのまま保持する（推測の新URLへ置き換えない）。
+   */
   listingPageUrl: string;
+  /** listingPageUrl の閲覧可否の最終確認結果（TASK-227）。 */
+  listingPageStatus: BudgetListingPageStatus;
   notes?: string;
+}
+
+/**
+ * 年度の予算ページ（listingPageUrl）の閲覧可否（TASK-227、2026-12-04新設）。
+ * kohoNobeokaIssues.json の lastCheckedAt／httpStatus／sourceStatus と同じ考え方で、
+ * 「最後にいつ確認し、どうだったか」を記録する。閲覧できない場合も予算データ・URLは削除しない。
+ * - `available`: 最終確認時に閲覧できた（HTTP 200）。
+ * - `unavailable`: 最終確認時に公式サイト上で閲覧できなかった（404等）。画面ではリンクにせず、文字で状態を示す。
+ */
+export interface BudgetListingPageStatus {
+  code: "available" | "unavailable";
+  /** 最終確認時のHTTPステータス。取得自体に失敗した場合はnull。 */
+  httpStatus: number | null;
+  /** 最終確認日（ISO形式）。 */
+  lastCheckedAt: string;
+  /** 過去に閲覧できなかった期間の記録（解消済みのものも残す）。 */
+  unavailablePeriods?: BudgetListingUnavailablePeriod[];
+}
+
+export interface BudgetListingUnavailablePeriod {
+  /** 閲覧できないことを最初に確認した日（ISO形式）。 */
+  firstObservedAt: string;
+  /** 閲覧できないことを最後に確認した日（ISO形式）。 */
+  lastObservedAt: string;
+  httpStatus: number | null;
+  /** 同じURLで再び閲覧できることを確認した日。未解消ならnull。 */
+  resolvedAt: string | null;
+  /** 経緯（事実のみ。原因の推測は書かない）。 */
+  note: string;
 }
