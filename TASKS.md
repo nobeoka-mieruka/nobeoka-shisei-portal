@@ -11598,15 +11598,21 @@ BLOCKED理由・再開条件：
 優先度：A
 内容：Phase298＝GitHub認証・ワークフロー修正の反映、Phase299＝政治資金の追加調査（いのはなさとし後援会・うちだりさ後援会は公式資料で関連を確認できた場合のみ登録、他の未登録団体・過去年度の照合）、Phase300＝自動PR作成（BOT_PULL_REQUESTS_ENABLED、自動承認・自動マージなし）、Phase301＝TASK-222、Phase302＝一般質問ページ高速化、Phase303＝議員詳細ページ高速化、Phase304＝データ訂正履歴・政治資金の整合性監査、Phase305＝12月定例会の監視強化、Phase306＝自動更新の安全性監査、Phase307＝統合・最終品質監査。成果は `reports/phase298-307-2026-12-02/`。TASK-217・219は公式資料公開までWAITING_EXTERNAL。
 
+### TASK-224 自動PRの実質差分判定・取得エラーの重要度判定（2026-12-04）
+
+状態：DONE（2026-12-04、PR #3 をマージ（31b3bf82）。自動更新の実機検証で、確認日時のみの更新ではPRを作らないこと・実質的な変更だけを取り込むことを確認。reports/ops-ledger-2026-12-04/auto-update-live-verification.md）
+優先度：A
+内容：PR #1（2026-12-04マージ、da687275）の反映確認後、sync-council-data の自動PRを改善。確認日時（lastCheckedAt）だけの更新では新規PRも既存PRへの追加コミットも行わない（未マージPRがある場合はPRブランチの内容と比較）。新規・内容変更・削除・削除疑いはこれまでどおりPRを作成・更新。通信エラーは1回再試行（連続3回で打ち切り）、取得エラー・構造変化は classify-sync-health.mjs で ok/warning/critical を判定し、critical は権限なしの notify-critical ジョブを失敗させてActionsの失敗通知を使う。一時的な通信エラーは正常実行として記録せず翌日に再巡回。自動承認・自動マージは引き続き行わない。テスト：scripts/test-bot-pr-decision-and-health.mjs（25件）。調査（ブランチ保護・承認待ち・Vercelチェック）は reports/ops-review-2026-12-04/。
+
 ### TASK-225 main への直接 push の廃止（日次更新・BLOCKED監視を自動PRへ移行）（2026-12-04）
 
-状態：IN_PROGRESS（2026-12-04、PR #4 で人のレビュー待ち。PRチェックはTASK-004の既知の失敗のみ。PR #5 のマージ後に再実行する）
+状態：DONE（2026-12-04、PR #4 をマージ（7de6afcf）。実機検証で main への直接pushが無いこと・自動PRへの移行を確認）
 優先度：A
 内容：update-council-documents.yml と civic-archive-sync.yml が main へ直接 push し、npm test を経ずにデータが反映されていた（2026-12-03 の ef083dde で main の npm test が失敗状態に）。両ワークフローを固定ブランチ（bot/update-council-documents・bot/civic-archive-sync）の自動PRへ移行し、PRチェック（npm test を含む）を経て人がマージする方式にした。確認日時だけの更新ではPRを作らない。新規：scripts/auto-update/bot-pr/data-pr.mjs・apply-data-pr.sh、テスト scripts/test-direct-push-migration.mjs（126件）。調査は reports/direct-push-migration-2026-12-04.md。移行の完了（GitHub上での初回実行の確認）までは、main のPR必須化を行わない。
 
 ### TASK-226 政治資金の未登録候補7団体の再調査（統一基準）（2026-12-04）
 
-状態：IN_PROGRESS（2026-12-04、PR #6 で人のレビュー待ち）
+状態：DONE（2026-12-04、PR #6 をマージ（cdfb992b）。5団体・報告書11件を登録。中島よしはる後援会・後藤もりみつ後援会は UNR のまま）
 優先度：B
 内容：現職・元職共通の収録基準で7団体を再調査。2026-12-04 の管理者指示で基準を見直し、本人と団体の関係を直接示す公式資料（A：資金管理団体の届出者が本人＝報告書の届出者欄または宮崎県公報の指定・異動届、C：所在地の番地または電話番号が公式の議員紹介ページ等と一致）がある団体だけを登録する。寄附者欄の記載（旧基準B）や氏名の一致だけでは登録しない。宮崎県公報（平成25年〜令和8年）の設立届・指定届・解散届も調査した。結果：5団体（pf-org-023・024・026・027・028）・報告書11件を登録。中島よしはる後援会は旧基準Bのみのため登録から除外し UNR-PF-20261204-02、後藤もりみつ後援会は UNR-PF-20261204-01 を維持。詳細は reports/political-funds-candidates-2026-12-04.md の8章。
 
@@ -11618,6 +11624,6 @@ BLOCKED理由・再開条件：
 
 ### TASK-228 令和8年9月定例会の一般質問13件の質問・答弁の要約登録（TASK-004の残り）（2026-12-04）
 
-状態：READY（2026-12-04登録。PR #5 のマージ後に着手）
+状態：IN_PROGRESS（2026-12-04、PR #9 で提出。一般質問13件・質問項目110件・やり取り526件・会議録リンク465か所。マージで DONE）
 優先度：B
 内容：PR #5 で議案38件の採決方法・付託委員会は会議録から登録済み。一般質問13件は会議録の発言者一覧で議員・質問日・順番の一致のみ確認済みで、質問・答弁の要約（councilSpeechSummaries.json）は未登録。6月定例会と同じ方式で本文を精読して登録し、2026-09 の transcriptAvailable、各レコードの transcriptUrl、TASK-004 の完了、check-pending-council-minutes の既知会期を更新する。あわせて 2026-09 会期の会議日・会期（8/28〜10/5、39日間）の登録。

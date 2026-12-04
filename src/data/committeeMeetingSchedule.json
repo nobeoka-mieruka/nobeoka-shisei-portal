@@ -2,14 +2,14 @@
   "note": "延岡市議会が公表している「常任委員会・特別委員会開催予定表」の記載を、原文のまま整理したもの。予定であり、実際に開催されたかは予定表からは確認できない（委員会の記録は公開されていない）。本会議の委員長報告で開催日が述べられているものだけ heldConfirmed: true とし、根拠を heldEvidence に残す。委員会の出席者・発言者は予定表にも委員長報告にも個人単位では記載されない。",
   "generatedAt": "2026-12-02",
   "meta": {
-    "description": "延岡市議会 常任委員会・特別委員会開催予定表（令和8年度、11月27日現在版）の転記。予定であり開催実績ではない。",
-    "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
+    "description": "延岡市議会 常任委員会・特別委員会開催予定表（令和8年度、12月4日現在版）の転記。予定であり開催実績ではない。",
+    "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
     "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-    "asOf": "2026-11-27",
-    "sourceLastModifiedHttp": "Fri, 27 Nov 2026 09:30:13 GMT",
-    "sha1": "ab0b3eef321860179b76020a276b3ee489b86bfa",
+    "asOf": "2026-12-04",
+    "sourceLastModifiedHttp": "Fri, 04 Dec 2026 04:30:12 GMT",
+    "sha1": "139a903838da9037e32542e6d4d3c5a9f7328aa1",
     "extractedWith": "pdfjs-dist text layer (scripts/extract-pdf-text-pdfjs.mjs)",
-    "retrievedAt": "2026-12-02",
+    "retrievedAt": "2026-12-04",
     "notes": [
       "committeeIdがnullのもの（予算審査特別委員会・決算審査特別委員会）はcommittees.jsonに存在しない委員会。",
       "議会運営委員会は本予定表に記載がない（開催が無いという意味ではない）。",
@@ -20,7 +20,9 @@
       "9月25日現在版（attachment/29104.pdf）への差し替え時（2026-10-01確認）、9月14日現在版から転記していた33件は委員会名・日時・場所・協議内容とも同一で、9月30日の議会のあり方検討特別委員会・議会活性化特別委員会の2件が追加されていた（sched-2026-034・035）。",
       "10月13日現在版（attachment/29336.pdf）への差し替え時（2026-10-20確認）、9月25日現在版から転記していた35件は委員会名・日時・場所・協議内容とも同一で、10月15日の議会活性化特別委員会1件が追加されていた（sched-2026-036）。",
       "11月27日現在版（attachment/29939.pdf）への差し替え時（2026-12-02確認）、10月13日現在版から転記していた36件のうち31件は委員会名・日時・場所・協議内容とも同一で、出典を新版に改めた。決算審査特別委員会の5件（sched-2026-029〜033）は、新版で協議内容の年度が「令和８年度」と記載されており、旧版の転記（令和７年度）および議案第22〜28号（令和7年度決算の認定）と食い違うため、旧版の転記と出典のまま残し、sourceVersionNote に理由を記録した。新版で追加された8件（11月16日〜12月16日、sched-2026-037〜044）を追加した。",
-      "10月13日現在版（attachment/29336.pdf）も2026-12-02時点で404。出典として残しているのは決算審査特別委員会の5件（sched-2026-029〜033）のみ。"
+      "10月13日現在版（attachment/29336.pdf）も2026-12-02時点で404。出典として残しているのは決算審査特別委員会の5件（sched-2026-029〜033）のみ。",
+      "12月4日現在版（attachment/30080.pdf）への差し替え時（2026-12-04確認。自動巡回 sync-council-data が新しい版を検知）、11月27日現在版から転記していた39件のうち38件は委員会名・日時・場所・協議内容とも同一で、出典を新版に改めた。12月1日の議会のあり方検討特別委員会（sched-2026-039）は協議内容の文言が異なるため、旧版の転記と出典のまま残し、sourceVersionNote に記録した。新版で追加された2件（12月11日の総務政策委員会、12月14日の議会のあり方検討特別委員会、sched-2026-045・046）を追加した。",
+      "11月27日現在版（attachment/29939.pdf）は2026-12-04時点で404。出典として残しているのは sched-2026-039 の1件のみ。"
     ],
     "proposedShape": "{id, committeeId|null, committeeNameAsWritten, subdivision|null, date, startTime|null, timeAsWritten, venue, topicsAsWritten[], kind:'scheduled', heldConfirmed:null, sourceUrl, sourceTitle, asOf}"
   },
@@ -41,10 +43,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-002",
@@ -62,10 +64,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-003",
@@ -83,10 +85,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-004",
@@ -104,10 +106,10 @@
       "kind": "scheduled",
       "heldConfirmed": true,
       "heldConfirmationNote": "本会議の委員長報告で開催日が言及されている（議題の詳細・開催時刻は予定表と同一とは限らない）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "heldEvidence": [
         {
           "label": "延岡市議会会議録（令和8年第26回定例会（第6号 7月3日）、予算審査特別委員会委員長（小野挙君））",
@@ -140,10 +142,10 @@
       "kind": "scheduled",
       "heldConfirmed": true,
       "heldConfirmationNote": "本会議の委員長報告で開催日が言及されている（議題の詳細・開催時刻は予定表と同一とは限らない）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "heldEvidence": [
         {
           "label": "延岡市議会会議録（令和8年第26回定例会（第6号 7月3日）、総務政策委員会委員長（河野治満君））",
@@ -171,10 +173,10 @@
       "kind": "scheduled",
       "heldConfirmed": true,
       "heldConfirmationNote": "本会議の委員長報告で開催日が言及されている（議題の詳細・開催時刻は予定表と同一とは限らない）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "heldEvidence": [
         {
           "label": "延岡市議会会議録（令和8年第26回定例会（第6号 7月3日）、産業建設委員会委員長（梶本英一君））",
@@ -201,10 +203,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-008",
@@ -223,10 +225,10 @@
       "kind": "scheduled",
       "heldConfirmed": true,
       "heldConfirmationNote": "本会議の委員長報告で開催日が言及されている（議題の詳細・開催時刻は予定表と同一とは限らない）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "heldEvidence": [
         {
           "label": "延岡市議会会議録（令和8年第26回定例会（第6号 7月3日）、厚生教育委員会委員長（猪之鼻哲君））",
@@ -253,10 +255,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-010",
@@ -274,10 +276,10 @@
       "kind": "scheduled",
       "heldConfirmed": true,
       "heldConfirmationNote": "本会議の委員長報告で開催日が言及されている（議題の詳細・開催時刻は予定表と同一とは限らない）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-04",
       "heldEvidence": [
         {
           "label": "延岡市議会会議録（令和8年第26回定例会（第6号 7月3日）、産業建設委員会委員長（梶本英一君））",
@@ -304,10 +306,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-012",
@@ -325,10 +327,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-013",
@@ -346,10 +348,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-014",
@@ -367,10 +369,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-015",
@@ -388,10 +390,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-016",
@@ -409,10 +411,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-017",
@@ -430,10 +432,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-018",
@@ -451,10 +453,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-019",
@@ -472,10 +474,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-020",
@@ -493,10 +495,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-021",
@@ -514,10 +516,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-022",
@@ -536,10 +538,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-023",
@@ -557,10 +559,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-024",
@@ -579,10 +581,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-025",
@@ -600,10 +602,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-026",
@@ -621,10 +623,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-027",
@@ -642,10 +644,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-028",
@@ -664,10 +666,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-029",
@@ -795,10 +797,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-035",
@@ -816,10 +818,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-036",
@@ -837,10 +839,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-037",
@@ -858,10 +860,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-038",
@@ -879,10 +881,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-039",
@@ -903,7 +905,8 @@
       "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
       "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-11-27",
+      "sourceVersionNote": "12月4日現在版（attachment/30080.pdf）では、この回の協議内容が「委員会活動報告に関する協議」と記載されており、11月27日現在版からの転記（「委員会報告に関する協議」）と文言が異なる。11月27日現在版（29939.pdf）は2026-12-04時点で404のため再確認できず、旧版の転記と出典のまま残した（どちらが正しいかは判断していない）。"
     },
     {
       "id": "sched-2026-040",
@@ -921,10 +924,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-041",
@@ -942,10 +945,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-042",
@@ -963,10 +966,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-043",
@@ -984,10 +987,10 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
     },
     {
       "id": "sched-2026-044",
@@ -1005,10 +1008,52 @@
       "kind": "scheduled",
       "heldConfirmed": null,
       "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
-      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29939.pdf",
-      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年11月27日現在）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
       "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
-      "asOf": "2026-11-27"
+      "asOf": "2026-12-04"
+    },
+    {
+      "id": "sched-2026-045",
+      "committeeId": "committee-somu-seisaku",
+      "committeeNameAsWritten": "総務政策委員会",
+      "subdivision": null,
+      "date": "2026-12-11",
+      "weekdayAsWritten": "金",
+      "startTime": null,
+      "timeAsWritten": "予算審査特別委員会終了後～",
+      "venue": "第１委員会室",
+      "topicsAsWritten": [
+        "付託議案の審査"
+      ],
+      "kind": "scheduled",
+      "heldConfirmed": null,
+      "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
+      "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
+      "asOf": "2026-12-04"
+    },
+    {
+      "id": "sched-2026-046",
+      "committeeId": "committee-gikai-arikata",
+      "committeeNameAsWritten": "議会のあり方検討特別委員会",
+      "subdivision": null,
+      "date": "2026-12-14",
+      "weekdayAsWritten": "月",
+      "startTime": "13:00",
+      "timeAsWritten": "13:00～",
+      "venue": "第１委員会室",
+      "topicsAsWritten": [
+        "委員会活動報告に関する協議"
+      ],
+      "kind": "scheduled",
+      "heldConfirmed": null,
+      "heldConfirmationNote": "開催予定表の記載のみ。実際に開催されたか・議題どおりだったかは本資料からは確認できない（委員会記録は非公開）",
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30080.pdf",
+      "sourceTitle": "令和8年度　常任委員会・特別委員会開催予定表（令和８年12月4日現在）",
+      "sourcePageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
+      "asOf": "2026-12-04"
     }
   ]
 }

@@ -61,5 +61,6 @@ Rules followed: no direct commits to main, no auto-approval or auto-merge, no ch
 ## 追記（2026-12-04 午後）
 
 - 自動更新の実機検証の結果と、bot の PR #11・#13 の処理方針は auto-update-live-verification.md に記録した。
-- PR #11 は、記録を残したうえでクローズする。PR #13 はクローズを推奨（記録は保存済み）。
+- PR #11 は、記録を残したうえでクローズする。PR #13 は管理者がマージした（34e21fe4、監査記録のみ）。
+- マージ済み（2026-12-04）：#3（31b3bf82）、#4（7de6afcf）、#10（9bb00005）、#12（07f7ebe6）、#13（34e21fe4）、#6（cdfb992b）。残り：#7（このPR）→ #8 → #9、#14（BLOCKED監視・ShellCheck整理）。
 - TASK-217・TASK-219：議案ごとの議決日で登録する方式に見直した（12月11日の本会議追加を反映）。
