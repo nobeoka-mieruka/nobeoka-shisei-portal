@@ -1692,7 +1692,8 @@
     "lastCheckedAt": "2026-12-04",
     "updatedAt": null,
     "missingStreak": 1,
-    "notes": "【2026-12-02】手動確認で登録。表題は「会議日程（案）」で、会期22日間（11月27日〜12月18日）の予定。予定であり開催の記録ではないため、councilSessions.json（2026-12）では meetingDaysScheduleSourceUrl としてのみ参照し、開催日・会期には使っていない。 【2026-12-02 Phase305】会議日程ページ（6758.html、更新日2026年11月27日）を再確認した。掲載は同じ29821.pdfのままで、ファイルのハッシュも登録時と一致した（確定版の掲載は無い）。確定版が同じURLの差し替えで出た場合はハッシュの変化として、別URLで出た場合は新規資料として、sync-council-data.mjs（会議日程）が検知する。"
+    "notes": "【2026-12-02】手動確認で登録。表題は「会議日程（案）」で、会期22日間（11月27日〜12月18日）の予定。予定であり開催の記録ではないため、councilSessions.json（2026-12）では meetingDaysScheduleSourceUrl としてのみ参照し、開催日・会期には使っていない。 【2026-12-02 Phase305】会議日程ページ（6758.html、更新日2026年11月27日）を再確認した。掲載は同じ29821.pdfのままで、ファイルのハッシュも登録時と一致した（確定版の掲載は無い）。確定版が同じURLの差し替えで出た場合はハッシュの変化として、別URLで出た場合は新規資料として、sync-council-data.mjs（会議日程）が検知する。 【2026-12-04】市が新しい版（attachment/30072.pdf）を掲載し、このURLは404になった（自動巡回で検知）。この版の出典情報とハッシュは記録として保持する（削除しない）。新しい版：session-schedule-3d2d59d27c65。",
+    "supersededBy": "session-schedule-3d2d59d27c65"
   },
   {
     "id": "session-schedule-d5066bec532c",
@@ -1709,7 +1710,8 @@
     "lastCheckedAt": "2026-12-04",
     "updatedAt": null,
     "missingStreak": 1,
-    "notes": "【2026-12-02】手動確認で登録。committeeMeetingSchedule.json に転記（新規8件 sched-2026-037〜044）。 【2026-12-02 Phase305】会議日程ページ（6758.html）を再確認した。掲載は同じ29939.pdf（令和8年11月27日現在）のままで、ファイルのハッシュも登録時と一致した。次の版（12月の委員会開催後の改訂）は sync-council-data.mjs（会議日程）が新規資料またはハッシュの変化として検知する。"
+    "notes": "【2026-12-02】手動確認で登録。committeeMeetingSchedule.json に転記（新規8件 sched-2026-037〜044）。 【2026-12-02 Phase305】会議日程ページ（6758.html）を再確認した。掲載は同じ29939.pdf（令和8年11月27日現在）のままで、ファイルのハッシュも登録時と一致した。次の版（12月の委員会開催後の改訂）は sync-council-data.mjs（会議日程）が新規資料またはハッシュの変化として検知する。 【2026-12-04】市が新しい版（attachment/30080.pdf）を掲載し、このURLは404になった（自動巡回で検知）。この版の出典情報とハッシュは記録として保持する（削除しない）。新しい版：session-schedule-825d08861d9a。",
+    "supersededBy": "session-schedule-825d08861d9a"
   },
   {
     "id": "question-notice-1ad7202d64f2",
@@ -2158,7 +2160,9 @@
     "firstDetectedAt": "2026-12-04",
     "lastCheckedAt": "2026-12-04",
     "updatedAt": null,
-    "missingStreak": 0
+    "missingStreak": 0,
+    "supersedes": "session-schedule-8e7032bba547",
+    "notes": "【2026-12-04】第28回延岡市議会（定例会）会議日程（案）。12月4日現在版。11月20日掲載の版（29821.pdf）から、12月11日に本会議（令和8年度各会計補正予算（二次分）の審議・採決、議案第88号ほか2件の審議・採決）と予算審査特別委員会・総務政策委員会を加えた変更がある（表の「※変更」欄）。表題は引き続き「（案）」で、会期22日間（11月27日〜12月18日）の予定。予定であり開催の記録ではないため、開催日・会期としては登録しない。 旧版：session-schedule-8e7032bba547（attachment/29821.pdf、404）。"
   },
   {
     "id": "session-schedule-825d08861d9a",
@@ -2174,6 +2178,8 @@
     "firstDetectedAt": "2026-12-04",
     "lastCheckedAt": "2026-12-04",
     "updatedAt": null,
-    "missingStreak": 0
+    "missingStreak": 0,
+    "supersedes": "session-schedule-d5066bec532c",
+    "notes": "【2026-12-04】常任委員会・特別委員会開催予定表（令和８年12月4日現在）。committeeMeetingSchedule.json の出典を本版に改め、追加2件（sched-2026-045・046）を転記した。予定であり開催実績ではない。 旧版：session-schedule-d5066bec532c（attachment/29939.pdf、404）。"
   }
 ]
