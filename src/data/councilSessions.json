@@ -5500,9 +5500,9 @@
     ],
     "officialSessionUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1456.html",
     "status": "自動取得",
-    "lastVerified": "2026-10-09",
+    "lastVerified": "2026-12-04",
     "shortSummary": "令和8年9月定例会では、条例、その他、決算、予算などに関する議案が審議されました。議決結果は原案可決26件、認定5件、同意4件、原案可決及び認定2件などです。",
-    "summary": "令和8年9月定例会では、条例、その他、決算、予算などに関する議案が審議されました。会期中には委員会への付託も行われました。一般質問は、質問通告書で予定が公表されている段階です（実施内容は会議録の公開後に確認します）。委員会の開催日と審査結果は、本会議での委員長報告として会議録に記録されていますが、当サイトではまだ取り込んでいません。現時点では付託先のみを掲載しています。請願・陳情も審議されました。登録議案数は38件です。主な審議結果は、原案可決26件、認定5件、同意4件、原案可決及び認定2件などです。このページでは、議案一覧、審議結果、一般質問、関連する公式資料を掲載しています。",
+    "summary": "令和8年9月定例会は、令和8年8月28日から令和8年10月5日まで開催されました。条例、その他、決算、予算などに関する議案が審議されました。会期中には一般質問・委員会への付託も行われました。委員会の開催日と審査結果は、本会議での委員長報告として会議録に記録されていますが、当サイトではまだ取り込んでいません。現時点では付託先のみを掲載しています。請願・陳情も審議されました。登録議案数は38件です。主な審議結果は、原案可決26件、認定5件、同意4件、原案可決及び認定2件などです。このページでは、議案一覧、審議結果、一般質問、関連する公式資料を掲載しています。",
     "summaryStatus": "verified",
     "summaryGeneratedAt": "2026-12-04",
     "summaryVerifiedAt": "2026-12-04",
@@ -5514,9 +5514,64 @@
         "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29234.pdf"
       }
     ],
-    "meetingDaysStatus": "minutesNotYetPublished",
-    "meetingDaysStatusNote": "会議録検索システムに本会期の会議録はまだ掲載されていない（2026年10月9日、2026年12月2日に確認。2026年の掲載は第24回〜第26回まで）。議案等審議結果（令和8年10月5日現在）では、決算認定（議案第22〜28号）・議員定数条例の改正（議案第55号）・陳情第7号が10月5日に議決されたことを確認できる。ただし閉会日（会期の終わり）は、他の会期と同様に会議録（初日の会期決定の宣告）で確認してから登録するため、現時点では会期を「確認中」としている。議会が公表した会議日程（案）（令和8年8月21日付）の本会議の予定日も、予定であり開催の記録ではないため、開催日としては登録していない（この会議日程（案）は、市のホームページでの掲載が終了している。2026年12月2日確認）。会議録の公開後に登録する。",
-    "meetingDaysStatusCheckedAt": "2026-12-02",
+    "meetingDays": [
+      {
+        "id": "2026-09-day1",
+        "date": "2026-08-28",
+        "meetingNumber": "第1号",
+        "meetingType": "本会議",
+        "fileName": "R080828A",
+        "minutesUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080828A&startPos=0"
+      },
+      {
+        "id": "2026-09-day2",
+        "date": "2026-09-08",
+        "meetingNumber": "第2号",
+        "meetingType": "本会議",
+        "fileName": "R080908A",
+        "minutesUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080908A&startPos=0"
+      },
+      {
+        "id": "2026-09-day3",
+        "date": "2026-09-09",
+        "meetingNumber": "第3号",
+        "meetingType": "本会議",
+        "fileName": "R080909A",
+        "minutesUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080909A&startPos=0"
+      },
+      {
+        "id": "2026-09-day4",
+        "date": "2026-09-10",
+        "meetingNumber": "第4号",
+        "meetingType": "本会議",
+        "fileName": "R080910A",
+        "minutesUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080910A&startPos=0"
+      },
+      {
+        "id": "2026-09-day5",
+        "date": "2026-09-18",
+        "meetingNumber": "第5号",
+        "meetingType": "本会議",
+        "fileName": "R080918A",
+        "minutesUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080918A&startPos=0"
+      },
+      {
+        "id": "2026-09-day6",
+        "date": "2026-10-05",
+        "meetingNumber": "第6号",
+        "meetingType": "本会議",
+        "fileName": "R081005A",
+        "minutesUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R081005A&startPos=0"
+      }
+    ],
+    "startDate": "2026-08-28",
+    "endDate": "2026-10-05",
+    "periodSourceRef": {
+      "quote": "よって、会期は、本日から十月五日までの三十九日間と決定いたしました。",
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R080828A/6214/10/1//0/0",
+      "speaker": "議長（早瀨賢一君）",
+      "verifiedAt": "2026-12-04"
+    },
     "recordedVideo": {
       "linkTitle": "令和8年9月定例会",
       "channelName": "延岡市議会",

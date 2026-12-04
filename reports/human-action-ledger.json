@@ -11,14 +11,14 @@
   "counts": {
     "validateDataErrors": 0,
     "validateDataWarnings": 28,
-    "openTasks": 12,
+    "openTasks": 11,
     "waitingOfficialSource": 0,
-    "humanActionRequired": 12,
+    "humanActionRequired": 11,
     "blocksRelease": 0,
     "byCategory": {
       "WAITING_OFFICIAL_SOURCE": 0,
       "ONSITE_CONFIRMATION": 3,
-      "MANUAL_REVIEW": 2,
+      "MANUAL_REVIEW": 1,
       "EXTERNAL_ACCESS_REQUIRED": 8,
       "DATA_GAP": 0,
       "TECHNICAL_LIMITATION": 0,
@@ -26,24 +26,6 @@
     }
   },
   "items": [
-    {
-      "id": "TASK-004",
-      "origin": "blocked-task",
-      "category": "MANUAL_REVIEW",
-      "categoryLabel": "人間による判断・照合が必要",
-      "citizenLabel": "追加確認中",
-      "title": "議案賛否データの投入・品質向上（議案は令和8年9月定例会分まで登録済み。残り：同会期の一般質問13件の会議録照合）",
-      "domain": "議案賛否データの投入・品質向上",
-      "reason": "令和8年9月定例会（第27回）の会議録（R080828A〜R081005Aの6日分）を2026-12-04に本文で確認し、議案第48号（2026-09-gian-48）を含む同会期の全38件の付託委員会・採決方法・議決日の会議録URLを登録した（議案の採決方法・付託委員会の未確認は、この会期では0件）。残るのは同会期の一般質問13件（gq2026-09-*）で、議員・質問日・質問順は会議録の発言者一覧と一致することを確認したが、質問項目ごとの質問・答弁の要約（councilSpeechSummaries.json）の登録はまだ行っていない。答弁を推測で書かないため、会議録本文を精読して要約する手作業が必要。",
-      "requiredAction": "manual_review",
-      "sourceCandidate": null,
-      "lastCheckedAt": "2026-12-04",
-      "priority": "medium",
-      "blocksRelease": false,
-      "blocksDataPublication": true,
-      "autoRecheck": false,
-      "relatedWarningFile": null
-    },
     {
       "id": "TASK-032",
       "origin": "blocked-task",
