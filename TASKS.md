@@ -11597,3 +11597,9 @@ BLOCKED理由・再開条件：
 状態：DONE（2026-12-03。workflow権限取得後に 3b99e285 をpush、Actionsの「PR作成を許可」とBOT_PULL_REQUESTS_ENABLED=true を設定。preview→always の実行で自動PR #1 を作成（確認日時のみの更新、自動マージなし）、PR checks 成功、再実行で同じPRへ集約。詳細は reports/phase298-307-2026-12-02/p300-auto-pr.md §6）
 優先度：A
 内容：Phase298＝GitHub認証・ワークフロー修正の反映、Phase299＝政治資金の追加調査（いのはなさとし後援会・うちだりさ後援会は公式資料で関連を確認できた場合のみ登録、他の未登録団体・過去年度の照合）、Phase300＝自動PR作成（BOT_PULL_REQUESTS_ENABLED、自動承認・自動マージなし）、Phase301＝TASK-222、Phase302＝一般質問ページ高速化、Phase303＝議員詳細ページ高速化、Phase304＝データ訂正履歴・政治資金の整合性監査、Phase305＝12月定例会の監視強化、Phase306＝自動更新の安全性監査、Phase307＝統合・最終品質監査。成果は `reports/phase298-307-2026-12-02/`。TASK-217・219は公式資料公開までWAITING_EXTERNAL。
+
+### TASK-224 自動PRの実質差分判定・取得エラーの重要度判定（2026-12-04）
+
+状態：IN_PROGRESS（2026-12-04、人のレビュー待ち。専用ブランチ feat/bot-pr-substantive-only のPRで人の確認待ち。mainへは直接反映しない）
+優先度：A
+内容：PR #1（2026-12-04マージ、da687275）の反映確認後、sync-council-data の自動PRを改善。確認日時（lastCheckedAt）だけの更新では新規PRも既存PRへの追加コミットも行わない（未マージPRがある場合はPRブランチの内容と比較）。新規・内容変更・削除・削除疑いはこれまでどおりPRを作成・更新。通信エラーは1回再試行（連続3回で打ち切り）、取得エラー・構造変化は classify-sync-health.mjs で ok/warning/critical を判定し、critical は権限なしの notify-critical ジョブを失敗させてActionsの失敗通知を使う。一時的な通信エラーは正常実行として記録せず翌日に再巡回。自動承認・自動マージは引き続き行わない。テスト：scripts/test-bot-pr-decision-and-health.mjs（25件）。調査（ブランチ保護・承認待ち・Vercelチェック）は reports/ops-review-2026-12-04/。
