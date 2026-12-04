@@ -3,7 +3,7 @@
  * データ分離と、公開後の安全な遷移（予定→実施確認→会議録本文確認済み）についての回帰テスト。
  *
  * 目的：
- * 1. 令和8年6月定例会（14件・Phase256で会議録本文と照合済み）と令和8年9月定例会（13件・会議録未公開）が、
+ * 1. 令和8年6月定例会（14件・Phase256で会議録本文と照合済み）と令和8年9月定例会（13件・2026-12-04に会議録本文と照合済み）が、
  *    データ構造上（generalQuestions.jsonのnewsletterConfirmedフィールド・sessionName・transcriptUrl）で
  *    明確に区別されたままであることを固定する。会議録を確認済みかどうかは
  *    questionCollectionStatus.jsonのtranscriptAvailableを単一情報源として判定し、会期名を直接書かない。
@@ -132,18 +132,51 @@ check("会議録照合済みの会期の質問レコードには、全件に会�
   assert.equal(missing.length, 0, `会議録照合済み会期なのに会議録リンクがない質問が${missing.length}件あります（${missing.map((q) => q.id).join("、")}）`);
 });
 
-check("令和8年9月定例会（2026-09）は、会議録の公開後も質問・答弁の照合登録が終わるまでは確認済みにしない（予定と確認済みを混ぜていない）", () => {
+check("令和8年9月定例会（2026-09）は、質問・答弁の要約が会議録の該当箇所と結びついた場合にだけ確認済みになっている（予定と確認済みを混ぜていない）", () => {
   // 第27回定例会の会議録は2026-12-03に公開を検知し、2026-12-04に一般質問3日間の発言者一覧で
-  // 13件の議員・質問日・質問順が一致することを確認した。ただし質問項目ごとの質問・答弁の要約
-  // （councilSpeechSummaries.json）はまだ登録していないため、transcriptAvailable（＝本サイトで
-  // 会議録本文を確認済み）はfalseのまま、statusは公開待ち（transcriptUnavailable）ではなく
-  // 要確認（needsReview）。会議録ベースの登録件数は0件のままでなければならない。
+  // 13件の議員・質問日・質問順が一致することを確認した（PR #5）。同日、本文を精読して質問項目ごとの
+  // 質問・答弁の要約を councilSpeechSummaries.json へ登録した（TASK-228）。確認済み（transcriptAvailable）
+  // にしてよいのは、13件すべてについて「質問日の会議録ファイル」「議員の最初の発言位置（PR #5 で記録した
+  // pos）」「要約の出典（同じ会議録ファイルの発言位置）」が揃っている場合だけ。
   const sept = questionCollectionStatus.sessions.find((s) => s.sessionId === "2026-09");
   assert.ok(sept, "questionCollectionStatus.jsonに2026-09が登録されていません");
   assert.equal(sept.sessionTitle, "令和8年9月定例会");
   const septQuestions = generalQuestions.filter((q) => q.id.startsWith("gq2026-09-"));
   assert.equal(septQuestions.length, 13, "2026-09の質問レコードが13件ではありません（予定版と実績版の二重登録をしていないか確認）");
-  if (sept.transcriptAvailable === true) return; // 照合登録の完了後は、上の「全件に会議録リンク」の検査が効く
+  if (sept.transcriptAvailable === true) {
+    const speechRecords = readJson("src/data/councilSpeechSummaries.json").members.flatMap((m) => m.speeches);
+    let itemTotal = 0;
+    for (const q of septQuestions) {
+      const fileName = `R08${q.questionDate.slice(5, 7)}${q.questionDate.slice(8, 10)}A`;
+      const pos = q.notes.match(/【2026-12-04】.*?最初の発言位置 pos=(\d+)）/)?.[1];
+      assert.ok(pos, `${q.id}: 会議録の発言者一覧で確認した最初の発言位置の記録がありません`);
+      assert.equal(
+        q.transcriptUrl,
+        `https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/${fileName}/${pos}/10/1//0/0`,
+        `${q.id}: 会議録リンクが、質問日の会議録（${fileName}）の議員の最初の発言位置（pos=${pos}）を指していません`,
+      );
+      assert.doesNotMatch(q.summary, /予定/, `${q.id}: 会議録で確認済みなのに、概要が「予定」の表現のままです`);
+      const speech = speechRecords.find((s) => s.memberId === q.memberId && s.sessionId === "2026-09" && s.date === q.questionDate);
+      assert.ok(speech, `${q.id}: 議員ページの発言記録（councilSpeechSummaries.json）に、この質問の要約がありません`);
+      assert.equal(speech.summaryStatus, "verified");
+      assert.ok(speech.questionItems.length > 0, `${q.id}: 質問項目の要約が0件です`);
+      assert.equal(speech.summarySources[0]?.sourceUrl, q.transcriptUrl, `${q.id}: 要約の最初の出典が、質問レコードの会議録リンクと一致しません`);
+      for (const src of speech.summarySources) {
+        assert.ok(src.sourceUrl.includes(`/${fileName}/`), `${q.id}: 要約の出典に別の日の会議録が混じっています（${src.sourceUrl}）`);
+        assert.match(src.speakerSection ?? "", /^pos=\d+$/, `${q.id}: 要約の出典に発言位置がありません`);
+      }
+      for (const item of speech.questionItems) {
+        assert.ok(item.questionSummary && item.answerSummary, `${speech.id} ${item.id}: 質問または答弁の要約が空です`);
+        assert.ok(item.exchanges.some((e) => e.type === "question"), `${speech.id} ${item.id}: 質問のやり取りがありません`);
+        assert.ok(item.exchanges.some((e) => e.type === "answer" && e.speakerName), `${speech.id} ${item.id}: 答弁者のある答弁がありません`);
+      }
+      itemTotal += speech.questionItems.length;
+    }
+    assert.equal(sept.registeredSpeakerCount, 13, "2026-09の登録質問者数が、要約を登録した13名と一致しません");
+    assert.equal(sept.registeredQuestionCount, itemTotal, "2026-09の登録質問項目数が、要約を登録した質問項目の合計と一致しません");
+    assert.equal(sept.expectedSpeakerCount, null, "公式側の質問者数は未確認のためnullのままにしてください");
+    return;
+  }
   assert.equal(sept.status, "needsReview", `2026-09のstatusが想定と異なります（会議録は公開済みで照合待ち）: ${sept.status}`);
   assert.equal(sept.registeredSpeakerCount, 0, "照合登録前なのに登録質問者数が0件ではありません");
   assert.equal(sept.registeredQuestionCount, 0, "照合登録前なのに登録質問項目数が0件ではありません");
@@ -476,22 +509,28 @@ check("確認済み一般質問（councilSpeechSummaries.json、公開・収録�
   // 2026-09-23：同じ登壇の一部だけを要約した代表質問の記録7件（14項目）が、全項目の記録と重複して
   // 数えられていたため公開対象から外した（432→425件、1717→1703項目）。
   // 同日：関連質問を一般質問としても二重に登録していた3件（9項目）も外した（425→422件、1703→1694項目）。
-  assert.equal(confirmedCount, 422, `確認済み一般質問の件数が422件ではありません（${confirmedCount}件）。src/lib/generalQuestionStats.tsのconfirmedCountの実データが変化した場合は、意図した変更か確認したうえで期待値を更新してください`);
-  assert.equal(totalQuestionItemCount, 1694, `確認済み一般質問の質問項目数が1694件ではありません（${totalQuestionItemCount}件）`);
+  // 2026-12-04（TASK-228）：令和8年9月定例会の13件（110項目）を会議録と照合して登録した（422→435件、1694→1804項目）。
+  // 増えた分がちょうど2026-09の13件・110項目であることも確かめる（他の会期の件数が動いていないこと）。
+  const sept = speechData.members.flatMap((r) => r.speeches ?? []).filter((s) => s.sessionId === "2026-09" && s.isPublished && QUESTION_LIKE_SPEECH_TYPES.has(s.speechType));
+  assert.equal(sept.length, 13, `2026-09の確認済み一般質問が13件ではありません（${sept.length}件）`);
+  assert.equal(sept.reduce((n, s) => n + s.questionItems.length, 0), 110, "2026-09の確認済み質問項目が110件ではありません");
+  assert.equal(confirmedCount - sept.length, 422, "2026-09以外の会期の確認済み件数（422件）が変わっています");
+  assert.equal(confirmedCount, 435, `確認済み一般質問の件数が435件ではありません（${confirmedCount}件）。src/lib/generalQuestionStats.tsのconfirmedCountの実データが変化した場合は、意図した変更か確認したうえで期待値を更新してください`);
+  assert.equal(totalQuestionItemCount, 1804, `確認済み一般質問の質問項目数が1804件ではありません（${totalQuestionItemCount}件）`);
 });
 
-check("最新会期（現時点で会議録未公開）の予定質問者数：令和8年6月定例会14名・令和8年9月定例会13名。質問通告書ベースの2会期が同時に存在する状態を維持している", () => {
+check("質問通告書ベースで登録した令和8年6月定例会14名・9月定例会13名の質問者数が、会議録照合後も変わっていない（予定版と実績版の二重登録をしていない）", () => {
   const juneMembers = new Set(generalQuestions.filter((q) => q.sessionName === "令和8年6月定例会").map((q) => q.memberId));
   const septMembers = new Set(generalQuestions.filter((q) => q.sessionName === "令和8年9月定例会").map((q) => q.memberId));
   assert.equal(juneMembers.size, 14, `令和8年6月定例会の質問者数（議員の種類数）が14名ではありません（${juneMembers.size}名）`);
   assert.equal(septMembers.size, 13, `令和8年9月定例会の質問者数（議員の種類数）が13名ではありません（${septMembers.size}名）`);
 });
 
-check("未公開会期の予定質問合計（scheduledCount=43件）と確認済み件数（confirmedCount=422件）は、それぞれ独立した集計値として固定される（generalQuestionStats.tsの設計方針どおり、対象が重ならない別々の集合として扱われ、単純合算した「合計465件」等の値をどこにも表示していないことを、この2つの期待値そのものが担保する）", () => {
+check("質問通告書ベースの質問レコード合計（scheduledCount=43件）と確認済み件数（confirmedCount=435件）は、それぞれ独立した集計値として固定される（generalQuestionStats.tsの設計方針どおり、対象が重ならない別々の集合として扱われ、単純合算した「合計478件」等の値をどこにも表示していないことを、この2つの期待値そのものが担保する）", () => {
   const scheduledCount = generalQuestions.length;
   const { confirmedCount } = computeConfirmedStats();
   assert.equal(scheduledCount, 43);
-  assert.equal(confirmedCount, 422);
+  assert.equal(confirmedCount, 435);
 });
 
 console.log("\nPhase203：「直近の確認済み会期」と「次回・開催予定の会期」の分離");

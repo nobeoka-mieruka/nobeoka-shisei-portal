@@ -1,7 +1,7 @@
 [
   {
     "taskId": "TASK-004",
-    "title": "議案賛否データの投入・品質向上（議案は登録済み。残り：令和8年9月定例会の一般質問13件の会議録照合）",
+    "title": "議案賛否データの投入・品質向上（完了：令和8年9月定例会の議案・一般質問とも会議録で登録済み）",
     "status": "blocked",
     "autoResumeClass": "auto",
     "detectionMode": "existing-pipeline",
@@ -14,7 +14,7 @@
     "lastAcknowledgedAt": null,
     "lastTransitionAt": null,
     "lastCheckedAt": null,
-    "notes": "この対象は本ファイルの巡回対象（crawlerTargetId）を新設していない。理由：`.github/workflows/update-council-documents.yml`が毎日、議案審議結果PDF全件を実際に再取得・再抽出（scripts/fetch-nobeoka-council-documents.mjs・scripts/extract-council-pdf-data.mjs）しており、新しい一次資料が公開されればbillVotes.jsonへ自動的に反映される（ハッシュ監視より精度の高い、既存の実データ再取得の仕組みが既に対象をカバーしている）。本エントリはBLOCKED 7件の網羅性のためだけに登録し、check-blocked-resume.mjsの処理対象からは除外する（crawlerTargetId=nullのエントリは同スクリプトがスキップする設計）。 【2026-10-01】2025-09-gian-69の提出者区分は、議案等審議結果PDF（attachment/24487.pdf）の【市長提出議案】の区分（PDF内の文字の配置で確認）と会議録R070909Aの市長の提案理由説明により「市長提出」と確定し、billVotes.jsonへ登録した。提出者区分の未確認は0件になった。TASK-004に残るのは、令和8年9月定例会の議案第48号の採決方法・付託委員会（会議録の公開待ち）のみ。 【2026-12-04】第27回定例会の会議録で議案第48号を含む同会期の議案38件の採決方法・付託委員会を確認・登録した。本エントリが待っていた「会議録の公開」は満たされたため、監視上の新しい検知対象はない（statusはこのファイルで許される値のうちblockedのまま。残る作業は一般質問13件の要約登録で、blockedTaskClassification.jsonのTASK-004に記録）。"
+    "notes": "この対象は本ファイルの巡回対象（crawlerTargetId）を新設していない。理由：`.github/workflows/update-council-documents.yml`が毎日、議案審議結果PDF全件を実際に再取得・再抽出（scripts/fetch-nobeoka-council-documents.mjs・scripts/extract-council-pdf-data.mjs）しており、新しい一次資料が公開されればbillVotes.jsonへ自動的に反映される（ハッシュ監視より精度の高い、既存の実データ再取得の仕組みが既に対象をカバーしている）。本エントリはBLOCKED 7件の網羅性のためだけに登録し、check-blocked-resume.mjsの処理対象からは除外する（crawlerTargetId=nullのエントリは同スクリプトがスキップする設計）。 【2026-10-01】2025-09-gian-69の提出者区分は、議案等審議結果PDF（attachment/24487.pdf）の【市長提出議案】の区分（PDF内の文字の配置で確認）と会議録R070909Aの市長の提案理由説明により「市長提出」と確定し、billVotes.jsonへ登録した。提出者区分の未確認は0件になった。TASK-004に残るのは、令和8年9月定例会の議案第48号の採決方法・付託委員会（会議録の公開待ち）のみ。 【2026-12-04】第27回定例会の会議録で議案第48号を含む同会期の議案38件の採決方法・付託委員会を確認・登録した。本エントリが待っていた「会議録の公開」は満たされたため、監視上の新しい検知対象はない（statusはこのファイルで許される値のうちblockedのまま。残る作業は一般質問13件の要約登録で、blockedTaskClassification.jsonのTASK-004に記録）。 【2026-12-04・TASK-228】一般質問13件の質問・答弁の要約も会議録本文から登録し、TASK-004はblockedTaskClassification.jsonで完了（COMPLETED）とした。本エントリに監視上の待ち対象はない。"
   },
   {
     "taskId": "TASK-012",

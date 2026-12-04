@@ -1,0 +1,531 @@
+{
+  "generatedAt": "2026-12-04T05:27:01.214Z",
+  "checkedDate": "2026-12-04",
+  "note": "予算データが参照する延岡市公式サイトのURLの閲覧可否（GET、PDFの本文は破棄）。listedOn は、その時点で年度の予算ページ・企業会計の予算ページに掲載されていたか。閲覧できないURL・掲載されていないURLがあっても本番データは変更しない（出典の記録として元のURLを保持する）。",
+  "summary": {
+    "total": 25,
+    "available": 24,
+    "unavailable": 1,
+    "registeredButNotListed": [
+      "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28904.pdf",
+      "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24913.pdf",
+      "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf"
+    ],
+    "listedButNotRegistered": [
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/life/48542_130421_misc.pdf",
+        "listedOn": [
+          {
+            "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+            "linkText": "6月補正（概要書） [PDFファイル／560KB]"
+          }
+        ]
+      },
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29932.pdf",
+        "listedOn": [
+          {
+            "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+            "linkText": "12月補正（予算書） [PDFファイル／3.77MB]"
+          }
+        ]
+      },
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29933.pdf",
+        "listedOn": [
+          {
+            "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+            "linkText": "12月補正（概要書） [PDFファイル／1.59MB]"
+          }
+        ]
+      },
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30071.pdf",
+        "listedOn": [
+          {
+            "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+            "linkText": "12月補正（2次分）（概要書） [PDFファイル／234KB]"
+          }
+        ]
+      },
+      {
+        "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29914.pdf",
+        "listedOn": [
+          {
+            "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/55/48610.html",
+            "linkText": "12月補正（1次）（企業会計）（予算書） [PDFファイル／1.08MB]"
+          }
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+      "roles": [
+        "listingPage"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-initial",
+        "budgetRevisions.json#fy2026-mar-1",
+        "budgetRevisions.json#fy2026-jun-1",
+        "budgetRevisions.json#fy2026-jun-2",
+        "budgetRevisions.json#fy2026-sep-1",
+        "budgetRevisions.json#fy2026-sep-2"
+      ],
+      "listedOn": [],
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27655.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-initial"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "当初予算（概要書） [PDFファイル／2.89MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27654.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-initial"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "当初予算（予算書） [PDFファイル／7.67MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/life/48610_126191_misc.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-initial"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/55/48610.html",
+          "linkText": "当初予算（企業会計）（予算書） [PDFファイル／1.62MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27657.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-mar-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "1号補正（概要書） [PDFファイル／239KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27656.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-mar-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "1号補正（予算書） [PDFファイル／351KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27598.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-jun-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "6月補正（予算書） [PDFファイル／804KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27597.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-jun-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/55/48610.html",
+          "linkText": "6月補正（企業会計）（予算書） [PDFファイル／247KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27762.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-jun-2"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "6月補正（2次分）（概要書） [PDFファイル／291KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27761.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-jun-2"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "6月補正（2次分）（予算書） [PDFファイル／1002KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28796.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-sep-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "9月補正（概要書） [PDFファイル／381KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28795.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-sep-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "9月補正（予算書） [PDFファイル／2.11MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28763.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-sep-1"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/55/48610.html",
+          "linkText": "9月補正（企業会計）（予算書） [PDFファイル／244KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28903.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-sep-2"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "9月補正（2次分）（概要書） [PDFファイル／302KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28987.pdf",
+      "roles": [
+        "registeredBudgetPdf"
+      ],
+      "referencedBy": [
+        "budgetRevisions.json#fy2026-sep-2"
+      ],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "9月補正（2次分）（予算書） [PDFファイル／473KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/55/48610.html",
+      "roles": [
+        "enterpriseListingPage"
+      ],
+      "referencedBy": [],
+      "listedOn": [],
+      "httpStatus": 200,
+      "contentType": "text/html",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28904.pdf",
+      "roles": [
+        "financeDashboardSourcePdf"
+      ],
+      "referencedBy": [
+        "financeDashboard.json#generalAccount",
+        "financeDashboard.json#revenue",
+        "financeDashboard.json#expenditureByPurpose",
+        "financeDashboard.json#expenditureByNature"
+      ],
+      "listedOn": [],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24913.pdf",
+      "roles": [
+        "financeDashboardSourcePdf"
+      ],
+      "referencedBy": [
+        "financeDashboard.json#fundBalanceTrend"
+      ],
+      "listedOn": [],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+      "roles": [
+        "financeDashboardSourcePdf"
+      ],
+      "referencedBy": [
+        "financeDashboard.json#fundBalanceTotal"
+      ],
+      "listedOn": [],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29603.pdf",
+      "roles": [
+        "financeDashboardSourcePdf"
+      ],
+      "referencedBy": [
+        "financeDashboard.json#financialIndicators"
+      ],
+      "listedOn": [],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/life/48542_130421_misc.pdf",
+      "roles": [
+        "listedPdfNotRegistered"
+      ],
+      "referencedBy": [],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "6月補正（概要書） [PDFファイル／560KB]"
+        }
+      ],
+      "httpStatus": 404,
+      "contentType": null,
+      "available": false,
+      "error": "HTTP 404 Not Found",
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29932.pdf",
+      "roles": [
+        "listedPdfNotRegistered"
+      ],
+      "referencedBy": [],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "12月補正（予算書） [PDFファイル／3.77MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29933.pdf",
+      "roles": [
+        "listedPdfNotRegistered"
+      ],
+      "referencedBy": [],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "12月補正（概要書） [PDFファイル／1.59MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30071.pdf",
+      "roles": [
+        "listedPdfNotRegistered"
+      ],
+      "referencedBy": [],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/18/48542.html",
+          "linkText": "12月補正（2次分）（概要書） [PDFファイル／234KB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    },
+    {
+      "url": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29914.pdf",
+      "roles": [
+        "listedPdfNotRegistered"
+      ],
+      "referencedBy": [],
+      "listedOn": [
+        {
+          "page": "https://www.city.nobeoka.miyazaki.jp/soshiki/55/48610.html",
+          "linkText": "12月補正（1次）（企業会計）（予算書） [PDFファイル／1.08MB]"
+        }
+      ],
+      "httpStatus": 200,
+      "contentType": "application/pdf",
+      "available": true,
+      "error": null,
+      "checkedAt": "2026-12-04T05:27:01.214Z"
+    }
+  ]
+}
