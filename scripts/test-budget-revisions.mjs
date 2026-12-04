@@ -148,8 +148,18 @@ check("Phase265：提出日は予算書の議案本文で確認した日付で�
 check("Phase265：議員別賛否は「公表なし（会議録で確認済み）」と「未確認」を議案データのとおり区別する（推測で作らない）", () => {
   const idx = (id) => billIndex.find((b) => b.id === id);
   assert.equal(idx("2026-06-gian-5").individualVoteDisclosureStatus, "notDisclosed");
-  assert.equal(idx("2026-09-gian-29").individualVoteDisclosureStatus, "unconfirmed");
-  for (const b of billIndex) assert.equal(b.memberVoteCount, (bills.find((x) => x.id === b.id).memberVotes ?? []).length);
+  // 2026-09-gian-29 は、令和8年第27回定例会の会議録（R080918A）で簡易採決を確認したため「公表なし」になった（TASK-004）。
+  // 会議録の公開前は「未確認」だった。どちらの値も議案データ（billVotes.json）からそのまま引き継ぐこと。
+  assert.equal(idx("2026-09-gian-29").individualVoteDisclosureStatus, "notDisclosed");
+  for (const b of billIndex) {
+    const bill = bills.find((x) => x.id === b.id);
+    assert.equal(b.individualVoteDisclosureStatus, bill.individualVoteDisclosureStatus, `${b.id}：議案データと開示状況が一致しません`);
+    assert.equal(b.memberVoteCount, (bill.memberVotes ?? []).length);
+    // 「公表なし」は会議録で採決方法を確認した場合だけ（推測で付けない）。根拠の会議録URLと採決方法があること。
+    if (b.individualVoteDisclosureStatus === "notDisclosed") {
+      assert.ok(bill.transcriptUrl && bill.voteMethod, `${b.id}：「公表なし」なのに会議録URLまたは採決方法がありません`);
+    }
+  }
 });
 
 check("自動更新：段階名の種類（補正の次分・専決処分・企業会計）を判定し、同じ段階・同じ種類の資料の重複を検出する", () => {
