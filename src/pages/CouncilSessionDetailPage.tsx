@@ -234,7 +234,9 @@ export function CouncilSessionDetailPage() {
                   rel="noreferrer"
                   className={`text-primary underline ${linkClass}`}
                 >
-                  議会が公表した会議日程（案）（PDF）
+                  議会が公表した会議日程（案）
+                  {session.meetingDaysScheduleAsOf && `（${formatJapaneseDate(session.meetingDaysScheduleAsOf)}現在）`}
+                  （PDF）
                 </a>
               </>
             )}
