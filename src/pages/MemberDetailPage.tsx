@@ -13,6 +13,7 @@ import {
   questionTranscriptConfirmedForSessionName,
 } from "../lib/generalQuestionStats";
 import { questionDateLabelPrefix } from "../lib/councilSessionSchedule";
+import { displayFiscalYearLabel } from "../lib/billFiscalYear";
 import { CouncilSessionStatusBadge } from "../components/council/CouncilSessionStatusBadge";
 import { SpeechSummaryStatusBadge } from "../components/council/SpeechSummaryStatusBadge";
 import { QuestionTopicChart } from "../components/council/QuestionTopicChart";
@@ -138,6 +139,8 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
   const [voteYearFilter, setVoteYearFilter] = useState("all");
   const [voteCategoryFilter, setVoteCategoryFilter] = useState("all");
 
+  // 年度の選択肢：照合に使う value は記録どおりの文字列（billVotes.fiscalYear）のまま、表示ラベルだけ
+  // displayFiscalYearLabel で表記をそろえる（令和1年度→令和元年度。/bills/votes と同じ）。
   const voteYearOptions = useMemo(
     () => Array.from(new Set(memberAllBillVotes.map((b) => b.fiscalYear))).sort((a, b) => b.localeCompare(a, "ja")),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1008,7 +1011,7 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
                 label="年度"
                 value={voteYearFilter}
                 onChange={setVoteYearFilter}
-                options={voteYearOptions.map((y) => ({ value: y, label: y }))}
+                options={voteYearOptions.map((y) => ({ value: y, label: displayFiscalYearLabel(y) }))}
               />
               <FilterSelect
                 label="案件分類"

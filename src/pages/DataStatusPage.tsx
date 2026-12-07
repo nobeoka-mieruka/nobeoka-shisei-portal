@@ -453,7 +453,7 @@ function PromiseQualityRow({ item }: { item: PromiseQualityMetric }) {
         <p className="text-sm font-semibold text-on-surface">{item.label}</p>
         <p className="text-sm text-on-surface-variant">
           <span className="font-semibold text-on-surface">{formatCoverageRate(item.metric)}</span>（
-          {item.metric.collected}件／対象{item.metric.totalKnown ?? 0}件）
+          {item.metric.collected}件／{item.metric.totalKnown === null ? "対象数未確認" : `対象${item.metric.totalKnown}件`}）
         </p>
       </div>
       <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{item.description}</p>
@@ -1450,10 +1450,12 @@ export function DataStatusPage() {
           <div className="rounded-lg bg-surface-container-low p-3">
             <dt className="text-xs text-on-surface-variant">出典のタイトルが未登録</dt>
             <dd className="mt-0.5 text-lg font-semibold text-on-surface">
-              {dataQualitySummary.sourceHealth.warningsByCode?.MISSING_TITLE ?? "確認不可"}件
+              {dataQualitySummary.sourceHealth.warningsByCode?.MISSING_TITLE == null
+                ? "未計測"
+                : `${dataQualitySummary.sourceHealth.warningsByCode.MISSING_TITLE}件`}
             </dd>
             <dd className="mt-0.5 text-xs text-on-surface-variant">
-              出典検証の指摘{dataQualitySummary.sourceHealth.warnings ?? 0}件のうち、タイトルが空のもの
+              出典検証の指摘{dataQualitySummary.sourceHealth.warnings == null ? "（件数未計測）" : `${dataQualitySummary.sourceHealth.warnings}件`}のうち、タイトルが空のもの
             </dd>
           </div>
           <div className="rounded-lg bg-surface-container-low p-3">
@@ -1496,7 +1498,7 @@ export function DataStatusPage() {
         {sourceWarningBreakdown.length > 0 && (
           <details className="mt-1">
             <summary className="block cursor-pointer py-3.5 text-xs font-medium text-on-surface-variant hover:text-on-surface">
-              出典検証の指摘{dataQualitySummary.sourceHealth.warnings ?? 0}件の内訳を見る
+              出典検証の指摘{dataQualitySummary.sourceHealth.warnings == null ? "" : `${dataQualitySummary.sourceHealth.warnings}件`}の内訳を見る
             </summary>
             <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-on-surface-variant">
               {sourceWarningBreakdown.map(([code, count]) => (
