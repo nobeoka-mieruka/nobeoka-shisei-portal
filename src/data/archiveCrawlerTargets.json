@@ -214,5 +214,85 @@
     "url": "https://www.city.nobeoka.miyazaki.jp/rss/10/site-26.xml",
     "existingImplementation": null,
     "notes": "Phase305（2026-12-02）で追加。延岡市公式サイトが配信する延岡市議会の新着情報RSS（議会トップページ /site/gikai/ に掲載）。会議日程（6758.html）、議案等審議結果（1456.html）、質問通告書（1416.html）、市議会だより（1457.html）、YouTube配信（28033.html）、意見書・決議（19435.html）、議員の訃報などの掲載・更新で内容が変わる。会議日程・審議結果・通告書・意見書は既存の仕組み（sync-council-data.mjs・update-council-documents）が個別に取り込むため、本対象は取り込みではなく、議会サイト全体の更新を見落とさないための補助（12月定例会の確定日程・録画配信・閉会後の資料の掲載に気づくため）。YouTube配信ページ（28033.html）は単独では監視していない。2026-12-02に2回取得し、HTTP 200と正規化ハッシュが一致することを確認した（最新項目は2026-12-01の質問通告書）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-index",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：目次（政党・資金管理団体・その他の政治団体の一覧へのリンク）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/index.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-shikinkanri",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：資金管理団体の一覧（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/03sonotanoseijidantai_shikinkanridantai.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-a",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（あ～お）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_a.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-ka",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（か～こ）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ka.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-sa",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（さ～そ）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_sa.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-ta",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（た～と）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ta.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-na",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（な～の）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_na.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-ha",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（は～ほ）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ha.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-ma",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（ま～も）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ma.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
+  },
+  {
+    "id": "political-fund-teiki-2025-ya-wa",
+    "category": "politicalFund",
+    "categoryLabel": "政治資金収支報告書 令和7年分 定期公表：その他の政治団体の一覧（や～わ）（宮崎県選挙管理委員会）",
+    "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ya_wa.html",
+    "existingImplementation": null,
+    "notes": "2026-12-07追加（政治資金の監視の補強）。URLは2026-12-07 10:14〜10:17 UTCに宮崎県選挙管理委員会の公表ページ（public.html・teiki/2025/index.html）から取得したリンクそのもの（各ページともHTTP 200で確認、推測で作ったURLではない）。ページのハッシュ変更を検知するだけで、団体・金額・人物の自動登録はしない。変更を検知したら、人が新しい団体・差し替えられた報告書（訂正を含む）を確認する（自動確定しない）。404が2回続いた場合は削除候補（possiblyRemoved）として報告するだけで、登録済みデータは消さない（公表期間の満了による公開終了の可能性があるため、人が確認する）。翌年分（令和8年分）の定期公表が始まったら、この一連の対象を新しい年のURLへ人が置き換える（新しい年の目次の出現は election-fund-report〔public.html〕のハッシュ変更で検知する）。"
   }
 ]

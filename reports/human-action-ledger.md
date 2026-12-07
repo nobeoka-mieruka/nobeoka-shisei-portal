@@ -1,6 +1,6 @@
 # 残課題の運用台帳（自動生成）
 
-生成日: 2026-12-04
+生成日: 2026-12-07
 
 このファイルは `node scripts/build-human-action-ledger.mjs` が既存データから毎回生成する。手で編集しない。
 
@@ -11,7 +11,7 @@
 | 指標 | 件数 |
 | --- | ---: |
 | validate:data errors | 0 |
-| validate:data warnings | 28 |
+| validate:data warnings | 38 |
 | 未完了タスク | 11 |
 | うち一次資料の公開待ち（自動再確認対象） | 0 |
 | うち人手対応が必要 | 11 |

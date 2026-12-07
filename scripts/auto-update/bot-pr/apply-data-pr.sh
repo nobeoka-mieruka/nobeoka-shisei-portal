@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 自動更新の結果（data-pr.mjs が作った payload）を、固定botブランチへコミットし、PRを1本だけ作成・更新する。
-# update-council-documents.yml・civic-archive-sync.yml の open-pr ジョブ（書き込み権限を持つ唯一のジョブ）から呼ぶ。
+# update-council-documents.yml・civic-archive-sync.yml・auto-update-dryrun.yml（2026-12-07〜）の open-pr ジョブ（書き込み権限を持つ唯一のジョブ）から呼ぶ。
 # sync-council-data.yml の open-pr ジョブと同じ手順を、許可パス（allow-list）方式で共通化したもの。
 #
 # 安全上の約束：

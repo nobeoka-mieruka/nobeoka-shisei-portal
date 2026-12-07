@@ -64,14 +64,24 @@ concurrency:
   group: auto-update-dryrun
   cancel-in-progress: false
 
+# 2026-12-07：記録PRのブランチ名を固定する（以前は実行ごとに bot/auto-update-dryrun-<日時> を作り、
+# 内容が同じ記録PRが毎日1本ずつ増えていた：PR #20・#22・#23）。
+# update-council-documents.yml と同じく、未マージの記録PRがあれば同じブランチ・同じPRへ集約し、
+# 日時の項目だけが変わった実行ではPRを作らない・更新しない（判定：scripts/auto-update/bot-pr/dryrun-substance.mjs）。
+env:
+  BOT_BRANCH: bot/auto-update-dryrun
+
 jobs:
   dryrun:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
+      # 未マージの記録PRがあるか（比較元をどれにするか）を調べるためだけに使う。
+      pull-requests: read
     outputs:
       changed: ${{ steps.diff.outputs.changed }}
+      substantive: ${{ steps.substance.outputs.substantive }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -202,6 +212,33 @@ jobs:
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      # 2026-12-07：run-*.json はファイル名と日時の項目が毎回変わるため、上の diff は常に changed=true になる。
+      # 比較元（未マージの記録PRのブランチ、なければ main）の最新の記録と、日時以外の内容を比べる。
+      # GitHubへの書き込みはしない（PRの一覧を読むだけ）。
+      - name: Decide whether the result changed substantively
+        id: substance
+        if: steps.diff.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BASE_REF=HEAD
+          PR_NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BOT_BRANCH" --base main --state open \
+            --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            git fetch --no-tags origin "+refs/heads/$BOT_BRANCH:refs/remotes/origin/$BOT_BRANCH"
+            BASE_REF="origin/$BOT_BRANCH"
+          fi
+          git status --porcelain --untracked-files=all -- reports/auto-update \
+            | awk '{print $NF}' \
+            | grep -E 'run-.*\.json$' > "$RUNNER_TEMP/dryrun-reports.txt" || true
+          node scripts/auto-update/bot-pr/dryrun-substance.mjs --list="$RUNNER_TEMP/dryrun-reports.txt" --base-ref="$BASE_REF"
+
+      - name: Report that only timestamps changed (no PR)
+        if: steps.substance.outputs.substantive == 'false'
+        run: |
+          echo "自動更新パイプライン dry-run: 前回の記録から日時の項目だけが変わったため、記録PRは作成・更新しません。" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build PR summary from run reports
         id: summary
@@ -356,7 +393,7 @@ jobs:
       # そのジョブへPR本文を渡すため、opt-in変数が有効なときだけ、本文と題名の補足を小さなArtifactとして保存する。
       # 変数が未設定（既定）なら、このステップもopen-prジョブもスキップされる。
       - name: Upload PR body for the opt-in PR job
-        if: steps.diff.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+        if: steps.diff.outputs.changed == 'true' && steps.substance.outputs.substantive == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: auto-update-dryrun-pr-meta
@@ -405,7 +442,7 @@ jobs:
   # 従来どおりレポートのPRは作る（取り消し時は作らない）。
   open-pr:
     needs: dryrun
-    if: ${{ !cancelled() && needs.dryrun.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true' }}
+    if: ${{ !cancelled() && needs.dryrun.outputs.changed == 'true' && needs.dryrun.outputs.substantive == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -414,18 +451,22 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # apply-data-pr.sh が固定botブランチへ main を取り込む（git merge）ため、全履歴を取得する。
+          fetch-depth: 0
 
+      # レポートは apply-data-pr.sh の payload 形式（files/<リポジトリ内のパス>）で受け取る。
       - name: Download dry-run reports
         uses: actions/download-artifact@v4
         with:
           name: auto-update-dryrun-reports
-          path: reports/auto-update
+          path: ${{ runner.temp }}/payload/files/reports/auto-update
 
       - name: Download PR body
         uses: actions/download-artifact@v4
         with:
           name: auto-update-dryrun-pr-meta
-          path: /tmp/pr-meta
+          path: ${{ runner.temp }}/pr-meta
 
       # 【任意】リポジトリ設定でActionsによるPR作成を許可した場合だけ、PR方式を有効にする。
       # 有効化の手順：
@@ -435,39 +476,20 @@ jobs:
       #      BOT_PULL_REQUESTS_ENABLED = true を追加する。
       # 変数が未設定なら、このジョブは丸ごとスキップされる（＝ブランチは作られない）。
       #
-      # PR作成に失敗した場合は、このジョブが直前にpushしたブランチだけを削除して後始末する。
-      # 削除するのは「リモートのHEADが、たった今pushしたSHAと完全に一致する」場合に限る
-      # （他の誰かが触った可能性があるブランチは削除しない）。--force は使わない。
-      - name: Create branch and open Pull Request (opt-in)
-        if: needs.dryrun.outputs.changed == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
+      # 2026-12-07：固定ブランチ（bot/auto-update-dryrun）へ集約する。ブランチ・PRの扱いは
+      # update-council-documents.yml・civic-archive-sync.yml と共通の apply-data-pr.sh に任せる
+      # （未マージのPRがあれば main を取り込んで追加コミットし本文を更新、無ければ新規作成。
+      #  PR作成に失敗したら、このジョブが作ったブランチだけをSHA一致確認のうえ削除。--force は使わない）。
+      - name: Create or update the bot branch and Pull Request (opt-in)
+        if: needs.dryrun.outputs.substantive == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          PAYLOAD_DIR: ${{ runner.temp }}/payload
+          ALLOWED_PATHS: reports/auto-update
         run: |
-          set -e
-          BRANCH="bot/auto-update-dryrun-$(date -u +%Y%m%d%H%M%S)"
-          SUFFIX="$(cat /tmp/pr-meta/pr-title-suffix.txt 2>/dev/null || echo report)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$BRANCH"
-          git add reports/auto-update
-          git commit -m "chore: 自動更新パイプライン dry-run監査レポート（$(date -u +%Y-%m-%d)、${SUFFIX}）"
-          git push origin "$BRANCH"
-          PUSHED_SHA="$(git rev-parse HEAD)"
-          set +e
-          gh pr create \
-            --title "chore: 自動更新パイプライン dry-run監査レポート（$(date -u +%Y-%m-%d)、${SUFFIX}）" \
-            --body-file /tmp/pr-meta/pr-body.md \
-            --base main \
-            --head "$BRANCH"
-          PR_STATUS=$?
-          set -e
-          if [ "$PR_STATUS" -ne 0 ]; then
-            REMOTE_SHA="$(git ls-remote origin "refs/heads/$BRANCH" | awk '{print $1}')"
-            if [ "$REMOTE_SHA" = "$PUSHED_SHA" ]; then
-              git push origin --delete "$BRANCH"
-              echo "::warning::PR作成に失敗したため、このジョブが作成したブランチ $BRANCH を削除しました（内容はArtifactsに残っています）。リポジトリ設定でActionsのPR作成が許可されているか確認してください。"
-            else
-              echo "::warning::PR作成に失敗しましたが、ブランチ $BRANCH の内容がpush時から変化しているため削除しませんでした。手動で確認してください。"
-            fi
-            exit "$PR_STATUS"
-          fi
+          set -euo pipefail
+          SUFFIX="$(cat "$RUNNER_TEMP/pr-meta/pr-title-suffix.txt" 2>/dev/null || echo report)"
+          TITLE="chore: 自動更新パイプライン dry-run監査レポート（$(date -u +%Y-%m-%d)、${SUFFIX}）"
+          cp "$RUNNER_TEMP/pr-meta/pr-body.md" "$PAYLOAD_DIR/pr-body.md"
+          node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ title: process.argv[2] }))' "$PAYLOAD_DIR/pr-meta.json" "$TITLE"
+          bash scripts/auto-update/bot-pr/apply-data-pr.sh
