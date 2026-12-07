@@ -49,6 +49,40 @@ export function eraYearFor(year) {
   return `西暦${year}年`;
 }
 
+/**
+ * 2026-12-07品質監査で修正：eraYearFor(year) は「年」単位の換算のため、改元年の改元日前
+ * （2019-01-01〜2019-04-30＝平成31年、1989-01-01〜1989-01-07＝昭和64年）を区別できず、
+ * 2019年3月定例会の会期要約に「令和元年2月26日から令和元年3月20日まで」という実在しない
+ * 日付を生成していた。月日が分かる呼び出し元（会期要約の開催日・会期名・会期の eraYear）は
+ * こちらを使う。改元日は令和＝2019-05-01、平成＝1989-01-08、昭和＝1926-12-25。
+ * 月日の比較のみで判定し、それ以外は eraYearFor と同じ表記（1年は「元年」）を返す。
+ *
+ * @param {number} year 西暦年
+ * @param {number} month 1〜12
+ * @param {number} [day] 1〜31（会期名など日が無い場合は1日として扱う）
+ */
+export function eraYearForDate(year, month, day = 1) {
+  const key = year * 10000 + month * 100 + day;
+  if (key >= 20190501) return eraYearFor(year);
+  if (key >= 19890108) {
+    const n = year - HEISEI_START_YEAR + 1;
+    return `平成${n === 1 ? "元" : n}年`;
+  }
+  if (key >= 19261225) {
+    const n = year - SHOWA_START_YEAR + 1;
+    return `昭和${n === 1 ? "元" : n}年`;
+  }
+  return `西暦${year}年`;
+}
+
+/** "2019-03-20" → "平成31年3月20日"（改元日を日単位で判定する）。不正な形式は undefined。 */
+export function formatEraDate(isoDate) {
+  if (!isoDate) return undefined;
+  const [y, m, d] = String(isoDate).split("-").map(Number);
+  if (!y || !m || !d) return undefined;
+  return `${eraYearForDate(y, m, d)}${m}月${d}日`;
+}
+
 /** "令和8年度" → 2026。パースできない場合（元年表記・平成以前など）はnull。 */
 export function parseEraFiscalYearHeading(heading) {
   const match = heading.match(/^令和(\d+)年度$/);
@@ -76,7 +110,8 @@ export function titleForSessionId(sessionId) {
 }
 
 export function titleFor(year, month, extraordinary, seq) {
-  const eraYear = eraYearFor(year);
+  // 会期名は開催月で元号を判定する（2019年3月定例会＝平成31年3月定例会）。
+  const eraYear = eraYearForDate(year, month);
   const sessionType = extraordinary ? "臨時会" : "定例会";
   const suffix = seq ? `（${seq}）` : "";
   return `${eraYear}${month}月${sessionType}${suffix}`;

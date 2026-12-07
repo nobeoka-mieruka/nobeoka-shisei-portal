@@ -9,14 +9,9 @@
  * 有無」といった、確認できる事実の組み合わせのみで構成する。開催目的や論点の要約、独自のトピック
  * 分類は行わない（推測・評価を含めない）。
  */
-import { eraYearFor } from "./council-shared.mjs";
-
-function formatEraDate(isoDate) {
-  if (!isoDate) return undefined;
-  const [y, m, d] = isoDate.split("-").map(Number);
-  if (!y || !m || !d) return undefined;
-  return `${eraYearFor(y)}${m}月${d}日`;
-}
+// 開催日の和暦表記は改元日を日単位で判定する formatEraDate を使う
+// （年単位の eraYearFor では 2019-03-20 が「令和元年3月20日」になっていた）。
+import { formatEraDate } from "./council-shared.mjs";
 
 const CATEGORY_LABELS_ORDER = [
   "予算",
@@ -169,7 +164,12 @@ export function buildSessionSummary(session, bills, generalQuestionCount, option
     parts.push("一部の議案は議決結果を確認中です。");
   }
 
-  const pageContents = ["議案一覧", "審議結果"];
+  // 2026-12-07品質監査で修正：従来は「議案一覧、審議結果」を常に掲載済みと書いており、議案が
+  // 1件も登録されていない会期・審議結果資料が無い会期でも、ページに無い内容を案内していた。
+  // 実際に登録されているデータがある項目だけを並べる。
+  const pageContents = [];
+  if (bills.length > 0) pageContents.push("議案一覧");
+  if (hasResultsDoc || results.length > 0) pageContents.push("審議結果");
   if (generalQuestionCount > 0) pageContents.push("一般質問");
   if (hasMinutes) pageContents.push("会議録");
   pageContents.push("関連する公式資料");
