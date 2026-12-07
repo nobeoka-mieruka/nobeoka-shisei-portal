@@ -142,7 +142,9 @@ test("議員＋企業の複合検索（自然文）", () => {
   assert.ok(r.items.every((t) => t.organizationId === "pf-org-006"));
 });
 test("年の絞り込み：令和7年・過去3年・特定年は選択肢がデータ由来", () => {
-  assert.deepEqual(core.availableYears(ds), [2023, 2024, 2025]);
+  const dataYears = [...new Set([...file.targetFiscalYears, ...file.transactions.map((t) => t.fiscalYear)])].sort((a, b) => a - b);
+  assert.deepEqual(core.availableYears(ds), dataYears);
+  assert.ok([2021, 2022, 2023, 2024, 2025].every((y) => dataYears.includes(y)));
   const r7 = core.searchTransactions(ds, "", { years: 2025 });
   assert.ok(r7.items.length > 0 && r7.items.every((t) => t.fiscalYear === 2025));
   assert.deepEqual(core.resolveYears(ds, "last3"), [2023, 2024, 2025]);
@@ -327,6 +329,21 @@ test("個人・名称非掲載の相手先は名称を持たない", () => {
   }
   const text = JSON.stringify(file);
   for (const p of ["丁目", "番地"]) assert.ok(!text.includes(p), `住所らしき語「${p}」を含まない`);
+});
+test("要旨から収録した報告書（summary-income-only）は寄附（収入）だけで、件数が収録範囲と一致する", () => {
+  const summary = file.coverage.filter((c) => c.status === "summary-income-only");
+  for (const c of summary) {
+    const items = file.transactions.filter((t) => t.reportId === c.reportId);
+    assert.equal(items.length, c.itemizedLineCount, c.reportId);
+    for (const t of items) {
+      assert.equal(t.direction, "income", t.id);
+      assert.ok(t.incomeCategory.startsWith("寄附"), t.id);
+      assert.match(t.sourceUrl, /^https:\/\/www\.pref\.miyazaki\.lg\.jp\/documents\//, t.id);
+    }
+  }
+  const scope = core.coverageScope(ds);
+  assert.equal(scope.summaryIncomeOnlyReportCount, summary.length);
+  if (summary.length) assert.ok(scope.description.includes("支出の相手先は未収録"));
 });
 
 console.log(`[test-political-fund-transactions] ${passed} passed`);

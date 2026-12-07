@@ -319,6 +319,8 @@ export interface CoverageScope {
   processedReportCount: number;
   noActivityReportCount: number;
   notProcessedReportCount: number;
+  /** 県の「収支報告書の要旨」から寄附（収入）だけを収録した報告書の件数（支出の相手先は未収録）。 */
+  summaryIncomeOnlyReportCount: number;
   organizationCount: number;
   /** 収録範囲の説明文（空の結果と一緒に表示する）。 */
   description: string;
@@ -354,6 +356,7 @@ export function coverageScope(ds: TransactionDataset, organizationIds?: string[]
     .filter(Boolean)
     .sort((a, b) => a - b);
   const notProcessed = rows.filter((c) => c.status === "not-processed").length;
+  const summaryOnly = rows.filter((c) => c.status === "summary-income-only").length;
   const orgCount = new Set(rows.map((c) => c.organizationId)).size;
   const yearsText = ds.file.targetFiscalYears.map((y) => `${toEraYearLabel(y)}分`).join("・");
   return {
@@ -362,8 +365,9 @@ export function coverageScope(ds: TransactionDataset, organizationIds?: string[]
     processedReportCount: processed.length,
     noActivityReportCount: rows.filter((c) => c.status === "no-activity").length,
     notProcessedReportCount: notProcessed,
+    summaryIncomeOnlyReportCount: summaryOnly,
     organizationCount: orgCount,
-    description: `収録範囲：当サイト収録の${orgCount}団体の収支報告書のうち${yearsText}（明細を確認したPDF ${processed.length}件、収支0円の報告書 ${rows.filter((c) => c.status === "no-activity").length}件）。それ以外の年分（未処理 ${notProcessed}件）と、様式上の基準額未満で明細の記載がない寄附・支出は含みません。`,
+    description: `収録範囲：当サイト収録の${orgCount}団体の収支報告書のうち${yearsText}（明細を確認したPDF ${processed.length}件、収支0円の報告書 ${rows.filter((c) => c.status === "no-activity").length}件${summaryOnly ? `、県の「収支報告書の要旨」から寄附だけを収録した報告書 ${summaryOnly}件（支出の相手先は未収録）` : ""}）。${notProcessed ? `それ以外の年分（未処理 ${notProcessed}件）と、` : ""}様式上の基準額未満で明細の記載がない寄附・支出は含みません。`,
   };
 }
 
