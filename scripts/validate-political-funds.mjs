@@ -132,6 +132,69 @@ for (const r of reports) {
   }
 }
 
+// --- 任意項目（2026-12-07追加）：publicationType・correctionReport・breakdownSourcePages・aliases ---
+const VALID_PUBLICATION_TYPES = new Set(["定期公表", "追加公表", "訂正", "解散団体"]);
+const VALID_ALIAS_KINDS = new Set(["通称", "ふりがな", "旧名称", "公表一覧の表記"]);
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const HTTPS_RE = /^https:\/\/[^\s]+$/;
+let publicationTypeCount = 0;
+let correctionCount = 0;
+for (const r of reports) {
+  const tag = `politicalFundReports.json (${r.id ?? "id不明"})`;
+  if (r.publicationType !== undefined) {
+    publicationTypeCount++;
+    if (!VALID_PUBLICATION_TYPES.has(r.publicationType)) {
+      errors.push(`${tag}: 未定義のpublicationTypeです: ${r.publicationType}`);
+    }
+  }
+  if (r.correctionReport !== undefined && r.correctionReport !== null) {
+    correctionCount++;
+    const c = r.correctionReport;
+    if (c.correctedOn !== null && !ISO_DATE_RE.test(String(c.correctedOn))) {
+      errors.push(`${tag}: correctionReport.correctedOnの形式が不正です: ${c.correctedOn}`);
+    }
+    if (!HTTPS_RE.test(String(c.listingUrl ?? ""))) {
+      errors.push(`${tag}: correctionReport.listingUrl（訂正の記載を確認した公表一覧）が不正です: ${c.listingUrl}`);
+    }
+    if (r.publicationType !== undefined && r.publicationType !== "訂正") {
+      warnings.push(`${tag}: correctionReportがあるのにpublicationTypeが「訂正」ではありません（${r.publicationType}）`);
+    }
+  } else if (r.publicationType === "訂正") {
+    errors.push(`${tag}: publicationTypeが「訂正」なのにcorrectionReportがありません`);
+  }
+  if (r.breakdownSourcePages !== undefined) {
+    for (const key of ["income", "expenditure"]) {
+      const pages = r.breakdownSourcePages?.[key];
+      if (pages === null || pages === undefined) continue;
+      if (!Array.isArray(pages) || pages.length === 0 || pages.some((p) => !Number.isInteger(p) || p < 1)) {
+        errors.push(`${tag}: breakdownSourcePages.${key}は1以上の整数の配列またはnullにしてください: ${JSON.stringify(pages)}`);
+      }
+      const breakdown = key === "income" ? r.incomeBreakdown : r.expenditureBreakdown;
+      if (Array.isArray(pages) && !breakdown) {
+        errors.push(`${tag}: breakdownSourcePages.${key}があるのに${key}の内訳がnullです`);
+      }
+    }
+  }
+}
+for (const o of orgs) {
+  if (o.aliases === undefined) continue;
+  const tag = `politicalFundOrganizations.json (${o.id ?? "id不明"})`;
+  if (!Array.isArray(o.aliases)) {
+    errors.push(`${tag}: aliasesは配列にしてください`);
+    continue;
+  }
+  const seen = new Set();
+  for (const a of o.aliases) {
+    if (!a || typeof a.name !== "string" || a.name.trim() === "") errors.push(`${tag}: aliasesのnameが空です`);
+    else if (a.name === o.name) errors.push(`${tag}: aliasesに団体名と同じ表記があります: ${a.name}`);
+    else if (seen.has(`${a.kind}::${a.name}`)) errors.push(`${tag}: aliasesが重複しています: ${a.name}`);
+    else seen.add(`${a.kind}::${a.name}`);
+    if (!VALID_ALIAS_KINDS.has(a?.kind)) errors.push(`${tag}: 未定義のaliases.kindです: ${a?.kind}`);
+    if (!HTTPS_RE.test(String(a?.sourceUrl ?? ""))) errors.push(`${tag}: aliasesのsourceUrl（公式資料）が不正です: ${a?.sourceUrl}`);
+  }
+}
+info.push(`publicationTypeを記録した報告書：${publicationTypeCount}件、訂正報告書：${correctionCount}件`);
+
 info.push(`収支・繰越の整合性が確認できた団体・年分：${consistentCount}件`);
 info.push(`収入・支出とも0円（活動実績なし、確認済み0件）の団体・年分：${allZeroCount}件`);
 

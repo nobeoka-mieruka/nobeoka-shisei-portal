@@ -2602,6 +2602,49 @@ export interface PoliticalFundOrganization {
   verifiedAt: string | null;
   /** 補足事項（任意）。 */
   notes: string | null;
+  /**
+   * 団体名の別表記（任意）。公式資料（収支報告書・県の公表一覧等）に記載がある表記だけを、出典とともに記録する。
+   * 似た名称というだけでは別表記として扱わない（関連付けの根拠にもしない）。
+   */
+  aliases?: PoliticalFundOrganizationAlias[];
+}
+
+/** 政治団体の別表記の種類。 */
+export type PoliticalFundOrganizationAliasKind = "通称" | "ふりがな" | "旧名称" | "公表一覧の表記";
+
+/** 政治団体の別表記1件。 */
+export interface PoliticalFundOrganizationAlias {
+  name: string;
+  kind: PoliticalFundOrganizationAliasKind;
+  /** その表記が記載された公式資料のURL。 */
+  sourceUrl: string;
+  /** 資料内の位置・補足（例：「令和5年分 収支報告書 PDF1ページ」）。 */
+  note: string | null;
+}
+
+/**
+ * 収支報告書の公表の種類（任意項目）。
+ * - 定期公表：県の定期公表（毎年11月頃）の一覧に掲載されたもの。
+ * - 追加公表：定期公表後の「追加」ページに掲載されたもの。
+ * - 訂正：公表一覧の備考に「訂正」と記載され、訂正後の報告書に差し替えられたもの（当サイトは訂正後の版を登録）。
+ * - 解散団体：解散団体の公表・再掲ページに掲載されたもの。
+ */
+export type PoliticalFundPublicationType = "定期公表" | "追加公表" | "訂正" | "解散団体";
+
+/** 公式に確認できた訂正報告書の情報。公表一覧の備考等で訂正が確認できた場合のみ設定する。 */
+export interface PoliticalFundCorrectionReport {
+  /** 公表一覧の備考に記載された訂正日（ISO形式）。記載がない場合はnull。 */
+  correctedOn: string | null;
+  /** 訂正の記載を確認した公表一覧ページのURL。 */
+  listingUrl: string;
+  /** 補足（訂正の内容など、原本で確認できた範囲）。 */
+  note: string | null;
+}
+
+/** 内訳を読み取った原本PDFのページ番号（1始まり）。読み取っていない場合はnull。 */
+export interface PoliticalFundBreakdownSourcePages {
+  income: number[] | null;
+  expenditure: number[] | null;
 }
 
 /** 収入の内訳（政治資金規正法の収支報告書様式に準拠した主要区分）。単位は円。未確認の項目はnull。 */
@@ -2681,6 +2724,12 @@ export interface PoliticalFundReport {
   verifiedAt: string | null;
   /** 補足事項（任意）。収支報告書の様式変更・非公表項目の有無等。 */
   notes: string | null;
+  /** 公表の種類（任意）。 */
+  publicationType?: PoliticalFundPublicationType;
+  /** 訂正報告書（任意）。公式に訂正が確認できた場合のみ設定する。 */
+  correctionReport?: PoliticalFundCorrectionReport | null;
+  /** 内訳（incomeBreakdown・expenditureBreakdown）を読み取った原本PDFのページ（任意）。 */
+  breakdownSourcePages?: PoliticalFundBreakdownSourcePages;
 }
 
 /** サイト内横断検索のインデックス区分。 */
