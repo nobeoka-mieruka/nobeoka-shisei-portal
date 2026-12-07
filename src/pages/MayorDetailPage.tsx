@@ -27,6 +27,7 @@ import { fiscalYearOfIsoDate } from "../lib/archiveTimeline";
 import { civicTimelineEventsForPerson, civicTimelineEventFiscalYear } from "../lib/civicTimeline";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 import { classifySourceMedium } from "../lib/sourceMedium";
+import { PoliticalFundProfileSection } from "../components/politicalFunds/PoliticalFundProfileSection";
 
 const archiveMayors = archiveMayorsData as ArchiveMayor[];
 const archiveMayorTerms = archiveMayorTermsData as ArchiveMayorTerm[];
@@ -277,7 +278,7 @@ export function MayorDetailPage() {
         </p>
       </section>
 
-      <section className="rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
+      <section id="tenure" className="scroll-mt-20 rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
         <h2 className="text-base font-semibold text-on-surface">
           任期
           {terms.length > 0 && (
@@ -499,6 +500,8 @@ export function MayorDetailPage() {
           </p>
         )}
       </section>
+
+      <PoliticalFundProfileSection politicianId={mayor.id} politicianName={mayor.name} />
 
       {mayor.sourceRefs.length > 0 && (
         <section className="rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">

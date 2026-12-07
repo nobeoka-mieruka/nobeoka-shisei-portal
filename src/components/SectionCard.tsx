@@ -6,6 +6,8 @@ interface SectionCardProps {
   className?: string;
   action?: ReactNode;
   titleClassName?: string;
+  /** ページ内リンク（#id）の移動先にする場合のid（任意）。 */
+  id?: string;
 }
 
 export function SectionCard({
@@ -14,9 +16,10 @@ export function SectionCard({
   className = "",
   action,
   titleClassName = "text-base font-semibold text-on-surface",
+  id,
 }: SectionCardProps) {
   return (
-    <section className={`rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5 ${className}`}>
+    <section id={id} className={`${id ? "scroll-mt-20 " : ""}rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5 ${className}`}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 className={titleClassName}>{title}</h2>
         {action}

@@ -1794,6 +1794,60 @@ try {
   }
 }
 
+// --- politicalFundSurveyStatus.json（Phase309・TASK-231：政治家ごとの政治資金の調査状況・IDによる団体の紐付け） ---
+try {
+  const survey = readJson("src/data/politicalFundSurveyStatus.json");
+  const tag = "politicalFundSurveyStatus.json";
+  const pfOrgs = readJson("src/data/politicalFundOrganizations.json");
+  const pfOrgIds = new Set(pfOrgs.map((o) => o.id));
+  const mayorIds = new Set(readJson("src/data/archiveMayors.json").map((m) => m.id));
+  const politicianIdExists = (id) => memberIds.has(id) || formerMemberIds.has(id) || mayorIds.has(id);
+  const VALID_SURVEY_STATUSES = new Set(["関連団体調査中", "関連団体未確認", "資料公開期間終了"]);
+  const FISCAL_YEAR_LABEL_RE = /^(令和|平成)(元|\d+)年分$/;
+  if (!survey || typeof survey !== "object") err(tag, "オブジェクトではありません");
+  const politicians = survey.politicians ?? {};
+  for (const [pid, entry] of Object.entries(politicians)) {
+    const t = `${tag} (politicians.${pid})`;
+    if (!politicianIdExists(pid)) err(t, `存在しない政治家IDです: ${pid}`);
+    if (!VALID_SURVEY_STATUSES.has(entry.status)) err(t, `未定義のstatusです: ${entry.status}`);
+    if (!Array.isArray(entry.checkedYears)) err(t, "checkedYearsが配列ではありません");
+    else for (const y of entry.checkedYears) if (!FISCAL_YEAR_LABEL_RE.test(y)) err(t, `checkedYearsの形式が不正です（例：令和7年分）: ${y}`);
+    if (isBlank(entry.note)) err(t, "noteが空です");
+    if (!DATE_RE.test(entry.checkedAt ?? "")) err(t, `checkedAtの形式が不正です: ${entry.checkedAt}`);
+    // 団体がIDで紐付いた政治家の状態はデータから導く。手入力の状態が残っていれば整理を促す。
+    if (pfOrgs.some((o) => o.relatedMemberId === pid) || (survey.organizationLinks ?? []).some((l) => l.politicianId === pid)) {
+      warn(t, "関連団体がIDで紐付いているため、この調査状況は表示に使われません（削除を検討してください）");
+    }
+  }
+  const seenLinks = new Set();
+  for (const [i, link] of (survey.organizationLinks ?? []).entries()) {
+    const t = `${tag} (organizationLinks[${i}])`;
+    if (!politicianIdExists(link.politicianId)) err(t, `存在しない政治家IDです: ${link.politicianId}`);
+    if (!pfOrgIds.has(link.organizationId)) err(t, `存在しない政治団体IDです: ${link.organizationId}`);
+    const key = `${link.politicianId}::${link.organizationId}`;
+    if (seenLinks.has(key)) err(t, `紐付けが重複しています: ${key}`);
+    seenLinks.add(key);
+    const org = pfOrgs.find((o) => o.id === link.organizationId);
+    if (org?.relatedMemberId && org.relatedMemberId !== link.politicianId) {
+      warn(t, `団体のrelatedMemberId（${org.relatedMemberId}）と別の政治家に紐付けています（複数の政治家に関係する団体か確認してください）`);
+    }
+    if (isBlank(link.relation)) err(t, "relationが空です");
+    if (isBlank(link.basis)) err(t, "basis（関係の確認根拠）が空です");
+    if (!DATE_RE.test(link.checkedAt ?? "")) err(t, `checkedAtの形式が不正です: ${link.checkedAt}`);
+  }
+  for (const [oid, fact] of Object.entries(survey.organizationFacts ?? {})) {
+    const t = `${tag} (organizationFacts.${oid})`;
+    if (!pfOrgIds.has(oid)) err(t, `存在しない政治団体IDです: ${oid}`);
+    if (typeof fact.dissolved !== "boolean") err(t, "dissolvedは真偽値で指定してください");
+    if (fact.dissolvedOn !== null && !DATE_RE.test(fact.dissolvedOn ?? "")) err(t, `dissolvedOnの形式が不正です: ${fact.dissolvedOn}`);
+    if (fact.dissolvedOn && !fact.dissolved) err(t, "dissolvedOnがあるのにdissolvedがfalseです");
+    if (isBlank(fact.basis)) err(t, "basis（根拠）が空です");
+    if (!DATE_RE.test(fact.checkedAt ?? "")) err(t, `checkedAtの形式が不正です: ${fact.checkedAt}`);
+  }
+} catch (e) {
+  if (e?.code !== "ENOENT") warn("politicalFundSurveyStatus.json", `読み込みに失敗しました: ${e.message}`);
+}
+
 // --- committees.json（常任委員会・議会運営委員会・特別委員会） ---
 try {
   const committees = readJson("src/data/committees.json");
