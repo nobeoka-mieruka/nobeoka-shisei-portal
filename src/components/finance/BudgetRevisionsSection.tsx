@@ -7,6 +7,7 @@ import { budgetListingDisplay } from "../../lib/budgetListingStatus";
 import { isKnownBrokenSourceLink } from "../../lib/brokenSourceLinks";
 import {
   budgetBill,
+  budgetProposalsForYear,
   budgetRevisionsForYear,
   formatOkuFromThousand,
   formatThousandYen,
@@ -16,6 +17,7 @@ import {
   promiseLabel,
 } from "../../lib/budgetRevisions";
 import type { BudgetRevision, BudgetRevisionAccount, BudgetRevisionProject, BudgetSource } from "../../types/budgetRevision";
+import { BUDGET_PROPOSAL_STATUS_LABELS_JA, type BudgetProposal } from "../../types/budgetProposal";
 
 const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -126,6 +128,55 @@ function OtherAccountsSection({ revisions, eraYear }: { revisions: BudgetRevisio
             </li>
           );
         })}
+      </ul>
+    </SectionCard>
+  );
+}
+
+/**
+ * 議会に提出済み・未議決の補正予算案（budgetProposals.json）。議決済みの予算とは別のカードにし、
+ * 「予算の変化」「現在の予算額」には含めない。議決結果は議案等審議結果で確認できてから議決済みとして登録する。
+ */
+function ProposalsSection({ proposals: allProposals, eraYear }: { proposals: BudgetProposal[]; eraYear: string }) {
+  // 議決済み・修正可決の案は議決済みの予算（上の各カード）に登録済みのため、ここでは重ねて表示しない。
+  const proposals = allProposals.filter((p) => p.status !== "enacted" && p.status !== "amendedEnacted");
+  if (proposals.length === 0) return null;
+  return (
+    <SectionCard title={`${eraYear} 議会に提出された補正予算案（議決済みの予算とは別枠）`}>
+      <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
+        単位：千円。ここに掲載している補正予算は、市長が議会に提出した（または提出予定の）「案」です。状態（提出予定・提出済み・審議中・否決・撤回）を各案に表示しています。
+        そのため、上の「一般会計予算の変化」や「現在の予算額」には含めていません。議決結果が議会の公表資料で確認できた後、議決済みの予算として掲載します。
+      </p>
+      <ul className="space-y-3">
+        {proposals.map((p) => (
+          <li key={p.id} className="rounded-lg border border-outline-variant p-3">
+            <p className="text-sm font-semibold text-on-surface">
+              {p.label}
+              <span className="ml-2 text-xs font-normal text-on-surface-variant">状態：{BUDGET_PROPOSAL_STATUS_LABELS_JA[p.status]}（{formatJapaneseDate(p.statusCheckedAt)}確認）</span>
+            </p>
+            <ul className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
+              {p.accounts.map((a) => (
+                <li key={a.billNumber} className="text-sm">
+                  <p className="text-xs font-semibold text-on-surface-variant">
+                    {a.accountName}（{a.accountCategory}）・{a.billNumber}
+                    {a.submittedDate ? `（${formatJapaneseDate(a.submittedDate)}提出）` : "（提出日は予算書の掲載待ち）"}
+                  </p>
+                  <p className="break-words text-on-surface">
+                    補正前 {formatThousandYen(a.beforeThousandYen)}／補正額 {formatSupplementary(a.supplementaryThousandYen)}／補正後（案） {formatThousandYen(a.afterThousandYen)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-on-surface-variant">
+              全会計の補正額合計（案）：<span className="font-semibold text-on-surface">{formatSupplementary(p.totalSupplementaryThousandYen)}</span>
+            </p>
+            {p.notes && <p className="mt-1 break-words text-xs leading-relaxed text-on-surface-variant">{p.notes}</p>}
+            <p className="mt-1 text-xs text-on-surface-variant">
+              出典：
+              <SourceLink source={p.sources[0]} />
+            </p>
+          </li>
+        ))}
       </ul>
     </SectionCard>
   );
@@ -481,6 +532,8 @@ export function BudgetRevisionsSection({ fiscalYear }: { fiscalYear: number }) {
           {listing.statusText && <span className="break-words">{listing.statusText}</span>}
         </p>
       </SectionCard>
+
+      <ProposalsSection proposals={budgetProposalsForYear(fiscalYear)} eraYear={eraYear} />
 
       <OtherAccountsSection revisions={revisions} eraYear={eraYear} />
 

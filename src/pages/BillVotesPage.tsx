@@ -62,6 +62,7 @@ const resultOptions: { value: BillVoteResult; label: string }[] = [
   { value: "同意", label: "同意" },
   { value: "採択", label: "採択" },
   { value: "不採択", label: "不採択" },
+  { value: "請求棄却", label: "請求棄却" },
   { value: "継続審査", label: "継続審査" },
   { value: "撤回", label: "撤回" },
   { value: "その他", label: "その他" },

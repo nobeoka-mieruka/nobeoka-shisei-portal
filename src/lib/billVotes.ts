@@ -147,7 +147,19 @@ export type VoteMethodCategory = "unanimous" | "standing_vote" | "voice_vote" | 
 /** 個人別結果の公開状態。「aggregate」は採決方式は判明しているが個人別の内訳は確認できていない
  * （＝unconfirmed）状態、「not_disclosed」は個人別に非公開であることを一次資料で確認済みの状態。
  * この2つを混同しないために別の値として区別する。 */
-export type VoteDisclosureCategory = "individual" | "aggregate" | "not_disclosed" | "unknown";
+/**
+ * 個人（議員ごと）の賛否の公開状況。2026-12-07 管理者判断で、採決なし・議決結果未公表・継続審査・撤回を
+ * 「個人別賛否未確認」から分けた（調査で解消したものと、集計定義の変更で減ったものを区別するため）。
+ */
+export type VoteDisclosureCategory =
+  | "individual"
+  | "aggregate"
+  | "not_disclosed"
+  | "no_vote"
+  | "result_unpublished"
+  | "continued_review"
+  | "withdrawn"
+  | "unknown";
 
 const VOTE_METHOD_CATEGORY_MAP: Partial<Record<BillVoteMethod, VoteMethodCategory>> = {
   全会一致: "unanimous",
@@ -174,9 +186,13 @@ export const VOTE_METHOD_CATEGORY_LABELS_JA: Record<VoteMethodCategory, string> 
 
 export const VOTE_DISCLOSURE_CATEGORY_LABELS_JA: Record<VoteDisclosureCategory, string> = {
   individual: "個人別に公開",
-  aggregate: "採決方式は判明（個人別は未確認）",
-  not_disclosed: "個人別は非公開と確認済み",
-  unknown: "採決方式・公開状況とも不明",
+  aggregate: "個人別賛否未確認（採決方式は判明）",
+  not_disclosed: "個人別賛否非公表（会議録で確認済み）",
+  no_vote: "採決なし",
+  result_unpublished: "議決結果未公表",
+  continued_review: "継続審査",
+  withdrawn: "撤回",
+  unknown: "個人別賛否未確認（採決方式・公開状況とも不明）",
 };
 
 export function classifyVoteMethod(bill: BillVoteItem): VoteMethodCategory {
@@ -188,12 +204,19 @@ export function classifyVoteMethod(bill: BillVoteItem): VoteMethodCategory {
  * 個人別結果の公開状態を判定する。
  * 優先順位：①memberVotesが実在すれば"individual"（最も確実な事実）
  * ②individualVoteDisclosureStatus==="notDisclosed"なら"not_disclosed"（非公開と確認済み）
- * ③voteMethodが判明していれば"aggregate"（採決方式は分かるが個人別は未調査）
- * ④それ以外は"unknown"
+ * ③議決結果が「撤回」→"withdrawn"、「継続審査」→"continued_review"、採決方法が「採決なし」→"no_vote"、
+ *   議決結果が「確認中」→"result_unpublished"（議決結果未公表）
+ * ④voteMethodが判明していれば"aggregate"（採決方式は分かるが個人別は未確認）
+ * ⑤それ以外は"unknown"
  */
 export function classifyVoteDisclosure(bill: BillVoteItem): VoteDisclosureCategory {
   if (bill.memberVotes.length > 0) return "individual";
   if (bill.individualVoteDisclosureStatus === "notDisclosed") return "not_disclosed";
+  // 個人別の賛否がそもそも生じない／まだ生じていない状態は「未確認」と分ける（推測で補わない）。
+  if (bill.result === "撤回") return "withdrawn";
+  if (bill.result === "継続審査") return "continued_review";
+  if (bill.voteMethod === "採決なし") return "no_vote";
+  if (bill.result === "確認中") return "result_unpublished";
   if (bill.voteMethod) return "aggregate";
   return "unknown";
 }
@@ -209,7 +232,16 @@ export function summarizeVoteClassification(bills: BillVoteItem[]): VoteClassifi
     VoteMethodCategory,
     number
   >;
-  const byDisclosure = { individual: 0, aggregate: 0, not_disclosed: 0, unknown: 0 } as Record<VoteDisclosureCategory, number>;
+  const byDisclosure = {
+    individual: 0,
+    aggregate: 0,
+    not_disclosed: 0,
+    no_vote: 0,
+    result_unpublished: 0,
+    continued_review: 0,
+    withdrawn: 0,
+    unknown: 0,
+  } as Record<VoteDisclosureCategory, number>;
   for (const b of bills) {
     byMethod[classifyVoteMethod(b)]++;
     byDisclosure[classifyVoteDisclosure(b)]++;

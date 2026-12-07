@@ -36,7 +36,7 @@ import { SOURCE_RETRIEVAL_CATEGORY_LABEL } from "../lib/billSourceRetrieval";
 import { TRUST_LEVEL_LABEL } from "../lib/councilGlossary";
 import { citizenDataFileLabel, humanizeDataNote } from "../lib/citizenTermLabels";
 import { BROKEN_SOURCE_LINK_LABEL } from "../lib/brokenSourceLinks";
-import { formatJapaneseDateIfIso, toEraYearLabel } from "../config/site";
+import { formatJapaneseDateIfIso, toEraDateLabel } from "../config/site";
 import { latestCommitteeRosterAsOf } from "../lib/committees";
 import { getAllFormerMembers } from "../lib/formerMemberActivity";
 import { getPeopleDataStatus } from "../lib/people";
@@ -179,10 +179,9 @@ const questionCoverageScope = questionArchiveRangeLabel
   : "現任期（令和5年5月15日〜）";
 const committees = committeesData as Committee[];
 
-/** "2026-10-14" → "令和8年10月14日" */
+/** "2026-10-14" → "令和8年10月14日"（改元日を日単位で判定する。不正な形式は元の文字列のまま） */
 function formatEraDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${toEraYearLabel(y)}${m}月${d}日`;
+  return toEraDateLabel(iso) ?? iso;
 }
 const committeeActivityReports = committeeActivityReportsData as CommitteeActivityReport[];
 const politicalFundOrganizations = politicalFundOrganizationsData as PoliticalFundOrganization[];
@@ -454,7 +453,7 @@ function PromiseQualityRow({ item }: { item: PromiseQualityMetric }) {
         <p className="text-sm font-semibold text-on-surface">{item.label}</p>
         <p className="text-sm text-on-surface-variant">
           <span className="font-semibold text-on-surface">{formatCoverageRate(item.metric)}</span>（
-          {item.metric.collected}件／対象{item.metric.totalKnown ?? 0}件）
+          {item.metric.collected}件／{item.metric.totalKnown === null ? "対象数未確認" : `対象${item.metric.totalKnown}件`}）
         </p>
       </div>
       <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{item.description}</p>
@@ -703,7 +702,7 @@ export function DataStatusPage() {
     label: "議案・採決データベース",
     count: billVotes.length,
     unit: "件",
-    detail: `議案総数${formatCount(billVotes.length)}件のうち、出典（審議結果PDF等）確認済み${formatCount(billVotesSourceLinkedCount)}件／一次資料本文（会議録の提案理由説明等）を確認済み${formatCount(billVotesBodyVerifiedCount)}件／その本文に基づく詳細な説明あり${formatCount(billVotesDetailedExplanationCount)}件／詳しい内容は追加確認中${formatCount(billVotesAdditionalConfirmingCount)}件です（「追加確認中」は情報が無いという意味ではなく、議案名・議決結果・出典は確認済みで、議案固有の詳しい提案理由等をまだ整理できていない状態です）。議決結果は${formatCount(billVotes.length)}件全てを登録済み。個人（議員ごと）の賛否内訳（採決方式と公開状況を別軸に整理）：個人別に公開${voteClassification.byDisclosure.individual}件（記名投票等）／採決方式は判明しているが個人別は未確認${voteClassification.byDisclosure.aggregate}件（起立採決・簡易採決等で、会議録には方式の記載はあるが個人別の内訳までは未調査）／個人別は非公開と確認済み${voteClassification.byDisclosure.not_disclosed}件（会議録で非公開と確認済み）／採決方式・公開状況とも不明${voteClassification.byDisclosure.unknown}件（会議録自体が未公開）。品質項目の確認状況：提出者区分${formatCount(billVotesProposerTypeKnown)}／${formatCount(billVotes.length)}件・採決方法${formatCount(billVotesVoteMethodKnown)}／${formatCount(billVotes.length)}件・付託委員会${formatCount(billVotesCommitteeKnown)}／${formatCount(billVotes.length)}件（付託委員会が未確認の議案は、会期の会議録自体が延岡市議会「会議録検索システム」で未公開の会期に限られます。委員会付託を省略し本会議で直接議決された議案は「付託なし」として確認済みに含めています）。議案の詳細ページでは、提出から委員会審査・本会議採決までの流れを時系列で確認できます。上記の議案・条例・請願・陳情アーカイブとは別管理の既存データベースです。`,
+    detail: `議案総数${formatCount(billVotes.length)}件のうち、出典（審議結果PDF等）確認済み${formatCount(billVotesSourceLinkedCount)}件／一次資料本文（会議録の提案理由説明等）を確認済み${formatCount(billVotesBodyVerifiedCount)}件／その本文に基づく詳細な説明あり${formatCount(billVotesDetailedExplanationCount)}件／詳しい内容は追加確認中${formatCount(billVotesAdditionalConfirmingCount)}件です（「追加確認中」は情報が無いという意味ではなく、議案名・議決結果・出典は確認済みで、議案固有の詳しい提案理由等をまだ整理できていない状態です）。議決結果は${formatCount(billVotes.length)}件全てを登録済み。個人（議員ごと）の賛否内訳（採決方式と公開状況を別軸に整理）：個人別に公開${voteClassification.byDisclosure.individual}件（記名投票等）／個人別賛否非公表${voteClassification.byDisclosure.not_disclosed}件（会議録で個人別の記録がないことを確認済み）／個人別賛否未確認${voteClassification.byDisclosure.aggregate + voteClassification.byDisclosure.unknown}件（うち採決方式は判明${voteClassification.byDisclosure.aggregate}件・採決方式も不明${voteClassification.byDisclosure.unknown}件）／採決なし${voteClassification.byDisclosure.no_vote}件／議決結果未公表${voteClassification.byDisclosure.result_unpublished}件／継続審査${voteClassification.byDisclosure.continued_review}件／撤回${voteClassification.byDisclosure.withdrawn}件（採決なし・議決結果未公表・継続審査・撤回は、個人別の賛否がそもそも生じていない、またはまだ生じていない状態で、「未確認」とは区別しています）。品質項目の確認状況：提出者区分${formatCount(billVotesProposerTypeKnown)}／${formatCount(billVotes.length)}件・採決方法${formatCount(billVotesVoteMethodKnown)}／${formatCount(billVotes.length)}件・付託委員会${formatCount(billVotesCommitteeKnown)}／${formatCount(billVotes.length)}件（付託委員会が未確認の議案は、会期の会議録自体が延岡市議会「会議録検索システム」で未公開の会期に限られます。委員会付託を省略し本会議で直接議決された議案は「付託なし」として確認済みに含めています）。議案の詳細ページでは、提出から委員会審査・本会議採決までの流れを時系列で確認できます。上記の議案・条例・請願・陳情アーカイブとは別管理の既存データベースです。`,
     linkTo: "/bills/votes",
     linkLabel: "議案ごとの賛否を見る",
   };
@@ -1451,10 +1450,12 @@ export function DataStatusPage() {
           <div className="rounded-lg bg-surface-container-low p-3">
             <dt className="text-xs text-on-surface-variant">出典のタイトルが未登録</dt>
             <dd className="mt-0.5 text-lg font-semibold text-on-surface">
-              {dataQualitySummary.sourceHealth.warningsByCode?.MISSING_TITLE ?? "確認不可"}件
+              {dataQualitySummary.sourceHealth.warningsByCode?.MISSING_TITLE == null
+                ? "未計測"
+                : `${dataQualitySummary.sourceHealth.warningsByCode.MISSING_TITLE}件`}
             </dd>
             <dd className="mt-0.5 text-xs text-on-surface-variant">
-              出典検証の指摘{dataQualitySummary.sourceHealth.warnings ?? 0}件のうち、タイトルが空のもの
+              出典検証の指摘{dataQualitySummary.sourceHealth.warnings == null ? "（件数未計測）" : `${dataQualitySummary.sourceHealth.warnings}件`}のうち、タイトルが空のもの
             </dd>
           </div>
           <div className="rounded-lg bg-surface-container-low p-3">
@@ -1497,7 +1498,7 @@ export function DataStatusPage() {
         {sourceWarningBreakdown.length > 0 && (
           <details className="mt-1">
             <summary className="block cursor-pointer py-3.5 text-xs font-medium text-on-surface-variant hover:text-on-surface">
-              出典検証の指摘{dataQualitySummary.sourceHealth.warnings ?? 0}件の内訳を見る
+              出典検証の指摘{dataQualitySummary.sourceHealth.warnings == null ? "" : `${dataQualitySummary.sourceHealth.warnings}件`}の内訳を見る
             </summary>
             <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-on-surface-variant">
               {sourceWarningBreakdown.map(([code, count]) => (
