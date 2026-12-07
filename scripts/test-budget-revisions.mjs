@@ -240,4 +240,32 @@ check("同じ月の2つの補正を別の段階として扱い、未登録の段
   assert.deepEqual(unregistered.map((s) => s.stageLabel), ["12月補正"]);
 });
 
+// 2026-12-07：提出済み・未議決の予算案（budgetProposals.json）を議決済みの段階と混同しない。
+const proposals = readJson("src/data/budgetProposals.json");
+const dashboard = readJson("src/data/financeDashboard.json");
+
+check("予算案：状態は「提出済み・未議決（submitted）」だけで、可決・成立の状態を持たない", () => {
+  assert.ok(proposals.length > 0);
+  for (const p of proposals) assert.equal(p.status, "submitted", p.id);
+});
+
+check("予算案：同じ議案が議決済みの段階（budgetRevisions.json）に二重登録されていない", () => {
+  const enacted = new Set(revisions.flatMap((r) => r.accounts.map((a) => `${r.sessionId}|${a.billNumber}`)));
+  for (const p of proposals) for (const a of p.accounts) assert.ok(!enacted.has(`${p.sessionId}|${a.billNumber}`), `${p.id} ${a.billNumber}`);
+});
+
+check("予算案：財政ダッシュボードの一般会計は議決済みの最新段階のままで、案の額を含まない", () => {
+  const dec1 = proposals.find((p) => p.id === "fy2026-dec-1-proposal");
+  const general = dec1.accounts.find((a) => a.accountName === "一般会計");
+  assert.equal(general.billNumber, "議案第56号");
+  assert.equal(general.beforeThousandYen, dashboard.generalAccount.totalThousandYen);
+  assert.notEqual(dashboard.generalAccount.totalThousandYen, general.afterThousandYen);
+});
+
+check("予算案：12月補正（1次・2次分）の補正額合計が概要書（29933・30071）の「補正額合計」と一致する", () => {
+  const sum = (p) => p.accounts.reduce((s, a) => s + a.supplementaryThousandYen, 0);
+  assert.equal(sum(proposals.find((p) => p.id === "fy2026-dec-1-proposal")), 2637839);
+  assert.equal(sum(proposals.find((p) => p.id === "fy2026-dec-2-proposal")), 283442);
+});
+
 console.log(`\n${passCount}件成功`);
