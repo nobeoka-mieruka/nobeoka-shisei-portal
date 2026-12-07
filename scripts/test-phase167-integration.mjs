@@ -149,8 +149,16 @@ check("Phase166：mayorPromisesの新規議案紐付け2件（2023-06-gian-19, 2
  * 9件（議案第22〜28号の決算認定、議案第55号、陳情第7号。いずれも10月5日議決）を追加した。
  * いずれも会議録本文が未公表のため Level1 に分類される。
  * よって Level1=384 / Level2=179 / Level3=652 / sourceTextVerified=831（合計 1,215）となる。
+ *
+ * 【2026-12-07追記】令和8年9月定例会（第27回）の開会日（8月28日）の会議録（R080828A）が公開済みのため、
+ * 市長の提案理由説明を取得し、27件を更新した（いずれも Level1 から移動）。
+ * - Level3 へ 9件：議案第34〜39号（条例。「本案は、」の提案理由を原文のまま reason へ）、
+ *   議案第46〜48号（契約。相手方・金額の文を原文のまま mainChanges へ。第48号は reason も）。
+ * - Level2 へ 18件：議案第40〜45号（辺地総合整備計画。一括説明のみのため sharedProposalStatement へ）、
+ *   議案第22〜33号（決算・補正予算。提案理由説明の会議録リンクのみ追加し、本文は転記していない）。
+ * よって Level1=357 / Level2=198 / Level3=661 / sourceTextVerified=859（合計 1,216）となる。
  */
-check("議案品質データ（Phase207適用後＋Phase225・Phase262・2026-10-09の新規38件：Level1=384/Level2=179/Level3=652/sourceTextVerified=831）", () => {
+check("議案品質データ（Phase207適用後＋Phase225・Phase262・2026-10-09の新規38件＋2026-12-07の令和8年9月定例会27件：Level1=357/Level2=198/Level3=661/sourceTextVerified=859）", () => {
   const bv = JSON.parse(readFileSync(join(ROOT, "src/data/billVotes.json"), "utf8"));
   function isLevel3(b) {
     return b.summarySource === "manual" && Boolean(b.reason || (b.mainChanges && b.mainChanges.length > 0) || b.citizenImpact);
@@ -164,10 +172,10 @@ check("議案品質データ（Phase207適用後＋Phase225・Phase262・2026-10
     else if (isLevel2(b)) l2++;
     else l1++;
   }
-  assert.equal(l1, 384, `Level1が384件ではありません（${l1}件）`);
-  assert.equal(l2, 180, `Level2が180件ではありません（${l2}件）`);
-  assert.equal(l3, 652, `Level3が652件ではありません（${l3}件）`);
-  assert.equal(bv.filter((b) => b.sourceTextVerifiedAt).length, 832, "sourceTextVerifiedが832件ではありません（2026-12-02：議案第55号を市議会だより本文で確認し+1、議案第73号の追加はLevel1）");
+  assert.equal(l1, 357, `Level1が357件ではありません（${l1}件）`);
+  assert.equal(l2, 198, `Level2が198件ではありません（${l2}件）`);
+  assert.equal(l3, 661, `Level3が661件ではありません（${l3}件）`);
+  assert.equal(bv.filter((b) => b.sourceTextVerifiedAt).length, 859, "sourceTextVerifiedが859件ではありません（2026-12-02：議案第55号を市議会だより本文で確認し+1、議案第73号の追加はLevel1。2026-12-07：令和8年9月定例会の27件を会議録R080828Aで確認し+27）");
 });
 
 console.log(`\n${passCount}件成功`);
