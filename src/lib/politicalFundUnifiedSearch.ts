@@ -456,7 +456,22 @@ export function executeQuery(ds: UnifiedDataset, parsed: ParsedQuery): QueryResu
       meta: buildResultMeta(ds, items),
     };
   }
-  const result = searchTransactions(ds, "", filters);
+  let result = searchTransactions(ds, "", filters);
+  // 人物・団体・相手先・区分を1つも認識できなかった条件検索は、語句の部分一致（すべての語を含む）で絞り込む
+  const e = parsed.entities;
+  const noEntities =
+    !e.people.length && !e.organizations.length && !e.counterparties.length && !e.expenditureCategories.length && !e.incomeCategories.length && !e.purposeKeywords.length;
+  if (parsed.intent === "search" && noEntities) {
+    const tokens = parsed.text
+      .normalize("NFKC")
+      .split(/[\s　]+/)
+      .filter((tok) => tok && !/^(令和|平成|20\d{2}|過去|直近|最近|\d)/.test(tok) && !/(以上|以下|未満|超|寄附|寄付|献金|支払い?|支出|収入)$/.test(tok));
+    for (const tok of tokens) {
+      const ids = new Set(searchTransactions(ds, tok, filters).items.map((t) => t.id));
+      const kept = result.items.filter((t) => ids.has(t.id));
+      result = { ...result, items: kept, confirmedTotal: kept.reduce((s, t) => s + t.amount, 0), meta: buildResultMeta(ds, kept, result.excluded, filters.organizationIds) };
+    }
+  }
   const items = result.items;
   let groups: GroupedRow[];
   switch (parsed.intent) {

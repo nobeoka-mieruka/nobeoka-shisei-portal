@@ -300,6 +300,11 @@ test("空の結果は「収録資料内に該当明細なし」と収録範囲",
   assert.equal(r.meta.emptyMessage, "収録資料内に該当明細なし");
   assert.match(uni.emptyMessageWithScope(r.meta), /収録範囲/);
   assert.doesNotMatch(r.meta.emptyMessage, /存在しない|ありません/);
+  const u = uni.runUnifiedSearch(ds, "存在しない商事");
+  assert.equal(u.items.length, 0, "統合検索でも認識できない語は部分一致で絞り込む");
+  assert.equal(u.meta.emptyMessage, "収録資料内に該当明細なし");
+  const v = uni.runUnifiedSearch(ds, "印刷 令和7年");
+  assert.ok(v.items.length > 0 && v.items.every((t) => t.fiscalYear === 2025));
 });
 
 // ---------------------------------------------------------------------------

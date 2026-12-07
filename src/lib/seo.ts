@@ -588,6 +588,22 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/political-funds/search":
+      return makeResult(
+        {
+          path: "/political-funds/search",
+          pageTitle: "政治資金の明細検索",
+          description:
+            "宮崎県選挙管理委員会が公表した政治資金収支報告書の明細（寄附・支出の相手先、金額、日付、目的）を、人物名・企業名・政治団体名・費目・年・金額で検索できます。",
+          breadcrumbs: [
+            { label: "ホーム", to: "/" },
+            { label: "政治資金収支報告書", to: "/political-funds" },
+            { label: "明細検索" },
+          ],
+        },
+        options,
+      );
+
     case "/committees":
       return makeResult(
         {

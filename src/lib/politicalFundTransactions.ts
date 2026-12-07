@@ -20,6 +20,7 @@ import type {
   PoliticalFundTransactionsFile,
 } from "../types/politicalFundTransactions";
 import type { PoliticalFundSurveyData } from "./politicalFundProfileCore.ts";
+import { toEraYearLabel } from "../config/site.ts";
 
 /** 検索・集計に使うデータ一式。 */
 export interface TransactionDataset {
@@ -354,7 +355,7 @@ export function coverageScope(ds: TransactionDataset, organizationIds?: string[]
     .sort((a, b) => a - b);
   const notProcessed = rows.filter((c) => c.status === "not-processed").length;
   const orgCount = new Set(rows.map((c) => c.organizationId)).size;
-  const yearsText = ds.file.targetFiscalYears.map((y) => `令和${y - 2018}年分`).join("・");
+  const yearsText = ds.file.targetFiscalYears.map((y) => `${toEraYearLabel(y)}分`).join("・");
   return {
     targetYears: ds.file.targetFiscalYears,
     yearsCovered,
