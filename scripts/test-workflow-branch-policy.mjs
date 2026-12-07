@@ -110,27 +110,64 @@ ok(
   !/git push\s+origin\s+HEAD:main/.test(dryrunText) && !/git push\s+origin\s+main/.test(dryrunText),
 );
 
-/* ルール1：ブランチを作る・pushするステップは必ずopt-inで保護されている */
-const branchCreatingSteps = dryrunSteps.filter((s) => /git checkout -b|git push origin "\$BRANCH"/.test(s.body));
+/* ルール1：ブランチを作る・pushするステップは必ずopt-inで保護されている
+ * 2026-12-07：記録PRは固定ブランチ（bot/auto-update-dryrun）へ集約し、ブランチ・PRの操作は
+ * 共通の apply-data-pr.sh に任せる（以前は実行ごとに日時つきブランチを作り、PRが毎日増えていた）。 */
+ok(
+  `${DRYRUN_WORKFLOW}: 記録PRのブランチ名は固定（日時つきブランチを毎回作らない）`,
+  /^ {2}BOT_BRANCH:\s*bot\/auto-update-dryrun\s*$/m.test(dryrunText) && !/bot\/auto-update-dryrun-\$\(date/.test(dryrunText),
+);
+const branchCreatingSteps = dryrunSteps.filter((s) =>
+  /apply-data-pr\.sh|git checkout -b|git push origin "\$BRANCH"/.test(s.lines.filter((l) => !/^\s*#/.test(l)).join("\n")),
+);
 ok(`${DRYRUN_WORKFLOW}: ブランチを作るステップは1つだけ`, branchCreatingSteps.length === 1);
 for (const step of branchCreatingSteps) {
   ok(
     `${DRYRUN_WORKFLOW}: ブランチ作成ステップ「${step.name}」がopt-in変数で保護されている`,
     step.body.includes(OPT_IN_EXPRESSION),
   );
-  /* ルール2：PR作成に失敗したら、自分がpushしたブランチをSHA一致確認のうえ削除する */
+  ok(`${DRYRUN_WORKFLOW}: ブランチ作成は共通の apply-data-pr.sh で行う`, /bash scripts\/auto-update\/bot-pr\/apply-data-pr\.sh/.test(step.body));
+  ok(`${DRYRUN_WORKFLOW}: PRに含めてよいのは reports/auto-update だけ`, /ALLOWED_PATHS:\s*reports\/auto-update\s*$/m.test(step.body));
+}
+ok(
+  `${DRYRUN_WORKFLOW}: 日時の項目だけが変わった実行ではPRを作らない（実質的な変化の判定を使う）`,
+  /dryrun-substance\.mjs/.test(dryrunText) &&
+    /open-pr:[\s\S]*?^ {4}if:.*needs\.dryrun\.outputs\.substantive == 'true'/m.test(dryrunText),
+);
+/* ルール2：PR作成に失敗したら、自分がpushしたブランチをSHA一致確認のうえ削除する（apply-data-pr.sh） */
+{
+  const applyText = readFileSync("scripts/auto-update/bot-pr/apply-data-pr.sh", "utf8");
+  ok("apply-data-pr.sh: PR作成失敗時にpushしたSHAを記録している", /PUSHED_SHA=/.test(applyText) && /REMOTE_SHA=/.test(applyText));
   ok(
-    `${DRYRUN_WORKFLOW}: PR作成失敗時にpushしたSHAを記録している`,
-    /PUSHED_SHA=/.test(step.body) && /REMOTE_SHA=/.test(step.body),
+    "apply-data-pr.sh: リモートSHAが一致する場合だけブランチを削除する",
+    /if\s+\[\s+"\$REMOTE_SHA"\s+=\s+"\$PUSHED_SHA"\s+\][\s\S]{0,200}?git push origin --delete/.test(applyText),
   );
-  ok(
-    `${DRYRUN_WORKFLOW}: リモートSHAが一致する場合だけブランチを削除する`,
-    /if\s+\[\s+"\$REMOTE_SHA"\s+=\s+"\$PUSHED_SHA"\s+\][\s\S]{0,200}?git push origin --delete/.test(step.body),
-  );
-  ok(
-    `${DRYRUN_WORKFLOW}: SHAが一致しない場合は削除せず警告する`,
-    /else[\s\S]{0,300}?::warning::[\s\S]{0,200}?削除しませんでした/.test(step.body),
-  );
+  ok("apply-data-pr.sh: SHAが一致しない場合は削除せず警告する", /else[\s\S]{0,300}?::warning::[\s\S]{0,200}?削除しませんでした/.test(applyText));
+  ok("apply-data-pr.sh: push先は bot/ で始まるブランチだけ", /case "\$BOT_BRANCH" in\s*\n\s*bot\/\*\)/.test(applyText));
+}
+/* 実質的な変化の判定（dryrun-substance.mjs）の動作 */
+{
+  const { compareReports } = await import("./auto-update/bot-pr/dryrun-substance.mjs");
+  const base = {
+    target: "finance",
+    startedAt: "2026-12-04T00:00:00Z",
+    overallLevel: "YELLOW",
+    summary: { green: 1, yellow: 1 },
+    entries: [
+      { sourceUrl: "a", level: "GREEN", lastCheckedAt: "2026-12-04T00:00:00Z" },
+      { sourceUrl: "b", level: "YELLOW", lastCheckedAt: "2026-12-04T00:00:00Z" },
+    ],
+  };
+  const sameButLater = {
+    ...base,
+    startedAt: "2026-12-06T00:00:00Z",
+    entries: [...base.entries].reverse().map((e) => ({ ...e, lastCheckedAt: "2026-12-06T00:00:00Z" })),
+  };
+  const levelChanged = { ...base, entries: [base.entries[0], { ...base.entries[1], level: "RED" }] };
+  const prev = new Map([["finance", base]]);
+  ok("dryrun-substance: 日時の項目と並び順だけの違いは変化なし", compareReports([{ target: "finance", report: sameButLater }], prev).substantive === false);
+  ok("dryrun-substance: 判定（level）が変われば変化あり", compareReports([{ target: "finance", report: levelChanged }], prev).substantive === true);
+  ok("dryrun-substance: 比較元に記録が無いtargetは変化あり", compareReports([{ target: "bills", report: base }], prev).substantive === true);
 }
 
 /* opt-in変数が未設定なら、ブランチを作る経路が存在しないこと */

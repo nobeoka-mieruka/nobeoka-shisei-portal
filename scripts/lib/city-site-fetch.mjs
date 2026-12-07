@@ -55,10 +55,35 @@ export function resetNetworkFailureState() {
   consecutiveNetworkFailures = 0;
 }
 
+/**
+ * 2026-12-07：ホストごとの下限（既定値より緩めることはない）。
+ * 宮崎県サイト（政治資金収支報告書の公表ページ）は、1件ずつ・2秒以上の間隔で取得し、
+ * 429 のときは Retry-After が短くても60秒以上待つ。
+ */
+export const HOST_POLICIES = {
+  "www.pref.miyazaki.lg.jp": { minIntervalMs: 2000, min429BackoffMs: 60000 },
+};
+
+/** URLのホストに適用する下限（該当なしは既定値のまま）。 */
+export function hostPolicy(url) {
+  let host = "";
+  try {
+    host = new URL(url).hostname;
+  } catch {
+    // 不正なURLは isAllowedUrl で拒否されるため、ここでは既定値を返すだけ。
+  }
+  const p = HOST_POLICIES[host] ?? {};
+  return {
+    minIntervalMs: Math.max(DISPATCH_INTERVAL_MS, p.minIntervalMs ?? 0),
+    min429BackoffMs: p.min429BackoffMs ?? 0,
+  };
+}
+
 let lastDispatchAt = 0;
 
-async function throttle() {
-  const wait = DISPATCH_INTERVAL_MS - (Date.now() - lastDispatchAt);
+async function throttle(url) {
+  // 直列実行が前提のため、直前の要求（ホストを問わない）からの経過時間で待つ（より安全側）。
+  const wait = hostPolicy(url).minIntervalMs - (Date.now() - lastDispatchAt);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   lastDispatchAt = Date.now();
 }
@@ -119,7 +144,7 @@ export async function fetchCitySite(url, options = {}) {
   }
   let attempt5xx = 0;
   for (;;) {
-    await throttle();
+    await throttle(url);
     stats.checked++;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -153,10 +178,13 @@ export async function fetchCitySite(url, options = {}) {
     if (res.status === 429) {
       stats.count429++;
       const retryAfterSec = Number(res.headers.get("retry-after"));
-      const backoff = Number.isFinite(retryAfterSec) && retryAfterSec > 0 ? retryAfterSec * 1000 : BACKOFF_DELAYS_MS[0];
+      const backoff = Math.max(
+        Number.isFinite(retryAfterSec) && retryAfterSec > 0 ? retryAfterSec * 1000 : BACKOFF_DELAYS_MS[0],
+        hostPolicy(url).min429BackoffMs,
+      );
       await new Promise((r) => setTimeout(r, backoff));
       // 429は1回だけ待って再試行し、それでも429ならエラーとして呼び出し側に委ねる（連続再試行しない）。
-      await throttle();
+      await throttle(url);
       // Phase306：再試行にも初回と同じタイムアウトとリダイレクト先ドメイン検査を適用する
       // （以前は再試行だけタイムアウト無し・リダイレクト先未検査だった）。
       const retryController = new AbortController();

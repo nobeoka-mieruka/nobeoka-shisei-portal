@@ -26,7 +26,11 @@ export type ArchiveCrawlerCategory =
   | "fund"
   | "debt"
   | "policy"
-  | "theme";
+  | "theme"
+  // 2026-12-07：データ（archiveCrawlerTargets.json）と validate-data.mjs では既に使っていた区分を型にも反映。
+  | "politicalFund"
+  | "compensation"
+  | "publication";
 
 /** 巡回対象1件分の設定（src/data/archiveCrawlerTargets.jsonの1エントリ）。 */
 export interface ArchiveCrawlerTarget {
