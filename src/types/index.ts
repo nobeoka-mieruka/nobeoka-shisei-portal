@@ -1673,6 +1673,8 @@ export type BillVoteResult =
   | "一部採択"
   | "趣旨採択"
   | "不採択"
+  /** 公式の審議結果に「請求棄却」と記載されたもの（審査請求等）。否決・不採択とは別区分（2026-12-07 管理者判断）。 */
+  | "請求棄却"
   | "継続審査"
   | "撤回"
   | "廃案"
@@ -1811,6 +1813,19 @@ export interface BillVoteItem {
   summarySource?: "template" | "pdf" | "manual";
   submittedDate?: string;
   votingDate?: string;
+  /**
+   * 手続きの日付（2026-12-07 管理者判断）。提出日（submittedDate）・議決日（votingDate）とは別に、
+   * 審議日・継続審査決定日・撤回承認日を区別して持つ。公式資料で確認できない日付は推測せず、
+   * 項目を設定しないか null（未確認）とする。
+   */
+  procedureDates?: {
+    /** 本会議・委員会で審議された日（議決日と異なる場合）。 */
+    deliberatedOn?: string | null;
+    /** 継続審査とすることが決定された日。 */
+    continuedReviewDecidedOn?: string | null;
+    /** 撤回が承認された日。 */
+    withdrawalApprovedOn?: string | null;
+  };
   committee?: string;
   proposer?: string;
   /** 提出者区分（市長提出／議員提出など）。公式資料で区分が確認できた場合のみ設定する。 */

@@ -17,7 +17,7 @@ import {
   promiseLabel,
 } from "../../lib/budgetRevisions";
 import type { BudgetRevision, BudgetRevisionAccount, BudgetRevisionProject, BudgetSource } from "../../types/budgetRevision";
-import type { BudgetProposal } from "../../types/budgetProposal";
+import { BUDGET_PROPOSAL_STATUS_LABELS_JA, type BudgetProposal } from "../../types/budgetProposal";
 
 const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -137,12 +137,14 @@ function OtherAccountsSection({ revisions, eraYear }: { revisions: BudgetRevisio
  * 議会に提出済み・未議決の補正予算案（budgetProposals.json）。議決済みの予算とは別のカードにし、
  * 「予算の変化」「現在の予算額」には含めない。議決結果は議案等審議結果で確認できてから議決済みとして登録する。
  */
-function ProposalsSection({ proposals, eraYear }: { proposals: BudgetProposal[]; eraYear: string }) {
+function ProposalsSection({ proposals: allProposals, eraYear }: { proposals: BudgetProposal[]; eraYear: string }) {
+  // 議決済み・修正可決の案は議決済みの予算（上の各カード）に登録済みのため、ここでは重ねて表示しない。
+  const proposals = allProposals.filter((p) => p.status !== "enacted" && p.status !== "amendedEnacted");
   if (proposals.length === 0) return null;
   return (
-    <SectionCard title={`${eraYear} 議会に提出中の補正予算案（未議決）`}>
+    <SectionCard title={`${eraYear} 議会に提出された補正予算案（議決済みの予算とは別枠）`}>
       <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
-        単位：千円。ここに掲載している補正予算は、市長が議会に提出した「案」で、まだ議決されていません（可決・否決とも未確定）。
+        単位：千円。ここに掲載している補正予算は、市長が議会に提出した（または提出予定の）「案」です。状態（提出予定・提出済み・審議中・否決・撤回）を各案に表示しています。
         そのため、上の「一般会計予算の変化」や「現在の予算額」には含めていません。議決結果が議会の公表資料で確認できた後、議決済みの予算として掲載します。
       </p>
       <ul className="space-y-3">
@@ -150,7 +152,7 @@ function ProposalsSection({ proposals, eraYear }: { proposals: BudgetProposal[];
           <li key={p.id} className="rounded-lg border border-outline-variant p-3">
             <p className="text-sm font-semibold text-on-surface">
               {p.label}
-              <span className="ml-2 text-xs font-normal text-on-surface-variant">状態：提出済み・未議決（{formatJapaneseDate(p.statusCheckedAt)}確認）</span>
+              <span className="ml-2 text-xs font-normal text-on-surface-variant">状態：{BUDGET_PROPOSAL_STATUS_LABELS_JA[p.status]}（{formatJapaneseDate(p.statusCheckedAt)}確認）</span>
             </p>
             <ul className="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2">
               {p.accounts.map((a) => (

@@ -211,6 +211,7 @@ const VALID_BILL_VOTE_RESULTS = new Set([
   "一部採択",
   "趣旨採択",
   "不採択",
+  "請求棄却",
   "継続審査",
   "撤回",
   "廃案",
@@ -322,6 +323,16 @@ for (const b of billVotes) {
     err(tag, `summaryGeneratedAtの形式が不正です: ${b.summaryGeneratedAt}`);
   }
   if (b.submittedDate && !DATE_RE.test(b.submittedDate)) err(tag, `submittedDateの形式が不正です: ${b.submittedDate}`);
+  if (b.procedureDates !== undefined) {
+    if (b.procedureDates === null || typeof b.procedureDates !== "object") err(tag, "procedureDatesはオブジェクトにしてください");
+    else {
+      const allowedProcedureKeys = new Set(["deliberatedOn", "continuedReviewDecidedOn", "withdrawalApprovedOn"]);
+      for (const [k, d] of Object.entries(b.procedureDates)) {
+        if (!allowedProcedureKeys.has(k)) err(tag, `procedureDatesに未定義の項目があります: ${k}`);
+        else if (d !== null && !DATE_RE.test(d)) err(tag, `procedureDates.${k}の形式が不正です: ${d}`);
+      }
+    }
+  }
   if (b.votingDate && !DATE_RE.test(b.votingDate)) err(tag, `votingDateの形式が不正です: ${b.votingDate}`);
   if (b.memberVoteRecordedDate) {
     if (!DATE_RE.test(b.memberVoteRecordedDate)) err(tag, `memberVoteRecordedDateの形式が不正です: ${b.memberVoteRecordedDate}`);
@@ -415,7 +426,7 @@ for (const b of billVotes) {
 }
 
 // Phase117：voteMethod分類（recorded_vote/standing_vote/voice_vote/unanimous/no_vote/unknown）と
-// disclosureStatus分類（individual/aggregate/not_disclosed/unknown）の2軸それぞれについて、
+// disclosureStatus分類（individual/aggregate/not_disclosed/no_vote/result_unpublished/continued_review/withdrawn/unknown）の2軸それぞれについて、
 // 合計が議案総数と必ず一致することを保証する（分類ロジックの回帰・二重計上・漏れを検知する保険）。
 // 2軸を混同しないよう、それぞれ独立に集計・検証する。
 {
@@ -1700,8 +1711,11 @@ try {
       if (stageKeys.has(stageKey)) err(tag, `年度・定例会・回次の組（${stageKey}）が重複しています`);
       stageKeys.add(stageKey);
       if (isBlank(p.label)) err(tag, "labelが空です");
-      // 未議決の案だけを持つ。議決済みは budgetRevisions.json へ登録する（「可決」等の状態をここに作らない）。
-      if (p.status !== "submitted") err(tag, `statusは「submitted」（提出済み・未議決）のみ使えます: ${p.status}`);
+      // 状態（2026-12-07 管理者判断）：提出予定・提出済み・審議中・議決済み・修正可決・否決・撤回。
+      // 議決済み・修正可決は budgetRevisions.json に議決済みの段階が登録されている場合だけ使える。
+      const PROPOSAL_STATUSES = new Set(["planned", "submitted", "underDeliberation", "enacted", "amendedEnacted", "rejected", "withdrawn"]);
+      if (!PROPOSAL_STATUSES.has(p.status)) err(tag, `statusが不正です: ${p.status}`);
+      const proposalDecidedAsEnacted = p.status === "enacted" || p.status === "amendedEnacted";
       if (!DATE_RE.test(p.statusCheckedAt ?? "")) err(tag, `statusCheckedAtの形式が不正です: ${p.statusCheckedAt}`);
       else if (p.statusCheckedAt > todayJst) err(tag, `statusCheckedAtが未来の日付です: ${p.statusCheckedAt}`);
       if (isBlank(p.statusNote)) err(tag, "statusNote（未議決であることの確認方法）が空です");
@@ -1751,9 +1765,11 @@ try {
           }
         }
         // 議決済みとして登録された議案が残っていたら、案のまま二重に表示しないよう知らせる（TASK-217）。
-        if (enactedBills.has(`${p.sessionId}|${a.billNumber}`)) err(aTag, "budgetRevisions.jsonに議決済みとして登録済みです。budgetProposals.jsonから取り除いてください");
+        const inRevisions = enactedBills.has(`${p.sessionId}|${a.billNumber}`);
+        if (inRevisions && !proposalDecidedAsEnacted) err(aTag, "budgetRevisions.jsonに議決済みとして登録済みです。statusを議決済み（enacted／amendedEnacted）へ更新してください");
+        if (!inRevisions && proposalDecidedAsEnacted) err(aTag, "statusが議決済みですが、budgetRevisions.jsonに議決済みの段階が登録されていません");
         const vote = billVotes.find((b) => b.sessionId === p.sessionId && b.billNumber === a.billNumber);
-        if (vote?.result) warn(aTag, `billVotes.jsonに議決結果（${vote.result}）が登録されています。議決済みの段階としてbudgetRevisions.jsonへ移してください`);
+        if (vote?.result && !proposalDecidedAsEnacted && p.status !== "rejected" && p.status !== "withdrawn") warn(aTag, `billVotes.jsonに議決結果（${vote.result}）が登録されています。議決済みの段階としてbudgetRevisions.jsonへ移してください`);
       }
       if (total !== p.totalSupplementaryThousandYen) err(tag, `会計別の補正額の合計（${total}千円）がtotalSupplementaryThousandYen（${p.totalSupplementaryThousandYen}千円）と一致しません`);
     }
@@ -3252,6 +3268,7 @@ try {
     "一部採択",
     "趣旨採択",
     "不採択",
+    "請求棄却",
     "継続審査",
     "撤回",
     "廃案",
