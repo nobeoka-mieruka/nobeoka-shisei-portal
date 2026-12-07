@@ -56,6 +56,16 @@ function orgName(ds: UnifiedDataset, id: string): string {
   return ds.organizations.find((o) => o.id === id)?.name ?? id;
 }
 
+/**
+ * 日付の表示。県の「収支報告書の要旨」から寄附だけを収録した報告書（coverage の status が summary-income-only）の明細は、
+ * 要旨に寄附年月日の記載が無いため「記載なし」と示す。報告書本体の明細で日付が null のものは、訂正印等で判読できなかったもの。
+ */
+function transactionDateLabel(ds: UnifiedDataset, t: PoliticalFundTransaction): string {
+  if (t.date) return t.date;
+  const status = ds.file.coverage.find((c) => c.reportId === t.reportId)?.status as string | undefined;
+  return status === "summary-income-only" ? "日付の記載なし（要旨）" : "日付判読不能";
+}
+
 function TransactionCard({ ds, t }: { ds: UnifiedDataset; t: PoliticalFundTransaction }) {
   const key = counterpartyKeyOf(t);
   return (
@@ -63,7 +73,7 @@ function TransactionCard({ ds, t }: { ds: UnifiedDataset; t: PoliticalFundTransa
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-semibold text-on-surface">{yen(t.amount)}</span>
         <span className="text-xs text-on-surface-variant">
-          {t.date ?? "日付判読不能"}（{era(t.fiscalYear)}）
+          {transactionDateLabel(ds, t)}（{era(t.fiscalYear)}）
         </span>
       </div>
       <p className="mt-1 text-on-surface">
