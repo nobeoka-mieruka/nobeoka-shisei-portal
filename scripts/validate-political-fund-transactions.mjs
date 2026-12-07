@@ -41,7 +41,8 @@ const LEGAL_RE = /株式会社|有限会社|合同会社|合資会社|合名会�
 const GROUP_RE = /党|支部|連合会|連盟|後援会|政治団体|の会$|会$/;
 const PUBLIC_RE = /^(国|宮崎県|延岡市)|郵便局|市役所|県庁|税務署|法務局/;
 const ORG_RE = /協会|組合|連合会|商工会議所|商工会/;
-const ADDRESS_RE = /丁目|番地|\d+[-－ー]\d+[-－ー]\d+|〒/;
+const SUMMARY_URL_RE = /^https:\/\/www\.pref\.miyazaki\.lg\.jp\/documents\/\d+\/[\w-]+\.pdf$/;
+const ADDRESS_RE =/丁目|番地|\d+[-－ー]\d+[-－ー]\d+|〒/;
 
 const reportById = new Map(reports.map((r) => [r.id, r]));
 const orgIds = new Set(orgs.map((o) => o.id));
@@ -61,7 +62,7 @@ for (const c of data.coverage) {
   if (coverageByReport.has(c.reportId)) errors.push(`coverage: ${c.reportId} が重複しています`);
   coverageByReport.set(c.reportId, c);
   if (!reportById.has(c.reportId)) errors.push(`coverage: 存在しない報告書 ${c.reportId}`);
-  if (!["processed", "no-activity", "not-processed"].includes(c.status)) errors.push(`coverage: ${c.reportId} の status が不正（${c.status}）`);
+  if (!["processed", "no-activity", "not-processed", "summary-income-only"].includes(c.status)) errors.push(`coverage: ${c.reportId} の status が不正（${c.status}）`);
 }
 for (const r of reports) if (!coverageByReport.has(r.id)) errors.push(`coverage: 報告書 ${r.id} の収録範囲がありません`);
 
@@ -81,9 +82,15 @@ for (const t of data.transactions) {
   if (t.fiscalYear !== yearOf(rep.fiscalYear)) errors.push(`${tag}: fiscalYear が報告書の年分と一致しません`);
   if (JSON.stringify([...t.relatedPoliticianIds].sort()) !== JSON.stringify(derivedPoliticians(t.organizationId)))
     errors.push(`${tag}: relatedPoliticianIds がIDの紐付けから導いた値と異なります`);
-  if (t.sourceUrl !== rep.sourceUrl) errors.push(`${tag}: sourceUrl が報告書の出典と一致しません`);
   const cov = coverageByReport.get(t.reportId);
-  if (cov?.status !== "processed") errors.push(`${tag}: 収録範囲が processed でない報告書の明細です`);
+  if (cov?.status === "summary-income-only") {
+    // 県の公式「収支報告書の要旨」から転記した寄附（収入）だけを認める
+    if (!SUMMARY_URL_RE.test(t.sourceUrl)) errors.push(`${tag}: 要旨由来の明細の sourceUrl が県の公式PDFではありません`);
+    if (t.direction !== "income") errors.push(`${tag}: 要旨由来の明細は収入（寄附）だけです`);
+  } else {
+    if (t.sourceUrl !== rep.sourceUrl) errors.push(`${tag}: sourceUrl が報告書の出典と一致しません`);
+    if (cov?.status !== "processed") errors.push(`${tag}: 収録範囲が processed でない報告書の明細です`);
+  }
   if (!Number.isInteger(t.pageNumber) || t.pageNumber < 1 || (cov?.pdfPageCount && t.pageNumber > cov.pdfPageCount))
     errors.push(`${tag}: pageNumber が不正です（${t.pageNumber}）`);
   if (t.direction === "income") {
@@ -125,6 +132,16 @@ for (const t of data.transactions) {
   if (t.verificationStatus === "verified" && !/^\d{4}-\d{2}-\d{2}$/.test(t.verifiedAt ?? "")) errors.push(`${tag}: verified なのに verifiedAt がありません`);
   if (!["original", "corrected", "superseded"].includes(t.correctionStatus)) errors.push(`${tag}: correctionStatus が不正です`);
   if (t.interGroupTransferWith !== null && !orgIds.has(t.interGroupTransferWith)) errors.push(`${tag}: interGroupTransferWith が存在しない団体です`);
+}
+
+// 明細を持つ収録範囲（processed / summary-income-only）は itemizedLineCount が明細の件数と一致すること
+const linesByReport = new Map();
+for (const t of data.transactions) linesByReport.set(t.reportId, (linesByReport.get(t.reportId) ?? 0) + 1);
+for (const c of data.coverage) {
+  if (c.status === "processed" || c.status === "summary-income-only") {
+    if (c.itemizedLineCount !== (linesByReport.get(c.reportId) ?? 0))
+      errors.push(`coverage: ${c.reportId} の itemizedLineCount（${c.itemizedLineCount}）が明細の件数（${linesByReport.get(c.reportId) ?? 0}）と一致しません`);
+  }
 }
 
 for (const r of reconcileWithReports({ file: data, reports, organizations: orgs, survey })) {

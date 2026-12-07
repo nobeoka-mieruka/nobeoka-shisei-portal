@@ -88,7 +88,12 @@ export interface PoliticalFundTransaction {
   notes: string | null;
 }
 
-export type PoliticalFundTransactionCoverageStatus = "processed" | "no-activity" | "not-processed";
+/**
+ * processed：報告書PDFの明細を抽出済み。no-activity：収支0円。not-processed：未処理。
+ * summary-income-only：報告書PDFは未処理だが、県の公式「収支報告書の要旨」の寄附者一覧から収入（寄附）だけを抽出済み
+ * （支出の相手先は要旨に載らないため未抽出）。
+ */
+export type PoliticalFundTransactionCoverageStatus = "processed" | "no-activity" | "not-processed" | "summary-income-only";
 
 export interface PoliticalFundTransactionCoverage {
   reportId: string;
