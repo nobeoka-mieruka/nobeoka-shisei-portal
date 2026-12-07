@@ -480,6 +480,12 @@ export function PoliticalFundProfileSection({ politicianId, politicianName }: Po
         >
           政治資金収支報告書の一覧を見る
         </Link>
+        <Link
+          to={`/political-funds/search?person=${politicianId}`}
+          className={`inline-flex min-h-11 items-center rounded-full bg-surface-container-high px-4 py-2 text-sm font-medium text-on-surface transition hover:bg-surface-container-highest ${linkClass}`}
+        >
+          関連政治団体の明細（寄附元・支出先）を見る
+        </Link>
       </div>
     </SectionCard>
   );

@@ -39,6 +39,9 @@ const MayorPressConferenceDetailPage = lazy(() =>
 const PoliticalFundsPage = lazy(() =>
   import("./pages/PoliticalFundsPage").then((m) => ({ default: m.PoliticalFundsPage })),
 );
+const PoliticalFundSearchPage = lazy(() =>
+  import("./pages/PoliticalFundSearchPage").then((m) => ({ default: m.PoliticalFundSearchPage })),
+);
 const PoliticalFundOrganizationDetailPage = lazy(() =>
   import("./pages/PoliticalFundOrganizationDetailPage").then((m) => ({ default: m.PoliticalFundOrganizationDetailPage })),
 );
@@ -267,6 +270,7 @@ function App() {
               <Route path="/mayor/press-conferences" element={<MayorPressConferencesPage />} />
               <Route path="/mayor/press-conferences/:date" element={<MayorPressConferenceDetailPage />} />
               <Route path="/political-funds" element={<PoliticalFundsPage />} />
+              <Route path="/political-funds/search" element={<PoliticalFundSearchPage />} />
               <Route path="/political-funds/:id" element={<PoliticalFundOrganizationDetailPage />} />
               <Route path="/committees" element={<CommitteesPage />} />
               <Route path="/committees/leadership-history" element={<CouncilLeadershipHistoryPage />} />

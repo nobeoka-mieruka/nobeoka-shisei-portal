@@ -322,6 +322,14 @@ export function PoliticalFundsPage() {
         <p className="mt-2 text-sm leading-relaxed text-on-primary-container/80">
           掲載している金額は政治団体の収支であり、政治家本人の個人的な収入・資産ではありません。
         </p>
+        <p className="mt-3">
+          <Link
+            to="/political-funds/search"
+            className="inline-flex min-h-11 items-center rounded-full bg-surface px-4 py-2 text-sm font-medium text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            明細検索（企業名・人物名・費目で探す）
+          </Link>
+        </p>
       </div>
 
       <GlossaryNote

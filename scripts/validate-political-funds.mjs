@@ -204,4 +204,7 @@ for (const e of errors) console.error(`[ERR] ${e}`);
 
 console.log(`[validate-political-funds] errors=${errors.length} warnings=${warnings.length} info=${info.length}`);
 
+// 明細（politicalFundTransactions.json）の検証。エラーがあれば process.exitCode=1 になる。
+await import("./validate-political-fund-transactions.mjs");
+
 if (errors.length > 0) process.exit(1);

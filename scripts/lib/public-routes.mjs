@@ -103,6 +103,7 @@ export const STATIC_INDEXABLE_PAGES = [
   "/council-activity",
   "/council-activity/history",
   "/political-funds",
+  "/political-funds/search",
   "/committees",
   "/committees/leadership-history",
   "/history",
@@ -464,6 +465,8 @@ function staticPageLastmod(path, data) {
         [maxValidDate(data.politicalFundOrganizations.map((o) => o.verifiedAt))],
         ["src/data/politicalFundOrganizations.json", "src/data/politicalFundReports.json"],
       );
+    case "/political-funds/search":
+      return resolveLastmod(path, [], ["src/data/politicalFundTransactions.json", "src/pages/PoliticalFundSearchPage.tsx"]);
     case "/committees":
       return resolveLastmod(
         path,
