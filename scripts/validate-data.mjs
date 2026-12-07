@@ -1660,6 +1660,102 @@ try {
   }
 }
 
+// --- budgetProposals.json（2026-12-07：議会に提出済み・未議決の予算案。議決済みの budgetRevisions.json とは別に持つ） ---
+{
+  const tagBase = "budgetProposals.json";
+  let proposals = null;
+  try {
+    proposals = readJson("src/data/budgetProposals.json");
+  } catch (e) {
+    if (e?.code === "ENOENT") warn(tagBase, "読み込めませんでした（存在しない場合はスキップ）");
+    else throw e;
+  }
+  if (proposals) {
+    const todayJst = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const isInt = (v) => Number.isInteger(v);
+    const sessionIds = new Set((councilSessions ?? []).map((s) => s.id));
+    let enacted = [];
+    try {
+      enacted = readJson("src/data/budgetRevisions.json");
+    } catch {
+      // budgetRevisions.jsonの読み込み失敗は上の節で報告済み
+    }
+    const enactedBills = new Set(enacted.flatMap((r) => r.accounts.map((a) => `${r.sessionId}|${a.billNumber}`)));
+    const ids = new Set();
+    const stageKeys = new Set();
+    for (const p of proposals) {
+      const tag = `${tagBase} (${p.id ?? "id不明"})`;
+      if (isBlank(p.id)) err(tag, "idが空です");
+      else if (ids.has(p.id)) err(tag, `idが重複しています: ${p.id}`);
+      ids.add(p.id);
+      if (!isInt(p.fiscalYear)) err(tag, `fiscalYearが整数ではありません: ${p.fiscalYear}`);
+      if (!p.id?.startsWith(`fy${p.fiscalYear}-`) || !p.id.endsWith("-proposal")) err(tag, "idは「fy{年度}-…-proposal」の形にしてください");
+      if (!sessionIds.has(p.sessionId)) err(tag, `sessionId（${p.sessionId}）がcouncilSessions.jsonに存在しません`);
+      if (!isInt(p.round) || p.round < 1) err(tag, `roundは1以上の整数にしてください: ${p.round}`);
+      const stageKey = `${p.fiscalYear}|${p.sessionId}|${p.round}`;
+      if (stageKeys.has(stageKey)) err(tag, `年度・定例会・回次の組（${stageKey}）が重複しています`);
+      stageKeys.add(stageKey);
+      if (isBlank(p.label)) err(tag, "labelが空です");
+      // 未議決の案だけを持つ。議決済みは budgetRevisions.json へ登録する（「可決」等の状態をここに作らない）。
+      if (p.status !== "submitted") err(tag, `statusは「submitted」（提出済み・未議決）のみ使えます: ${p.status}`);
+      if (!DATE_RE.test(p.statusCheckedAt ?? "")) err(tag, `statusCheckedAtの形式が不正です: ${p.statusCheckedAt}`);
+      else if (p.statusCheckedAt > todayJst) err(tag, `statusCheckedAtが未来の日付です: ${p.statusCheckedAt}`);
+      if (isBlank(p.statusNote)) err(tag, "statusNote（未議決であることの確認方法）が空です");
+      const sources = Array.isArray(p.sources) ? p.sources : [];
+      if (sources.length === 0) err(tag, "sourcesが空です");
+      for (const [k, s] of sources.entries()) {
+        const sTag = `${tag} (sources[${k}])`;
+        if (isBlank(s.title)) err(sTag, "titleが空です");
+        if (!URL_RE.test(s.url ?? "")) err(sTag, `urlの形式が不正です: ${s.url}`);
+        if (!["概要書", "予算書"].includes(s.sourceType)) err(sTag, `sourceTypeが未定義です: ${s.sourceType}`);
+        if (!isInt(s.pdfPage) || s.pdfPage < 1) err(sTag, `pdfPageが不正です: ${s.pdfPage}`);
+        if (s.documentDate !== null && !DATE_RE.test(s.documentDate ?? "")) err(sTag, `documentDateの形式が不正です: ${s.documentDate}`);
+        if (!DATE_RE.test(s.retrievedAt ?? "")) err(sTag, `retrievedAtの形式が不正です: ${s.retrievedAt}`);
+        else if (s.retrievedAt > todayJst) err(sTag, `retrievedAtが未来の日付です: ${s.retrievedAt}`);
+        if ((s.lastCheckedAt === undefined) !== (s.httpStatus === undefined)) err(sTag, "lastCheckedAtとhttpStatusは組で記録してください");
+        checkTrustLevel({ err }, s.trustLevel, sTag);
+      }
+      let total = 0;
+      const billNumbers = new Set();
+      for (const a of p.accounts ?? []) {
+        const aTag = `${tag} (${a.billNumber ?? "議案番号不明"})`;
+        if (!/^議案第\d+号$/.test(a.billNumber ?? "")) err(aTag, `billNumberの形式が不正です: ${a.billNumber}`);
+        if (billNumbers.has(a.billNumber)) err(aTag, "同じ議案番号が重複しています");
+        billNumbers.add(a.billNumber);
+        if (!["一般会計", "特別会計", "企業会計"].includes(a.accountCategory)) err(aTag, `accountCategoryが未定義です: ${a.accountCategory}`);
+        for (const key of ["beforeThousandYen", "supplementaryThousandYen", "afterThousandYen"]) {
+          if (!isInt(a[key])) err(aTag, `${key}が整数（千円）ではありません: ${a[key]}`);
+        }
+        if (a.beforeThousandYen + a.supplementaryThousandYen !== a.afterThousandYen) err(aTag, "補正前＋補正額が補正後と一致しません");
+        total += a.supplementaryThousandYen ?? 0;
+        if (!sources[a.sourceIndex]) err(aTag, `sourceIndex（${a.sourceIndex}）に対応する出典がありません`);
+        if (a.submittedDate === null) {
+          if (a.submittedDateSourceIndex !== null) err(aTag, "submittedDateがnullならsubmittedDateSourceIndexもnullにしてください");
+        } else {
+          if (!DATE_RE.test(a.submittedDate ?? "")) err(aTag, `submittedDateの形式が不正です: ${a.submittedDate}`);
+          if (sources[a.submittedDateSourceIndex]?.sourceType !== "予算書") err(aTag, "submittedDateの根拠は予算書（議案本文）にしてください");
+        }
+        // 1次分の補正前の額は、登録済みの議決済み予算（同じ会計の最新段階の補正後）と一致するはず。
+        if (p.round === 1) {
+          const latestEnacted = enacted
+            .filter((r) => r.fiscalYear === p.fiscalYear)
+            .sort((x, y) => y.sequence - x.sequence)
+            .map((r) => r.accounts.find((x) => x.accountName === a.accountName))
+            .find(Boolean);
+          if (latestEnacted && latestEnacted.afterThousandYen !== a.beforeThousandYen) {
+            err(aTag, `補正前の額（${a.beforeThousandYen}千円）が議決済みの最新段階の補正後（${latestEnacted.afterThousandYen}千円）と一致しません`);
+          }
+        }
+        // 議決済みとして登録された議案が残っていたら、案のまま二重に表示しないよう知らせる（TASK-217）。
+        if (enactedBills.has(`${p.sessionId}|${a.billNumber}`)) err(aTag, "budgetRevisions.jsonに議決済みとして登録済みです。budgetProposals.jsonから取り除いてください");
+        const vote = billVotes.find((b) => b.sessionId === p.sessionId && b.billNumber === a.billNumber);
+        if (vote?.result) warn(aTag, `billVotes.jsonに議決結果（${vote.result}）が登録されています。議決済みの段階としてbudgetRevisions.jsonへ移してください`);
+      }
+      if (total !== p.totalSupplementaryThousandYen) err(tag, `会計別の補正額の合計（${total}千円）がtotalSupplementaryThousandYen（${p.totalSupplementaryThousandYen}千円）と一致しません`);
+    }
+  }
+}
+
 // --- politicalFundOrganizations.json / politicalFundReports.json（政治資金収支報告書。TASK-016Aから実データを順次登録） ---
 try {
   const politicalFundOrganizations = readJson("src/data/politicalFundOrganizations.json");
