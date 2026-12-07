@@ -43,6 +43,7 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { LastUpdated } from "../components/LastUpdated";
 import { FilterSelect } from "../components/FilterSelect";
 import { CsvDownloadButton } from "../components/CsvDownloadButton";
+import { PoliticalFundCoveragePanel } from "../components/politicalFunds/PoliticalFundCoveragePanel";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
 import { getSeoForPath } from "../lib/seo";
@@ -388,6 +389,15 @@ export function PoliticalFundsPage() {
             </div>
           </dl>
           <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">調査の範囲：{politicalFundSurveyCoverage.scope}</p>
+        </div>
+        <div id="pf-transaction-coverage" className="scroll-mt-20 rounded-xl bg-surface-container-low p-4 text-sm shadow-e1">
+          <p className="mb-2 font-medium text-on-surface">収支明細（企業名・政治団体名の検索）の収録状況</p>
+          <PoliticalFundCoveragePanel reports={politicalFundDataset.reports} organizations={politicalFundDataset.organizations} />
+          <p className="mt-3">
+            <Link to="/political-funds/search" className={`inline-flex min-h-11 items-center text-sm font-medium text-primary underline ${linkClass}`}>
+              明細検索を開く →
+            </Link>
+          </p>
         </div>
         <div className="rounded-xl bg-surface-container-low p-4 text-sm shadow-e1">
           <p className="font-medium text-on-surface">年分別の報告書の件数</p>

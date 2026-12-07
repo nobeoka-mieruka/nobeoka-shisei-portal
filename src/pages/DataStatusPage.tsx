@@ -86,6 +86,7 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { LastUpdated } from "../components/LastUpdated";
 import { SectionCard } from "../components/SectionCard";
+import { PoliticalFundCoveragePanel } from "../components/politicalFunds/PoliticalFundCoveragePanel";
 import { ChartBarIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
@@ -1572,6 +1573,13 @@ export function DataStatusPage() {
             <DomainRow key={d.label} domain={d} />
           ))}
         </ul>
+      </SectionCard>
+
+      <SectionCard title="政治資金収支報告書の明細の収録状況" id="political-fund-transaction-coverage">
+        <PoliticalFundCoveragePanel reports={politicalFundReports} organizations={politicalFundOrganizations} />
+        <Link to="/political-funds/search" className={`mt-2 inline-flex min-h-11 items-center text-xs font-medium text-primary underline ${linkClass}`}>
+          政治資金の明細検索を見る →
+        </Link>
       </SectionCard>
 
       <SectionCard title="横断機能（検索・比較・年表）">
