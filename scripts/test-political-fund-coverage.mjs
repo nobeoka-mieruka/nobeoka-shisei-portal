@@ -51,6 +51,7 @@ function expectedState(report) {
     return items.some(confirmed) ? "verified-items" : "checking";
   }
   if (status === "no-activity") return "no-activity";
+  if (status === "summary-income-only") return "summary-income-only";
   if (status === "not-processed") return "not-extracted";
   if (status === "unavailable") return "unavailable";
   return "checking";
@@ -73,7 +74,7 @@ const summary = lib.summarizeTransactionCoverage(input);
 test("登録報告書数＝報告書データの件数、各状態の件数の合計と一致", () => {
   assert.equal(summary.reportCount, reports.length);
   assert.equal(
-    summary.processedWithItems + summary.processedWithoutItems + summary.noActivity + summary.notProcessed + summary.unavailable + summary.checking,
+    summary.processedWithItems + summary.processedWithoutItems + summary.noActivity + summary.summaryIncomeOnly + summary.notProcessed + summary.unavailable + summary.checking,
     reports.length,
     "状態の内訳の合計が登録報告書数と一致しない（どこにも数えられていない報告書がある）",
   );
@@ -82,6 +83,7 @@ test("状態ごとの件数が数え直しと一致", () => {
   assert.equal(summary.processedWithItems, stateCount("verified-items"));
   assert.equal(summary.processedWithoutItems, stateCount("no-itemized-entries"));
   assert.equal(summary.noActivity, stateCount("no-activity"));
+  assert.equal(summary.summaryIncomeOnly, stateCount("summary-income-only"));
   assert.equal(summary.notProcessed, stateCount("not-extracted"));
   assert.equal(summary.unavailable, stateCount("unavailable"));
   assert.equal(summary.checking, stateCount("checking"));
@@ -89,6 +91,7 @@ test("状態ごとの件数が数え直しと一致", () => {
 test("coverage の status 別件数とも一致（processed＝明細あり＋記載なし＋照合待ちのみ）", () => {
   const byStatus = (s) => file.coverage.filter((c) => c.status === s).length;
   assert.equal(summary.noActivity, byStatus("no-activity"));
+  assert.equal(summary.summaryIncomeOnly, byStatus("summary-income-only"));
   assert.equal(summary.notProcessed, byStatus("not-processed"));
   assert.equal(summary.unavailable, byStatus("unavailable"));
   const processedChecking = reports.filter((r) => covByReport.get(r.id)?.status === "processed" && expectedState(r) === "checking").length;

@@ -20,6 +20,7 @@ export type CoverageCellState =
   | "verified-items"
   | "no-itemized-entries"
   | "no-activity"
+  | "summary-income-only"
   | "not-extracted"
   | "unavailable"
   | "checking"
@@ -30,6 +31,7 @@ export const COVERAGE_CELL_LABELS: Record<CoverageCellState, string> = {
   "verified-items": "明細抽出済み・原本照合済み",
   "no-itemized-entries": "原本に個別明細の記載なし",
   "no-activity": "収支0円（収入・支出ともに0円）",
+  "summary-income-only": "県公表の要旨から寄附のみ抽出（支出先は未抽出）",
   "not-extracted": "明細未抽出（企業名検索の対象外）",
   unavailable: "公式資料取得不可",
   checking: "確認中",
@@ -41,6 +43,7 @@ export const COVERAGE_CELL_SHORT_LABELS: Record<CoverageCellState, string> = {
   "verified-items": "照合済",
   "no-itemized-entries": "記載なし",
   "no-activity": "収支0円",
+  "summary-income-only": "寄附のみ",
   "not-extracted": "未抽出",
   unavailable: "取得不可",
   checking: "確認中",
@@ -62,6 +65,8 @@ export interface CoverageSummary {
   processedWithoutItems: number;
   /** 収入・支出ともに0円。 */
   noActivity: number;
+  /** 県公表の要旨から寄附の明細だけを抽出した報告書（支出先の明細は未抽出）。 */
+  summaryIncomeOnly: number;
   /** 明細未抽出。 */
   notProcessed: number;
   /** 公式資料取得不可（coverage の status が unavailable）。 */
@@ -82,6 +87,8 @@ export interface CoverageSummary {
   extractedYears: number[];
   /** 明細未抽出の報告書がある年分（西暦、昇順）。 */
   notExtractedYears: number[];
+  /** 要旨から寄附のみ抽出した報告書がある年分（西暦、昇順）。 */
+  summaryIncomeOnlyYears: number[];
 }
 
 export interface CoverageCell {
@@ -158,6 +165,8 @@ export function reportCoverageState(
     }
     case "no-activity":
       return "no-activity";
+    case "summary-income-only":
+      return "summary-income-only";
     case "not-processed":
       return "not-extracted";
     case "unavailable":
@@ -188,6 +197,7 @@ function emptyCounts(): Record<CoverageCellState, number> {
     "verified-items": 0,
     "no-itemized-entries": 0,
     "no-activity": 0,
+    "summary-income-only": 0,
     "not-extracted": 0,
     unavailable: 0,
     checking: 0,
@@ -226,6 +236,7 @@ export function summarizeTransactionCoverage(input: CoverageInput): CoverageSumm
     processedWithItems: countBy(states, (s) => s.state === "verified-items"),
     processedWithoutItems: countBy(states, (s) => s.state === "no-itemized-entries"),
     noActivity: countBy(states, (s) => s.state === "no-activity"),
+    summaryIncomeOnly: countBy(states, (s) => s.state === "summary-income-only"),
     notProcessed: countBy(states, (s) => s.state === "not-extracted"),
     unavailable: countBy(states, (s) => s.state === "unavailable"),
     checking: countBy(states, (s) => s.state === "checking"),
@@ -236,6 +247,7 @@ export function summarizeTransactionCoverage(input: CoverageInput): CoverageSumm
     pdfAvailableCount: countBy(states, (s) => s.pdfAvailable),
     extractedYears: yearsWith((s) => s === "verified-items" || s === "no-itemized-entries" || s === "no-activity"),
     notExtractedYears: yearsWith((s) => s === "not-extracted"),
+    summaryIncomeOnlyYears: yearsWith((s) => s === "summary-income-only"),
   };
 }
 
@@ -287,10 +299,14 @@ export function companySearchScopeNote(summary: CoverageSummary): string {
     summary.notProcessed > 0
       ? `${joinYears(summary.notExtractedYears)}を含む明細未抽出の報告書${summary.notProcessed}件は、${NOT_EXTRACTED_SEARCH_NOTE}です。検索で見つからなくても、取引がなかったという意味ではありません。`
       : "登録済みの報告書は、すべて明細の有無を確認済みです。";
+  const summaryOnly =
+    summary.summaryIncomeOnly > 0
+      ? `${joinYears(summary.summaryIncomeOnlyYears)}の報告書${summary.summaryIncomeOnly}件は、宮崎県選挙管理委員会が公表した収支報告書の要旨から寄附の明細だけを登録しています（寄附の日付と支出先の明細は未抽出のため、支出先の企業名では検索できません）。`
+      : "";
   const unavailable = summary.unavailable > 0 ? `公式資料を取得できなかった報告書${summary.unavailable}件も検索の対象外です。` : "";
   const checking = summary.checking > 0 ? `状態を確認中の報告書が${summary.checking}件あります。` : "";
   const threshold = "また、様式上の基準額未満で明細の記載がない寄附・支出は含みません。";
-  return `${covered}${notCovered}${unavailable}${checking}${threshold}`;
+  return `${covered}${summaryOnly}${notCovered}${unavailable}${checking}${threshold}`;
 }
 
 export { yearLabel as coverageYearLabel };
