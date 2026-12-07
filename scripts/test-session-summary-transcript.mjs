@@ -94,4 +94,36 @@ check("会議録が未確認の会期を確認済み扱いにすると断定表�
   assert.equal(correct.summary, target.summary, "登録済みの要約が、未確認扱いで生成した要約と一致しません");
 });
 
+/**
+ * 2026-12-07品質監査：要約末尾の「このページでは、議案一覧、審議結果…を掲載しています」が、
+ * 議案が1件も登録されていない会期・審議結果資料も議決結果も無い会期にまで固定文言で出ていた。
+ * 実データにある項目だけを案内していることを、全会期について確認する。
+ */
+check("要約の「このページでは…を掲載しています」が、実際に登録された議案・審議結果だけを案内している", () => {
+  const offenders = [];
+  for (const s of sessions) {
+    const match = (s.summary ?? "").match(/このページでは、([^。]*)を掲載しています/);
+    if (!match) continue;
+    const listed = match[1].split("、");
+    const sessionBills = bills.filter((b) => b.sessionId === s.id);
+    const visibleDocs = (s.documents ?? []).filter(
+      (d) => d.publicationStatus === undefined || d.publicationStatus === "published",
+    );
+    const hasResults =
+      visibleDocs.some((d) => d.category === "results") ||
+      sessionBills.some((b) => b.result && b.result !== "確認中");
+    if (listed.includes("議案一覧") && sessionBills.length === 0) offenders.push(`${s.id}: 議案0件なのに「議案一覧」`);
+    if (listed.includes("審議結果") && !hasResults) offenders.push(`${s.id}: 審議結果が無いのに「審議結果」`);
+    if (!listed.includes("議案一覧") && sessionBills.length > 0) offenders.push(`${s.id}: 議案${sessionBills.length}件があるのに「議案一覧」が無い`);
+  }
+  assert.equal(offenders.length, 0, offenders.join("\n"));
+});
+
+check("議案0件・審議結果資料なしの会期で、要約が「議案一覧」「審議結果」を案内しない（故障注入）", () => {
+  const session = { title: "テスト定例会", startDate: "2019-03-01", endDate: "2019-03-20", documents: [{ category: "minutes", id: "m" }] };
+  const result = buildSessionSummary(session, [], 0);
+  assert.doesNotMatch(result.summary, /議案一覧|審議結果/);
+  assert.match(result.summary, /平成31年3月1日から平成31年3月20日まで/);
+});
+
 console.log(`\n${passCount}件成功\n`);

@@ -23,12 +23,12 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-import { eraYearFor } from "./lib/council-shared.mjs";
+import { eraYearFor, eraYearForDate, formatEraDate, titleFor } from "./lib/council-shared.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
 const readJson = (relPath) => JSON.parse(readFileSync(join(ROOT, relPath), "utf8"));
 
-const { toEraYearLabel, toEraFiscalYearLabel, toFiscalYearLabel, fiscalYearOfIsoDate } = await import(
+const { toEraYearLabel, toEraDateLabel, toEraFiscalYearLabel, toFiscalYearLabel, fiscalYearOfIsoDate } = await import(
   pathToFileURL(join(ROOT, "src/config/site.ts")).href
 );
 
@@ -173,6 +173,90 @@ check(`mayorPromises.json 全${mayorPromises.length}件の最終確認日から�
   for (const promise of mayorPromises) {
     if (!promise.lastVerified) continue;
     assertValidEraLabel(toFiscalYearLabel(promise.lastVerified), `${promise.id}（lastVerified=${promise.lastVerified}）`);
+  }
+});
+
+// --- 2026-12-07品質監査：改元日を日単位で判定する日付表記 ---
+
+check("日付の和暦表記は改元日（2019-05-01 / 1989-01-08 / 1926-12-25）で切り替わる（2019年3月は平成31年）", () => {
+  const cases = [
+    ["2019-02-26", "平成31年2月26日"],
+    ["2019-03-20", "平成31年3月20日"],
+    ["2019-04-21", "平成31年4月21日"],
+    ["2019-04-30", "平成31年4月30日"],
+    ["2019-05-01", "令和元年5月1日"],
+    ["2019-06-17", "令和元年6月17日"],
+    ["2026-10-14", "令和8年10月14日"],
+    ["2018-12-31", "平成30年12月31日"],
+    ["1989-01-07", "昭和64年1月7日"],
+    ["1989-01-08", "平成元年1月8日"],
+    ["1926-12-24", "西暦1926年12月24日"],
+    ["1926-12-25", "昭和元年12月25日"],
+  ];
+  for (const [iso, expected] of cases) {
+    assert.equal(formatEraDate(iso), expected, `スクリプト側 formatEraDate("${iso}")`);
+    assert.equal(toEraDateLabel(iso), expected, `画面側 toEraDateLabel("${iso}")`);
+  }
+  assert.equal(formatEraDate(""), undefined);
+  assert.equal(formatEraDate("2019-03"), undefined, "日が無い値に日を補わない");
+  assert.equal(toEraDateLabel("2019-03"), null, "日が無い値に日を補わない");
+  assert.equal(eraYearForDate(2019, 4), "平成31年");
+  assert.equal(eraYearForDate(2019, 5), "令和元年");
+});
+
+check("画面側 toEraDateLabel とスクリプト側 formatEraDate が1985〜2030年の全日で一致する", () => {
+  const mismatches = [];
+  for (let t = Date.UTC(1985, 0, 1); t <= Date.UTC(2030, 11, 31); t += 86400000) {
+    const iso = new Date(t).toISOString().slice(0, 10);
+    if (toEraDateLabel(iso) !== formatEraDate(iso)) mismatches.push(iso);
+  }
+  assert.equal(mismatches.length, 0, `不一致: ${mismatches.slice(0, 10).join(", ")}`);
+});
+
+check("会期名は開催月で元号を判定する（2019年3月定例会＝平成31年3月定例会、2019年6月＝令和元年6月定例会）", () => {
+  assert.equal(titleFor(2019, 3, false), "平成31年3月定例会");
+  assert.equal(titleFor(2019, 6, false), "令和元年6月定例会");
+  assert.equal(titleFor(2026, 12, false), "令和8年12月定例会");
+});
+
+/** 改元日より前なのに令和、改元日以後なのに平成31年と書かれた日付・月（実在しない表記）。 */
+const IMPOSSIBLE_ERA_DATE_RE = /令和元年([1-4])月|平成31年([5-9]|1[0-2])月|平成3[2-9]年|昭和6[5-9]年/;
+
+check("会期データ（councilSessions.json）の要約・会期名に、改元日をまたいだ実在しない日付（令和元年3月 等）が無い", () => {
+  const offenders = [];
+  for (const session of councilSessions) {
+    for (const field of ["title", "eraYear", "shortSummary", "summary"]) {
+      const value = session[field];
+      if (typeof value === "string" && IMPOSSIBLE_ERA_DATE_RE.test(value)) {
+        offenders.push(`${session.id}.${field}: ${value.match(IMPOSSIBLE_ERA_DATE_RE)[0]}`);
+      }
+    }
+  }
+  assert.equal(offenders.length, 0, `実在しない和暦の日付があります:\n${offenders.join("\n")}`);
+});
+
+check("src/data 配下の全JSON（自動生成の検索索引・広報OCR本文を除く）に、改元日前の「令和元年1〜4月」（実在しない和暦）が無い", () => {
+  const offenders = [];
+  const dataDir = join(ROOT, "src/data");
+  for (const entry of readdirSync(dataDir)) {
+    // 検索索引（自動生成）と広報OCR本文（原文の転記。改元前の文書には「平成32年度目標」のような
+    // 当時の正しい表記が含まれる）は対象外。改元前に「令和」と書いた原文は存在し得ないため、
+    // データ全体では「令和元年1〜4月」だけを検査する。
+    if (!entry.endsWith(".json") || entry.startsWith("searchIndex") || entry.startsWith("kohoOcr")) continue;
+    const text = readFileSync(join(dataDir, entry), "utf8");
+    const re = /令和元年[1-4]月/g;
+    for (const m of text.matchAll(re)) offenders.push(`${entry}: ${m[0]}`);
+  }
+  assert.equal(offenders.length, 0, `実在しない和暦の日付があります（2019-04-21の市議選は平成31年）:\n${offenders.join("\n")}`);
+});
+
+check("会期要約の開催日の和暦表記が、startDate / endDate を日単位で換算した値と一致する", () => {
+  for (const session of councilSessions) {
+    if (!session.summary || !session.startDate || !session.endDate) continue;
+    const prefix = `${session.title}は、${formatEraDate(session.startDate)}から${formatEraDate(session.endDate)}まで開催されました。`;
+    if (session.summary.includes("まで開催されました。")) {
+      assert.ok(session.summary.startsWith(prefix), `${session.id} の要約の開催日が日単位の和暦換算と一致しません: ${session.summary.slice(0, 80)}`);
+    }
   }
 });
 

@@ -117,7 +117,7 @@ check("summarySource: \"manual\"の議案は、既存の議決結果（result）
   const knownResults = new Set([
     "原案可決", "修正可決", "否決", "承認", "不承認", "認定", "不認定",
     "原案可決及び認定", "否決及び不認定", "同意", "不同意", "採択", "一部採択",
-    "趣旨採択", "不採択", "継続審査", "撤回", "廃案", "その他", "確認中",
+    "趣旨採択", "不採択", "請求棄却", "継続審査", "撤回", "廃案", "その他", "確認中",
   ]);
   const manual = billVotes.filter((b) => b.summarySource === "manual");
   const unknown = manual.filter((b) => !knownResults.has(b.result));

@@ -18,7 +18,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   calendarYearFromFiscalYear,
-  eraYearFor,
+  eraYearForDate,
   parseEraFiscalYearHeading,
   sha256OfBuffer,
   titleFor,
@@ -429,7 +429,7 @@ function reconcileSession({ reconciled, entry, sourceUrl }) {
   // "要確認"（機械的な仮登録）のセッション・資料のみ、公式ページの記載で上書き補正する。
   session.sessionNumber = `第${entry.kaijiNumber}回`;
   session.title = titleFor(session.year, entry.month, entry.sessionType === "臨時会", entry.seq);
-  session.eraYear = eraYearFor(session.year);
+  session.eraYear = eraYearForDate(session.year, entry.month);
   session.lastVerified = todayIso();
   doc.sourceUrl = sourceUrl;
   doc.sourcePageUrl = RESULTS_PAGE_URL;
@@ -463,7 +463,7 @@ async function downloadAndRegisterNewDocument({ sessions, entry, sourceUrl, cale
       id: sessionId,
       year: calendarYear,
       fiscalYear: entry.fiscalYear,
-      eraYear: eraYearFor(calendarYear),
+      eraYear: eraYearForDate(calendarYear, entry.month),
       title: titleFor(calendarYear, entry.month, entry.sessionType === "臨時会", entry.seq),
       sessionType: entry.sessionType,
       sessionNumber: `第${entry.kaijiNumber}回`,

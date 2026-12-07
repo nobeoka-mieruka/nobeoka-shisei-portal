@@ -108,7 +108,9 @@ check("登録データ：一覧の更新日は確認日以前で、個別確認�
   }
   const kyoiku = publicComments.entries.find((e) => e.id === "pc-r08-005");
   assert.ok(kyoiku.sourceRefs.some((r) => r.url.startsWith("https://web.archive.org/")), "教育大綱の保存版出典が無い");
-  assert.equal(kyoiku.resultUrl, null, "教育大綱の結果は未公表のはず");
+  // 2026-12-07：運用状況一覧（12月4日更新）で「結果」に移り、結果ページ（/soshiki/1/52699.html、11月30日更新）が公表された
+  assert.equal(kyoiku.status, "result-published", "教育大綱は結果公表済みのはず");
+  assert.equal(kyoiku.resultUrl, "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30016.pdf");
 });
 
 console.log("\n一般質問（questions）Updater");

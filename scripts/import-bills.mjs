@@ -13,7 +13,7 @@ if (!filePath) {
 const VALID_BILL_VOTE_RESULTS = new Set([
   "原案可決", "修正可決", "否決", "承認", "不承認", "認定", "不認定",
   "原案可決及び認定", "否決及び不認定", "同意", "不同意",
-  "採択", "一部採択", "趣旨採択", "不採択",
+  "採択", "一部採択", "趣旨採択", "不採択", "請求棄却",
   "継続審査", "撤回", "廃案", "その他", "確認中",
 ]);
 const VALID_PROPOSER_TYPES = new Set(["mayor", "member", "committee", "other"]);

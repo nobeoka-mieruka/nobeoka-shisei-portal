@@ -7,6 +7,8 @@
  */
 import budgetRevisionsData from "../data/budgetRevisions.json";
 import budgetRevisionBillsData from "../data/budgetRevisionBillsIndex.json";
+import budgetProposalsData from "../data/budgetProposals.json";
+import type { BudgetProposal } from "../types/budgetProposal";
 import policyCategoriesData from "../data/archivePolicyCategories.json";
 import mayorPromisesIndex from "../data/mayorPromisesIndex.json";
 import type { BudgetFunding, BudgetRevision, BudgetRevisionAccount, BudgetRevisionProject } from "../types/budgetRevision";
@@ -27,6 +29,7 @@ export interface BudgetRevisionBill {
 }
 
 export const BUDGET_REVISIONS = budgetRevisionsData as BudgetRevision[];
+const BUDGET_PROPOSALS = budgetProposalsData as BudgetProposal[];
 const MAYOR_PROMISES_INDEX = mayorPromisesIndex as { promises: { id: string; promiseText: string }[] };
 const BILLS = new Map((budgetRevisionBillsData as BudgetRevisionBill[]).map((b) => [b.id, b]));
 const CATEGORY_LABELS = new Map((policyCategoriesData as { id: string; label: string }[]).map((c) => [c.id, c.label]));
@@ -34,6 +37,14 @@ const CATEGORY_LABELS = new Map((policyCategoriesData as { id: string; label: st
 /** 年度内の段階を時系列（当初予算→補正の提出順）に並べる。 */
 export function budgetRevisionsForYear(fiscalYear: number): BudgetRevision[] {
   return BUDGET_REVISIONS.filter((r) => r.fiscalYear === fiscalYear).sort((a, b) => a.sequence - b.sequence);
+}
+
+/**
+ * 議会に提出済み・未議決の予算案（budgetProposals.json）。議決済みの段階（BUDGET_REVISIONS）とは
+ * 混ぜず、予算の変化・現在の予算額の計算には使わない。提出順（round）に並べる。
+ */
+export function budgetProposalsForYear(fiscalYear: number): BudgetProposal[] {
+  return BUDGET_PROPOSALS.filter((p) => p.fiscalYear === fiscalYear).sort((a, b) => a.round - b.round);
 }
 
 export function budgetBill(billId: string): BudgetRevisionBill | undefined {

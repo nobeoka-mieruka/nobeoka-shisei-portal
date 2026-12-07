@@ -215,6 +215,28 @@ for (const [id, url] of Object.entries(expected)) {
   check(`${id} のURLは他の対象と重複しない`, targets.filter((x) => x.url === url).length === 1);
 }
 
+// 2026-12-07：政治資金（宮崎県選管）の定期公表の目次・団体一覧の監視と、県サイトへの取得間隔の下限。
+{
+  const pf = targets.filter((t) => t.id.startsWith("political-fund-teiki-2025-"));
+  check("令和7年分の定期公表の目次・資金管理団体・あ～わの一覧（10件）が監視対象にある", pf.length === 10, String(pf.length));
+  check(
+    "政治資金の監視対象は県選管の公表ページだけを指し、既存実装なし（自前でハッシュ監視）",
+    pf.every(
+      (t) =>
+        t.category === "politicalFund" &&
+        t.existingImplementation === null &&
+        t.url.startsWith("https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/"),
+    ),
+  );
+  check("政治資金の監視対象のURLは重複しない", new Set(pf.map((t) => t.url)).size === pf.length);
+  const { hostPolicy } = await import("./lib/city-site-fetch.mjs");
+  const pref = hostPolicy("https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html");
+  check("宮崎県サイトは2秒以上の間隔で取得する", pref.minIntervalMs >= 2000);
+  check("宮崎県サイトの429は60秒以上待つ", pref.min429BackoffMs >= 60000);
+  const city = hostPolicy("https://www.city.nobeoka.miyazaki.jp/");
+  check("延岡市サイトの既定の間隔は変えていない（500ms以上）", city.minIntervalMs >= 500);
+}
+
 console.log(`\n${passed} checks passed, ${failures.length} failures`);
 if (failures.length > 0) {
   for (const f of failures) console.log(`  - ${f}`);

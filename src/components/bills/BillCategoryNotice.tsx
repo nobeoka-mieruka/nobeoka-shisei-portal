@@ -54,6 +54,12 @@ export function getBillResultOutcomeNotice(bill: BillVoteItem): { text: string; 
       text: "会期中に議決に至らないまま、この案件は「廃案」となりました。議会が内容に反対した「否決」とは異なります。",
     };
   }
+  if (result === "請求棄却") {
+    return {
+      emphasize: false,
+      text: "公式の審議結果には「請求棄却」と記載されています。議案の否決や請願・陳情の不採択とは異なる区分のため、原文の表記どおりに掲載しています。",
+    };
+  }
   if (result.includes("否決")) {
     return {
       emphasize: false,

@@ -65,8 +65,12 @@ export function MiyazakiComparisonTable({ municipalities }: MiyazakiComparisonTa
                     onClick={() => handleSort(col.key)}
                     aria-label={`${col.label}で並び替え`}
                     /* Phase197：並び替えボタンの高さが16pxしかなかったため、
-                       CouncilActivityPageの並び替えボタンと同じ inline-flex＋min-h-11 に揃える。 */
-                    className="inline-flex min-h-11 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                       CouncilActivityPageの並び替えボタンと同じ inline-flex＋min-h-11 に揃える。
+                       2文字の列名（市長・議長・議員）は幅が24pxしかなかったため min-w-11 で幅も44pxにし、
+                       数値列は右寄せの見た目を保つため justify-end にする（列幅は金額の桁数で決まるため表の幅は変わらない）。 */
+                    className={`inline-flex min-h-11 min-w-11 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                      col.key === "municipality" ? "justify-start" : "justify-end"
+                    }`}
                   >
                     {col.label}
                     {sortIndicator(col.key)}
