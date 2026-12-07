@@ -8,9 +8,16 @@ import { politicalFundPoliticians } from "./politicalFundPoliticians";
 import type { PersonEntry, UnifiedDataset } from "./politicalFundUnifiedSearch";
 
 let cache: Promise<UnifiedDataset> | null = null;
+let fileCache: Promise<PoliticalFundTransactionsFile> | null = null;
+
+/** 明細JSONだけを読み込む（収録状況の集計など、人物データが不要な画面用）。 */
+export function loadPoliticalFundTransactionsFile(): Promise<PoliticalFundTransactionsFile> {
+  fileCache ??= import("../data/politicalFundTransactions.json").then((m) => (m.default ?? m) as unknown as PoliticalFundTransactionsFile);
+  return fileCache;
+}
 
 export function loadPoliticalFundUnifiedDataset(): Promise<UnifiedDataset> {
-  cache ??= import("../data/politicalFundTransactions.json").then((m) => {
+  cache ??= loadPoliticalFundTransactionsFile().then((file) => {
     const people: PersonEntry[] = politicalFundPoliticians.map((p) => ({
       id: p.id,
       name: p.name,
@@ -19,7 +26,7 @@ export function loadPoliticalFundUnifiedDataset(): Promise<UnifiedDataset> {
       profileHref: p.profileHref,
     }));
     return {
-      file: (m.default ?? m) as unknown as PoliticalFundTransactionsFile,
+      file,
       reports: politicalFundDataset.reports,
       organizations: politicalFundDataset.organizations,
       survey: politicalFundDataset.survey,

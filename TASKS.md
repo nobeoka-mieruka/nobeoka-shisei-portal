@@ -11665,7 +11665,7 @@ BLOCKED理由・再開条件：
 
 ### TASK-234 政治資金収支報告書 令和3・4年分（53件）の明細抽出と検索への統合（2026-12-07登録）
 
-状態：READY（2026-12-07登録。管理者指示により、TASK-233 の統合PRには含めず次の作業とする）
+状態：IN_PROGRESS（2026-12-07夜。インターネットアーカイブが自動取得・ブラウザ閲覧とも HTTP 429 で、令和3・4年分の明細抽出が必要な21件のPDFを未取得。最終アクセス 2026-12-07T12:25:45Z。再開手順：最終の429から2時間以上あけて代表PDF 1件（pfr-pf-org-006-r4、teiki/2022/sonota/documents/073.pdf）だけを試し、正常なPDF（HTTP 200・先頭 %PDF・1KB超・ページ数取得可）のときだけ、1件ずつ60秒以上の間隔で再開。429 なら再び2時間以上休止。取得一覧は .claude/pf-r3r4-research-20261208/ の manual-download-list.tsv・.html（共有フォルダ C:Usersym198AppDataLocalTemppf-r3r4-pdf）。代替：宮崎県の公式「要旨」（令和3・4年分、寄附者一覧と総額。支出先は含まない）で総額照合と寄附元の明細を作成（Worker B）。県選挙管理委員会には収支報告書の写しの交付請求の手続きがある（様式・費用は問い合わせ）。）
 優先度：A
 対象：politicalFundReports.json の令和3年分26件・令和4年分27件（politicalFundTransactions.json の coverage で status="not-processed"）。原本は県の公表終了のため、インターネットアーカイブ保存版（sourceUrl）。
 作業内容：①PDF取得状況の確認（アーカイブの保存の有無・HTTP状態。429は60秒以上待つ）②公開期間・利用条件の確認（宮崎県ホームページの利用条件：フレーム表示・再配布不可）③既存テキスト抽出または日本語OCR（Windows.Media.Ocr。OCRはページ分類に使い、金額は画像の目視で確定）④収入元・支出先、金額・日付・費目・目的の抽出 ⑤原本照合（verificationStatus=verified のみ確定集計）⑥法人名・政治団体名の名寄せ（normalizeCounterpartyName、旧商号は確認できた別名だけ）⑦議員との紐付け（IDのみ）⑧年度横断検索・自然言語検索への統合（既存の politicalFundTransactions.ts・/political-funds/search を再利用）⑨個人情報保護（個人・法人格を確認できない相手先は名称を保存しない、住所・電話番号は保存しない）⑩二重計上防止（訂正・団体間移動・前年繰越）。
@@ -11673,6 +11673,6 @@ BLOCKED理由・再開条件：
 
 ### TASK-235 政治資金の明細収録状況の公開（政治資金ページ・データ収録状況ページ）（2026-12-07登録）
 
-状態：READY（2026-12-07登録。TASK-233 の本番反映・動作確認の後に、小さな別PRで行う）
+状態：DONE（2026-12-07、ブランチ upd/20261208-pf-coverage。src/lib/politicalFundCoverage.ts・PoliticalFundCoveragePanel。件数はすべて実データから集計。名寄せ監査 scripts/audit-political-fund-names.mjs を audit:political-funds に追加。更新履歴 u229）
 優先度：A
 内容：politicalFundTransactions.json の coverage と報告書データから、登録報告書数・明細抽出済み・原本に個別明細の記載なし・収入支出0円・過去年度の明細未抽出・原本照合済み明細数・検索可能企業数・検索可能な取引相手の政治団体数を自動集計して表示する（固定値にしない）。年度別・政治団体別に PDF閲覧可能／明細抽出済み／原本照合済み／原本に個別明細の記載なし／収支0円／明細未抽出／確認中 を区別し、令和3・4年分を企業名検索に対応済みのように表示しない。現時点の集計は reports/update-2026-12-07/political-funds-coverage-matrix.md。
