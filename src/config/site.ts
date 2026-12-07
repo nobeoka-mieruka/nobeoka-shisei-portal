@@ -55,7 +55,7 @@ const SHOWA_START_YEAR = 1926;
  * 注意：換算は「年」単位のため、改元日をまたぐ年（1989年・2019年）の改元日前後を日単位で
  * 区別することはできない（2019年3月は正しくは平成31年3月だが、この関数は令和元年を返す）。
  * 会期名など日単位の正確さが必要な表示は、councilSessions.json の eraYear / title（開催月まで
- * 確認した実データ）を使うこと。年度（4月始まり）の呼称は年度開始年の元号に合わせるため、
+ * 確認した実データ）を使い、日付は toEraDateLabel を使うこと。年度（4月始まり）の呼称は年度開始年の元号に合わせるため、
  * toEraFiscalYearLabel は改元年でも正しい（2019年度＝令和元年度）。
  */
 export function toEraYearLabel(year: number): string {
@@ -74,6 +74,31 @@ export function toEraYearLabel(year: number): string {
   // 大正以前は本サイトの対象範囲外（延岡市議会関連データは大正末期以降のみを扱う）。
   // 推測で元号を割り当てず、西暦のまま表示する。
   return `西暦${year}年`;
+}
+
+/**
+ * 2026-12-07品質監査で追加："2019-03-20" のようなISO形式の日付を、改元日を日単位で判定して
+ * "平成31年3月20日" のような和暦の日付へ変換する（toEraYearLabel は年単位のため改元年の改元日前を
+ * 区別できない）。改元日は令和＝2019-05-01、平成＝1989-01-08、昭和＝1926-12-25。
+ * スクリプト側 scripts/lib/council-shared.mjs の formatEraDate と同じ規則。形式が不正な場合は null。
+ */
+export function toEraDateLabel(iso: string): string | null {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  const key = y * 10000 + m * 100 + d;
+  let era: string;
+  if (key >= 20190501) {
+    era = toEraYearLabel(y);
+  } else if (key >= 19890108) {
+    const n = y - HEISEI_START_YEAR + 1;
+    era = `平成${n === 1 ? "元" : n}年`;
+  } else if (key >= 19261225) {
+    const n = y - SHOWA_START_YEAR + 1;
+    era = `昭和${n === 1 ? "元" : n}年`;
+  } else {
+    era = `西暦${y}年`;
+  }
+  return `${era}${m}月${d}日`;
 }
 
 /**

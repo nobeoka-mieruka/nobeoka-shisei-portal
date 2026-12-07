@@ -36,7 +36,7 @@ import { SOURCE_RETRIEVAL_CATEGORY_LABEL } from "../lib/billSourceRetrieval";
 import { TRUST_LEVEL_LABEL } from "../lib/councilGlossary";
 import { citizenDataFileLabel, humanizeDataNote } from "../lib/citizenTermLabels";
 import { BROKEN_SOURCE_LINK_LABEL } from "../lib/brokenSourceLinks";
-import { formatJapaneseDateIfIso, toEraYearLabel } from "../config/site";
+import { formatJapaneseDateIfIso, toEraDateLabel } from "../config/site";
 import { latestCommitteeRosterAsOf } from "../lib/committees";
 import { getAllFormerMembers } from "../lib/formerMemberActivity";
 import { getPeopleDataStatus } from "../lib/people";
@@ -179,10 +179,9 @@ const questionCoverageScope = questionArchiveRangeLabel
   : "現任期（令和5年5月15日〜）";
 const committees = committeesData as Committee[];
 
-/** "2026-10-14" → "令和8年10月14日" */
+/** "2026-10-14" → "令和8年10月14日"（改元日を日単位で判定する。不正な形式は元の文字列のまま） */
 function formatEraDate(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${toEraYearLabel(y)}${m}月${d}日`;
+  return toEraDateLabel(iso) ?? iso;
 }
 const committeeActivityReports = committeeActivityReportsData as CommitteeActivityReport[];
 const politicalFundOrganizations = politicalFundOrganizationsData as PoliticalFundOrganization[];

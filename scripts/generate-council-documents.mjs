@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import {
   CATEGORY_FOLDER_SET as CATEGORY_FOLDERS,
   eraYearFor,
+  eraYearForDate,
   parseSessionId,
   titleForSessionId,
 } from "./lib/council-shared.mjs";
@@ -94,7 +95,7 @@ for (const absPath of pdfFiles) {
       id: sessionId,
       year,
       fiscalYear: Number(yearFolder),
-      eraYear: eraYearFor(year),
+      eraYear: parsed ? eraYearForDate(year, parsed.month) : eraYearFor(year),
       title: titleForSessionId(sessionId),
       sessionType: sessionId.includes("extraordinary") ? "臨時会" : "定例会",
       folderPath: `/council-documents/${yearFolder}/${sessionId}`,
