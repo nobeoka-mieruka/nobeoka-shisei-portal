@@ -54,6 +54,7 @@ export const SITE_NAV_GROUPS: SiteNavGroup[] = [
       { label: "森林環境譲与税の使途", to: "/finance/forest-environment-tax" },
       { label: "人口の推移", to: "/compare/population" },
       { label: "報酬", to: "/compensation" },
+      { label: "政治資金（収支報告書）", to: "/political-funds" },
     ],
   },
   {

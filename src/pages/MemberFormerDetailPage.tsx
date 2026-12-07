@@ -54,6 +54,7 @@ import { humanizeDataNote } from "../lib/citizenTermLabels";
 import { memberTermStatusLabel } from "../lib/citizenStatusLabels";
 
 import { VoteScopeNote } from "../components/bills/VoteScopeNote";
+import { PoliticalFundProfileSection } from "../components/politicalFunds/PoliticalFundProfileSection";
 const profiles = archiveMemberProfilesData as ArchiveMemberProfile[];
 const terms = archiveMemberTermsData as ArchiveMemberTerm[];
 const affiliations = archiveMemberAffiliationsData as ArchiveMemberAffiliation[];
@@ -207,7 +208,7 @@ export function MemberFormerDetailPage() {
         )}
       </SectionCard>
 
-      <SectionCard title="在籍期間・選挙・任期履歴">
+      <SectionCard title="在籍期間・選挙・任期履歴" id="tenure">
         <div className="mb-3 flex flex-wrap gap-2">
           <span
             className="rounded-full bg-primary-container px-2.5 py-0.5 text-xs font-medium text-on-primary-container"
@@ -316,7 +317,7 @@ export function MemberFormerDetailPage() {
         )}
       </SectionCard>
 
-      <SectionCard title="一般質問履歴">
+      <SectionCard title="一般質問履歴" id="questions">
         {speeches.length === 0 ? (
           <EmptyState message="公開している一般質問記録はまだありません。" status="not_collected" />
         ) : (
@@ -339,7 +340,7 @@ export function MemberFormerDetailPage() {
         )}
       </SectionCard>
 
-      <SectionCard title="議案賛否履歴">
+      <SectionCard title="議案賛否履歴" id="bill-votes">
         <VoteScopeNote className="mb-3" />
         {disclosedVotes.length === 0 ? (
           <EmptyState message="この元議員について、個人別の議案賛否が公開資料で確認できたものはありません（0件という意味ではなく、公開されている記名投票等の対象に含まれていないためです）。" />
@@ -366,6 +367,8 @@ export function MemberFormerDetailPage() {
           </ul>
         )}
       </SectionCard>
+
+      <PoliticalFundProfileSection politicianId={legacyId ?? profile.id} politicianName={profile.name} />
 
       <SectionCard title="政策テーマ">
         <EmptyState message="政策データは今後のフェーズで追加予定です（資料未確認）。" status="not_collected" />

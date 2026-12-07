@@ -39,6 +39,9 @@ const MayorPressConferenceDetailPage = lazy(() =>
 const PoliticalFundsPage = lazy(() =>
   import("./pages/PoliticalFundsPage").then((m) => ({ default: m.PoliticalFundsPage })),
 );
+const PoliticalFundSearchPage = lazy(() =>
+  import("./pages/PoliticalFundSearchPage").then((m) => ({ default: m.PoliticalFundSearchPage })),
+);
 const PoliticalFundOrganizationDetailPage = lazy(() =>
   import("./pages/PoliticalFundOrganizationDetailPage").then((m) => ({ default: m.PoliticalFundOrganizationDetailPage })),
 );
@@ -170,6 +173,7 @@ const ExecutiveAnswersPage = lazy(() =>
 );
 const SearchPage = lazy(() => import("./pages/SearchPage").then((m) => ({ default: m.SearchPage })));
 const KohoSearchPage = lazy(() => import("./pages/KohoSearchPage").then((m) => ({ default: m.KohoSearchPage })));
+const DocumentSearchPage = lazy(() => import("./pages/DocumentSearchPage").then((m) => ({ default: m.DocumentSearchPage })));
 const UpdatesPage = lazy(() => import("./pages/UpdatesPage").then((m) => ({ default: m.UpdatesPage })));
 const DataStatusPage = lazy(() => import("./pages/DataStatusPage").then((m) => ({ default: m.DataStatusPage })));
 const MethodologyCouncilActivityPage = lazy(() =>
@@ -266,6 +270,7 @@ function App() {
               <Route path="/mayor/press-conferences" element={<MayorPressConferencesPage />} />
               <Route path="/mayor/press-conferences/:date" element={<MayorPressConferenceDetailPage />} />
               <Route path="/political-funds" element={<PoliticalFundsPage />} />
+              <Route path="/political-funds/search" element={<PoliticalFundSearchPage />} />
               <Route path="/political-funds/:id" element={<PoliticalFundOrganizationDetailPage />} />
               <Route path="/committees" element={<CommitteesPage />} />
               <Route path="/committees/leadership-history" element={<CouncilLeadershipHistoryPage />} />
@@ -328,6 +333,7 @@ function App() {
               <Route path="/executive-answers" element={<ExecutiveAnswersPage />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/koho-search" element={<KohoSearchPage />} />
+              <Route path="/documents/search" element={<DocumentSearchPage />} />
               <Route path="/updates" element={<UpdatesPage />} />
               <Route path="/data-status" element={<DataStatusPage />} />
               <Route path="/methodology/council-activity" element={<MethodologyCouncilActivityPage />} />

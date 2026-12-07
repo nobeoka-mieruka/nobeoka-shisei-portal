@@ -58,14 +58,18 @@ for (const m of members) {
 // （現職議員が検索結果で「元議員」と誤表示されるのを防ぐ）。
 try {
   const archiveMemberProfiles = readJson("src/data/archiveMemberProfiles.json").filter((p) => !p.legacyMemberId);
+  // Phase309：archiveMemberProfiles.json には読み（nameKana）が無いため、IDで対応するformerMembers.jsonの読みを使う
+  // （ひらがなの読みでも元議員を検索できるようにする。氏名の文字列一致では対応付けない）。
+  const formerMemberKanaById = new Map(readJson("src/data/formerMembers.json").map((fm) => [fm.id, fm.nameKana]));
   for (const p of archiveMemberProfiles) {
+    const nameKana = p.nameKana ?? (p.legacyFormerMemberId ? formerMemberKanaById.get(p.legacyFormerMemberId) : undefined);
     entries.push({
       id: `former-member-${p.id}`,
       type: "former-member",
       title: `${p.name}（元議員）`,
       description: "現職ではない過去の延岡市議会議員。公式資料で確認できた在職・活動の記録を掲載しています。",
       url: `/members/former/${p.slug}`,
-      keywords: [p.nameKana, ...(p.alternateNames ?? []), "元議員", "過去の議員"].filter(Boolean),
+      keywords: [nameKana, p.name, ...(p.alternateNames ?? []), "元議員", "過去の議員"].filter(Boolean),
       content: p.notes ?? "",
       date: p.lastVerifiedAt,
       sourceId: p.id,
@@ -572,21 +576,50 @@ entries.push({
 // --- political fund organizations（政治資金収支報告書。TASK-016Aから実データを順次登録） ---
 const politicalFundOrganizations = readJson("src/data/politicalFundOrganizations.json");
 const politicalFundReports = readJson("src/data/politicalFundReports.json");
+// Phase309：関連する政治家は、ID（relatedMemberId と politicalFundSurveyStatus.json の organizationLinks）だけで引く。
+// 氏名の文字列（relatedPersonName）では結び付けない。
+const politicalFundSurvey = readJson("src/data/politicalFundSurveyStatus.json");
+const politicianById = new Map();
+for (const m of members) politicianById.set(m.id, { name: m.name, nameKana: m.nameKana, role: "現職市議" });
+for (const fm of readJson("src/data/formerMembers.json")) politicianById.set(fm.id, { name: fm.name, nameKana: fm.nameKana, role: "元市議" });
+for (const m of readJson("src/data/archiveMayors.json")) {
+  politicianById.set(m.id, { name: m.name, nameKana: m.nameKana, role: m.isCurrentMayor ? "現職市長" : "元市長" });
+}
+// 「令和6年分」→2024
+const westernYearOf = (label) => {
+  const m = /^(令和|平成)(元|\d+)年/.exec(label ?? "");
+  if (!m) return null;
+  return (m[1] === "令和" ? 2018 : 1988) + (m[2] === "元" ? 1 : Number(m[2]));
+};
 for (const org of politicalFundOrganizations) {
   const reports = politicalFundReports.filter((r) => r.organizationId === org.id);
   const representativeLabel = org.representativeName ?? "確認中";
+  const relatedPoliticianIds = [
+    ...new Set([
+      ...(org.relatedMemberId ? [org.relatedMemberId] : []),
+      ...(politicalFundSurvey.organizationLinks ?? []).filter((l) => l.organizationId === org.id).map((l) => l.politicianId),
+    ]),
+  ];
+  const relatedPoliticians = relatedPoliticianIds.map((id) => politicianById.get(id)).filter(Boolean);
+  const reportYears = reports.map((r) => r.fiscalYear);
+  const westernYears = reports.map((r) => westernYearOf(r.fiscalYear)).filter((y) => y !== null);
   entries.push({
     id: `political-fund-${org.id}`,
     type: "political-fund",
     title: `${org.name}（政治資金収支報告書）`,
-    description: `${org.organizationType}「${org.name}」（代表者：${representativeLabel}）の政治資金収支報告書です。`,
+    description: `${org.organizationType}「${org.name}」（代表者：${representativeLabel}）の政治資金収支報告書です。${
+      relatedPoliticians.length > 0 ? `関連する政治家：${relatedPoliticians.map((p) => `${p.name}（${p.role}）`).join("、")}。` : ""
+    }${reportYears.length > 0 ? `収録：${reportYears.join("・")}。` : ""}`,
     url: `/political-funds/${org.id}`,
     keywords: [
       org.name,
       org.organizationType,
       org.representativeName,
-      org.relatedPersonName,
-      ...reports.map((r) => r.fiscalYear),
+      "政治資金",
+      "政治資金収支報告書",
+      ...relatedPoliticians.flatMap((p) => [p.name, p.nameKana]),
+      ...reportYears,
+      ...westernYears.flatMap((y) => [`${y}年`, `${y}年分`]),
     ].filter(Boolean),
     sourceId: org.id,
   });

@@ -7,6 +7,7 @@ import { QUESTION_LIKE_SPEECH_TYPES } from "../src/lib/questionLikeSpeechTypes.t
 import { summarizeVoteClassification } from "../src/lib/billVotes.ts";
 import { findMayorTermGaps } from "../src/lib/archiveMayors.ts";
 import { validateMeasureIndicators } from "../src/lib/mayorPromiseIndicators.ts";
+import { buildDocumentRegistry, validateDocumentRegistry, validatePageTextExtractions } from "../src/lib/documentRegistry.ts";
 import {
   ARCHIVE_VERIFICATION_STATUSES,
   checkAnyNonNullRequiresField,
@@ -1917,6 +1918,86 @@ try {
   if (e?.code !== "ENOENT") {
     warn("politicalFundOrganizations.json / politicalFundReports.json", `読み込みに失敗しました: ${e.message}`);
   }
+}
+
+// --- politicalFundSurveyStatus.json（Phase309・TASK-231：政治家ごとの政治資金の調査状況・IDによる団体の紐付け） ---
+try {
+  const survey = readJson("src/data/politicalFundSurveyStatus.json");
+  const tag = "politicalFundSurveyStatus.json";
+  const pfOrgs = readJson("src/data/politicalFundOrganizations.json");
+  const pfOrgIds = new Set(pfOrgs.map((o) => o.id));
+  const mayorIds = new Set(readJson("src/data/archiveMayors.json").map((m) => m.id));
+  const politicianIdExists = (id) => memberIds.has(id) || formerMemberIds.has(id) || mayorIds.has(id);
+  const VALID_SURVEY_STATUSES = new Set(["関連団体調査中", "関連団体未確認", "資料公開期間終了"]);
+  const FISCAL_YEAR_LABEL_RE = /^(令和|平成)(元|\d+)年分$/;
+  if (!survey || typeof survey !== "object") err(tag, "オブジェクトではありません");
+  const politicians = survey.politicians ?? {};
+  for (const [pid, entry] of Object.entries(politicians)) {
+    const t = `${tag} (politicians.${pid})`;
+    if (!politicianIdExists(pid)) err(t, `存在しない政治家IDです: ${pid}`);
+    if (!VALID_SURVEY_STATUSES.has(entry.status)) err(t, `未定義のstatusです: ${entry.status}`);
+    if (!Array.isArray(entry.checkedYears)) err(t, "checkedYearsが配列ではありません");
+    else for (const y of entry.checkedYears) if (!FISCAL_YEAR_LABEL_RE.test(y)) err(t, `checkedYearsの形式が不正です（例：令和7年分）: ${y}`);
+    if (isBlank(entry.note)) err(t, "noteが空です");
+    if (!DATE_RE.test(entry.checkedAt ?? "")) err(t, `checkedAtの形式が不正です: ${entry.checkedAt}`);
+    // 団体がIDで紐付いた政治家の状態はデータから導く。手入力の状態が残っていれば整理を促す。
+    if (pfOrgs.some((o) => o.relatedMemberId === pid) || (survey.organizationLinks ?? []).some((l) => l.politicianId === pid)) {
+      warn(t, "関連団体がIDで紐付いているため、この調査状況は表示に使われません（削除を検討してください）");
+    }
+  }
+  const seenLinks = new Set();
+  for (const [i, link] of (survey.organizationLinks ?? []).entries()) {
+    const t = `${tag} (organizationLinks[${i}])`;
+    if (!politicianIdExists(link.politicianId)) err(t, `存在しない政治家IDです: ${link.politicianId}`);
+    if (!pfOrgIds.has(link.organizationId)) err(t, `存在しない政治団体IDです: ${link.organizationId}`);
+    const key = `${link.politicianId}::${link.organizationId}`;
+    if (seenLinks.has(key)) err(t, `紐付けが重複しています: ${key}`);
+    seenLinks.add(key);
+    const org = pfOrgs.find((o) => o.id === link.organizationId);
+    if (org?.relatedMemberId && org.relatedMemberId !== link.politicianId) {
+      warn(t, `団体のrelatedMemberId（${org.relatedMemberId}）と別の政治家に紐付けています（複数の政治家に関係する団体か確認してください）`);
+    }
+    if (isBlank(link.relation)) err(t, "relationが空です");
+    if (isBlank(link.basis)) err(t, "basis（関係の確認根拠）が空です");
+    if (!DATE_RE.test(link.checkedAt ?? "")) err(t, `checkedAtの形式が不正です: ${link.checkedAt}`);
+  }
+  for (const [oid, fact] of Object.entries(survey.organizationFacts ?? {})) {
+    const t = `${tag} (organizationFacts.${oid})`;
+    if (!pfOrgIds.has(oid)) err(t, `存在しない政治団体IDです: ${oid}`);
+    if (typeof fact.dissolved !== "boolean") err(t, "dissolvedは真偽値で指定してください");
+    if (fact.dissolvedOn !== null && !DATE_RE.test(fact.dissolvedOn ?? "")) err(t, `dissolvedOnの形式が不正です: ${fact.dissolvedOn}`);
+    if (fact.dissolvedOn && !fact.dissolved) err(t, "dissolvedOnがあるのにdissolvedがfalseです");
+    if (isBlank(fact.basis)) err(t, "basis（根拠）が空です");
+    if (!DATE_RE.test(fact.checkedAt ?? "")) err(t, `checkedAtの形式が不正です: ${fact.checkedAt}`);
+  }
+} catch (e) {
+  if (e?.code !== "ENOENT") warn("politicalFundSurveyStatus.json", `読み込みに失敗しました: ${e.message}`);
+}
+
+// --- politicalFundSurveyCoverage.json（2026-12-07：政治資金の網羅調査の対象者。「調査未実施」との区別に使う） ---
+try {
+  const cov = readJson("src/data/politicalFundSurveyCoverage.json");
+  const tag = "politicalFundSurveyCoverage.json";
+  const mayorIds = new Set(readJson("src/data/archiveMayors.json").map((m) => m.id));
+  const politicianIdExists = (id) => memberIds.has(id) || formerMemberIds.has(id) || mayorIds.has(id);
+  if (!DATE_RE.test(cov.surveyedAt ?? "")) err(tag, `surveyedAtの形式が不正です: ${cov.surveyedAt}`);
+  if (isBlank(cov.scope)) err(tag, "scopeが空です");
+  if (isBlank(cov.sourceRef)) err(tag, "sourceRefが空です");
+  for (const key of ["surveyedPoliticianIds", "awaitingPublicationPoliticianIds"]) {
+    const list = cov[key];
+    if (!Array.isArray(list)) {
+      err(tag, `${key}が配列ではありません`);
+      continue;
+    }
+    const seen = new Set();
+    for (const id of list) {
+      if (!politicianIdExists(id)) err(`${tag} (${key})`, `存在しない政治家IDです: ${id}`);
+      if (seen.has(id)) err(`${tag} (${key})`, `IDが重複しています: ${id}`);
+      seen.add(id);
+    }
+  }
+} catch (e) {
+  if (e?.code !== "ENOENT") err("politicalFundSurveyCoverage.json", `読み込みに失敗しました: ${e.message}`);
 }
 
 // --- committees.json（常任委員会・議会運営委員会・特別委員会） ---
@@ -4596,6 +4677,36 @@ try {
 } catch (e) {
   if (e?.code === "ENOENT") warn("kohoOcrSearchIndex.json", "読み込めませんでした（存在しない場合はスキップ）");
   else throw e;
+}
+
+// --- 公開資料レジストリ（src/lib/documentRegistry.ts のアダプタで既存データから組み立てる：/documents/searchページ用） ---
+// 元データ（councilWatchedDocuments・広報のべおか・政治資金）とページ本文の抽出結果（documentPageTexts.json）を
+// 合成し、id重複・日付・URL・ハッシュ・抽出状況・政治資金の本文索引禁止（個人情報保護）等を検証する。
+{
+  const pageTextExtractions = readJson("src/data/documentPageTexts.json");
+  if (!Array.isArray(pageTextExtractions)) err("documentPageTexts.json", "配列ではありません");
+  else {
+    const registry = buildDocumentRegistry({
+      watchedDocuments: readJson("src/data/councilWatchedDocuments.json"),
+      kohoIssues: readJson("src/data/kohoNobeokaIssues.json"),
+      kohoOcrEntries: readJson("src/data/kohoOcrSearchIndex.json"),
+      politicalFundReports: readJson("src/data/politicalFundReports.json"),
+      politicalFundOrganizations: readJson("src/data/politicalFundOrganizations.json"),
+      pageTextExtractions,
+    });
+    const issues = [
+      ...validatePageTextExtractions(pageTextExtractions, registry.documents),
+      ...validateDocumentRegistry(registry),
+    ];
+    for (const issue of issues) (issue.level === "error" ? err : warn)(`documentRegistry ${issue.tag}`, issue.message);
+    // 人物id（personIds）がmembers.json／formerMembers.jsonに存在するか。
+    const personIds = new Set([...readJson("src/data/members.json"), ...readJson("src/data/formerMembers.json")].map((m) => m.id));
+    for (const d of registry.documents) {
+      for (const id of d.personIds) {
+        if (!personIds.has(id)) err(`documentRegistry document ${d.documentId}`, `personIdsの人物idが存在しません: ${id}`);
+      }
+    }
+  }
 }
 
 // --- cityOrganizationDivisions.json / cityOrganizationSections.json（延岡市行政組織） ---

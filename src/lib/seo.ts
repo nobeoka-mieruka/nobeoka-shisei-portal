@@ -588,6 +588,22 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/political-funds/search":
+      return makeResult(
+        {
+          path: "/political-funds/search",
+          pageTitle: "政治資金の明細検索",
+          description:
+            "宮崎県選挙管理委員会が公表した政治資金収支報告書の明細（寄附・支出の相手先、金額、日付、目的）を、人物名・企業名・政治団体名・費目・年・金額で検索できます。",
+          breadcrumbs: [
+            { label: "ホーム", to: "/" },
+            { label: "政治資金収支報告書", to: "/political-funds" },
+            { label: "明細検索" },
+          ],
+        },
+        options,
+      );
+
     case "/committees":
       return makeResult(
         {
@@ -1287,6 +1303,20 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
           description: "広報のべおかバックナンバーをOCR（文字認識）した結果をキーワード検索できます。OCR結果は未確認の場合があります。",
           robots: "noindex, follow",
           breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "広報のべおか文字起こし検索" }],
+          skipWebPage: true,
+        },
+        options,
+      );
+
+    case "/documents/search":
+      // 検索条件ごとに内容が変わり続けるため、常にnoindexにする。OCR結果を含む試験版。
+      return makeResult(
+        {
+          path: "/documents/search",
+          pageTitle: "公開資料検索（試験版）",
+          description: "延岡市・延岡市議会等の公開資料（PDF）を検索し、原資料の該当ページを開けます。OCR（文字認識）の結果は誤認識を含む場合があります。",
+          robots: "noindex, follow",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "公開資料検索" }],
           skipWebPage: true,
         },
         options,

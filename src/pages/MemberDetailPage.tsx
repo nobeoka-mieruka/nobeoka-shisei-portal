@@ -45,6 +45,7 @@ import { buildCompareSearchParams } from "../lib/archiveCompare";
 import { personSlug } from "../lib/personSlug";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 import { VoteScopeNote } from "../components/bills/VoteScopeNote";
+import { PoliticalFundProfileSection } from "../components/politicalFunds/PoliticalFundProfileSection";
 
 /** TASK-018：一般質問・議案表決・活動レポートを日付順に統合表示するための年表イベント1件分。 */
 interface MemberTimelineEvent {
@@ -259,6 +260,8 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
             </ul>
           )}
         </SectionCard>
+
+        <PoliticalFundProfileSection politicianId={formerMember.id} politicianName={formerMember.name} />
 
         <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
           この人物は現職議員ではないため、現職議員一覧・報酬比較の対象には含まれません。議員比較（`/compare/members`）では現職議員と横断して比較できます。当時（在職していた会期）の一般質問記録のみ、過去の議会活動の記録として掲載しています。
@@ -476,7 +479,7 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
       </SectionCard>
 
       {(memberArchiveTerms.length > 0 || memberElections.length > 0) && (
-        <SectionCard title="選挙結果・在籍期間">
+        <SectionCard title="選挙結果・在籍期間" id="tenure">
           <p className="text-xs leading-relaxed text-on-surface-variant">
             延岡市選挙管理委員会が公表する選挙結果に基づく、現在の任期の当選記録です。委員会・会派の変遷等、任期途中の履歴は今後のフェーズで拡充予定です。
           </p>
@@ -515,7 +518,7 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
       )}
 
       {member.career && member.career.length > 0 && (
-        <SectionCard title="経歴">
+        <SectionCard title="経歴" id="career">
           <ul className="space-y-2">
             {member.career.map((c) => (
               <li key={c.id} className="flex gap-3 text-sm">
@@ -605,7 +608,7 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
         )}
       </SectionCard>
 
-      <SectionCard title="一般質問">
+      <SectionCard title="一般質問" id="questions">
         <p className="text-xs leading-relaxed text-on-surface-variant">
           質問通告書等に掲載された予定質問項目を基に整理しています。実際の発言内容や答弁は公式会議録をご確認ください。
         </p>
@@ -976,7 +979,7 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
         </SectionCard>
       )}
 
-      <SectionCard title="議案・表決履歴">
+      <SectionCard title="議案・表決履歴" id="bill-votes">
         <VoteScopeNote className="mb-3" />
         <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
           延岡市議会の公式資料で、{member.name}議員の個人別表決を確認できた案件を掲載しています。個人別の賛否が公開資料で確認できない案件は含まれません（推測では補いません）。件数は事実の集計であり、議員活動の評価・順位付けを目的としたものではありません。
@@ -1067,6 +1070,8 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
           <EmptyState message="延岡市議会の公式資料で、この議員の個人別表決を確認できた案件は現在ありません。個人別表決は確認できません。" />
         )}
       </SectionCard>
+
+      <PoliticalFundProfileSection politicianId={member.id} politicianName={member.name} />
 
       {member.reports.length > 0 && (
         <SectionCard title={`活動レポート（${member.reports.length}件）`}>

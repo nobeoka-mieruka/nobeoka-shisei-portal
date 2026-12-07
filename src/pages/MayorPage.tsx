@@ -2,6 +2,9 @@ import mayorData from "../data/mayor.json";
 import mayorPromisesData from "../data/mayorPromises.json";
 import mayorAssetDisclosuresData from "../data/mayorAssetDisclosures.json";
 import billVotesData from "../data/billVotes.json";
+import archiveMayorsData from "../data/archiveMayors.json";
+import type { ArchiveMayor } from "../types/historicalArchive";
+import { PoliticalFundProfileSection } from "../components/politicalFunds/PoliticalFundProfileSection";
 import { getSortedMayorPressConferences } from "../data/mayorPressConferences";
 import type { BillVoteItem, Mayor, MayorAssetDisclosuresData, MayorPromisesData } from "../types";
 import { Avatar } from "../components/Avatar";
@@ -32,6 +35,8 @@ import { formatJapaneseDate } from "../config/site";
 import { getSeoForPath } from "../lib/seo";
 
 const mayor = mayorData as Mayor;
+// Phase309：政治資金セクションは政治家ID（archiveMayors.json のid）で団体を引く。現職市長のIDはデータから求める。
+const currentMayorId = (archiveMayorsData as ArchiveMayor[]).find((m) => m.isCurrentMayor)?.id;
 const promisesData = mayorPromisesData as MayorPromisesData;
 const assetDisclosures = mayorAssetDisclosuresData as MayorAssetDisclosuresData;
 const assetDisclosureCount = assetDisclosures.groups.reduce((sum, g) => sum + g.documents.length, 0);
@@ -372,6 +377,8 @@ export function MayorPage() {
           </p>
         </SectionCard>
       )}
+
+      {currentMayorId && <PoliticalFundProfileSection politicianId={currentMayorId} politicianName={mayor.name} />}
 
       {mayor.sources && mayor.sources.length > 0 && (
         <SectionCard title="出典・参考資料">
