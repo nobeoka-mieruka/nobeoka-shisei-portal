@@ -20,10 +20,10 @@ export const politicalFundSurveyCoverage = surveyCoverageData as unknown as Poli
 
 /**
  * 報告書の全文検索（文書検索）への導線。
- * 文書検索のページ（/documents/search）はこのブランチにはまだ無いため、false のままにしてボタンを出さない（リンク切れを作らない）。
- * 文書検索が統合されたら true にし、POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS に全文検索対応済みの団体IDを渡す。
+ * 文書検索のページ（/documents/search）を統合済み（2026-12-07）。政治資金の報告書は、PDF本文を公開用索引に入れず（個人情報を含むため）、
+ * 原本と照合した構造化データ（団体名・対象年・総額・費目と金額）だけを検索できる。そのためボタンの文言は「全文」ではなく「項目」とする。
  */
-export const POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED = false;
+export const POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED = true;
 
 /** 全文検索に対応済みの団体ID。台帳が未統合の間は null（画面では「確認中」と表示し、0件とは断定しない）。 */
 export const POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS: ReadonlySet<string> | null = null;

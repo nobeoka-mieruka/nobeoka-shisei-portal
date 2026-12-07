@@ -170,6 +170,7 @@ const ExecutiveAnswersPage = lazy(() =>
 );
 const SearchPage = lazy(() => import("./pages/SearchPage").then((m) => ({ default: m.SearchPage })));
 const KohoSearchPage = lazy(() => import("./pages/KohoSearchPage").then((m) => ({ default: m.KohoSearchPage })));
+const DocumentSearchPage = lazy(() => import("./pages/DocumentSearchPage").then((m) => ({ default: m.DocumentSearchPage })));
 const UpdatesPage = lazy(() => import("./pages/UpdatesPage").then((m) => ({ default: m.UpdatesPage })));
 const DataStatusPage = lazy(() => import("./pages/DataStatusPage").then((m) => ({ default: m.DataStatusPage })));
 const MethodologyCouncilActivityPage = lazy(() =>
@@ -328,6 +329,7 @@ function App() {
               <Route path="/executive-answers" element={<ExecutiveAnswersPage />} />
               <Route path="/search" element={<SearchPage />} />
               <Route path="/koho-search" element={<KohoSearchPage />} />
+              <Route path="/documents/search" element={<DocumentSearchPage />} />
               <Route path="/updates" element={<UpdatesPage />} />
               <Route path="/data-status" element={<DataStatusPage />} />
               <Route path="/methodology/council-activity" element={<MethodologyCouncilActivityPage />} />

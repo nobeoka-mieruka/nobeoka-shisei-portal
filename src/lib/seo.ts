@@ -1292,6 +1292,20 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/documents/search":
+      // 検索条件ごとに内容が変わり続けるため、常にnoindexにする。OCR結果を含む試験版。
+      return makeResult(
+        {
+          path: "/documents/search",
+          pageTitle: "公開資料検索（試験版）",
+          description: "延岡市・延岡市議会等の公開資料（PDF）を検索し、原資料の該当ページを開けます。OCR（文字認識）の結果は誤認識を含む場合があります。",
+          robots: "noindex, follow",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "公開資料検索" }],
+          skipWebPage: true,
+        },
+        options,
+      );
+
     case "/bills/compare":
       // 選択した2議案によって内容が変わり続けるページのため、常にnoindexにする。
       return makeResult(

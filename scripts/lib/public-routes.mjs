@@ -119,6 +119,7 @@ export const STATIC_INDEXABLE_PAGES = [
 export const STATIC_NOINDEX_PAGES = [
   "/search",
   "/koho-search",
+  "/documents/search",
   "/bills/compare",
   "/compare/mayors",
   "/compare/members",

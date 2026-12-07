@@ -153,10 +153,15 @@ export function PoliticalFundReportSource({ report, organizationId, organization
                 to={politicalFundDocumentSearchHref(organizationId)}
                 className={`inline-flex min-h-11 items-center rounded-full border border-outline-variant bg-surface-container-high px-4 py-2 text-sm font-medium text-on-surface transition hover:bg-surface-container-highest ${focusRing}`}
               >
-                報告書全文検索
+                報告書の項目を検索（費目・金額）
               </Link>
             )}
           </div>
+          {POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED && (
+            <p className="text-xs text-on-surface-variant">
+              項目の検索は、原本と照合した団体名・対象年・総額・費目と金額が対象です。報告書のPDF本文は、寄附者の氏名・住所などを含むため検索の対象にしていません。
+            </p>
+          )}
           {page !== null && <p className="text-xs text-on-surface-variant">PDFの{page}ページ目を開きます。</p>}
           <p className="text-xs leading-relaxed text-on-surface-variant">{POLITICAL_FUND_NO_PREVIEW_NOTE}</p>
         </>
