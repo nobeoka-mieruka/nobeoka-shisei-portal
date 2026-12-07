@@ -16,25 +16,35 @@
 import { useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { SectionCard } from "../SectionCard";
-import { SourceLink } from "../SourceLink";
 import { FinanceLineChart } from "../finance/FinanceLineChart";
 import { FinanceTable } from "../finance/FinanceTable";
 import { formatJapaneseDate } from "../../config/site";
 import { humanizeDataNote } from "../../lib/citizenTermLabels";
-import { politicalFundDataset, politicalFundYearLabel } from "../../lib/politicalFundProfile";
+import {
+  POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS,
+  politicalFundDataset,
+  politicalFundSurveyCoverage,
+  politicalFundYearLabel,
+} from "../../lib/politicalFundProfile";
+import { PoliticalFundPublicationFacts, PoliticalFundReportSource } from "./PoliticalFundReportSource";
+import { PoliticalFundBreakdownCharts } from "./PoliticalFundBreakdownCharts";
 import {
   POLITICAL_FUND_EXPENDITURE_LABELS,
   POLITICAL_FUND_INCOME_LABELS,
   POLITICAL_FUND_VERIFICATION_LABELS,
 } from "../../lib/politicalFundLabels";
 import {
+  POLITICAL_FUND_COVERAGE_DESCRIPTIONS,
   POLITICAL_FUND_METRIC_LABELS,
   POLITICAL_FUND_PROFILE_STATUS_DESCRIPTIONS,
+  derivePoliticalFundCoverageCategory,
   derivePoliticalFundProfileStatus,
+  fiscalYearToWesternYear,
   formatManYenSupplement,
   formatYen,
   isOrganizationDissolved,
   metricValue,
+  organizationAliasNames,
   organizationFact,
   organizationSeries,
   reportsOf,
@@ -96,6 +106,64 @@ function Breakdown({ breakdown, labels, title }: { breakdown: Record<string, num
   );
 }
 
+function ReportFactRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-x-2 py-1.5">
+      <dt className="text-on-surface-variant">{label}</dt>
+      <dd className="font-medium text-on-surface">{value}</dd>
+    </div>
+  );
+}
+
+/** 年分ごとの表示：同じ年分の報告書を団体ごとに並べる（団体をまたいで合算しない）。 */
+function YearView({ linked }: { linked: LinkedPoliticalFundOrganization[] }) {
+  const rows = linked.flatMap((l) => reportsOf(politicalFundDataset, l.organization.id).map((report) => ({ org: l.organization, report })));
+  const years = [...new Set(rows.map((r) => r.report.fiscalYear))].sort(
+    (a, b) => (fiscalYearToWesternYear(b) ?? 0) - (fiscalYearToWesternYear(a) ?? 0),
+  );
+  if (years.length === 0) {
+    return <p className="mt-3 text-xs text-on-surface-variant">収録している報告書はありません（未提出という意味ではありません）。</p>;
+  }
+  return (
+    <div className="mt-3 space-y-3">
+      {years.map((year) => (
+        <section key={year} aria-label={`${year}の報告書`} className="rounded-lg border border-outline-variant p-3">
+          <h3 className="text-base font-semibold text-on-surface">{year}</h3>
+          <ul className="mt-2 space-y-3">
+            {rows
+              .filter((r) => r.report.fiscalYear === year)
+              .map(({ org, report }) => (
+                <li key={report.id} className="rounded-lg bg-surface-container-high/50 p-3">
+                  <p className="break-words text-sm font-semibold text-on-surface">
+                    {org.name}
+                    <span className="ml-2 text-xs font-normal text-on-surface-variant">（{org.organizationType}）</span>
+                  </p>
+                  <dl className="mt-1 divide-y divide-outline-variant text-sm">
+                    <PoliticalFundPublicationFacts report={report} rowClassName="flex flex-wrap items-baseline justify-between gap-x-2 py-1.5" />
+                    {FIGURE_METRICS.filter((m) => m !== "totalIncome").map((m) => (
+                      <div key={m} className="flex flex-wrap items-baseline justify-between gap-x-2 py-1.5">
+                        <dt className="text-on-surface-variant">{POLITICAL_FUND_METRIC_LABELS[m]}</dt>
+                        <dd className="font-medium text-on-surface">
+                          <YenValue value={metricValue(report, m)} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <PoliticalFundReportSource
+                    report={report}
+                    organizationId={org.id}
+                    organizationName={org.name}
+                    disclosureAuthority={org.disclosureAuthority}
+                  />
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalFundOrganization; politicianName: string }) {
   const { organization: org } = linked;
   const reports = reportsOf(politicalFundDataset, org.id);
@@ -132,6 +200,15 @@ function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalF
       </div>
 
       <dl className="mt-2 divide-y divide-outline-variant text-sm">
+        <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-2 py-1.5">
+          <dt className="text-on-surface-variant">団体の正式名称</dt>
+          <dd className="break-words text-on-surface">
+            {org.name}（収支報告書の記載どおり）
+            {organizationAliasNames(org).length > 0 && (
+              <span className="mt-0.5 block text-xs text-on-surface-variant">別の表記：{organizationAliasNames(org).join("、")}</span>
+            )}
+          </dd>
+        </div>
         <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-2 py-1.5">
           <dt className="text-on-surface-variant">区分</dt>
           <dd className="text-on-surface">{org.organizationType}</dd>
@@ -216,6 +293,8 @@ function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalF
                 {selected.fiscalYear}の収支（{selected.reportStatus}）
               </p>
               <dl className="mt-1 divide-y divide-outline-variant text-sm">
+                <ReportFactRow label="報告対象年" value={selected.fiscalYear} />
+                <PoliticalFundPublicationFacts report={selected} rowClassName="flex flex-wrap items-baseline justify-between gap-x-2 py-1.5" />
                 {FIGURE_METRICS.map((m) => (
                   <div key={m} className="flex flex-wrap items-baseline justify-between gap-x-2 py-1.5">
                     <dt className="text-on-surface-variant">
@@ -238,16 +317,13 @@ function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalF
                 labels={POLITICAL_FUND_EXPENDITURE_LABELS}
                 title="支出の内訳を見る"
               />
-              {selected.sourceUrl && (
-                <SourceLink
-                  url={selected.sourceUrl}
-                  label={`公式PDF：${selected.sourceTitle ?? `${org.name} 政治資金収支報告書（${selected.fiscalYear}）`}`}
-                  className="mt-2"
-                />
-              )}
-              <p className="mt-2 text-xs text-on-surface-variant">
-                出典：{org.disclosureAuthority}の公表資料／最終確認日：{formatDate(selected.verifiedAt)}
-              </p>
+              <PoliticalFundBreakdownCharts report={selected} organizationName={org.name} />
+              <PoliticalFundReportSource
+                report={selected}
+                organizationId={org.id}
+                organizationName={org.name}
+                disclosureAuthority={org.disclosureAuthority}
+              />
             </div>
           )}
 
@@ -323,6 +399,14 @@ function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalF
 
 export function PoliticalFundProfileSection({ politicianId, politicianName }: PoliticalFundProfileSectionProps) {
   const { status, linked, survey } = derivePoliticalFundProfileStatus(politicalFundDataset, politicianId);
+  const coverage = derivePoliticalFundCoverageCategory(
+    politicalFundDataset,
+    politicalFundSurveyCoverage,
+    politicianId,
+    POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS,
+  );
+  const [view, setView] = useState<"organization" | "year">("organization");
+  const hasReports = linked.some((l) => reportsOf(politicalFundDataset, l.organization.id).length > 0);
   return (
     <SectionCard title="政治資金収支報告書" id="political-funds">
       <p className="rounded-lg bg-surface-container-high/70 px-3 py-2.5 text-xs leading-relaxed text-on-surface-variant">
@@ -336,6 +420,11 @@ export function PoliticalFundProfileSection({ politicianId, politicianName }: Po
           <strong className="font-semibold">{status}</strong>
         </p>
         <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{POLITICAL_FUND_PROFILE_STATUS_DESCRIPTIONS[status]}</p>
+        <p className="mt-2 text-sm text-on-surface">
+          <span className="text-on-surface-variant">調査の状況：</span>
+          <strong className="font-semibold">{coverage}</strong>
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">{POLITICAL_FUND_COVERAGE_DESCRIPTIONS[coverage]}</p>
         {linked.length === 0 && survey && (
           <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
             {survey.note}
@@ -345,7 +434,35 @@ export function PoliticalFundProfileSection({ politicianId, politicianName }: Po
         )}
       </div>
 
-      {linked.length > 0 && (
+      {hasReports && (
+        <div role="group" aria-label="政治資金の表示の切り替え" className="mt-3 flex flex-wrap gap-2">
+          {(
+            [
+              ["organization", "団体ごと"],
+              ["year", "年分ごと"],
+            ] as const
+          ).map(([mode, label]) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={view === mode}
+              onClick={() => setView(mode)}
+              className={`min-h-11 rounded-full border px-4 text-sm font-medium transition ${linkClass} ${
+                view === mode
+                  ? "border-primary bg-primary text-on-primary"
+                  : "border-outline-variant bg-surface-container-high text-on-surface hover:bg-surface-container-highest"
+              }`}
+            >
+              {view === mode && <span aria-hidden>✓ </span>}
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {hasReports && view === "year" && <YearView linked={linked} />}
+
+      {linked.length > 0 && (!hasReports || view === "organization") && (
         <div className="mt-3 space-y-3">
           {linked.length > 1 && (
             <p className="text-xs text-on-surface-variant">関連する政治団体が{linked.length}団体あります。団体ごとに表示しています。</p>

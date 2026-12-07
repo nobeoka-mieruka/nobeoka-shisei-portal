@@ -178,6 +178,106 @@ test("年分の変換", () => {
   assert.equal(yearLabel(2019), "令和元年分");
 });
 
+// ---- 2026-12-07：公表区分・訂正・PDF・内訳・6区分 ----
+const {
+  reportPublicationType,
+  hasPublicationTypeData,
+  reportCorrectionLabel,
+  reportCorrectionInfo,
+  reportBreakdownSourcePages,
+  organizationAliasNames,
+  pdfHrefWithPage,
+  reportPdfPage,
+  reportPdfHref,
+  isArchivedSourceUrl,
+  breakdownItems,
+  derivePoliticalFundCoverageCategory,
+  POLITICAL_FUND_COVERAGE_CATEGORIES,
+  POLITICAL_FUND_COVERAGE_DESCRIPTIONS,
+  POLITICAL_FUND_ARCHIVE_LABEL,
+} = core;
+
+test("公表区分・訂正：項目が無ければ「確認中」（「なし」にしない）", () => {
+  const r = report("o1", "令和6年分");
+  assert.equal(reportPublicationType(r), null);
+  assert.equal(reportCorrectionLabel(r), "確認中");
+  assert.equal(reportCorrectionInfo(r), null);
+  assert.equal(hasPublicationTypeData([r]), false);
+  const withCorrection = report("o1", "令和6年分", {
+    correctionReport: { correctedOn: "2026-03-01", listingUrl: "https://example.invalid/list", note: "n" },
+  });
+  assert.equal(reportCorrectionLabel(withCorrection), "あり");
+  assert.deepEqual(reportCorrectionInfo(withCorrection), { correctedOn: "2026-03-01", listingUrl: "https://example.invalid/list", note: "n" });
+  assert.equal(reportCorrectionInfo(report("o1", "令和6年分", { correctionReport: true })), null, "形の違う値は使わない");
+  const corrected = report("o1", "令和6年分", { publicationType: "訂正" });
+  assert.equal(reportPublicationType(corrected), "訂正");
+  assert.equal(reportCorrectionLabel(corrected), "あり");
+  assert.equal(hasPublicationTypeData([r, corrected]), true);
+  assert.equal(reportPublicationType(report("o1", "令和6年分", { publicationType: "解散団体" })), "解散団体");
+  assert.equal(reportPublicationType(report("o1", "令和6年分", { publicationType: "不明な区分" })), null);
+});
+
+test("内訳の記載ページ・団体の別表記を防御的に読む", () => {
+  const r = report("o1", "令和6年分", { breakdownSourcePages: { income: [3, 0, "4"], expenditure: [] } });
+  assert.deepEqual(reportBreakdownSourcePages(r, "income"), [3]);
+  assert.deepEqual(reportBreakdownSourcePages(r, "expenditure"), []);
+  assert.deepEqual(reportBreakdownSourcePages(report("o1", "令和6年分"), "income"), []);
+  assert.equal(pdfHrefWithPage("https://example.invalid/r.pdf", 3), "https://example.invalid/r.pdf#page=3");
+  assert.equal(pdfHrefWithPage("https://example.invalid/r.pdf", null), "https://example.invalid/r.pdf");
+  assert.deepEqual(organizationAliasNames(org("o1", { aliases: [{ name: "別名会", kind: "一覧表記" }, { name: "" }, null] })), ["別名会"]);
+  assert.deepEqual(organizationAliasNames(org("o1")), []);
+});
+
+test("PDF：ページ番号が分かるときだけ #page=N を付ける", () => {
+  assert.equal(reportPdfHref(report("o1", "令和6年分")), "https://example.invalid/r.pdf");
+  assert.equal(reportPdfPage(report("o1", "令和6年分", { pdfPage: 0 })), null);
+  assert.equal(reportPdfPage(report("o1", "令和6年分", { pdfPage: "2" })), null);
+  assert.equal(reportPdfHref(report("o1", "令和6年分", { pdfPage: 2 })), "https://example.invalid/r.pdf#page=2");
+  assert.equal(reportPdfHref(report("o1", "令和6年分", { sourceUrl: null })), null);
+  assert.equal(isArchivedSourceUrl("https://web.archive.org/web/2026/https://www.pref.miyazaki.lg.jp/a.pdf"), true);
+  assert.equal(isArchivedSourceUrl("https://www.pref.miyazaki.lg.jp/a.pdf"), false);
+  assert.equal(isArchivedSourceUrl("not a url"), false);
+  assert.match(POLITICAL_FUND_ARCHIVE_LABEL, /県の公表は終了/);
+});
+
+test("内訳：null は描かず0で補わない。0円は既定で除く", () => {
+  const labels = { a: "A", b: "B", c: "C" };
+  assert.deepEqual(breakdownItems({ a: 100, b: null, c: 0 }, labels).map((i) => i.key), ["a"]);
+  assert.deepEqual(breakdownItems({ a: 100, b: null, c: 0 }, labels, true).map((i) => [i.key, i.value]), [["a", 100], ["c", 0]]);
+  assert.deepEqual(breakdownItems(null, labels), []);
+  assert.deepEqual(breakdownItems({ a: undefined }, labels), []);
+});
+
+test("6区分：#19の状態と網羅調査の対象者から導く", () => {
+  const survey = emptySurvey();
+  survey.politicians.inv = { status: "関連団体調査中", checkedYears: [], note: "n", checkedAt: "2026-12-04" };
+  survey.politicians.end = { status: "資料公開期間終了", checkedYears: [], note: "n", checkedAt: "2026-12-04" };
+  const ds = {
+    organizations: [org("withR", { relatedMemberId: "a" }), org("noR", { relatedMemberId: "b" }), org("wait", { relatedMemberId: "w" })],
+    reports: [report("withR", "令和6年分")],
+    survey,
+  };
+  const cov = { surveyedAt: "2026-12-05", scope: "s", sourceRef: "r", surveyedPoliticianIds: ["found-nothing"], awaitingPublicationPoliticianIds: ["w"] };
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "a"), "公式資料確認済み");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "b"), "全文抽出未完了");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "w"), "公式資料公開待ち");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "inv"), "関連団体確認中");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "end"), "公開資料が見つからない");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "found-nothing"), "公開資料が見つからない");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "never"), "調査未実施");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, null, "found-nothing"), "調査未実施");
+  // 全文検索の台帳が未整備（null）なら全文抽出で区分を変えない。台帳があれば未対応の団体は「全文抽出未完了」。
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "a", null), "公式資料確認済み");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "a", new Set()), "全文抽出未完了");
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, "a", new Set(["withR"])), "公式資料確認済み");
+});
+
+test("6区分の説明：「見つからない」は政治資金が無いという意味ではないと明記", () => {
+  assert.equal(POLITICAL_FUND_COVERAGE_CATEGORIES.length, 6);
+  for (const c of POLITICAL_FUND_COVERAGE_CATEGORIES) assert.ok(POLITICAL_FUND_COVERAGE_DESCRIPTIONS[c], c);
+  assert.match(POLITICAL_FUND_COVERAGE_DESCRIPTIONS["公開資料が見つからない"], /無いという意味ではありません/);
+});
+
 // ---- 実データ ----
 const organizations = readJson("src/data/politicalFundOrganizations.json");
 const reports = readJson("src/data/politicalFundReports.json");
@@ -255,6 +355,60 @@ test("検索インデックス：団体は詳細ページへリンクし、関�
   }
   const fm = entries.find((x) => x.type === "former-member" && x.sourceId === archiveMemberProfiles.find((p) => p.legacyFormerMemberId === "fm01")?.id);
   if (fm) assert.ok(fm.keywords.includes(formerMembers.find((m) => m.id === "fm01").nameKana), "元議員のひらがな読み");
+});
+
+test("実データ：網羅調査の対象者は実在し、全員が6区分のいずれかになる", () => {
+  const cov = readJson("src/data/politicalFundSurveyCoverage.json");
+  for (const id of cov.surveyedPoliticianIds) assert.ok(politicianIds.has(id), id);
+  for (const id of cov.awaitingPublicationPoliticianIds) assert.ok(politicianIds.has(id), id);
+  for (const id of politicianIds) {
+    assert.ok(POLITICAL_FUND_COVERAGE_CATEGORIES.includes(derivePoliticalFundCoverageCategory(ds, cov, id)), id);
+  }
+  // 現職市長は資金管理団体の報告書を収録済み
+  const current = archiveMayors.find((m) => m.isCurrentMayor);
+  assert.equal(derivePoliticalFundCoverageCategory(ds, cov, current.id), "公式資料確認済み");
+});
+
+test("ソース：県のPDFは複製せず、サイト内に埋め込まない（宮崎県ホームページの利用規約）", () => {
+  const src = readText("src/components/politicalFunds/PoliticalFundReportSource.tsx");
+  for (const f of [
+    "src/components/politicalFunds/PoliticalFundReportSource.tsx",
+    "src/components/politicalFunds/PoliticalFundProfileSection.tsx",
+    "src/components/politicalFunds/PoliticalFundBreakdownCharts.tsx",
+    "src/pages/PoliticalFundsPage.tsx",
+    "src/pages/PoliticalFundOrganizationDetailPage.tsx",
+  ]) {
+    assert.ok(!/<(iframe|object|embed)\b/i.test(readText(f)), `${f} にPDFの埋め込みがない`);
+  }
+  assert.ok(src.includes("公式PDF（宮崎県ホームページ）"), "公式PDFの表示名");
+  assert.ok(src.includes("利用規約"), "サイト内で表示しない理由を説明");
+  assert.ok(src.includes('target="_blank"') && src.includes("noopener noreferrer"), "新しいタブで開く");
+  assert.ok(src.includes("POLITICAL_FUND_ARCHIVE_LABEL"), "保存版の表示");
+  // pdfjs-dist はPDFの文字抽出スクリプト（scripts/）専用。画面のコードからは読み込まない（本体バンドルに入れない）。
+  for (const f of [
+    "src/components/politicalFunds/PoliticalFundReportSource.tsx",
+    "src/components/politicalFunds/PoliticalFundProfileSection.tsx",
+    "src/components/politicalFunds/PoliticalFundBreakdownCharts.tsx",
+    "src/pages/PoliticalFundsPage.tsx",
+    "src/pages/PoliticalFundOrganizationDetailPage.tsx",
+  ]) {
+    assert.ok(!/from\s+["']pdfjs-dist/.test(readText(f)), `${f} が pdf.js を読み込んでいない`);
+  }
+  assert.ok(!existsSync(join(root, "public", "political-funds")), "県のPDFを public に複製していない");
+  const headers = readText("public/_headers");
+  assert.ok(!/frame-src/.test(headers), "外部PDFを枠内に表示するためのCSP緩和をしていない");
+});
+
+test("ソース：文書検索のページが無い間は「報告書全文検索」へのリンクを出さない", () => {
+  const profile = readText("src/lib/politicalFundProfile.ts");
+  const enabled = /POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED\s*=\s*true/.test(profile);
+  const app = readText("src/App.tsx");
+  if (enabled) assert.ok(app.includes('path="/documents/search"'), "文書検索のルートが必要");
+  else assert.ok(/POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED\s*=\s*false/.test(profile));
+});
+
+test("ソース：サイト共通メニューに政治資金がある", () => {
+  assert.ok(readText("src/config/siteNavigation.ts").includes('to: "/political-funds"'));
 });
 
 // ---- プリレンダリング済みHTML（ビルド後のみ） ----

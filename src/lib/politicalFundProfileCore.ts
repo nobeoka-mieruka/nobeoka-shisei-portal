@@ -300,3 +300,226 @@ export function formatManYenSupplement(value: number | null | undefined): string
   const man = Math.round(value / 1000) / 10;
   return `約${man.toLocaleString("ja-JP", { maximumFractionDigits: 1 })}万円`;
 }
+
+// ---------------------------------------------------------------------------
+// 2026-12-07（政治資金UI拡張 C・D・E・F・H）：報告書の公表区分・訂正・PDF・収録状況の判定。
+// 公表区分・訂正報告書・内訳の記載ページ・団体の別表記は、このブランチの JSON には項目が無い。
+// データ担当の作業で任意項目（reports：publicationType・correctionReport・breakdownSourcePages、
+// organizations：aliases）が追加されるため、型を変えずに「あれば使う、無ければ確認中」として読む
+// （項目が無いことを「なし」とは表示しない。型定義の統合は親側で行う）。
+// ---------------------------------------------------------------------------
+
+/** 収支報告書の公表区分（宮崎県選挙管理委員会の公表ページの区分に準拠）。 */
+export type PoliticalFundPublicationType = "定期公表" | "追加公表" | "訂正" | "解散団体";
+
+export const POLITICAL_FUND_PUBLICATION_TYPES: readonly PoliticalFundPublicationType[] = ["定期公表", "追加公表", "訂正", "解散団体"];
+
+/** 訂正報告書の記録（データ担当の任意項目の形）。 */
+export interface PoliticalFundCorrectionReportInfo {
+  correctedOn: string | null;
+  listingUrl: string | null;
+  note: string | null;
+}
+
+/** 団体の別表記（データ担当の任意項目の形）。 */
+export interface PoliticalFundOrganizationAlias {
+  name: string;
+  kind?: string;
+  sourceUrl?: string | null;
+  note?: string | null;
+}
+
+/** 報告書レコードの任意項目（データに無い場合は undefined）。 */
+interface PoliticalFundReportOptionalFields {
+  publicationType?: unknown;
+  correctionReport?: unknown;
+  breakdownSourcePages?: unknown;
+  pdfPage?: unknown;
+}
+
+const optionalFields = (report: PoliticalFundReport): PoliticalFundReportOptionalFields =>
+  report as unknown as PoliticalFundReportOptionalFields;
+
+/** 訂正報告書の記録。データに無い・形が違う場合は null。 */
+export function reportCorrectionInfo(report: PoliticalFundReport): PoliticalFundCorrectionReportInfo | null {
+  const v = optionalFields(report).correctionReport;
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const o = v as Record<string, unknown>;
+  const str = (x: unknown) => (typeof x === "string" && x.trim() !== "" ? x : null);
+  return { correctedOn: str(o.correctedOn), listingUrl: str(o.listingUrl), note: str(o.note) };
+}
+
+/** 内訳が記載されているPDFのページ（1以上の整数だけ）。無ければ空配列。 */
+export function reportBreakdownSourcePages(report: PoliticalFundReport, kind: "income" | "expenditure"): number[] {
+  const v = optionalFields(report).breakdownSourcePages;
+  if (!v || typeof v !== "object") return [];
+  const pages = (v as Record<string, unknown>)[kind];
+  return Array.isArray(pages) ? pages.filter((p): p is number => typeof p === "number" && Number.isInteger(p) && p >= 1) : [];
+}
+
+/** 団体の別表記（名前だけ）。データに無ければ空配列。 */
+export function organizationAliasNames(organization: PoliticalFundOrganization): string[] {
+  const v = (organization as unknown as { aliases?: unknown }).aliases;
+  if (!Array.isArray(v)) return [];
+  return v
+    .map((a) => (a && typeof a === "object" ? (a as { name?: unknown }).name : null))
+    .filter((n): n is string => typeof n === "string" && n.trim() !== "");
+}
+
+/** PDFのURLにページ番号を付ける（ページが分かる場合のみ）。 */
+export function pdfHrefWithPage(url: string, page: number | null): string {
+  return page === null || url.includes("#") ? url : `${url}#page=${page}`;
+}
+
+/** 公表区分。データに無い・想定外の値なら null（画面では「確認中」）。 */
+export function reportPublicationType(report: PoliticalFundReport): PoliticalFundPublicationType | null {
+  const v = optionalFields(report).publicationType;
+  return typeof v === "string" && (POLITICAL_FUND_PUBLICATION_TYPES as readonly string[]).includes(v)
+    ? (v as PoliticalFundPublicationType)
+    : null;
+}
+
+/** データに公表区分が1件でもあるか（無ければ絞り込みの選択肢を出さない）。 */
+export function hasPublicationTypeData(reports: readonly PoliticalFundReport[]): boolean {
+  return reports.some((r) => reportPublicationType(r) !== null);
+}
+
+/**
+ * 訂正報告書の表示。訂正の記録（correctionReport）があるか公表区分が「訂正」なら「あり」。
+ * 記録が無い場合は「確認中」（記録が無いことを「なし」とは表示しない）。
+ */
+export function reportCorrectionLabel(report: PoliticalFundReport): "あり" | "確認中" {
+  if (reportCorrectionInfo(report) || reportPublicationType(report) === "訂正") return "あり";
+  return "確認中";
+}
+
+/** 公式PDFの該当ページ（1以上の整数がデータにある場合のみ）。 */
+export function reportPdfPage(report: PoliticalFundReport): number | null {
+  const v = optionalFields(report).pdfPage;
+  return typeof v === "number" && Number.isInteger(v) && v >= 1 ? v : null;
+}
+
+/** 公式PDFを開くURL。ページ番号が分かる場合だけ #page=N を付ける（推測でページを付けない）。 */
+export function reportPdfHref(report: PoliticalFundReport): string | null {
+  if (!report.sourceUrl) return null;
+  return pdfHrefWithPage(report.sourceUrl, reportPdfPage(report));
+}
+
+/** インターネットアーカイブ（web.archive.org）の保存版URLか。 */
+export function isArchivedSourceUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try {
+    return new URL(url).hostname === "web.archive.org";
+  } catch {
+    return false;
+  }
+}
+
+/** 保存版の出典に付ける表示。現在も公表中の資料として扱わない。 */
+export const POLITICAL_FUND_ARCHIVE_LABEL = "インターネットアーカイブ保存版（県の公表は終了）";
+
+export interface PoliticalFundBreakdownItem {
+  key: string;
+  label: string;
+  value: number;
+}
+
+/**
+ * 内訳をグラフ用の項目にする。null（未記載・確認中）は含めず、0で補わない。
+ * includeZero=false のときは0円の項目も除く（グラフでは金額のある項目だけを棒で示す）。
+ */
+export function breakdownItems(
+  breakdown: Record<string, number | null | undefined> | null | undefined,
+  labels: Record<string, string>,
+  includeZero = false,
+): PoliticalFundBreakdownItem[] {
+  if (!breakdown) return [];
+  const items: PoliticalFundBreakdownItem[] = [];
+  for (const key of Object.keys(labels)) {
+    const v = breakdown[key];
+    if (typeof v !== "number" || !Number.isFinite(v)) continue;
+    if (!includeZero && v === 0) continue;
+    items.push({ key, label: labels[key], value: v });
+  }
+  return items;
+}
+
+/**
+ * 政治家ごとの収録状況（市民向けの6区分）。#19 の PoliticalFundProfileStatus を置き換えず、そこから対応付ける。
+ * - 公式資料確認済み：IDで紐付いた団体の収支報告書を、公式資料（または保存版）で確認して収録している
+ * - 関連団体確認中：関連する可能性のある団体について、本人との関係を公式資料で確認している途中
+ * - 公開資料が見つからない：公表資料の一覧を照合したが、本人との関係を確認できる団体の資料が見つからない
+ *   （政治団体や政治資金が無いという意味ではない）
+ * - 公式資料公開待ち：団体は確認済みで、次の収支報告書の公表を待っている（調査記録で指定した人のみ）
+ * - 全文抽出未完了：団体は確認済みだが、報告書の内容の取り込み（金額・全文）が終わっていない
+ * - 調査未実施：網羅調査の対象に含まれておらず、まだ調べていない
+ */
+export type PoliticalFundCoverageCategory =
+  | "公式資料確認済み"
+  | "関連団体確認中"
+  | "公開資料が見つからない"
+  | "公式資料公開待ち"
+  | "全文抽出未完了"
+  | "調査未実施";
+
+export const POLITICAL_FUND_COVERAGE_CATEGORIES: readonly PoliticalFundCoverageCategory[] = [
+  "公式資料確認済み",
+  "関連団体確認中",
+  "公開資料が見つからない",
+  "公式資料公開待ち",
+  "全文抽出未完了",
+  "調査未実施",
+];
+
+export const POLITICAL_FUND_COVERAGE_DESCRIPTIONS: Record<PoliticalFundCoverageCategory, string> = {
+  公式資料確認済み: "関連する政治団体の収支報告書を、公表された公式資料で確認して収録しています（収録していない年分があります）。",
+  関連団体確認中: "関連する可能性のある政治団体について、本人との関係を公式資料で確認している途中です（確認できるまで掲載しません）。",
+  公開資料が見つからない:
+    "公表資料の一覧を照合しましたが、本人との関係を公式資料で確認できる政治団体の資料は見つかっていません。政治団体や政治資金が無いという意味ではありません。",
+  公式資料公開待ち: "関連する政治団体は確認済みで、次の収支報告書の公表を待っています。",
+  全文抽出未完了: "関連する政治団体は確認済みですが、収支報告書の内容（金額・全文）の取り込みが終わっていません。",
+  調査未実施: "当サイトの網羅調査の対象にまだ含まれておらず、調べていません。",
+};
+
+/** 網羅調査の記録（src/data/politicalFundSurveyCoverage.json）。 */
+export interface PoliticalFundSurveyCoverage {
+  /** 網羅調査の確認日（ISO日付）。 */
+  surveyedAt: string;
+  scope: string;
+  sourceRef: string;
+  /** 網羅調査で公表資料の一覧と照合した政治家のID。 */
+  surveyedPoliticianIds: string[];
+  /** 団体は確認済みで、次の収支報告書の公表を待っている政治家のID（調査記録で確認できた人だけ）。 */
+  awaitingPublicationPoliticianIds: string[];
+}
+
+/**
+ * 政治家1人分の6区分を導く。
+ * fullTextOrganizationIds：全文検索に対応済みの団体ID。全文検索の台帳が未整備（null）の間は、
+ * 全文抽出の有無で区分を変えない（「全文抽出未完了」は台帳が整ってから使う）。
+ */
+export function derivePoliticalFundCoverageCategory(
+  ds: PoliticalFundDataset,
+  coverage: PoliticalFundSurveyCoverage | null,
+  politicianId: string,
+  fullTextOrganizationIds: ReadonlySet<string> | null = null,
+): PoliticalFundCoverageCategory {
+  const { status, linked } = derivePoliticalFundProfileStatus(ds, politicianId);
+  if (linked.length > 0) {
+    const withReports = linked.filter((l) => reportsOf(ds, l.organization.id).length > 0);
+    if (withReports.length === 0) {
+      return coverage?.awaitingPublicationPoliticianIds.includes(politicianId) ? "公式資料公開待ち" : "全文抽出未完了";
+    }
+    if (status === "関連団体確認済み・報告書未取得") return "全文抽出未完了";
+    if (fullTextOrganizationIds && withReports.some((l) => !fullTextOrganizationIds.has(l.organization.id))) {
+      return "全文抽出未完了";
+    }
+    return "公式資料確認済み";
+  }
+  if (status === "関連団体調査中") return "関連団体確認中";
+  if (status === "資料公開期間終了") return "公開資料が見つからない";
+  const surveyed =
+    Object.prototype.hasOwnProperty.call(ds.survey.politicians, politicianId) ||
+    (coverage?.surveyedPoliticianIds.includes(politicianId) ?? false);
+  return surveyed ? "公開資料が見つからない" : "調査未実施";
+}

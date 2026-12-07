@@ -1848,6 +1848,32 @@ try {
   if (e?.code !== "ENOENT") warn("politicalFundSurveyStatus.json", `読み込みに失敗しました: ${e.message}`);
 }
 
+// --- politicalFundSurveyCoverage.json（2026-12-07：政治資金の網羅調査の対象者。「調査未実施」との区別に使う） ---
+try {
+  const cov = readJson("src/data/politicalFundSurveyCoverage.json");
+  const tag = "politicalFundSurveyCoverage.json";
+  const mayorIds = new Set(readJson("src/data/archiveMayors.json").map((m) => m.id));
+  const politicianIdExists = (id) => memberIds.has(id) || formerMemberIds.has(id) || mayorIds.has(id);
+  if (!DATE_RE.test(cov.surveyedAt ?? "")) err(tag, `surveyedAtの形式が不正です: ${cov.surveyedAt}`);
+  if (isBlank(cov.scope)) err(tag, "scopeが空です");
+  if (isBlank(cov.sourceRef)) err(tag, "sourceRefが空です");
+  for (const key of ["surveyedPoliticianIds", "awaitingPublicationPoliticianIds"]) {
+    const list = cov[key];
+    if (!Array.isArray(list)) {
+      err(tag, `${key}が配列ではありません`);
+      continue;
+    }
+    const seen = new Set();
+    for (const id of list) {
+      if (!politicianIdExists(id)) err(`${tag} (${key})`, `存在しない政治家IDです: ${id}`);
+      if (seen.has(id)) err(`${tag} (${key})`, `IDが重複しています: ${id}`);
+      seen.add(id);
+    }
+  }
+} catch (e) {
+  if (e?.code !== "ENOENT") err("politicalFundSurveyCoverage.json", `読み込みに失敗しました: ${e.message}`);
+}
+
 // --- committees.json（常任委員会・議会運営委員会・特別委員会） ---
 try {
   const committees = readJson("src/data/committees.json");
