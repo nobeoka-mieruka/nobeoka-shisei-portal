@@ -1,0 +1,948 @@
+{
+  "note": "2026-12-07 の再確認で取得した公式ページ・PDF（宮崎県）。時刻はUTC。同じホストへの間隔は2.5秒以上。",
+  "listingPages": [
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public.html",
+      "fetchedAt": "2026-12-07T10:09:26.493Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijisikinnkiseihou.html",
+      "fetchedAt": "2026-12-07T10:09:30.292Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/index.html",
+      "fetchedAt": "2026-12-07T10:09:33.068Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/index.html",
+      "fetchedAt": "2026-12-07T10:09:35.823Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/index.html",
+      "fetchedAt": "2026-12-07T10:09:38.597Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/kaisandantai/index.html",
+      "fetchedAt": "2026-12-07T10:09:41.350Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2026/20260916182422.html",
+      "fetchedAt": "2026-12-07T10:09:44.094Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2026/20260717173813.html",
+      "fetchedAt": "2026-12-07T10:09:46.856Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2026/20260525141827.html",
+      "fetchedAt": "2026-12-07T10:09:49.586Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2026/20260304151249.html",
+      "fetchedAt": "2026-12-07T10:09:52.340Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2026/20260304172605.html",
+      "fetchedAt": "2026-12-07T10:09:55.097Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/20251109102945.html",
+      "fetchedAt": "2026-12-07T10:09:57.889Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/20250705194959.html",
+      "fetchedAt": "2026-12-07T10:10:00.678Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/20250713123136.html",
+      "fetchedAt": "2026-12-07T10:10:03.413Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/20250408074847.html",
+      "fetchedAt": "2026-12-07T10:10:06.218Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/20250120105217.html",
+      "fetchedAt": "2026-12-07T10:10:08.980Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/01koumeitou.html",
+      "fetchedAt": "2026-12-07T10:10:11.732Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/02kokuminminsyutou.html",
+      "fetchedAt": "2026-12-07T10:10:14.515Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/03sanseitou.html",
+      "fetchedAt": "2026-12-07T10:10:17.272Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/04shakaiminshutou.html",
+      "fetchedAt": "2026-12-07T10:10:20.022Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/05jiyuuminshutou.html",
+      "fetchedAt": "2026-12-07T10:10:22.782Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/06nipponishinnokai.html",
+      "fetchedAt": "2026-12-07T10:10:25.566Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/07nihonkyousantou.html",
+      "fetchedAt": "2026-12-07T10:10:28.310Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/08rikkenminshutou.html",
+      "fetchedAt": "2026-12-07T10:10:31.076Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/02sonotanoseijidantai_kokkaigiinkankeidantai.html",
+      "fetchedAt": "2026-12-07T10:10:33.828Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/03sonotanoseijidantai_shikinkanridantai.html",
+      "fetchedAt": "2026-12-07T10:10:36.574Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_a.html",
+      "fetchedAt": "2026-12-07T10:10:39.322Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ka.html",
+      "fetchedAt": "2026-12-07T10:10:42.075Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_sa.html",
+      "fetchedAt": "2026-12-07T10:10:44.852Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ta.html",
+      "fetchedAt": "2026-12-07T10:10:47.609Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_na.html",
+      "fetchedAt": "2026-12-07T10:10:50.356Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ha.html",
+      "fetchedAt": "2026-12-07T10:10:53.135Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ma.html",
+      "fetchedAt": "2026-12-07T10:10:55.906Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/04sonotanoseijidantai_ya_wa.html",
+      "fetchedAt": "2026-12-07T10:10:58.654Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/kaisandantai/05kaisanseitou.html",
+      "fetchedAt": "2026-12-07T10:11:01.422Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/kaisandantai/07kaisansonotanoseijidantai_shikinkanridantai.html",
+      "fetchedAt": "2026-12-07T10:11:04.155Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2025/kaisandantai/08kaisansonotanoseijidantai.html",
+      "fetchedAt": "2026-12-07T10:11:07.336Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2023/index.html",
+      "fetchedAt": "2026-12-07T10:11:47.671Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2024/index.html",
+      "fetchedAt": "2026-12-07T10:11:50.960Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2024/20241114114539.html",
+      "fetchedAt": "2026-12-07T10:11:53.735Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2024/20240628210702.html",
+      "fetchedAt": "2026-12-07T10:11:56.498Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2024/20240401084122.html",
+      "fetchedAt": "2026-12-07T10:11:59.274Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2024/20240408095117.html",
+      "fetchedAt": "2026-12-07T10:12:02.059Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/kaisan/2024/20240219200031.html",
+      "fetchedAt": "2026-12-07T10:12:04.824Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/01koumeitou.html",
+      "fetchedAt": "2026-12-07T10:12:07.595Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/02kokuminminsyutou.html",
+      "fetchedAt": "2026-12-07T10:12:10.364Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/03sanseitou.html",
+      "fetchedAt": "2026-12-07T10:12:13.251Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/04shakaiminshutou.html",
+      "fetchedAt": "2026-12-07T10:12:16.000Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/05jiyuuminshutou.html",
+      "fetchedAt": "2026-12-07T10:12:18.773Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/06nipponishinnokai.html",
+      "fetchedAt": "2026-12-07T10:12:21.565Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/07nihonkyousantou.html",
+      "fetchedAt": "2026-12-07T10:12:24.442Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/08rikkenminshutou.html",
+      "fetchedAt": "2026-12-07T10:12:27.189Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/02sonotanoseijidantai_kokkaigiinkankeidantai.html",
+      "fetchedAt": "2026-12-07T10:12:29.952Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/03sonotanoseijidantai_shikinkanridantai.html",
+      "fetchedAt": "2026-12-07T10:12:32.721Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_a.html",
+      "fetchedAt": "2026-12-07T10:12:35.724Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_ka.html",
+      "fetchedAt": "2026-12-07T10:12:38.501Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_sa.html",
+      "fetchedAt": "2026-12-07T10:12:41.271Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_ta.html",
+      "fetchedAt": "2026-12-07T10:12:44.126Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_na.html",
+      "fetchedAt": "2026-12-07T10:12:46.893Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_ha.html",
+      "fetchedAt": "2026-12-07T10:12:49.637Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_ma.html",
+      "fetchedAt": "2026-12-07T10:12:52.408Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/04sonotanoseijidantai_ya_wa.html",
+      "fetchedAt": "2026-12-07T10:12:55.177Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2021/sonota/02sonotanoseijidantai_kokkaigiinkankeidantai.html",
+      "fetchedAt": "2026-12-07T10:12:57.951Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/01koumeitou.html",
+      "fetchedAt": "2026-12-07T10:13:00.723Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/02kokuminminsyutou.html",
+      "fetchedAt": "2026-12-07T10:13:03.469Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/03sanseitou.html",
+      "fetchedAt": "2026-12-07T10:13:06.229Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/04shakaiminshutou.html",
+      "fetchedAt": "2026-12-07T10:13:09.000Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/05jiyuuminshutou.html",
+      "fetchedAt": "2026-12-07T10:13:11.768Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/06nipponishinnokai.html",
+      "fetchedAt": "2026-12-07T10:13:14.689Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/07nihonkyousantou.html",
+      "fetchedAt": "2026-12-07T10:13:17.438Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/08rikkenminshutou.html",
+      "fetchedAt": "2026-12-07T10:13:20.188Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/02sonotanoseijidantai_kokkaigiinkankeidantai.html",
+      "fetchedAt": "2026-12-07T10:13:22.952Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/03sonotanoseijidantai_shikinkanridantai.html",
+      "fetchedAt": "2026-12-07T10:13:25.716Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_a.html",
+      "fetchedAt": "2026-12-07T10:13:28.456Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_ka.html",
+      "fetchedAt": "2026-12-07T10:13:31.219Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_sa.html",
+      "fetchedAt": "2026-12-07T10:13:33.967Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_ta.html",
+      "fetchedAt": "2026-12-07T10:13:36.737Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_na.html",
+      "fetchedAt": "2026-12-07T10:13:39.498Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_ha.html",
+      "fetchedAt": "2026-12-07T10:13:42.260Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_ma.html",
+      "fetchedAt": "2026-12-07T10:13:45.009Z",
+      "status": 200
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/04sonotanoseijidantai_ya_wa.html",
+      "fetchedAt": "2026-12-07T10:13:47.872Z",
+      "status": 200
+    }
+  ],
+  "reportPdfs": [
+    {
+      "reportId": "pfr-pf-org-002-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/023.pdf",
+      "fetchedAt": "2026-12-07T10:15:02.980Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-021-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/551.pdf",
+      "fetchedAt": "2026-12-07T10:15:07.039Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-003-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/068.pdf",
+      "fetchedAt": "2026-12-07T10:15:10.441Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-004-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/069.pdf",
+      "fetchedAt": "2026-12-07T10:15:13.443Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-005-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/104010/104010_20260109102106-1.pdf",
+      "fetchedAt": "2026-12-07T10:15:16.594Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-007-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/075.pdf",
+      "fetchedAt": "2026-12-07T10:15:19.787Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-008-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/082.pdf",
+      "fetchedAt": "2026-12-07T10:15:23.156Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-009-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/105.pdf",
+      "fetchedAt": "2026-12-07T10:15:26.154Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-010-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/116.pdf",
+      "fetchedAt": "2026-12-07T10:15:29.140Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-011-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/176.pdf",
+      "fetchedAt": "2026-12-07T10:15:32.129Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-012-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/205.pdf",
+      "fetchedAt": "2026-12-07T10:15:35.105Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-013-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/297.pdf",
+      "fetchedAt": "2026-12-07T10:15:38.143Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-014-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/299.pdf",
+      "fetchedAt": "2026-12-07T10:15:41.165Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-015-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20260109102356-1.pdf",
+      "fetchedAt": "2026-12-07T10:15:44.250Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-016-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/362.pdf",
+      "fetchedAt": "2026-12-07T10:15:47.298Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-017-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/385.pdf",
+      "fetchedAt": "2026-12-07T10:15:50.171Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-018-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/412.pdf",
+      "fetchedAt": "2026-12-07T10:15:53.167Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-019-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/420.pdf",
+      "fetchedAt": "2026-12-07T10:15:56.124Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-020-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/508.pdf",
+      "fetchedAt": "2026-12-07T10:15:59.037Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-006-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/072.pdf",
+      "fetchedAt": "2026-12-07T10:16:01.998Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-001-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/435.pdf",
+      "fetchedAt": "2026-12-07T10:16:05.031Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-002-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/024.pdf",
+      "fetchedAt": "2026-12-07T10:16:08.053Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-003-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/070.pdf",
+      "fetchedAt": "2026-12-07T10:16:11.104Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-004-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/071.pdf",
+      "fetchedAt": "2026-12-07T10:16:13.967Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-005-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/073.pdf",
+      "fetchedAt": "2026-12-07T10:16:16.877Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-006-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/074.pdf",
+      "fetchedAt": "2026-12-07T10:16:19.844Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-007-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/077.pdf",
+      "fetchedAt": "2026-12-07T10:16:22.856Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-008-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/083.pdf",
+      "fetchedAt": "2026-12-07T10:16:25.729Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-009-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/106.pdf",
+      "fetchedAt": "2026-12-07T10:16:28.672Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-010-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/119.pdf",
+      "fetchedAt": "2026-12-07T10:16:31.547Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-011-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/181.pdf",
+      "fetchedAt": "2026-12-07T10:16:34.547Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-012-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/211.pdf",
+      "fetchedAt": "2026-12-07T10:16:37.514Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-013-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/305.pdf",
+      "fetchedAt": "2026-12-07T10:16:40.480Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-014-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/307.pdf",
+      "fetchedAt": "2026-12-07T10:16:43.435Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-015-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/362.pdf",
+      "fetchedAt": "2026-12-07T10:16:46.427Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-016-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/367.pdf",
+      "fetchedAt": "2026-12-07T10:16:49.305Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-017-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/389.pdf",
+      "fetchedAt": "2026-12-07T10:16:52.167Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-018-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/414.pdf",
+      "fetchedAt": "2026-12-07T10:16:55.052Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-019-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/424.pdf",
+      "fetchedAt": "2026-12-07T10:16:58.012Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-020-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/512.pdf",
+      "fetchedAt": "2026-12-07T10:17:00.859Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-021-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/555.pdf",
+      "fetchedAt": "2026-12-07T10:17:03.717Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-002-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/024.pdf",
+      "fetchedAt": "2026-12-07T10:17:06.667Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-003-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/072.pdf",
+      "fetchedAt": "2026-12-07T10:17:10.115Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-004-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/073.pdf",
+      "fetchedAt": "2026-12-07T10:17:12.945Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-005-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/075.pdf",
+      "fetchedAt": "2026-12-07T10:17:15.927Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-006-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/076.pdf",
+      "fetchedAt": "2026-12-07T10:17:18.849Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-007-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/080.pdf",
+      "fetchedAt": "2026-12-07T10:17:22.148Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-008-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/087.pdf",
+      "fetchedAt": "2026-12-07T10:17:25.142Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-009-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/108.pdf",
+      "fetchedAt": "2026-12-07T10:17:28.082Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-010-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/119.pdf",
+      "fetchedAt": "2026-12-07T10:17:30.919Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-011-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/180.pdf",
+      "fetchedAt": "2026-12-07T10:17:33.923Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-012-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/93594/93594_20241116114800-1.pdf",
+      "fetchedAt": "2026-12-07T10:17:36.878Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-013-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/314.pdf",
+      "fetchedAt": "2026-12-07T10:17:39.926Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-014-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/317.pdf",
+      "fetchedAt": "2026-12-07T10:17:42.885Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-015-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/377.pdf",
+      "fetchedAt": "2026-12-07T10:17:45.713Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-016-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/382.pdf",
+      "fetchedAt": "2026-12-07T10:17:48.604Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-017-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/405.pdf",
+      "fetchedAt": "2026-12-07T10:17:51.436Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-018-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/434.pdf",
+      "fetchedAt": "2026-12-07T10:17:54.318Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-019-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/443.pdf",
+      "fetchedAt": "2026-12-07T10:17:57.274Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-020-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/535.pdf",
+      "fetchedAt": "2026-12-07T10:18:00.147Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-021-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/581.pdf",
+      "fetchedAt": "2026-12-07T10:18:03.008Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-022-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/046.pdf",
+      "fetchedAt": "2026-12-07T10:18:05.874Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-022-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/044.pdf",
+      "fetchedAt": "2026-12-07T10:18:08.860Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-022-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/93588/93588_20250309105715-1.pdf",
+      "fetchedAt": "2026-12-07T10:18:11.683Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-023-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/545.pdf",
+      "fetchedAt": "2026-12-07T10:18:14.553Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-023-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/545.pdf",
+      "fetchedAt": "2026-12-07T10:18:17.462Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-023-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/575.pdf",
+      "fetchedAt": "2026-12-07T10:18:20.369Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-024-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/440.pdf",
+      "fetchedAt": "2026-12-07T10:18:23.185Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-024-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/435.pdf",
+      "fetchedAt": "2026-12-07T10:18:26.074Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-024-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/460.pdf",
+      "fetchedAt": "2026-12-07T10:18:28.945Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-026-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/578.pdf",
+      "fetchedAt": "2026-12-07T10:18:31.798Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-027-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/428.pdf",
+      "fetchedAt": "2026-12-07T10:18:34.705Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-027-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/424.pdf",
+      "fetchedAt": "2026-12-07T10:18:37.598Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-027-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/448.pdf",
+      "fetchedAt": "2026-12-07T10:18:40.944Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-028-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118103627-1.pdf",
+      "fetchedAt": "2026-12-07T10:18:43.802Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-029-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/176.pdf",
+      "fetchedAt": "2026-12-07T10:18:46.631Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-029-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/171.pdf",
+      "fetchedAt": "2026-12-07T10:18:49.556Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-029-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/174.pdf",
+      "fetchedAt": "2026-12-07T10:18:52.512Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-030-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/304.pdf",
+      "fetchedAt": "2026-12-07T10:18:55.470Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-030-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/296.pdf",
+      "fetchedAt": "2026-12-07T10:18:58.395Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-030-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/313.pdf",
+      "fetchedAt": "2026-12-07T10:19:01.284Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-031-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/346.pdf",
+      "fetchedAt": "2026-12-07T10:19:04.151Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-031-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/104008/104008_20251113170724-1.pdf",
+      "fetchedAt": "2026-12-07T10:19:07.060Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-031-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/357.pdf",
+      "fetchedAt": "2026-12-07T10:19:09.956Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-032-r7",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/sonota/documents/347.pdf",
+      "fetchedAt": "2026-12-07T10:19:12.955Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-032-r6",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/sonota/documents/339.pdf",
+      "fetchedAt": "2026-12-07T10:19:16.117Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-032-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/sonota/documents/358.pdf",
+      "fetchedAt": "2026-12-07T10:19:19.026Z",
+      "status": 200
+    },
+    {
+      "reportId": "pfr-pf-org-033-r5",
+      "url": "https://www.pref.miyazaki.lg.jp/documents/93691/93691_20241118113654-1.pdf",
+      "fetchedAt": "2026-12-07T10:19:22.046Z",
+      "status": 200
+    }
+  ],
+  "other": [
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/kohosenryaku/kense/koho/index-02.html",
+      "fetchedAt": "2026-12-07T10:14:41Z",
+      "status": 200,
+      "title": "「宮崎県ホームページ」のご利用について"
+    }
+  ]
+}
