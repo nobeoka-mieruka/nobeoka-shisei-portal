@@ -196,7 +196,12 @@ export function KohoSearchPage() {
         <a href="/data-status" className={`text-primary underline ${linkClass}`}>
           データ収録状況
         </a>
-        {" "}をご覧ください。
+        {" "}をご覧ください。議会の決議・意見書、一般質問通告書、政治資金収支報告書などと横断して探す場合は
+        {" "}
+        <a href="/documents/search" className={`text-primary underline ${linkClass}`}>
+          公開資料検索
+        </a>
+        {" "}もご利用ください。
       </p>
 
       <LastUpdated className="mt-4" />

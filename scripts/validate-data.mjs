@@ -7,6 +7,7 @@ import { QUESTION_LIKE_SPEECH_TYPES } from "../src/lib/questionLikeSpeechTypes.t
 import { summarizeVoteClassification } from "../src/lib/billVotes.ts";
 import { findMayorTermGaps } from "../src/lib/archiveMayors.ts";
 import { validateMeasureIndicators } from "../src/lib/mayorPromiseIndicators.ts";
+import { buildDocumentRegistry, validateDocumentRegistry, validatePageTextExtractions } from "../src/lib/documentRegistry.ts";
 import {
   ARCHIVE_VERIFICATION_STATUSES,
   checkAnyNonNullRequiresField,
@@ -4470,6 +4471,36 @@ try {
 } catch (e) {
   if (e?.code === "ENOENT") warn("kohoOcrSearchIndex.json", "読み込めませんでした（存在しない場合はスキップ）");
   else throw e;
+}
+
+// --- 公開資料レジストリ（src/lib/documentRegistry.ts のアダプタで既存データから組み立てる：/documents/searchページ用） ---
+// 元データ（councilWatchedDocuments・広報のべおか・政治資金）とページ本文の抽出結果（documentPageTexts.json）を
+// 合成し、id重複・日付・URL・ハッシュ・抽出状況・政治資金の本文索引禁止（個人情報保護）等を検証する。
+{
+  const pageTextExtractions = readJson("src/data/documentPageTexts.json");
+  if (!Array.isArray(pageTextExtractions)) err("documentPageTexts.json", "配列ではありません");
+  else {
+    const registry = buildDocumentRegistry({
+      watchedDocuments: readJson("src/data/councilWatchedDocuments.json"),
+      kohoIssues: readJson("src/data/kohoNobeokaIssues.json"),
+      kohoOcrEntries: readJson("src/data/kohoOcrSearchIndex.json"),
+      politicalFundReports: readJson("src/data/politicalFundReports.json"),
+      politicalFundOrganizations: readJson("src/data/politicalFundOrganizations.json"),
+      pageTextExtractions,
+    });
+    const issues = [
+      ...validatePageTextExtractions(pageTextExtractions, registry.documents),
+      ...validateDocumentRegistry(registry),
+    ];
+    for (const issue of issues) (issue.level === "error" ? err : warn)(`documentRegistry ${issue.tag}`, issue.message);
+    // 人物id（personIds）がmembers.json／formerMembers.jsonに存在するか。
+    const personIds = new Set([...readJson("src/data/members.json"), ...readJson("src/data/formerMembers.json")].map((m) => m.id));
+    for (const d of registry.documents) {
+      for (const id of d.personIds) {
+        if (!personIds.has(id)) err(`documentRegistry document ${d.documentId}`, `personIdsの人物idが存在しません: ${id}`);
+      }
+    }
+  }
 }
 
 // --- cityOrganizationDivisions.json / cityOrganizationSections.json（延岡市行政組織） ---
