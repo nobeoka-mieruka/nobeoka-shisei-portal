@@ -7,7 +7,10 @@ import {
   linkedPoliticianIdsFor,
   organizationFact,
   derivePoliticalFundProfileStatus,
+  organizationAliasNames,
 } from "../lib/politicalFundProfileCore";
+import { PoliticalFundPublicationFacts, PoliticalFundReportSource } from "../components/politicalFunds/PoliticalFundReportSource";
+import { PoliticalFundBreakdownCharts } from "../components/politicalFunds/PoliticalFundBreakdownCharts";
 import { POLITICIAN_ROLE_LABELS, getPolitician, type PoliticianSummary } from "../lib/politicalFundPoliticians";
 import { formatJapaneseDate } from "../config/site";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -136,6 +139,11 @@ export function PoliticalFundOrganizationDetailPage() {
         <h1 className="mt-2 text-xl font-semibold leading-relaxed text-on-primary-container break-words sm:text-2xl">
           {organization.name}
         </h1>
+        {organizationAliasNames(organization).length > 0 && (
+          <p className="mt-1 break-words text-sm text-on-primary-container/80">
+            別の表記（公表資料での表記）：{organizationAliasNames(organization).join("、")}
+          </p>
+        )}
         <p className="mt-1 text-sm text-on-primary-container/80">代表者：{organization.representativeName ?? "確認中"}</p>
         {relatedPoliticians.length === 0 && organization.relatedPersonName && (
           <p className="mt-1 text-sm text-on-primary-container/80">関連する氏名（参考）：{organization.relatedPersonName}</p>
@@ -208,6 +216,7 @@ export function PoliticalFundOrganizationDetailPage() {
                 </div>
 
                 <dl className="mt-2 divide-y divide-outline-variant text-sm">
+                  <PoliticalFundPublicationFacts report={report} rowClassName="flex items-center justify-between gap-2 py-1.5" />
                   <div className="flex items-center justify-between gap-2 py-1.5">
                     <dt className="text-on-surface-variant">前年繰越額</dt>
                     <dd className="font-medium text-on-surface">{formatPoliticalFundYen(report.carriedOverFromPreviousYear)}</dd>
@@ -250,9 +259,13 @@ export function PoliticalFundOrganizationDetailPage() {
                   </div>
                 </details>
 
-                {report.sourceUrl && (
-                  <SourceLink url={report.sourceUrl} label={report.sourceTitle ?? "収支報告書を見る"} className="mt-3" />
-                )}
+                <PoliticalFundBreakdownCharts report={report} organizationName={organization.name} />
+                <PoliticalFundReportSource
+                  report={report}
+                  organizationId={organization.id}
+                  organizationName={organization.name}
+                  disclosureAuthority={organization.disclosureAuthority}
+                />
                 {report.notes && <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">{humanizeDataNote(report.notes)}</p>}
                 <LastUpdatedInfo verifiedAt={report.verifiedAt ?? undefined} className="mt-3" />
               </li>
