@@ -65,7 +65,7 @@ try {
       title: `${p.name}（元議員）`,
       description: "現職ではない過去の延岡市議会議員。公式資料で確認できた在職・活動の記録を掲載しています。",
       url: `/members/former/${p.slug}`,
-      keywords: [p.nameKana, "元議員", "過去の議員"].filter(Boolean),
+      keywords: [p.nameKana, ...(p.alternateNames ?? []), "元議員", "過去の議員"].filter(Boolean),
       content: p.notes ?? "",
       date: p.lastVerifiedAt,
       sourceId: p.id,

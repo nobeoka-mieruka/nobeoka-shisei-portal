@@ -636,8 +636,11 @@ export interface MunicipalityComparisonEntry {
  */
 export interface FormerMember {
   id: string;
+  /** 正式氏名。公式一次資料（会議録等）で確認できる漢字表記を基本とする。 */
   name: string;
   nameKana?: string | null;
+  /** 選挙での表記（ひらがな）・通称・旧字体等の別表記。検索に使う。各資料の原文表記は変更しない。 */
+  alternateNames?: string[];
   status: "former";
   /** 在職・発言を公式資料で確認できた会期IDの一覧（sessionId、例: "2024-12"）。 */
   servedSessions: string[];

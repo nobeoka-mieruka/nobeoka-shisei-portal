@@ -80,6 +80,10 @@ try {
     else if (formerMemberIds.has(fm.id)) err(tag, `idが重複しています: ${fm.id}`);
     else formerMemberIds.add(fm.id);
     if (isBlank(fm.name)) err(tag, "nameが空です");
+    if (fm.alternateNames !== undefined) {
+      if (!Array.isArray(fm.alternateNames) || fm.alternateNames.some((a) => isBlank(a))) err(tag, "alternateNamesは空でない文字列の配列にしてください");
+      else if (fm.alternateNames.includes(fm.name)) err(tag, "alternateNamesにnameと同じ表記が含まれています");
+    }
     if (!Array.isArray(fm.servedSessions) || fm.servedSessions.length === 0) {
       if (!personIdsWithElectionWin.has(fm.id)) {
         err(
@@ -1768,9 +1772,14 @@ try {
 
   // relatedMemberIdとrelatedPersonNameの矛盾検出用（現職・元議員の氏名を突合する）。
   const memberNameById = new Map(members.map((m) => [m.id, m.name]));
+  const memberAltNamesById = new Map();
   try {
     const formerMembersForNameCheck = readJson("src/data/formerMembers.json");
-    for (const fm of formerMembersForNameCheck) memberNameById.set(fm.id, fm.name);
+    for (const fm of formerMembersForNameCheck) {
+      memberNameById.set(fm.id, fm.name);
+      // 別表記（選挙での表記等）も同一人物の氏名として扱う（2026-12-07、表記統一）。
+      if (Array.isArray(fm.alternateNames)) memberAltNamesById.set(fm.id, fm.alternateNames);
+    }
   } catch {
     // formerMembers.jsonの読み込み自体は別のブロックで検証済みのためここでは無視する
   }
@@ -1812,7 +1821,11 @@ try {
     // relatedMemberIdとrelatedPersonNameの矛盾：両方設定されている場合、参照先の氏名と一致しなければならない。
     if (o.relatedMemberId && !isBlank(o.relatedPersonName)) {
       const resolvedName = memberNameById.get(o.relatedMemberId);
-      if (resolvedName && resolvedName !== o.relatedPersonName) {
+      if (
+        resolvedName &&
+        resolvedName !== o.relatedPersonName &&
+        !(memberAltNamesById.get(o.relatedMemberId) ?? []).includes(o.relatedPersonName)
+      ) {
         err(
           tag,
           `relatedPersonName（${o.relatedPersonName}）がrelatedMemberId（${o.relatedMemberId}）の氏名（${resolvedName}）と一致しません`,
