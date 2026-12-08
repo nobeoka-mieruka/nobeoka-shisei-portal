@@ -302,6 +302,7 @@ export const DECISION_REASON_TEXT = {
   "no-substantive-change-since-pending-pr": "未マージの自動PRの内容から実質的な変更が無い（確認日時のみ）ため、PRへ追加コミットしません",
   "substantive-vs-main": "実質的な変更があるため、PRを作成します",
   "check-only-or-no-change": "確認日時だけの更新（または変更なし）のため、PRを作成しません",
+  "red-record-removal": "【RED】既存の監視レコードが消えているため、PRを作成しません（取得失敗や解析の不具合の可能性。人が確認してください）",
 };
 
 export function buildPrTitle({ diff, date }) {
@@ -332,7 +333,8 @@ function main() {
   const pending = args.pending ? readJsonOr(args.pending, null) : null;
   const diffVsPending = Array.isArray(pending) ? diffWatchedRecords(pending, current) : null;
   const prOpen = args["pr-open"] === "true";
-  const decision = decidePrAction({
+  // 2026-12-08：既存の監視レコードが消えていれば RED（PRを作らない）。公式サイトから消えた資料は、削除ではなく状態の変更で扱う。
+  const decision = diff.removed.length > 0 ? { openPr: false, reason: "red-record-removal" } : decidePrAction({
     botEnabled: args["bot-enabled"] === "true",
     prMode: args["pr-mode"] ?? "auto",
     prOpen,
@@ -374,6 +376,10 @@ function main() {
   };
   writeFileSync(join(outDir, "pr-meta.json"), `${JSON.stringify(meta, null, 2)}\n`, "utf8");
   console.log(`[build-sync-pr-body] open_pr=${meta.openPr} reason=${meta.decisionReason} substantive=${meta.substantive} sincePendingPr=${meta.substantiveSincePendingPr} added=${meta.counts.added} changed=${meta.counts.changed} removed=${meta.counts.removed} checkOnly=${meta.counts.checkOnly}`);
+  if (decision.reason === "red-record-removal") {
+    console.error(`[build-sync-pr-body] RED：既存の監視レコードが ${diff.removed.length} 件消えています。PRを作成しません。`);
+    process.exitCode = 1;
+  }
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(process.env.GITHUB_OUTPUT, `substantive=${meta.substantive}\nchecks_passed=${meta.checksPassed}\nopen_pr=${meta.openPr}\ndecision_reason=${meta.decisionReason}\n`);
   }

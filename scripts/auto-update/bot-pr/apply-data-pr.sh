@@ -55,6 +55,12 @@ for f in "${PAYLOAD_FILES[@]}" "${DELETED_FILES[@]}"; do
     *.json) [ -f "$PAYLOAD_DIR/files/$f" ] && node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$PAYLOAD_DIR/files/$f" ;;
   esac
 done
+# 2026-12-08：src/data のデータファイルの削除は自動では行わない（確認済みデータの消失を防ぐ。shrink-guard.mjs と同じ方針）。
+for f in "${DELETED_FILES[@]}"; do
+  case "$f" in
+    src/data/*) echo "::error::PR用データに src/data のファイル削除が含まれています（自動では削除しません）: $f"; exit 1 ;;
+  esac
+done
 if [ "${#PAYLOAD_FILES[@]}" -eq 0 ] && [ "${#DELETED_FILES[@]}" -eq 0 ]; then
   echo "::error::PR用データに対象ファイルがありません。"; exit 1
 fi
