@@ -79,7 +79,7 @@ export function KohoSearchPage() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="例：市長選、実質公債費比率、新庁舎、令和6年"
           aria-label="広報のべおか文字起こし検索"
-          className={`w-full rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant ${linkClass}`}
+          className={`min-h-11 w-full rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant ${linkClass}`}
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {EXAMPLE_KEYWORDS.map((k) => (

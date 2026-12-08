@@ -1,8 +1,8 @@
 {
   "label": "core",
   "preset": "core",
-  "generatedAt": "2026-09-24T12:49:31.145Z",
-  "elapsedSeconds": 119,
+  "generatedAt": "2026-12-08T04:18:58.556Z",
+  "elapsedSeconds": 144,
   "limits": {
     "maxMinutes": 15,
     "pageTimeoutMs": 25000,
@@ -30,15 +30,18 @@
     "/council-activity",
     "/finance",
     "/data-status",
-    "/members/m01"
+    "/members/m01",
+    "/political-funds",
+    "/political-funds/search",
+    "/documents/search"
   ],
   "summary": {
     "viewportCount": 8,
-    "pageCount": 11,
-    "combinations": 88,
-    "renderedCombinations": 88,
+    "pageCount": 14,
+    "combinations": 112,
+    "renderedCombinations": 112,
     "statuses": {
-      "PASS": 88,
+      "PASS": 112,
       "ISSUES": 0,
       "TIMEOUT": 0,
       "ERROR": 0,
@@ -46,36 +49,80 @@
     },
     "screenshots": 0,
     "horizontalScrollCombinations": 0,
-    "totalIssues": 354,
+    "totalIssues": 402,
     "issuesByType": {
-      "tap-target-inline-link": 354
+      "tap-target-inline-link": 402
     },
     "byViewport": {
       "320x568": {
-        "pages": 11,
-        "PASS": 11,
+        "pages": 14,
+        "PASS": 14,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 46,
+        "issues": 52,
         "blockingIssues": 0
       },
       "360x800": {
-        "pages": 11,
-        "PASS": 11,
+        "pages": 14,
+        "PASS": 14,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 46,
+        "issues": 52,
         "blockingIssues": 0
       },
       "375x812": {
-        "pages": 11,
-        "PASS": 11,
+        "pages": 14,
+        "PASS": 14,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 53,
+        "blockingIssues": 0
+      },
+      "390x844": {
+        "pages": 14,
+        "PASS": 14,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 51,
+        "blockingIssues": 0
+      },
+      "414x896": {
+        "pages": 14,
+        "PASS": 14,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 52,
+        "blockingIssues": 0
+      },
+      "768x1024": {
+        "pages": 14,
+        "PASS": 14,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 48,
+        "blockingIssues": 0
+      },
+      "1024x768": {
+        "pages": 14,
+        "PASS": 14,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
@@ -84,59 +131,15 @@
         "issues": 47,
         "blockingIssues": 0
       },
-      "390x844": {
-        "pages": 11,
-        "PASS": 11,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 45,
-        "blockingIssues": 0
-      },
-      "414x896": {
-        "pages": 11,
-        "PASS": 11,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 46,
-        "blockingIssues": 0
-      },
-      "768x1024": {
-        "pages": 11,
-        "PASS": 11,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 42,
-        "blockingIssues": 0
-      },
-      "1024x768": {
-        "pages": 11,
-        "PASS": 11,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 41,
-        "blockingIssues": 0
-      },
       "1280x720": {
-        "pages": 11,
-        "PASS": 11,
+        "pages": 14,
+        "PASS": 14,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 41,
+        "issues": 47,
         "blockingIssues": 0
       }
     }
@@ -147,7 +150,7 @@
     {
       "type": "tap-target-inline-link",
       "selector": "footer.mt-8.border-t.border-outline-variant.px-4 > div.mx-auto.max-w-5xl.space-y-2.text-center > div.space-y-1.5.text-xs.leading-relaxed.text-on-surface-variant > p > a.rounded.text-on-surface-variant.underline.hover:text-on-surface",
-      "occurrences": 88,
+      "occurrences": 112,
       "viewports": [
         "320x568",
         "360x800",
@@ -168,7 +171,7 @@
         "/general-questions",
         "/council-activity"
       ],
-      "pathCount": 11,
+      "pathCount": 14,
       "sizes": [
         "108x17"
       ],
@@ -303,6 +306,33 @@
         "112x20"
       ],
       "sampleText": "議員活動バロメーター"
+    },
+    {
+      "type": "tap-target-inline-link",
+      "selector": "main#main-content > div.flex-1 > div.mx-auto.max-w-3xl.space-y-4.px-4 > p.rounded-xl.bg-surface-container-low.p-4.text-xs > a.text-primary.underline.focus-visible:outline.focus-visible:outline-2",
+      "occurrences": 16,
+      "viewports": [
+        "320x568",
+        "360x800",
+        "375x812",
+        "390x844",
+        "414x896",
+        "768x1024",
+        "1024x768",
+        "1280x720"
+      ],
+      "paths": [
+        "/documents/search"
+      ],
+      "pathCount": 1,
+      "sizes": [
+        "156x17",
+        "84x17",
+        "288x37",
+        "300x37",
+        "342x37"
+      ],
+      "sampleText": "広報のべおか文字起こし検索"
     },
     {
       "type": "tap-target-inline-link",
@@ -760,6 +790,32 @@
         "930x37"
       ],
       "sampleText": "算定方法ページ"
+    },
+    {
+      "type": "tap-target-inline-link",
+      "selector": "main#main-content > div.flex-1 > div.mx-auto.max-w-3xl.space-y-4.px-4 > p.text-xs.text-on-surface-variant > a.ml-1.text-primary.underline.underline-offset-2",
+      "occurrences": 8,
+      "viewports": [
+        "320x568",
+        "360x800",
+        "375x812",
+        "390x844",
+        "414x896",
+        "768x1024",
+        "1024x768",
+        "1280x720"
+      ],
+      "paths": [
+        "/political-funds/search"
+      ],
+      "pathCount": 1,
+      "sizes": [
+        "286x33",
+        "156x17",
+        "357x33",
+        "381x33"
+      ],
+      "sampleText": "政治資金収支報告書の一覧へ"
     }
   ]
 }
