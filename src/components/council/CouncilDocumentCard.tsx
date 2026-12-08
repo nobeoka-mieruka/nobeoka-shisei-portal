@@ -1,3 +1,4 @@
+import { councilDocumentDateLabel } from "../../lib/verificationProvenance";
 import { useState } from "react";
 import type { CouncilDocument } from "../../types";
 import { councilDocumentCategoryLabels } from "../../lib/councilDocuments";
@@ -75,7 +76,7 @@ export function CouncilDocumentCard({ document: doc }: { document: CouncilDocume
         )}
         {verifiedAt && (
           <div>
-            <dt className="inline">最終確認日：</dt>
+            <dt className="inline">{councilDocumentDateLabel(doc)}：</dt>
             <dd className="inline text-on-surface">{verifiedAt}</dd>
           </div>
         )}
