@@ -261,6 +261,28 @@ test("政治資金：内訳の記載ページが登録された報告書は、�
   assert.equal(total.entry.page, null);
 });
 
+test("検索語の表記ゆれ：半角カタカナ・異体字（瀨／瀬）は同じ結果になる", () => {
+  const ids = (q) => searchDocumentRegistry(registry, q, {}).map((h) => `${h.document.documentId}#${h.entry.page}#${h.entry.kind}#${h.entry.text.length}`).sort().join("|");
+  assert.equal(ids("ﾃﾞｼﾞﾀﾙ"), ids("デジタル"));
+  assert.equal(ids("早瀬"), ids("早瀨"));
+});
+
+test("空白区切りの複数語は、同じページにすべて含まれるものだけを返す（AND検索）", () => {
+  const pick = (q) => new Set(searchDocumentRegistry(registry, q, {}).filter((h) => h.entry.kind === "page-text").map((h) => `${h.document.documentId}#${h.entry.page}#${h.entry.kind}#${h.entry.text.length}`));
+  const a = pick("防災"), b = pick("避難"), ab = pick("防災 避難"), abFull = pick("防災　避難");
+  for (const k of ab) assert.ok(a.has(k) && b.has(k), `両方の語を含むページだけ: ${k}`);
+  assert.deepEqual([...ab].sort(), [...abFull].sort(), "全角空白でも同じ");
+  assert.equal(searchDocumentRegistry(registry, "存在しない語ゼロ件 防災", {}).length, 0, "どれか1語でも無ければ0件");
+});
+
+test("PDFの表で字間に空白が入った本文（「1 2 月」等）も、空白なしの検索語で見つかり、ハイライトは元の表記を返す", () => {
+  const reg = { documents: [goodDoc], entries: [{ ...goodEntry, text: "令和 8 年 1 2 月（会期 2 2 日間）" }] };
+  const [hit] = searchDocumentRegistry(reg, "12月");
+  assert.equal(hit.highlight.match, "1 2 月");
+  const [hit2] = searchDocumentRegistry(reg, "会期22日間");
+  assert.equal(hit2.highlight.match, "会期 2 2 日間");
+});
+
 test("documentSearchUrl・resolveDocumentCategory（政治資金ページからのリンク用）", () => {
   assert.equal(
     documentSearchUrl({ category: "political-fund", org: "pf-org-021" }),
