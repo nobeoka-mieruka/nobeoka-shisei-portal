@@ -40,8 +40,13 @@ export function normalizeHalfwidthKana(text: string): string {
   return text.replace(/[｡-ﾟ]+/g, (s) => s.normalize("NFKC"));
 }
 
+/**
+ * 検索用の正規化。空白（半角・全角・改行）は取り除く。PDFの表から取り出した文字列は
+ * 「1 2 月」「令和 8 年」のように字間に空白が入ることがあるため、空白の有無で検索漏れが
+ * 起きないようにする（複数語のAND検索は、正規化の前に空白で語を分けてから行う）。
+ */
 export function normalizeForSearch(text: string): string {
-  return normalizeWidth(normalizeItaiji(normalizeHalfwidthKana(text)));
+  return normalizeWidth(normalizeItaiji(normalizeHalfwidthKana(text))).replace(/[\s　]+/g, "");
 }
 
 /** 元号年→西暦年（開始年）。changeYear=改元年（この年の1月1日は西暦=changeYear、そこから起算）。 */

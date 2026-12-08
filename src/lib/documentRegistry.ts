@@ -674,7 +674,9 @@ function findHighlight(text: string, variants: string[]): DocumentSearchHit["hig
     const at = normalized.indexOf(v);
     if (at < 0) continue;
     const start = originIndex[at];
-    const end = originIndex[at + v.length];
+    // 終わりは「一致した最後の文字」の直後。正規化で取り除いた空白をハイライトに含めない。
+    const lastOrigin = originIndex[at + v.length - 1];
+    const end = lastOrigin + ((text.codePointAt(lastOrigin) ?? 0) > 0xffff ? 2 : 1);
     const from = Math.max(0, start - SNIPPET_RADIUS);
     const to = Math.min(text.length, end + SNIPPET_RADIUS);
     return {
@@ -719,6 +721,8 @@ export function searchDocumentRegistry(
     let highlight: DocumentSearchHit["highlight"] = null;
     let matchedPersonIds: string[] = [];
     if (q) {
+      // 人物は名前の文字列ではなく人物IDで解決する（本文に名前が含まれてハイライトされる場合も、どの人物に当たるかを示す）。
+      matchedPersonIds = doc.personIds.filter((id) => personIdsFromQuery.includes(id));
       if (termVariants.length > 1) {
         const normalizedText = normalizeForSearch(entry.text);
         const allTermsFound = termVariants.every((vs) => vs.some((v) => normalizedText.includes(v)));
@@ -728,7 +732,6 @@ export function searchDocumentRegistry(
       }
       if (!highlight) {
         const titleMatch = variants.some((v) => normalizeForSearch(doc.title).includes(v));
-        matchedPersonIds = doc.personIds.filter((id) => personIdsFromQuery.includes(id));
         // 題名・人物で一致した資料は、その資料の代表エントリ（構造化データの見出し等）だけを返す。
         const isHeadEntry = entry.kind === "structured-item" ? entry.itemLabel === "団体・対象年" : false;
         if (!((titleMatch || matchedPersonIds.length > 0) && isHeadEntry)) continue;

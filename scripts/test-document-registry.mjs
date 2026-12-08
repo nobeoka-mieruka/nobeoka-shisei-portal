@@ -275,6 +275,14 @@ test("空白区切りの複数語は、同じページにすべて含まれる�
   assert.equal(searchDocumentRegistry(registry, "存在しない語ゼロ件 防災", {}).length, 0, "どれか1語でも無ければ0件");
 });
 
+test("PDFの表で字間に空白が入った本文（「1 2 月」等）も、空白なしの検索語で見つかり、ハイライトは元の表記を返す", () => {
+  const reg = { documents: [goodDoc], entries: [{ ...goodEntry, text: "令和 8 年 1 2 月（会期 2 2 日間）" }] };
+  const [hit] = searchDocumentRegistry(reg, "12月");
+  assert.equal(hit.highlight.match, "1 2 月");
+  const [hit2] = searchDocumentRegistry(reg, "会期22日間");
+  assert.equal(hit2.highlight.match, "会期 2 2 日間");
+});
+
 test("documentSearchUrl・resolveDocumentCategory（政治資金ページからのリンク用）", () => {
   assert.equal(
     documentSearchUrl({ category: "political-fund", org: "pf-org-021" }),
