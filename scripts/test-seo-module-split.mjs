@@ -32,7 +32,9 @@ const SEO_CORE_IMPORT = /from\s+"\.\.\/lib\/seo"/;
 const SEO_DETAIL_IMPORT = /from\s+"\.\.\/lib\/seoDetail"/;
 // Phase303：ページ別データ（SEO情報を含む）をビルド時に算出する動的ルートのページ。
 const BUILD_TIME_SEO_PAGES = {
-  "src/pages/MemberDetailPage.tsx": { virtualModule: "virtual:member-detail-loaders", module: "src/lib/memberDetailData.ts" },
+  "src/pages/MemberDetailPage.tsx": { virtualModule: "virtual:member-detail-loaders", module: "src/lib/memberDetailData.ts", seoCall: "getSeoForPath(`/members/${id}`)" },
+  // TASK-266・272：企業ごとのデータをビルド時に算出するページ（seoDetail をブラウザへ送らない）。
+  "src/pages/CompanyDetailPage.tsx": { virtualModule: "virtual:company-profile-loaders", module: "src/lib/companyProfileData.ts", seoCall: "getSeoForPath(`/companies/${id}`)" },
 };
 
 // --- 1. App.tsx のルート定義から、動的セグメントを持つルートのページファイルを求める ---
@@ -66,7 +68,7 @@ for (const r of dynamicRoutes) {
       src.includes(`from "${buildTime.virtualModule}"`) &&
         !SEO_DETAIL_IMPORT.test(src) &&
         /from\s+"\.\/seoDetail"/.test(read(buildTime.module)) &&
-        read(buildTime.module).includes("getSeoForPath(`/members/${id}`)"),
+        read(buildTime.module).includes(buildTime.seoCall),
     );
     continue;
   }

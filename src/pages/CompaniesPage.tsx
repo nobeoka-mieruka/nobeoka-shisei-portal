@@ -9,9 +9,9 @@ import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
 import { formatJapaneseDate, toEraYearLabel } from "../config/site";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { COMPANY_VERIFICATION_LABELS } from "../lib/companyProfileData";
+import { COMPANY_VERIFICATION_LABELS } from "../lib/companyLabels";
 import { formatPoliticalFundYen } from "../lib/politicalFunds";
-import { getSeoForPath } from "../lib/seoDetail";
+import { getSeoForPath } from "../lib/seo";
 
 const linkClass =
   "underline decoration-1 underline-offset-2 text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";

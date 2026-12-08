@@ -46,6 +46,8 @@ Phase138の`inquiry-drafts/`を土台に、件名／調査目的／調べたい�
 | INQ-016 | `koho-tantou.md` | 延岡市役所 広報担当（総合政策課広報広聴係） | UNR-020, 029 | ready_to_send |
 | INQ-017 | `tokei-tantou.md` | 延岡市役所 統計担当（所管部署要確認） | UNR-020 | draft（宛先確定待ち） |
 | INQ-018 | `miyazaki-monjo-center.md`（新規） | 宮崎県文書センター（宮崎県総務部総務課） | UNR-014, 015 | ready_to_send |
+| INQ-019 | `2026-12-08-minutes-and-political-funds.md`（A） | 延岡市議会事務局（会議録の自動取得・全文検索・抜粋掲載・電子データ提供・利用条件） | TASK-257 | ready_to_send（管理者確認待ち） |
+| INQ-020 | `2026-12-08-minutes-and-political-funds.md`（B） | 宮崎県選挙管理委員会（令和3・4年分の収支報告書21件の写し・電子データ・手数料・閲覧・掲載条件） | TASK-234 | ready_to_send（管理者確認待ち） |
 
 ## 4. 送付順序の推奨（Phase138から変更なし・再掲）
 
