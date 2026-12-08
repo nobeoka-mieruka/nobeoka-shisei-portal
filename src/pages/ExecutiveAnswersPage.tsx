@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
+import executiveAnswerEntries from "virtual:executive-answers";
 import councilSessionsData from "../data/councilSessions.json";
 import membersData from "../data/members.json";
 import formerMembersData from "../data/formerMembers.json";
-import type { AnswererRole, CouncilMember, CouncilSession, CouncilSpeechSummaryData, FormerMember } from "../types";
+import type { AnswererRole, CouncilMember, CouncilSession, FormerMember } from "../types";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SearchBar } from "../components/SearchBar";
@@ -13,12 +13,12 @@ import { StatCard } from "../components/StatCard";
 import { LastUpdated } from "../components/LastUpdated";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { GlobeIcon } from "../components/icons";
-import { answererRoleLabels, collectExecutiveAnswers, resolveMemberDisplayName } from "../lib/councilSpeeches";
+import { answererRoleLabels, resolveMemberDisplayName, type collectExecutiveAnswers } from "../lib/councilSpeeches";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
 import { getSeoForPath } from "../lib/seo";
 
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
+// TASK-272：一覧データはビルド時に計算済み（src/lib/executiveAnswersData.ts）。councilSpeechSummaries.json をこのページで読み込まない。
 const councilSessions = councilSessionsData as CouncilSession[];
 const members = membersData as CouncilMember[];
 const formerMembers = formerMembersData as FormerMember[];
@@ -58,7 +58,7 @@ export function ExecutiveAnswersPage() {
   const [memberId, setMemberId] = useState("all");
   const [sessionId, setSessionId] = useState("all");
 
-  const entries = useMemo(() => collectExecutiveAnswers(speechSummaryData.members), []);
+  const entries = executiveAnswerEntries;
 
   const yearOptions = useMemo(
     () =>

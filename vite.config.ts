@@ -168,6 +168,19 @@ export function themeAggregatesPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：執行部の答弁一覧（/executive-answers）の一覧データ（src/lib/executiveAnswersData.ts）。
+ */
+export function executiveAnswersPlugin(): Plugin {
+  type M = { computeExecutiveAnswers(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-executive-answers',
+    sourceFile: 'src/lib/executiveAnswersData.ts',
+    match: (id) => (id === 'virtual:executive-answers' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.computeExecutiveAnswers())}`,
+  })
+}
+
+/**
  * TASK-272：データ収録状況（/data-status）の、大きなデータを使う集計（src/lib/dataStatusHeavy.ts）。
  */
 export function dataStatusHeavyPlugin(): Plugin {
@@ -270,5 +283,6 @@ export default defineConfig({
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
+    executiveAnswersPlugin(),
   ],
 })
