@@ -449,9 +449,9 @@ jobs:
           CHECKS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/pr-checks.yml
         run: |
           set -uo pipefail
-          if gh workflow run pr-checks.yml --ref "$BOT_BRANCH"; then
+          if bash scripts/auto-update/bot-pr/dispatch-required-checks.sh; then
             echo "ci=dispatched" >> "$GITHUB_OUTPUT"
-            CI_TEXT="PR checks を起動しました（${CHECKS_URL}）"
+            CI_TEXT="必須チェック（checks・workflow-lint）を最新コミットに対して起動しました（${CHECKS_URL}）"
           else
             echo "ci=dispatch-failed" >> "$GITHUB_OUTPUT"
             echo "::warning::PR checks の起動に失敗しました。Actions画面から pr-checks.yml を $BOT_BRANCH に対して手動実行してください。"

@@ -7,6 +7,8 @@ name: PR checks
 #   pull_request イベントのワークフローが起動しないため、botがPR作成・更新後に
 #   `gh workflow run pr-checks.yml --ref bot/sync-council-data` で起動する（workflow_dispatch）。
 #   結果はブランチ先頭コミットのチェックとしてPRに表示される。
+#   2026-12-08：必須チェックの workflow-lint も同時に起動し（scripts/auto-update/bot-pr/dispatch-required-checks.sh）、
+#   起動時のコミット（expected_sha）とPRの最新コミットが検査対象と一致しない場合は失敗させる（scripts/ci/verify-dispatch-sha.sh）。
 #   2026-12-04 から update-council-documents.yml（bot/update-council-documents）・
 #   civic-archive-sync.yml（bot/civic-archive-sync）も main へ直接pushせず、同じ方式でこの検証を起動する。
 #
@@ -18,7 +20,12 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "検査するコミットのSHA（自動更新のbotが指定。PRの最新コミットと一致しない場合は失敗する）"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -33,6 +40,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
+      # 検査対象のコミットとPRの最新コミットの照合（読み取りのみ）
+      pull-requests: read
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,6 +49,17 @@ jobs:
           # scripts/lib/lastmod.mjs が git log でページ更新日を求めるため全履歴を取得する。
           fetch-depth: 0
           persist-credentials: false
+
+      # 2026-12-08：自動更新のbotが workflow_dispatch で起動した場合、検査対象のコミットが
+      # 起動時の指定（expected_sha）とPRの最新コミットに一致することを確かめる（古いコミットの結果を使わない）。
+      - name: Verify the dispatched commit is the PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ACTUAL_SHA: ${{ github.sha }}
+          REF_NAME: ${{ github.ref_name }}
+        run: bash scripts/ci/verify-dispatch-sha.sh
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

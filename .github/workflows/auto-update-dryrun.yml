@@ -448,6 +448,8 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      # 必須チェック（checks・workflow-lint）を workflow_dispatch で起動するため（2026-12-08）。
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -481,6 +483,7 @@ jobs:
       # （未マージのPRがあれば main を取り込んで追加コミットし本文を更新、無ければ新規作成。
       #  PR作成に失敗したら、このジョブが作ったブランチだけをSHA一致確認のうえ削除。--force は使わない）。
       - name: Create or update the bot branch and Pull Request (opt-in)
+        id: pr
         if: needs.dryrun.outputs.substantive == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -493,3 +496,14 @@ jobs:
           cp "$RUNNER_TEMP/pr-meta/pr-body.md" "$PAYLOAD_DIR/pr-body.md"
           node -e 'require("fs").writeFileSync(process.argv[1], JSON.stringify({ title: process.argv[2] }))' "$PAYLOAD_DIR/pr-meta.json" "$TITLE"
           bash scripts/auto-update/bot-pr/apply-data-pr.sh
+
+      # 2026-12-08：GITHUB_TOKEN で作成・更新したPRでは pull_request イベントのチェックが承認待ちになるため、
+      # main の必須チェック（checks・workflow-lint）を、botブランチの先頭コミットを指定して workflow_dispatch で起動する。
+      - name: Start required checks on the bot branch
+        if: steps.pr.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! bash scripts/auto-update/bot-pr/dispatch-required-checks.sh; then
+            echo "::warning::必須チェックの起動に失敗しました。Actions画面から pr-checks.yml と workflow-lint.yml を $BOT_BRANCH に対して手動実行してください。"
+          fi

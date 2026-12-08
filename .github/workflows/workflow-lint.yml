@@ -25,7 +25,12 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: "検査するコミットのSHA（自動更新のbotが指定。PRの最新コミットと一致しない場合は失敗する）"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -40,6 +45,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      # 検査対象のコミットとPRの最新コミットの照合（読み取りのみ）
+      pull-requests: read
     env:
       ACTIONLINT_VERSION: "1.7.12"
       ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
@@ -51,6 +58,17 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      # 2026-12-08：自動更新のbotが workflow_dispatch で起動した場合、検査対象のコミットが
+      # 起動時の指定（expected_sha）とPRの最新コミットに一致することを確かめる（古いコミットの結果を使わない）。
+      - name: Verify the dispatched commit is the PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ACTUAL_SHA: ${{ github.sha }}
+          REF_NAME: ${{ github.ref_name }}
+        run: bash scripts/ci/verify-dispatch-sha.sh
 
       - name: Install pinned ShellCheck and actionlint (official releases, SHA-256 verified)
         run: |
