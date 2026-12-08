@@ -1582,6 +1582,18 @@ export function DataStatusPage() {
         </Link>
       </SectionCard>
 
+      <SectionCard title="公開資料検索（本文検索）の収録状況" id="document-search-coverage-link">
+        <p className="text-sm leading-relaxed text-on-surface-variant">
+          公開資料検索では、議会資料などのPDFの本文を、登録した範囲で検索できます。資料の種類ごとの登録件数と、本文まで検索できる件数・資料名等のみの件数は、公開資料検索のページの「資料の種類別の収録状況」で、登録データから集計して表示しています。
+        </p>
+        <Link
+          to="/documents/search#document-search-coverage"
+          className={`mt-2 inline-flex min-h-11 items-center text-xs font-medium text-primary underline ${linkClass}`}
+        >
+          資料の種類別の収録状況を見る →
+        </Link>
+      </SectionCard>
+
       <SectionCard title="横断機能（検索・比較・年表）">
         <ul className="space-y-2">
           {platform.map((d) => (
