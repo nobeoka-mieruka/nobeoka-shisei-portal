@@ -201,11 +201,21 @@ export function CouncilSessionDetailPage() {
                   })}
                 </ul>
               )}
-              {session.summaryVerifiedAt && (
+              {/* summaryGeneratedAt＝自動作成日、summaryVerifiedAt＝人が内容を確認した日（2026-12-08 から分離）。
+                  確認日が作成日より前なら、現在の要約はまだ確認されていない。 */}
+              {session.summaryGeneratedAt && (
                 <p className="mt-1.5 text-xs text-on-surface-variant">
-                  確認日：{formatJapaneseDate(session.summaryVerifiedAt)}
+                  要約の作成日（登録データからの自動作成）：{formatJapaneseDate(session.summaryGeneratedAt)}
                 </p>
               )}
+              {session.summaryVerifiedAt &&
+                (!session.summaryGeneratedAt || session.summaryVerifiedAt >= session.summaryGeneratedAt ? (
+                  <p className="mt-0.5 text-xs text-on-surface-variant">確認日：{formatJapaneseDate(session.summaryVerifiedAt)}</p>
+                ) : (
+                  <p className="mt-0.5 text-xs text-on-surface-variant">
+                    前回の確認日：{formatJapaneseDate(session.summaryVerifiedAt)}（現在の要約は、その後の登録データの更新に合わせて自動で作り直したもので、確認前です）
+                  </p>
+                ))}
             </div>
 
             <CorrectionRequestButton
