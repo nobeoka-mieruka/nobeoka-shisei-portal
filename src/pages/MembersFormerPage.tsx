@@ -2,9 +2,8 @@ import { Link, useLocation } from "react-router-dom";
 import archiveMemberProfilesData from "../data/archiveMemberProfiles.json";
 import archiveMemberTermsData from "../data/archiveMemberTerms.json";
 import archiveMemberAffiliationsData from "../data/archiveMemberAffiliations.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
+import formerMemberSpeechCounts from "virtual:former-member-speech-counts";
 import type { ArchiveMemberAffiliation, ArchiveMemberProfile, ArchiveMemberTerm } from "../types/historicalArchive";
-import type { CouncilSpeechSummaryData } from "../types";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { LastUpdated } from "../components/LastUpdated";
@@ -17,7 +16,6 @@ import { archiveVerificationStatusLabel } from "../lib/archiveMayors";
 import {
   affiliationsForMemberProfileByType,
   archiveMemberStatusLabel,
-  speechesForProfile,
   termsForMemberProfile,
 } from "../lib/archiveMembers";
 
@@ -27,7 +25,7 @@ import {
 const profiles = (archiveMemberProfilesData as ArchiveMemberProfile[]).filter((p) => !p.legacyMemberId);
 const terms = archiveMemberTermsData as ArchiveMemberTerm[];
 const affiliations = archiveMemberAffiliationsData as ArchiveMemberAffiliation[];
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
+// TASK-272：一般質問・発言の件数はビルド時に計算済み（src/lib/formerMemberSpeechCounts.ts）。
 
 const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -66,9 +64,7 @@ export function MembersFormerPage() {
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {profiles.map((profile) => {
             const own = termsForMemberProfile(terms, profile.id);
-            const speeches = speechesForProfile(profile, speechSummaryData);
-            const questionCount = speeches.length;
-            const statementCount = speeches.reduce((sum, s) => sum + s.questionItems.length, 0);
+            const { questionCount, statementCount } = formerMemberSpeechCounts[profile.id] ?? { questionCount: 0, statementCount: 0 };
             const factionHistory = affiliationsForMemberProfileByType(affiliations, profile.id, "faction");
             const committeeHistory = affiliationsForMemberProfileByType(affiliations, profile.id, "committee");
             return (

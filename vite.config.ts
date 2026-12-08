@@ -168,6 +168,19 @@ export function themeAggregatesPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：元議員一覧（/members/former）の一般質問・発言の件数（src/lib/formerMemberSpeechCounts.ts）。
+ */
+export function formerMemberSpeechCountsPlugin(): Plugin {
+  type M = { computeFormerMemberSpeechCounts(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-former-member-speech-counts',
+    sourceFile: 'src/lib/formerMemberSpeechCounts.ts',
+    match: (id) => (id === 'virtual:former-member-speech-counts' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.computeFormerMemberSpeechCounts())}`,
+  })
+}
+
+/**
  * TASK-272：執行部の答弁一覧（/executive-answers）の一覧データ（src/lib/executiveAnswersData.ts）。
  */
 export function executiveAnswersPlugin(): Plugin {
@@ -284,5 +297,6 @@ export default defineConfig({
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
     executiveAnswersPlugin(),
+    formerMemberSpeechCountsPlugin(),
   ],
 })

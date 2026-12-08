@@ -46,6 +46,12 @@ declare module "virtual:theme-aggregates" {
   export default data;
 }
 
+/** TASK-272：元議員一覧の一般質問・発言の件数（プロフィールID → 件数）。 */
+declare module "virtual:former-member-speech-counts" {
+  const counts: Record<string, { questionCount: number; statementCount: number }>;
+  export default counts;
+}
+
 /** TASK-272：執行部の答弁一覧（collectExecutiveAnswers の結果をビルド時に計算）。 */
 declare module "virtual:executive-answers" {
   const entries: ReturnType<typeof import("../lib/councilSpeeches").collectExecutiveAnswers>;
