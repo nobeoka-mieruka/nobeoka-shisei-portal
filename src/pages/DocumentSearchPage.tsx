@@ -222,6 +222,14 @@ export function DocumentSearchPage() {
       pageText: docs.filter((d) => d.indexScope === "page-text").length,
       snippets: docs.filter((d) => d.indexScope === "keyword-snippets").length,
       structured: docs.filter((d) => d.indexScope === "structured-items").length,
+      // 資料の種類別の内訳（登録データから集計。対象資料の総数が分からない分類の「収録率」は出さない）。
+      byCategory: [...new Set(docs.map((d) => d.category))].map((c) => {
+        const inCat = docs.filter((d) => d.category === c);
+        const pageText = inCat.filter((d) => d.indexScope === "page-text").length;
+        const snippets = inCat.filter((d) => d.indexScope === "keyword-snippets").length;
+        const structured = inCat.filter((d) => d.indexScope === "structured-items").length;
+        return { category: c, total: inCat.length, pageText, snippets, structured, metadataOnly: inCat.length - pageText - snippets - structured };
+      }),
     };
   }, [data]);
 
@@ -257,6 +265,42 @@ export function DocumentSearchPage() {
           )}
         </p>
       </div>
+
+      {counts && (
+        <details id="document-search-coverage" className="rounded-xl border border-outline-variant bg-surface-container-low p-4 text-sm">
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold text-on-surface">資料の種類別の収録状況</summary>
+          <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
+            当サイトに登録した資料の件数です（登録データから集計）。公式に公開されている資料の総数ではないため、収録率は示していません。「資料名等のみ」は、市のサイトで公開が終わった資料などで、本文は検索できません。
+          </p>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[28rem] border-collapse text-left text-xs">
+              <caption className="sr-only">資料の種類別の登録件数と、本文検索などの対応件数</caption>
+              <thead>
+                <tr className="border-b border-outline-variant">
+                  <th scope="col" className="py-1 pr-2">資料の種類</th>
+                  <th scope="col" className="py-1 pr-2 text-right">登録</th>
+                  <th scope="col" className="py-1 pr-2 text-right">本文検索</th>
+                  <th scope="col" className="py-1 pr-2 text-right">抜粋のみ</th>
+                  <th scope="col" className="py-1 pr-2 text-right">照合済みデータ</th>
+                  <th scope="col" className="py-1 text-right">資料名等のみ</th>
+                </tr>
+              </thead>
+              <tbody>
+                {counts.byCategory.map((c) => (
+                  <tr key={c.category} className="border-b border-outline-variant/50">
+                    <th scope="row" className="py-1 pr-2 font-normal">{DOCUMENT_CATEGORY_LABEL[c.category]}</th>
+                    <td className="py-1 pr-2 text-right">{c.total}</td>
+                    <td className="py-1 pr-2 text-right">{c.pageText}</td>
+                    <td className="py-1 pr-2 text-right">{c.snippets}</td>
+                    <td className="py-1 pr-2 text-right">{c.structured}</td>
+                    <td className="py-1 text-right">{c.metadataOnly}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      )}
 
       <div className="rounded-xl border-2 border-tertiary/60 bg-tertiary-container/30 p-4 text-sm leading-relaxed text-on-surface">
         <p className="font-semibold">検索結果は原資料そのものではありません。重要な内容は必ず原資料（PDF）でご確認ください。</p>
