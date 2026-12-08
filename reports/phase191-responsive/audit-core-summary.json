@@ -1,8 +1,8 @@
 {
   "label": "core",
   "preset": "core",
-  "generatedAt": "2026-12-08T06:43:05.428Z",
-  "elapsedSeconds": 160,
+  "generatedAt": "2026-12-08T09:14:30.389Z",
+  "elapsedSeconds": 174,
   "limits": {
     "maxMinutes": 15,
     "pageTimeoutMs": 25000,
@@ -35,15 +35,16 @@
     "/political-funds/search",
     "/documents/search",
     "/companies",
-    "/companies/co-005"
+    "/companies/co-005",
+    "/council-minutes"
   ],
   "summary": {
     "viewportCount": 8,
-    "pageCount": 16,
-    "combinations": 128,
-    "renderedCombinations": 128,
+    "pageCount": 17,
+    "combinations": 136,
+    "renderedCombinations": 136,
     "statuses": {
-      "PASS": 128,
+      "PASS": 136,
       "ISSUES": 0,
       "TIMEOUT": 0,
       "ERROR": 0,
@@ -51,25 +52,47 @@
     },
     "screenshots": 0,
     "horizontalScrollCombinations": 0,
-    "totalIssues": 440,
+    "totalIssues": 456,
     "issuesByType": {
-      "tap-target-inline-link": 440
+      "tap-target-inline-link": 456
     },
     "byViewport": {
       "320x568": {
-        "pages": 16,
-        "PASS": 16,
+        "pages": 17,
+        "PASS": 17,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 57,
+        "issues": 59,
         "blockingIssues": 0
       },
       "360x800": {
-        "pages": 16,
-        "PASS": 16,
+        "pages": 17,
+        "PASS": 17,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 59,
+        "blockingIssues": 0
+      },
+      "375x812": {
+        "pages": 17,
+        "PASS": 17,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 60,
+        "blockingIssues": 0
+      },
+      "390x844": {
+        "pages": 17,
+        "PASS": 17,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
@@ -78,9 +101,9 @@
         "issues": 57,
         "blockingIssues": 0
       },
-      "375x812": {
-        "pages": 16,
-        "PASS": 16,
+      "414x896": {
+        "pages": 17,
+        "PASS": 17,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
@@ -89,9 +112,9 @@
         "issues": 58,
         "blockingIssues": 0
       },
-      "390x844": {
-        "pages": 16,
-        "PASS": 16,
+      "768x1024": {
+        "pages": 17,
+        "PASS": 17,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
@@ -100,48 +123,26 @@
         "issues": 55,
         "blockingIssues": 0
       },
-      "414x896": {
-        "pages": 16,
-        "PASS": 16,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 56,
-        "blockingIssues": 0
-      },
-      "768x1024": {
-        "pages": 16,
-        "PASS": 16,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 53,
-        "blockingIssues": 0
-      },
       "1024x768": {
-        "pages": 16,
-        "PASS": 16,
+        "pages": 17,
+        "PASS": 17,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 52,
+        "issues": 54,
         "blockingIssues": 0
       },
       "1280x720": {
-        "pages": 16,
-        "PASS": 16,
+        "pages": 17,
+        "PASS": 17,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 52,
+        "issues": 54,
         "blockingIssues": 0
       }
     }
@@ -152,7 +153,7 @@
     {
       "type": "tap-target-inline-link",
       "selector": "footer.mt-8.border-t.border-outline-variant.px-4 > div.mx-auto.max-w-5xl.space-y-2.text-center > div.space-y-1.5.text-xs.leading-relaxed.text-on-surface-variant > p > a.rounded.text-on-surface-variant.underline.hover:text-on-surface",
-      "occurrences": 128,
+      "occurrences": 136,
       "viewports": [
         "320x568",
         "360x800",
@@ -173,7 +174,7 @@
         "/general-questions",
         "/council-activity"
       ],
-      "pathCount": 16,
+      "pathCount": 17,
       "sizes": [
         "108x17"
       ],
@@ -871,6 +872,32 @@
         "337x37"
       ],
       "sampleText": "国税庁 法人番号公表サイトで見る（外部サイト）"
+    },
+    {
+      "type": "tap-target-inline-link",
+      "selector": "main#main-content > div.flex-1 > div.mx-auto.max-w-3xl.space-y-4.px-4 > p.rounded-xl.bg-surface-container-low.p-3.text-xs > a.underline.decoration-1.underline-offset-2.text-primary",
+      "occurrences": 8,
+      "viewports": [
+        "320x568",
+        "360x800",
+        "375x812",
+        "390x844",
+        "414x896",
+        "768x1024",
+        "1024x768",
+        "1280x720"
+      ],
+      "paths": [
+        "/council-minutes"
+      ],
+      "pathCount": 1,
+      "sizes": [
+        "263x37",
+        "254x17",
+        "333x37",
+        "347x37"
+      ],
+      "sampleText": "延岡市議会 会議録検索システム（外部サイト）"
     }
   ]
 }

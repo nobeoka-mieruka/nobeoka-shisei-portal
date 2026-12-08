@@ -97,6 +97,9 @@ export function CouncilDocumentsPage() {
         本ページは、延岡市議会および延岡市が公開している会議録、審議結果、市議会だよりなどの
         <span className="font-medium text-on-surface">一次資料</span>
         を、市民が確認しやすいよう定例会ごとに整理したものです。資料の内容は変更せず掲載しています。最新情報および正式な内容については、延岡市議会公式サイトもあわせてご確認ください。当サイトは、特定の議員、会派、政党、議案への支持・反対を目的とするものではありません。
+        <Link to="/council-minutes" className="ml-1 inline-flex min-h-11 items-center text-primary underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          平成12年以降の会議録の収録台帳（年ごとの会期と公式会議録へのリンク）
+        </Link>
       </p>
 
       {/* Phase203：一覧に並ぶのは公式資料を確認できた会期だけ。直近の確認済み会期と、
