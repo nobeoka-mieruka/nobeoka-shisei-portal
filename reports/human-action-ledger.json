@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08",
   "note": "残課題の運用台帳。件数を減らすことを目的にしていない。一次資料が確認できない項目は、維持することが正しい状態である。運用者向けの記録であり、市民向けページへはそのまま出さない（citizenLabelの表現だけを使う）。",
   "definitions": {
     "warning": "validate:data が出力する [WARN] の件数。データの誤りではなく、一次資料の不足に起因する未確認項目。",
@@ -10,7 +10,7 @@
   },
   "counts": {
     "validateDataErrors": 0,
-    "validateDataWarnings": 38,
+    "validateDataWarnings": 39,
     "openTasks": 11,
     "waitingOfficialSource": 0,
     "humanActionRequired": 11,
@@ -18,7 +18,7 @@
     "byCategory": {
       "WAITING_OFFICIAL_SOURCE": 0,
       "ONSITE_CONFIRMATION": 3,
-      "MANUAL_REVIEW": 1,
+      "MANUAL_REVIEW": 2,
       "EXTERNAL_ACCESS_REQUIRED": 8,
       "DATA_GAP": 0,
       "TECHNICAL_LIMITATION": 0,
@@ -303,6 +303,26 @@
       "relatedTaskId": null,
       "warningCount": 17,
       "warningFile": "archiveCrawlerState.json"
+    },
+    {
+      "id": "WARN-blockedTaskClassification",
+      "origin": "data-warning",
+      "category": "MANUAL_REVIEW",
+      "categoryLabel": "人間による判断・照合が必要",
+      "citizenLabel": "追加確認中",
+      "title": "blockedTaskClassification.json のwarning",
+      "domain": "blockedTaskClassification.json",
+      "reason": "TASKS.mdの「状態：BLOCKED」件数（12）と、本ファイルの未解決件数（11）が一致しません。両方を更新してください",
+      "requiredAction": null,
+      "sourceCandidate": null,
+      "lastCheckedAt": null,
+      "priority": "medium",
+      "blocksRelease": false,
+      "blocksDataPublication": true,
+      "autoRecheck": false,
+      "relatedTaskId": null,
+      "warningCount": 1,
+      "warningFile": "blockedTaskClassification.json"
     }
   ]
 }
