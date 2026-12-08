@@ -7,6 +7,7 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ledger from "../data/minutesLedger.json";
+import bodyStatus from "../data/minutesBodyStatus.json";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
@@ -46,6 +47,12 @@ export function CouncilMinutesLedgerPage() {
   }, [sessions]);
   const totalDays = sessions.reduce((a, s) => a + s.meetingDays.length, 0);
   const linked = sessions.filter((s) => s.siteSessionId).length;
+  // 2026-12-08：会議録本文の取得状況（件数だけの公開データ。本文・発言者名は含めない）
+  const bodyDays = bodyStatus.days as Record<string, { speechCount: number; debateCount: number; voteStatementCount: number }>;
+  const agendaOnly = new Set(bodyStatus.agendaOnlyDays);
+  const fetchedDaysOf = (list: LedgerSession[]) => list.reduce((a, s) => a + s.meetingDays.filter((d) => bodyDays[d.fileName]).length, 0);
+  const speechesOf = (list: LedgerSession[]) =>
+    list.reduce((a, s) => a + s.meetingDays.reduce((b, d) => b + (bodyDays[d.fileName]?.speechCount ?? 0), 0), 0);
   // 年ごとの会期一覧は、開いた年だけ描画する（全666日分のリンクを最初から描くとページが重くなるため）。
   const [openYears, setOpenYears] = useState<Set<number>>(() => new Set());
 
@@ -61,7 +68,9 @@ export function CouncilMinutesLedgerPage() {
         各日の「公式会議録」から、会議録検索システムの該当ページを開けます。
       </p>
       <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
-        <strong>当サイトでは会議録の本文を保存しておらず、本文のキーワード検索はできません</strong>（会議録の二次利用の条件を延岡市議会事務局へ確認中のため）。
+        <strong>会議録の本文は、当サイトでは公開しておらず、本文のキーワード検索はまだできません。</strong>
+        管理者の判断（2026年12月8日）により、本文を当サイト内部で取得して発言単位に分割する作業を進めています（下の表の「本文を取得した日」「発言」。いずれも機械的な処理で、人による原本照合はしていません）。
+        本文の公開・全文検索は、会議録の二次利用の条件を確認してから行います。
         発言内容を探すときは、
         <a href="https://www.kensakusystem.jp/nobeoka/" target="_blank" rel="noopener noreferrer" className={linkClass}>
           延岡市議会 会議録検索システム（外部サイト）
@@ -71,17 +80,19 @@ export function CouncilMinutesLedgerPage() {
 
       <SectionCard title="年ごとの収録状況">
         <p className="mb-2 text-xs text-on-surface-variant">
-          合計：会期 {sessions.length}件・本会議日 {totalDays}日（うち当サイトに会期のページがある会期 {linked}件）。「当サイトの会期ページ」がある会期では、議案・審議結果・一般質問などを当サイトで確認できます。
+          合計：会期 {sessions.length}件・本会議日 {totalDays}日（うち当サイトに会期のページがある会期 {linked}件）。本文を取得した本会議日 {bodyStatus.totals.fetchedDays}日・発言 {bodyStatus.totals.speeches.toLocaleString("ja-JP")}件（機械抽出。全文検索は未公開）。{bodyStatus.totals.agendaOnlyDays > 0 && `公式の会議録システム上、議事日程だけで本文が無い日が${bodyStatus.totals.agendaOnlyDays}日あります。`}「当サイトの会期ページ」がある会期では、議案・審議結果・一般質問などを当サイトで確認できます。
         </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[18rem] text-sm">
-            <caption className="sr-only">年ごとの会期数・本会議日数・当サイトの会期ページの数</caption>
+            <caption className="sr-only">年ごとの会期数・本会議日数・当サイトの会期ページの数・本文を取得した本会議日数・発言数</caption>
             <thead>
               <tr className="border-b border-outline-variant text-left text-xs text-on-surface-variant">
                 <th scope="col" className="py-2 pr-2 font-medium">年</th>
                 <th scope="col" className="py-2 pr-2 text-right font-medium">会期（定例会／臨時会）</th>
                 <th scope="col" className="py-2 pr-2 text-right font-medium">本会議日</th>
-                <th scope="col" className="py-2 text-right font-medium">当サイトの会期ページ</th>
+                <th scope="col" className="py-2 pr-2 text-right font-medium">当サイトの会期ページ</th>
+                <th scope="col" className="py-2 pr-2 text-right font-medium">本文を取得した日</th>
+                <th scope="col" className="py-2 text-right font-medium">発言（機械抽出）</th>
               </tr>
             </thead>
             <tbody>
@@ -96,7 +107,11 @@ export function CouncilMinutesLedgerPage() {
                     {list.length}（{list.filter((s) => s.sessionType === "定例会").length}／{list.filter((s) => s.sessionType === "臨時会").length}）
                   </td>
                   <td className="py-2 pr-2 text-right">{list.reduce((a, s) => a + s.meetingDays.length, 0)}</td>
-                  <td className="py-2 text-right">{list.filter((s) => s.siteSessionId).length}</td>
+                  <td className="py-2 pr-2 text-right">{list.filter((s) => s.siteSessionId).length}</td>
+                  <td className="py-2 pr-2 text-right">
+                    {fetchedDaysOf(list)}／{list.reduce((a, s) => a + s.meetingDays.length, 0)}
+                  </td>
+                  <td className="py-2 text-right">{speechesOf(list).toLocaleString("ja-JP")}</td>
                 </tr>
               ))}
             </tbody>
@@ -145,6 +160,8 @@ export function CouncilMinutesLedgerPage() {
                       <li key={d.fileName}>
                         <a href={minutesUrlOf(d.fileName)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
                           {d.label} 公式会議録
+                          {bodyDays[d.fileName] && <span className="ml-1 text-on-surface-variant">（発言{bodyDays[d.fileName].speechCount}件）</span>}
+                          {agendaOnly.has(d.fileName) && <span className="ml-1 text-on-surface-variant">（公式の会議録は議事日程のみ）</span>}
                         </a>
                       </li>
                     ))}
