@@ -1,6 +1,6 @@
 # 残課題の運用台帳（自動生成）
 
-生成日: 2026-12-07
+生成日: 2026-12-08
 
 このファイルは `node scripts/build-human-action-ledger.mjs` が既存データから毎回生成する。手で編集しない。
 
@@ -11,7 +11,7 @@
 | 指標 | 件数 |
 | --- | ---: |
 | validate:data errors | 0 |
-| validate:data warnings | 38 |
+| validate:data warnings | 39 |
 | 未完了タスク | 11 |
 | うち一次資料の公開待ち（自動再確認対象） | 0 |
 | うち人手対応が必要 | 11 |
@@ -23,7 +23,7 @@
 | --- | --- | ---: |
 | WAITING_OFFICIAL_SOURCE | 一次資料の公開待ち | 0 |
 | ONSITE_CONFIRMATION | 図書館・現地での資料確認が必要 | 3 |
-| MANUAL_REVIEW | 人間による判断・照合が必要 | 1 |
+| MANUAL_REVIEW | 人間による判断・照合が必要 | 2 |
 | EXTERNAL_ACCESS_REQUIRED | 外部サービスのログイン・閲覧制限がある | 8 |
 | DATA_GAP | 資料そのものが確認できない | 0 |
 | TECHNICAL_LIMITATION | 実機確認など技術的な制約がある | 0 |
@@ -48,4 +48,5 @@
 | WARN-archiveMayorTerms | 外部サービスのログイン・閲覧制限がある | 歴代市長（任期） | 1937〜1994年の一部区間について、就任・退任日を裏づける一次資料がオンラインで確認できていない。 | 国立国会図書館デジタルコレクション（送信サービス）等での市史・公報の確認。 | 2026-08-17 | low |
 | WARN-archiveFiscalYears | 外部サービスのログイン・閲覧制限がある | 財政（年度別） | 昭和期を中心に、決算額を確認できる一次資料（予算書・決算書・統計書）へオンラインで到達できていない。 | 国立国会図書館等での予算書・決算書・統計書の確認。 | 2026-08-17 | low |
 | WARN-archiveCrawlerState | 人間による判断・照合が必要 | archiveCrawlerState.json | archiveCrawlerTargets.jsonの対象がstateに存在しません（未実行のため反映されていない可能性）: mayor-entertainment-expenses | - | - | medium |
+| WARN-blockedTaskClassification | 人間による判断・照合が必要 | blockedTaskClassification.json | TASKS.mdの「状態：BLOCKED」件数（12）と、本ファイルの未解決件数（11）が一致しません。両方を更新してください | - | - | medium |
 
