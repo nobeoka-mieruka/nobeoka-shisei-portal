@@ -24,21 +24,21 @@
     },
     {
       "id": "co-002",
-      "officialName": "ヴォーグ有限会社",
+      "officialName": "ヴォーク有限会社",
       "counterpartyNames": [
         "ヴォーグ有限会社"
       ],
-      "corporateNumber": null,
+      "corporateNumber": "5350002013191",
       "corporationType": "有限会社",
-      "headOfficePrefecture": null,
-      "headOfficeMunicipality": null,
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
       "payeeMunicipalitiesInReports": [
         "宮崎県延岡市"
       ],
       "formerNames": [],
-      "verificationStatus": "unconfirmed",
-      "verificationNote": "法人番号公表サイトで「ヴォーグ」「ヴオーグ」「ボーグ」「VOGUE」を商号・読み仮名の両方で検索しましたが（宮崎県内・閉鎖法人を含む）、該当する法人が見つからず、法人番号は未確認です。名称は収支報告書の記載のままです。",
-      "sourceUrl": null,
+      "verificationStatus": "confirmed",
+      "verificationNote": "収支報告書の記載「ヴォーグ有限会社」は、法人番号公表サイトの商号「ヴォーク有限会社」と1字（グ／ク）異なりますが、原本に記載された所在地が法人番号公表サイトの本店所在地（令和4年5月に移転）と番地まで一致するため、同じ法人として確認済みとしました。宮崎県内に「ヴォーグ」の名称の法人は見つかりませんでした（2026-12-08、所在地の番地は掲載しません）。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=5350002013191",
       "checkedAt": "2026-12-08"
     },
     {
@@ -140,21 +140,21 @@
     },
     {
       "id": "co-008",
-      "officialName": "株式会社ブロス",
+      "officialName": "株式会社ｂｌｏｓｓ",
       "counterpartyNames": [
         "株式会社ブロス"
       ],
-      "corporateNumber": null,
+      "corporateNumber": "4350001011429",
       "corporationType": "株式会社",
-      "headOfficePrefecture": null,
-      "headOfficeMunicipality": null,
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
       "payeeMunicipalitiesInReports": [
         "宮崎県延岡市"
       ],
       "formerNames": [],
-      "verificationStatus": "needs_review",
-      "verificationNote": "法人番号公表サイトに「ブロス」を商号とする延岡市内の法人はありません。読み仮名が「ブロス」で、収支報告書の住所と同じ町に所在する「株式会社ｂｌｏｓｓ」（法人番号 4350001011429）がありますが、商号の表記が収支報告書と一致しないため、同じ会社とは確定していません。",
-      "sourceUrl": null,
+      "verificationStatus": "confirmed",
+      "verificationNote": "収支報告書の記載「株式会社ブロス」は、法人番号公表サイトの商号「株式会社ｂｌｏｓｓ」（フリガナ「ブロス」）と表記が異なりますが、原本に記載された所在地が法人番号公表サイトの本店所在地と番地まで一致し、宮崎県内でフリガナ「ブロス」の法人はこの1社だけのため、同じ法人として確認済みとしました（2026-12-08、所在地の番地は掲載しません）。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4350001011429",
       "checkedAt": "2026-12-08"
     },
     {
@@ -178,21 +178,21 @@
     },
     {
       "id": "co-010",
-      "officialName": "有限会社ベル工芸",
+      "officialName": "有限会社ベル工芸社",
       "counterpartyNames": [
         "有限会社ベル工芸"
       ],
-      "corporateNumber": null,
+      "corporateNumber": "9350002012883",
       "corporationType": "有限会社",
-      "headOfficePrefecture": null,
-      "headOfficeMunicipality": null,
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
       "payeeMunicipalitiesInReports": [
         "宮崎県延岡市"
       ],
       "formerNames": [],
-      "verificationStatus": "needs_review",
-      "verificationNote": "収支報告書の住所と同じ町（延岡市塩浜町1丁目）に「有限会社ベル工芸社」（法人番号 9350002012883）がありますが、商号が収支報告書の「ベル工芸」と1字異なるため、同じ会社とは確定していません。",
-      "sourceUrl": null,
+      "verificationStatus": "confirmed",
+      "verificationNote": "収支報告書の記載「有限会社ベル工芸」は、法人番号公表サイトの商号「有限会社ベル工芸社」と末尾の「社」の有無が異なりますが、原本に記載された所在地が法人番号公表サイトの本店所在地と番地まで一致し、宮崎県内で「ベル工芸」を含む法人はこの1社だけのため、同じ法人として確認済みとしました（2026-12-08、所在地の番地は掲載しません）。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9350002012883",
       "checkedAt": "2026-12-08"
     },
     {
