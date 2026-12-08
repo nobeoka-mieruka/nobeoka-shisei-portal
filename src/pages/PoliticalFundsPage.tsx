@@ -398,6 +398,11 @@ export function PoliticalFundsPage() {
               明細検索を開く →
             </Link>
           </p>
+          <p>
+            <Link to="/companies" className={`inline-flex min-h-11 items-center text-sm font-medium text-primary underline ${linkClass}`}>
+              取引先の企業から見る →
+            </Link>
+          </p>
         </div>
         <div className="rounded-xl bg-surface-container-low p-4 text-sm shadow-e1">
           <p className="font-medium text-on-surface">年分別の報告書の件数</p>

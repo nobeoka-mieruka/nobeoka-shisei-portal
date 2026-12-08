@@ -1,8 +1,8 @@
 {
   "label": "core",
   "preset": "core",
-  "generatedAt": "2026-12-08T04:18:58.556Z",
-  "elapsedSeconds": 144,
+  "generatedAt": "2026-12-08T06:43:05.428Z",
+  "elapsedSeconds": 160,
   "limits": {
     "maxMinutes": 15,
     "pageTimeoutMs": 25000,
@@ -33,15 +33,17 @@
     "/members/m01",
     "/political-funds",
     "/political-funds/search",
-    "/documents/search"
+    "/documents/search",
+    "/companies",
+    "/companies/co-005"
   ],
   "summary": {
     "viewportCount": 8,
-    "pageCount": 14,
-    "combinations": 112,
-    "renderedCombinations": 112,
+    "pageCount": 16,
+    "combinations": 128,
+    "renderedCombinations": 128,
     "statuses": {
-      "PASS": 112,
+      "PASS": 128,
       "ISSUES": 0,
       "TIMEOUT": 0,
       "ERROR": 0,
@@ -49,36 +51,69 @@
     },
     "screenshots": 0,
     "horizontalScrollCombinations": 0,
-    "totalIssues": 402,
+    "totalIssues": 440,
     "issuesByType": {
-      "tap-target-inline-link": 402
+      "tap-target-inline-link": 440
     },
     "byViewport": {
       "320x568": {
-        "pages": 14,
-        "PASS": 14,
+        "pages": 16,
+        "PASS": 16,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 52,
+        "issues": 57,
         "blockingIssues": 0
       },
       "360x800": {
-        "pages": 14,
-        "PASS": 14,
+        "pages": 16,
+        "PASS": 16,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 52,
+        "issues": 57,
         "blockingIssues": 0
       },
       "375x812": {
-        "pages": 14,
-        "PASS": 14,
+        "pages": 16,
+        "PASS": 16,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 58,
+        "blockingIssues": 0
+      },
+      "390x844": {
+        "pages": 16,
+        "PASS": 16,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 55,
+        "blockingIssues": 0
+      },
+      "414x896": {
+        "pages": 16,
+        "PASS": 16,
+        "ISSUES": 0,
+        "TIMEOUT": 0,
+        "ERROR": 0,
+        "NOT_RUN": 0,
+        "horizontalScrollPages": 0,
+        "issues": 56,
+        "blockingIssues": 0
+      },
+      "768x1024": {
+        "pages": 16,
+        "PASS": 16,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
@@ -87,20 +122,9 @@
         "issues": 53,
         "blockingIssues": 0
       },
-      "390x844": {
-        "pages": 14,
-        "PASS": 14,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 51,
-        "blockingIssues": 0
-      },
-      "414x896": {
-        "pages": 14,
-        "PASS": 14,
+      "1024x768": {
+        "pages": 16,
+        "PASS": 16,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
@@ -109,37 +133,15 @@
         "issues": 52,
         "blockingIssues": 0
       },
-      "768x1024": {
-        "pages": 14,
-        "PASS": 14,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 48,
-        "blockingIssues": 0
-      },
-      "1024x768": {
-        "pages": 14,
-        "PASS": 14,
-        "ISSUES": 0,
-        "TIMEOUT": 0,
-        "ERROR": 0,
-        "NOT_RUN": 0,
-        "horizontalScrollPages": 0,
-        "issues": 47,
-        "blockingIssues": 0
-      },
       "1280x720": {
-        "pages": 14,
-        "PASS": 14,
+        "pages": 16,
+        "PASS": 16,
         "ISSUES": 0,
         "TIMEOUT": 0,
         "ERROR": 0,
         "NOT_RUN": 0,
         "horizontalScrollPages": 0,
-        "issues": 47,
+        "issues": 52,
         "blockingIssues": 0
       }
     }
@@ -150,7 +152,7 @@
     {
       "type": "tap-target-inline-link",
       "selector": "footer.mt-8.border-t.border-outline-variant.px-4 > div.mx-auto.max-w-5xl.space-y-2.text-center > div.space-y-1.5.text-xs.leading-relaxed.text-on-surface-variant > p > a.rounded.text-on-surface-variant.underline.hover:text-on-surface",
-      "occurrences": 112,
+      "occurrences": 128,
       "viewports": [
         "320x568",
         "360x800",
@@ -171,7 +173,7 @@
         "/general-questions",
         "/council-activity"
       ],
-      "pathCount": 14,
+      "pathCount": 16,
       "sizes": [
         "108x17"
       ],
@@ -360,6 +362,32 @@
         "294x37"
       ],
       "sampleText": "公約3-1"
+    },
+    {
+      "type": "tap-target-inline-link",
+      "selector": "ul.space-y-3.text-sm > li.rounded-xl.bg-surface-container-low.p-3 > p.mt-1.text-xs.text-on-surface-variant > span > a.underline.decoration-1.underline-offset-2.text-primary",
+      "occurrences": 14,
+      "viewports": [
+        "320x568",
+        "360x800",
+        "375x812",
+        "390x844",
+        "414x896",
+        "768x1024",
+        "1024x768",
+        "1280x720"
+      ],
+      "paths": [
+        "/companies/co-005"
+      ],
+      "pathCount": 1,
+      "sizes": [
+        "51x17",
+        "39x17",
+        "300x33",
+        "312x33"
+      ],
+      "sampleText": "松本 哲也"
     },
     {
       "type": "tap-target-inline-link",
@@ -816,6 +844,33 @@
         "381x33"
       ],
       "sampleText": "政治資金収支報告書の一覧へ"
+    },
+    {
+      "type": "tap-target-inline-link",
+      "selector": "div.flex-1 > div.mx-auto.max-w-3xl.space-y-4.px-4 > div.rounded-2xl.bg-gradient-to-br.from-primary-container.to-surface-container-low > p.mt-2.text-xs.leading-relaxed.text-on-primary-container/80 > a.underline.decoration-1.underline-offset-2.text-primary",
+      "occurrences": 8,
+      "viewports": [
+        "320x568",
+        "360x800",
+        "375x812",
+        "390x844",
+        "414x896",
+        "768x1024",
+        "1024x768",
+        "1280x720"
+      ],
+      "paths": [
+        "/companies/co-005"
+      ],
+      "pathCount": 1,
+      "sizes": [
+        "244x37",
+        "280x37",
+        "292x37",
+        "316x37",
+        "337x37"
+      ],
+      "sampleText": "国税庁 法人番号公表サイトで見る（外部サイト）"
     }
   ]
 }

@@ -84,6 +84,9 @@ const CORE_PAGES = [
   { path: "/political-funds", kind: "index" },
   { path: "/political-funds/search", kind: "index" },
   { path: "/documents/search", kind: "index" },
+  // 2026-12-08 追加：企業の一覧・企業プロフィール（表・明細の一覧を含む）
+  { path: "/companies", kind: "index" },
+  { path: "/companies/co-005", kind: "index" },
 ];
 
 /** 監査対象ビューポート（full プリセット）。 */

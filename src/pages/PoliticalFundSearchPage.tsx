@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useHydratedSearchParams } from "../hooks/useHydratedSearchParams";
 import { Breadcrumbs } from "../components/Breadcrumbs";
+import companiesData from "../data/companies.json";
 import { toEraYearLabel } from "../config/site";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
@@ -51,6 +52,15 @@ const buttonClass =
 const linkClass = "text-primary underline underline-offset-2 hover:no-underline";
 /** 一覧の行内リンク（タップ領域44px以上）。 */
 const rowLinkClass = `inline-flex min-h-11 items-center ${linkClass}`;
+
+/** 相手先（法人）に対応する企業マスターの項目（TASK-265）。明細の正規化名で照合し、名称の似ている別企業とは結び付けない。 */
+function companyForView(view: { kind: string; items: PoliticalFundTransaction[] }): { id: string; corporateNumber: string | null } | undefined {
+  if (view.kind !== "corporation") return undefined;
+  const names = new Set(view.items.map((t) => t.counterpartyNameNormalized).filter((n): n is string => !!n));
+  return (companiesData as { companies: { id: string; corporateNumber: string | null; counterpartyNames: string[] }[] }).companies.find((c) =>
+    c.counterpartyNames.some((n) => names.has(n)),
+  );
+}
 
 function orgName(ds: UnifiedDataset, id: string): string {
   return ds.organizations.find((o) => o.id === id)?.name ?? id;
@@ -414,9 +424,14 @@ export function PoliticalFundSearchPage() {
       {ds && cView ? (
         <SectionCard title={`相手先：${cView.displayName}`}>
           <p className="text-sm text-on-surface-variant">
-            区分：{COUNTERPARTY_KIND_LABELS[cView.kind]}／法人番号：{cView.corporateNumber ?? "未照合（掲載なし）"}
+            区分：{COUNTERPARTY_KIND_LABELS[cView.kind]}／法人番号：{companyForView(cView)?.corporateNumber ?? cView.corporateNumber ?? "未確認"}
             {cView.originalNames.length > 1 ? `／報告書上の表記：${cView.originalNames.join("、")}` : ""}
           </p>
+          {companyForView(cView) && (
+            <Link to={`/companies/${companyForView(cView)!.id}`} className={`mt-1 inline-flex min-h-11 items-center text-sm text-primary underline ${linkClass}`}>
+              この企業のプロフィール（年分別・費目別・原本の該当ページ）を見る
+            </Link>
+          )}
           <ul className="mt-2 grid gap-2 sm:grid-cols-3 text-sm">
             <li className="rounded-lg border border-outline-variant p-3">政治団体からの支払：{yen(cView.paidByGroups.amount)}（{cView.paidByGroups.count}件）</li>
             <li className="rounded-lg border border-outline-variant p-3">政治団体への寄附：{yen(cView.donationsReceived.amount)}（{cView.donationsReceived.count}件）</li>

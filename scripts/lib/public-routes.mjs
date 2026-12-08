@@ -104,6 +104,7 @@ export const STATIC_INDEXABLE_PAGES = [
   "/council-activity/history",
   "/political-funds",
   "/political-funds/search",
+  "/companies",
   "/committees",
   "/committees/leadership-history",
   "/history",
@@ -161,6 +162,7 @@ function loadData() {
   const archivePolicies = readJson("src/data/archivePolicies.json");
   const archiveCouncilDocuments = readJson("src/data/archiveCouncilDocuments.json");
   const politicalFundOrganizations = readJson("src/data/politicalFundOrganizations.json");
+  const companies = readJson("src/data/companies.json");
   const politicalFundReports = readJson("src/data/politicalFundReports.json");
   const citySpecialPosts = readJson("src/data/citySpecialPosts.json");
   const committees = readJson("src/data/committees.json");
@@ -198,6 +200,7 @@ function loadData() {
     archivePolicies,
     archiveCouncilDocuments,
     politicalFundOrganizations,
+    companies,
     politicalFundReports,
     citySpecialPosts,
     committees,
@@ -467,6 +470,8 @@ function staticPageLastmod(path, data) {
       );
     case "/political-funds/search":
       return resolveLastmod(path, [], ["src/data/politicalFundTransactions.json", "src/pages/PoliticalFundSearchPage.tsx"]);
+    case "/companies":
+      return resolveLastmod(path, [data.companies.verifiedAt], ["src/data/companies.json", "src/data/politicalFundTransactions.json", "src/pages/CompaniesPage.tsx"]);
     case "/committees":
       return resolveLastmod(
         path,
@@ -566,6 +571,13 @@ export function getIndexableRoutes() {
     urls.push({
       path,
       lastmod: resolveLastmod(path, [maxValidDate(e.sourceRefs.map((s) => s.accessedAt))], ["src/data/electionResults.json"]),
+    });
+  }
+  for (const co of data.companies.companies) {
+    const path = `/companies/${co.id}`;
+    urls.push({
+      path,
+      lastmod: resolveLastmod(path, [co.checkedAt], ["src/data/companies.json", "src/data/politicalFundTransactions.json"]),
     });
   }
   for (const o of data.politicalFundOrganizations) {

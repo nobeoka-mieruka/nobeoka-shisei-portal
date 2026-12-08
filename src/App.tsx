@@ -42,6 +42,8 @@ const PoliticalFundsPage = lazy(() =>
 const PoliticalFundSearchPage = lazy(() =>
   import("./pages/PoliticalFundSearchPage").then((m) => ({ default: m.PoliticalFundSearchPage })),
 );
+const CompaniesPage = lazy(() => import("./pages/CompaniesPage").then((m) => ({ default: m.CompaniesPage })));
+const CompanyDetailPage = lazy(() => import("./pages/CompanyDetailPage").then((m) => ({ default: m.CompanyDetailPage })));
 const PoliticalFundOrganizationDetailPage = lazy(() =>
   import("./pages/PoliticalFundOrganizationDetailPage").then((m) => ({ default: m.PoliticalFundOrganizationDetailPage })),
 );
@@ -272,6 +274,8 @@ function App() {
               <Route path="/political-funds" element={<PoliticalFundsPage />} />
               <Route path="/political-funds/search" element={<PoliticalFundSearchPage />} />
               <Route path="/political-funds/:id" element={<PoliticalFundOrganizationDetailPage />} />
+              <Route path="/companies" element={<CompaniesPage />} />
+              <Route path="/companies/:id" element={<CompanyDetailPage />} />
               <Route path="/committees" element={<CommitteesPage />} />
               <Route path="/committees/leadership-history" element={<CouncilLeadershipHistoryPage />} />
               <Route path="/committees/:id" element={<CommitteeDetailPage />} />

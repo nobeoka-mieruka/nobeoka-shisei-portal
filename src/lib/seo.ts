@@ -604,6 +604,32 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/companies":
+      return makeResult(
+        {
+          path: "/companies",
+          pageTitle: "政治資金の取引先（企業）",
+          description:
+            "政治資金収支報告書の明細に記載された企業を、原本で照合した範囲で一覧にしています。法人番号は国税庁の法人番号公表サイトで名称と所在地が一致した場合だけ確認済みとしています。",
+          breadcrumbs: [
+            { label: "ホーム", to: "/" },
+            { label: "政治資金収支報告書", to: "/political-funds" },
+            { label: "取引先（企業）" },
+          ],
+          extraJsonLd: [
+            datasetJsonLd({
+              id: "dataset-companies-jsonld",
+              name: "政治資金収支報告書に記載された企業の一覧データ",
+              description:
+                "宮崎県選挙管理委員会が公表した政治資金収支報告書の明細から、取引先の企業を原本で照合して整理した一覧データです。法人番号・本店所在地（市区町村まで）は国税庁の法人番号公表サイトで確認できた企業だけに記載し、確認できない企業は未確認としています。",
+              url: `${SITE_URL}/companies`,
+              dateModified: lastmod,
+            }),
+          ],
+        },
+        options,
+      );
+
     case "/committees":
       return makeResult(
         {

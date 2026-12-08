@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-08",
+  "description": "政治資金収支報告書の明細に記載された法人の企業マスター。法人番号は国税庁 法人番号公表サイトで、商号と所在地（市区町村）が収支報告書の原本と一致した場合だけ確認済みとする。所在地は市区町村まで（番地は掲載しない）。",
+  "companies": [
+    {
+      "id": "co-001",
+      "officialName": "株式会社五ケ瀬不動産",
+      "counterpartyNames": [
+        "株式会社五ヶ瀬不動産"
+      ],
+      "corporateNumber": "9350001006770",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。収支報告書では「五ヶ瀬」、法人番号公表サイトでは「五ケ瀬」と表記されています（「ヶ」と「ケ」の字形の違い）。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9350001006770",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-002",
+      "officialName": "ヴォーグ有限会社",
+      "counterpartyNames": [
+        "ヴォーグ有限会社"
+      ],
+      "corporateNumber": null,
+      "corporationType": "有限会社",
+      "headOfficePrefecture": null,
+      "headOfficeMunicipality": null,
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "unconfirmed",
+      "verificationNote": "法人番号公表サイトで「ヴォーグ」「ヴオーグ」「ボーグ」「VOGUE」を商号・読み仮名の両方で検索しましたが（宮崎県内・閉鎖法人を含む）、該当する法人が見つからず、法人番号は未確認です。名称は収支報告書の記載のままです。",
+      "sourceUrl": null,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-003",
+      "officialName": "株式会社山本建装",
+      "counterpartyNames": [
+        "株式会社山本建装"
+      ],
+      "corporateNumber": "6350003001244",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [
+        "合資会社山本建装"
+      ],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。法人番号公表サイトの変更履歴では、令和5年6月19日に合資会社から株式会社へ商号を変更しています。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=6350003001244",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-004",
+      "officialName": "株式会社ゼンリン東海",
+      "counterpartyNames": [
+        "株式会社ゼンリン東海"
+      ],
+      "corporateNumber": "4080101005812",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "静岡県",
+      "headOfficeMunicipality": "駿東郡清水町",
+      "payeeMunicipalitiesInReports": [
+        "静岡県駿東郡清水町"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。同じ町に名称の異なる別法人（株式会社ゼンリン東海開発事業）がありますが、名称が異なるため別の法人として扱っています。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4080101005812",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-005",
+      "officialName": "有限会社河野印刷",
+      "counterpartyNames": [
+        "有限会社河野印刷"
+      ],
+      "corporateNumber": "3350002011916",
+      "corporationType": "有限会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。宮崎県内には同名の法人がもう1社（西都市）ありますが、所在地の市町村で区別しています。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=3350002011916",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-006",
+      "officialName": "センコービジネスサポート株式会社",
+      "counterpartyNames": [
+        "センコービジネスサポート株式会社"
+      ],
+      "corporateNumber": "4350001010612",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4350001010612",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-007",
+      "officialName": "有限会社クリップ",
+      "counterpartyNames": [
+        "有限会社クリップ"
+      ],
+      "corporateNumber": "8350002011993",
+      "corporationType": "有限会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。宮崎県内には同名の法人がもう1社（宮崎市）ありますが、所在地の市町村で区別しています。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=8350002011993",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-008",
+      "officialName": "株式会社ブロス",
+      "counterpartyNames": [
+        "株式会社ブロス"
+      ],
+      "corporateNumber": null,
+      "corporationType": "株式会社",
+      "headOfficePrefecture": null,
+      "headOfficeMunicipality": null,
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "needs_review",
+      "verificationNote": "法人番号公表サイトに「ブロス」を商号とする延岡市内の法人はありません。読み仮名が「ブロス」で、収支報告書の住所と同じ町に所在する「株式会社ｂｌｏｓｓ」（法人番号 4350001011429）がありますが、商号の表記が収支報告書と一致しないため、同じ会社とは確定していません。",
+      "sourceUrl": null,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-009",
+      "officialName": "明巧堂印刷株式会社",
+      "counterpartyNames": [
+        "明巧堂印刷株式会社"
+      ],
+      "corporateNumber": "3350001007056",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=3350001007056",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-010",
+      "officialName": "有限会社ベル工芸",
+      "counterpartyNames": [
+        "有限会社ベル工芸"
+      ],
+      "corporateNumber": null,
+      "corporationType": "有限会社",
+      "headOfficePrefecture": null,
+      "headOfficeMunicipality": null,
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "needs_review",
+      "verificationNote": "収支報告書の住所と同じ町（延岡市塩浜町1丁目）に「有限会社ベル工芸社」（法人番号 9350002012883）がありますが、商号が収支報告書の「ベル工芸」と1字異なるため、同じ会社とは確定していません。",
+      "sourceUrl": null,
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-011",
+      "officialName": "ＭＳ企画株式会社",
+      "counterpartyNames": [
+        "MS企画株式会社"
+      ],
+      "corporateNumber": "5350001016880",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。法人番号公表サイトでは英字が全角で表記されています。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=5350001016880",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-012",
+      "officialName": "有限会社東九州交通",
+      "counterpartyNames": [
+        "有限会社東九州交通"
+      ],
+      "corporateNumber": "1350002012577",
+      "corporationType": "有限会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1350002012577",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-013",
+      "officialName": "０９８２株式会社",
+      "counterpartyNames": [
+        "0982株式会社"
+      ],
+      "corporateNumber": "7350001010329",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。法人番号公表サイトでは数字が全角で表記されています。本店は延岡市内で移転しています。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=7350001010329",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-014",
+      "officialName": "株式会社マテリア",
+      "counterpartyNames": [
+        "株式会社マテリア"
+      ],
+      "corporateNumber": "4020001057463",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "神奈川県",
+      "headOfficeMunicipality": "横浜市神奈川区",
+      "payeeMunicipalitiesInReports": [
+        "神奈川県横浜市神奈川区"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。神奈川県内には同名の法人が3社ありますが、横浜市神奈川区にあるのはこの1社だけです。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=4020001057463",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-015",
+      "officialName": "株式会社ながと",
+      "counterpartyNames": [
+        "株式会社ながと"
+      ],
+      "corporateNumber": "5350001006898",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=5350001006898",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-016",
+      "officialName": "有限会社三森特殊印刷社",
+      "counterpartyNames": [
+        "有限会社三森特殊印刷社"
+      ],
+      "corporateNumber": "9350002004526",
+      "corporationType": "有限会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "宮崎市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県宮崎市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9350002004526",
+      "checkedAt": "2026-12-08"
+    }
+  ]
+}

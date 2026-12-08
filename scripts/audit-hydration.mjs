@@ -113,6 +113,10 @@ const TARGETS = [
   { path: "/compare/funds/", queries: ["", `?years=${yearIds[0]}`, `?years=${yearIds.join(",")}`] },
   { path: "/compare/population/", queries: ["", `?years=${yearIds[0]}`, `?years=${yearIds.join(",")}`] },
   { path: "/compare/policies/", queries: ["", `?items=${policyIds[0]}`, `?items=${policyIds.join(",")}`] },
+  // 2026-12-08：ビルド時計算の仮想モジュールを use() で読み込む企業ページ（プリレンダリングとハイドレーションの一致を確認）
+  { path: "/companies/", queries: [""] },
+  { path: "/companies/co-005/", queries: [""] },
+  { path: "/companies/co-002/", queries: [""] },
   { path: "/compare/municipalities/", queries: [""] },
   { path: "/compare/similar-municipalities/", queries: [""] },
   { path: "/compare/", queries: [""] },
