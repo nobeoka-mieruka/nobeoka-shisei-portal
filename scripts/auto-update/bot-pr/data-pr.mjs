@@ -37,6 +37,7 @@ import { execFileSync } from "node:child_process";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { findRecordRemovals } from "./shrink-guard.mjs";
 
 /** 確認日時・試行回数など、「確認した」という事実だけで毎回変わるキー。 */
 export const VOLATILE_JSON_KEYS = Object.freeze([
@@ -163,6 +164,7 @@ export const DECISION_REASON_TEXT = {
   "no-substantive-change-since-pending-pr": "未マージの自動PRの内容から実質的な変更が無い（確認日時のみ）ため、PRへ追加コミットしません",
   "substantive-vs-main": "実質的な変更があるため、PRを作成します",
   "check-only-or-no-change": "確認日時だけの更新（または変更なし）のため、PRを作成しません",
+  "red-record-removal": "【RED】既存のデータ（レコード・項目）が消えているため、PRを作成しません（取得失敗や解析の不具合の可能性。人が確認してください）",
 };
 
 const list = (items) => (items.length ? items.map((p) => `- \`${p}\``).join("\n") : "- なし");
@@ -263,7 +265,9 @@ function main() {
   }));
   const classified = classifyChanges({ changes, volatileKeys });
   const prOpen = args["pr-open"] === "true";
-  const decision = decideDataPrAction({
+  // 2026-12-08：src/data の既存レコード・項目が消えていれば RED（pr_mode=always でもPRを作らない）。
+  const recordRemovals = findRecordRemovals(changes);
+  const decision = recordRemovals.length > 0 ? { openPr: false, reason: "red-record-removal" } : decideDataPrAction({
     botEnabled: args["bot-enabled"] === "true",
     prMode: args["pr-mode"] ?? "auto",
     prOpen,
@@ -274,7 +278,11 @@ function main() {
   });
   const checks = parseChecks(args.checks);
   const generatedAt = new Date().toISOString();
-  const notes = args["notes-file"] && existsSync(args["notes-file"]) ? readFileSync(args["notes-file"], "utf8") : "";
+  const notesFromFile = args["notes-file"] && existsSync(args["notes-file"]) ? readFileSync(args["notes-file"], "utf8") : "";
+  const removalNotes = recordRemovals.length
+    ? ["### 【RED】既存データの消失を検出", "", ...recordRemovals.map((r) => `- \`${r.path}\`：${r.detail}（${r.kind}）`), ""].join("\n")
+    : "";
+  const notes = [removalNotes, notesFromFile].filter(Boolean).join("\n");
   const body = buildDataPrBody({ label: args.label || "自動更新", classified, checks, runUrl: args["run-url"], prOpen, decision, notes, generatedAt });
   const meta = {
     generatedAt,
@@ -293,7 +301,9 @@ function main() {
     files: classified,
     checks,
     checksPassed: Object.values(checks).every((v) => v === "success"),
-    problemCategories: [],
+    problemCategories: recordRemovals.length ? ["record-removal"] : [],
+    level: recordRemovals.length ? "RED" : "GREEN",
+    recordRemovals,
   };
 
   mkdirSync(outDir, { recursive: true });
@@ -317,6 +327,11 @@ function main() {
     `[data-pr] open_pr=${decision.openPr} reason=${decision.reason} substantive=${meta.substantive} sincePendingPr=${meta.substantiveSincePendingPr} ` +
       `added=${meta.counts.added} changed=${meta.counts.changed} removed=${meta.counts.removed} checkOnly=${meta.counts.checkOnly}`,
   );
+  if (recordRemovals.length) {
+    console.error(`[data-pr] RED：既存データの消失を ${recordRemovals.length} 件検出しました。PRを作成しません。`);
+    for (const r of recordRemovals) console.error(`  - ${r.path}：${r.detail}`);
+    process.exitCode = 1;
+  }
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(
       process.env.GITHUB_OUTPUT,
