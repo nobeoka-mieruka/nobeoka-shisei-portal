@@ -627,6 +627,52 @@ for (const org of politicalFundOrganizations) {
   });
 }
 
+// --- companies（政治資金収支報告書の明細に記載された企業。TASK-265・266、2026-12-08） ---
+// 企業マスターと明細から、企業名・法人番号・原本での表記・旧商号・取引のある政治団体で探せるようにする。
+// 取引の記録は関係の良し悪しを示さない（ページ側で明記）。私人は企業マスターに含めない。
+{
+  const companies = readJson("src/data/companies.json").companies;
+  const tx = readJson("src/data/politicalFundTransactions.json").transactions;
+  const orgName = new Map(politicalFundOrganizations.map((o) => [o.id, o.name]));
+  for (const c of companies) {
+    const items = tx.filter((t) => t.counterpartyKind === "corporation" && c.counterpartyNames.includes(t.counterpartyNameNormalized));
+    const orgs = [...new Set(items.map((t) => orgName.get(t.organizationId)).filter(Boolean))];
+    const names = [...new Set(items.map((t) => t.counterpartyNameOriginal).filter(Boolean))];
+    const years = [...new Set(items.map((t) => t.fiscalYear))].sort();
+    entries.push({
+      id: `company-${c.id}`,
+      type: "political-fund",
+      title: `${c.officialName}（政治資金収支報告書の取引先企業）`,
+      description: `政治資金収支報告書の明細に記載された企業です（${c.corporateNumber ? `法人番号 ${c.corporateNumber}` : "法人番号は未確認"}）。取引のある政治団体：${orgs.join("、") || "なし"}。原本で照合した明細 ${items.length}件。`,
+      url: `/companies/${c.id}`,
+      keywords: [...new Set([c.officialName, ...c.counterpartyNames, ...names, ...c.formerNames, c.corporateNumber, ...orgs, "企業", "取引先", "政治資金", ...years.map((y) => `${y}年`)].filter(Boolean))],
+      sourceId: c.id,
+    });
+  }
+}
+
+// --- council minutes ledger（会議録の収録台帳。TASK-258、2026-12-08） ---
+// 会議録の本文は保存していないため、検索できるのは年・会期名・本会議日（書誌情報）だけ。
+// 本文を検索できるかのように見せないよう、説明文に明記する。年ごとに1件。
+{
+  const ledger = readJson("src/data/minutesLedger.json");
+  const byYear = new Map();
+  for (const ls of ledger.sessions) byYear.set(ls.year, [...(byYear.get(ls.year) ?? []), ls]);
+  for (const [year, list] of byYear) {
+    const era = list[0].eraYear ?? "";
+    entries.push({
+      id: `minutes-ledger-${year}`,
+      type: "page",
+      title: `会議録の収録台帳：${year}年（${era}）の会期`,
+      description: `${year}年（${era}）の本会議の会期 ${list.length}件・本会議日 ${list.reduce((a, x) => a + x.meetingDays.length, 0)}日と、公式会議録へのリンクです（書誌情報のみ。会議録の本文は当サイトでは検索できません）。`,
+      url: `/council-minutes#year-${year}`,
+      keywords: ["会議録", "本会議", "会期", "定例会", "臨時会", `${year}年`, era, ...list.map((x) => x.title)].filter(Boolean),
+      content: list.map((x) => `${x.title} ${x.firstMeetingDate}〜${x.lastMeetingDate}`).join(" "),
+      sourceId: `minutes-ledger-${year}`,
+    });
+  }
+}
+
 // --- election results（選挙結果。Phase55で新規登録） ---
 // dataCompleteness.candidateListConfirmed が false の選挙は、候補者一覧・得票数が
 // 未確認（＝当選者のみ登録された状態）であり、candidates.length（通常1）を候補者数として
