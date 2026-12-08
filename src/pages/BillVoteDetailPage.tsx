@@ -1,3 +1,4 @@
+import { VERIFICATION_STAGE_DESCRIPTION, VERIFICATION_STAGE_LABEL, billDateLabel, billVerificationStage } from "../lib/verificationProvenance";
 import { useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import billVotesData from "../data/billVotes.json";
@@ -173,6 +174,8 @@ export function BillVoteDetailPage() {
 
   const verification = verificationStatusOf(bill);
   const isVerified = verification === "verified";
+  // 2026-12-08：機械抽出（形式チェック通過）と人による確認を区別して表示する（src/lib/verificationProvenance.ts）。
+  const verificationStage = billVerificationStage(bill);
   // Phase142：「出典が紐付いていること」と「本文を読んで確認したこと」は別軸。
   // どこまで確認済みかを4段階（Level0〜3）で示す。単一情報源はsrc/lib/billSummaryQuality.ts。
   const explanationLevel = getBillExplanationLevel(bill);
@@ -316,9 +319,16 @@ export function BillVoteDetailPage() {
             <dt className="text-xs text-on-surface-variant">議決結果</dt>
             <dd className="font-medium text-on-surface">{bill.result}</dd>
           </div>
+          <div>
+            <dt className="text-xs text-on-surface-variant">確認の段階</dt>
+            <dd className="text-on-surface">
+              {VERIFICATION_STAGE_LABEL[verificationStage]}
+              <span className="mt-0.5 block text-xs text-on-surface-variant">{VERIFICATION_STAGE_DESCRIPTION[verificationStage]}</span>
+            </dd>
+          </div>
           {bill.lastVerified && (
             <div>
-              <dt className="text-xs text-on-surface-variant">最終確認日</dt>
+              <dt className="text-xs text-on-surface-variant">{billDateLabel(bill)}</dt>
               <dd className="text-on-surface">{formatJapaneseDate(bill.lastVerified)}</dd>
             </div>
           )}
@@ -692,7 +702,7 @@ export function BillVoteDetailPage() {
                 </a>
                 <p className="mt-1 text-xs text-on-surface-variant">
                   資料種別：{d.sourceType}／公表機関：延岡市議会
-                  {bill.lastVerified && `／確認日：${formatJapaneseDate(bill.lastVerified)}`}
+                  {bill.lastVerified && `／${billDateLabel(bill)}：${formatJapaneseDate(bill.lastVerified)}`}
                 </p>
               </li>
             ))}
@@ -843,7 +853,7 @@ export function BillVoteDetailPage() {
       )}
 
       {bill.lastVerified && (
-        <LastUpdated dataAsOfLabel="この議案データの最終確認日" dataAsOf={formatJapaneseDate(bill.lastVerified)} />
+        <LastUpdated dataAsOfLabel={`この議案データの${billDateLabel(bill)}`} dataAsOf={formatJapaneseDate(bill.lastVerified)} />
       )}
 
       <div className="print:hidden">

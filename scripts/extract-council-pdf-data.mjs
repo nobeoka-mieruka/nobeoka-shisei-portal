@@ -205,8 +205,12 @@ async function main() {
         extractionConfidence: isClean ? 0.95 : 0.4,
         extractionNotes: record.unresolvedReasons.length > 0 ? record.unresolvedReasons.join("; ") : undefined,
         extractedAt: todayIso(),
-        lastVerified: todayIso(),
+        // 機械抽出は人による確認ではないため lastVerified（最終確認日）は付けない。形式チェックを通過した日は
+        // autoCheckedAt に分けて記録する（src/lib/verificationProvenance.ts。2026-12-08）。
+        autoCheckedAt: isClean ? todayIso() : undefined,
         // 公開するかどうか（publicationStatus）と確認状況（verificationStatus）は別軸で管理する。
+        // 自動抽出の "verified" は「形式チェックを通過した（自動検証済み）」の意味で、人による確認ではない
+        // （画面では extractionSource と合わせて「自動検証済み」と表示する）。
         // 確認待ちであっても、以下のとおり一般公開はする（「確認待ち」の表示を伴って掲載する）。
         verificationStatus: isClean ? "verified" : "pending",
         verificationNote: isClean
