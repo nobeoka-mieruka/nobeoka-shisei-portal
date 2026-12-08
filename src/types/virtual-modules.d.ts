@@ -46,6 +46,12 @@ declare module "virtual:theme-aggregates" {
   export default data;
 }
 
+/** TASK-272：データ収録状況ページの、大きなデータを使う集計（ビルド時計算）。 */
+declare module "virtual:data-status-heavy" {
+  const data: import("../lib/dataStatusHeavy").DataStatusHeavy;
+  export default data;
+}
+
 /** TASK-272：テーマ slug → テーマ別の一般質問（findSpeechesByThemeSlug の戻り値）の動的import。 */
 declare module "virtual:theme-speeches-loaders" {
   const loaders: Record<string, () => Promise<{ default: import("../lib/councilSpeeches").ThemeSpeechMatch[] }>>;

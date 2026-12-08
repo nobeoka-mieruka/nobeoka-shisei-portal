@@ -168,6 +168,19 @@ export function themeAggregatesPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：データ収録状況（/data-status）の、大きなデータを使う集計（src/lib/dataStatusHeavy.ts）。
+ */
+export function dataStatusHeavyPlugin(): Plugin {
+  type M = { computeDataStatusHeavy(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-data-status-heavy',
+    sourceFile: 'src/lib/dataStatusHeavy.ts',
+    match: (id) => (id === 'virtual:data-status-heavy' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.computeDataStatusHeavy())}`,
+  })
+}
+
+/**
  * TASK-272：テーマ詳細（/themes/:slug）の一般質問（src/lib/themeSpeeches.ts）。テーマごとに該当する発言だけを
  * `virtual:theme-speeches:<slug>` に分け、`virtual:theme-speeches-loaders` が slug → 動的import の対応表を持つ。
  */
@@ -256,5 +269,6 @@ export default defineConfig({
     companyProfilePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
+    dataStatusHeavyPlugin(),
   ],
 })

@@ -63,10 +63,13 @@ check("現行名簿の基準日は委員会データの出典から算出され�
 });
 
 check("委員会ページとデータ収録状況ページが同じ算出関数を使い、古い基準日を直書きしていない", () => {
-  for (const page of ["src/pages/DataStatusPage.tsx", "src/pages/CommitteesPage.tsx"]) {
-    const src = readSrc(page);
-    assert.ok(src.includes("latestCommitteeRosterAsOf("), `${page}: 名簿基準日を委員会データから算出していない`);
-    assert.ok(!/委員名簿（令和\d+年\d+月\d+日現在）/.test(src), `${page}: 名簿基準日が直書きされている`);
+  // TASK-272：データ収録状況ページの集計は src/lib/dataStatusHeavy.ts がビルド時に行う（ページはその結果を表示する）。
+  for (const [page, calc] of [
+    ["src/pages/DataStatusPage.tsx", "src/lib/dataStatusHeavy.ts"],
+    ["src/pages/CommitteesPage.tsx", "src/pages/CommitteesPage.tsx"],
+  ]) {
+    assert.ok(readSrc(calc).includes("latestCommitteeRosterAsOf("), `${calc}: 名簿基準日を委員会データから算出していない`);
+    assert.ok(!/委員名簿（令和\d+年\d+月\d+日現在）/.test(readSrc(page)), `${page}: 名簿基準日が直書きされている`);
   }
 });
 

@@ -162,7 +162,8 @@ export function getAllFormerMemberActivity(): FormerMemberActivity[] {
  * （同じ領域の記録が10件あっても1件でも同じ扱い。これにより、記録件数が多い人物ほど
  * 高レベルになるという誤解を避ける）。
  */
-export type FormerMemberDataTier = "A" | "B" | "C" | "D";
+import type { FormerMemberDataTier } from "./formerMemberDataTierLabels";
+export type { FormerMemberDataTier };
 
 const FORMER_MEMBER_ACTIVITY_DOMAIN_TYPES = ["general_question", "speech", "vote", "committee", "role", "proposal"];
 
@@ -180,25 +181,12 @@ export function getFormerMemberDataTier(timelineEventTypes: Set<string>): Former
   return "D";
 }
 
-/** 市民向けの短いラベル。「評価ランク」と誤認されないよう「資料充足レベル」の語を用いる。 */
-export const FORMER_MEMBER_DATA_TIER_LABELS: Record<FormerMemberDataTier, string> = {
-  A: "資料充足レベルA",
-  B: "資料充足レベルB",
-  C: "資料充足レベルC",
-  D: "資料充足レベルD",
-};
-
-/** 各レベルの意味を説明する市民向けの1文。 */
-export const FORMER_MEMBER_DATA_TIER_DESCRIPTIONS: Record<FormerMemberDataTier, string> = {
-  A: "選挙・任期・議会活動（一般質問・議会内発言・賛否・委員会所属・議案提出等）を複数領域の一次資料で確認できています。",
-  B: "選挙に加え、正式な任期、または複数種別の議会活動のいずれかを一次資料で確認できています。",
-  C: "選挙記録を中心に、議会活動の記録は一部（1種別のみ）確認できています。",
-  D: "人物の存在・当選等のみ確認でき、任期・議会活動の資料はまだ収録できていません。",
-};
-
-/** 画面上に必ず表示する、評価ではない旨の注記文。 */
-export const FORMER_MEMBER_DATA_TIER_DISCLAIMER =
-  "この区分は人物への評価ではなく、当サイトで確認できている公開資料の充足状況を示します。年代が古い元議員ほど公開資料そのものが少ないため、レベルが低いことは議員活動が少なかったことを意味しません。";
+// 表示用ラベルは軽いモジュール（formerMemberDataTierLabels.ts）に置き、ここから再エクスポートする（TASK-272）。
+export {
+  FORMER_MEMBER_DATA_TIER_LABELS,
+  FORMER_MEMBER_DATA_TIER_DESCRIPTIONS,
+  FORMER_MEMBER_DATA_TIER_DISCLAIMER,
+} from "./formerMemberDataTierLabels";
 
 /** 全元議員分のデータ充足レベル（personId→tier）。`personTimeline.ts`のイベント種別集合から算出する。 */
 export function getFormerMemberDataTierMap(
