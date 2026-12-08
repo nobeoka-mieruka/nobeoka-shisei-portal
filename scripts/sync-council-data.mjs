@@ -271,7 +271,10 @@ async function syncGenericListing({ category, categoryLabel, pageUrl, records, r
     seenUrls.add(sourceUrl);
     const existing = findRecord(records, category, sourceUrl);
 
-    if (existing && existing.status === "removed-suspected" ) {
+    // 2026-12-08：一覧に再び載った資料は、自動で付けた「消失の疑い」の状態を解除する。従来は存在しない状態名
+    // （removed-suspected）だけを見ていたため、url-change-suspected・removed-confirmed-suspected から戻らなかった。
+    // 人が確定した removed-confirmed は自動では戻さない。
+    if (existing && ["removed-suspected", "url-change-suspected", "removed-confirmed-suspected"].includes(existing.status)) {
       existing.status = "published";
     }
 

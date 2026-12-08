@@ -145,7 +145,8 @@ export function mergeCrawlerState(previous, log) {
       lastSuccessfulAt: isFailure ? (prev?.lastSuccessfulAt ?? null) : result.checkedAt,
       lastUpdatedAt: result.status === "new" || result.status === "changed" ? result.checkedAt : (prev?.lastUpdatedAt ?? null),
       lastStatus: result.status,
-      lastContentHash: result.contentHash ?? (result.status === "unchanged" ? (prev?.lastContentHash ?? null) : null),
+      // 2026-12-08：取得エラー・スキップ時も前回のハッシュを保持する（null で消すと、次回の成功時に「新規」と誤判定する）。
+    lastContentHash: result.contentHash ?? prev?.lastContentHash ?? null,
       consecutiveNotFoundCount,
     });
   }

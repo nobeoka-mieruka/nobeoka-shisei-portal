@@ -95,6 +95,7 @@ env:
     src/data/archiveAiSummaries.json
     src/data/adminReviewQueue.json
     src/data/searchIndex.json
+    src/data/searchIndexMeta.json
 
 jobs:
   crawl:
