@@ -12,6 +12,9 @@ import { usePageTitle } from "../hooks/usePageTitle";
 import { COMPANY_VERIFICATION_LABELS } from "../lib/companyLabels";
 import { formatPoliticalFundYen } from "../lib/politicalFunds";
 import { getSeoForPath } from "../lib/seo";
+import { searchCompanies, type CompanySearchQuery } from "../lib/companySearch";
+import { useHydratedSearchParams } from "../hooks/useHydratedSearchParams";
+import { useMemo, type FormEvent } from "react";
 
 const linkClass =
   "underline decoration-1 underline-offset-2 text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -23,6 +26,33 @@ export function CompaniesPage() {
   const { rows, coverageDescription, verifiedAt } = companyList;
   const confirmed = rows.filter((r) => r.verificationStatus === "confirmed").length;
   const withDonation = rows.filter((r) => r.donations.count > 0).length;
+  // 検索条件は URL のクエリで共有できる（?q=…&year=2023&flow=paid&category=…&min=…&max=…）。
+  const [params, setParams] = useHydratedSearchParams();
+  const years = useMemo(() => [...new Set(rows.flatMap((r) => r.fiscalYears))].sort((a, b) => b - a), [rows]);
+  const categories = useMemo(() => [...new Set(rows.flatMap((r) => r.categories))].sort((a, b) => a.localeCompare(b, "ja")), [rows]);
+  const num = (v: string | null) => (v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : undefined);
+  const query: CompanySearchQuery = {
+    q: params.get("q") ?? "",
+    fiscalYear: num(params.get("year")),
+    flow: params.get("flow") === "paid" || params.get("flow") === "donation" ? (params.get("flow") as "paid" | "donation") : undefined,
+    category: params.get("category") || undefined,
+    minAmount: num(params.get("min")),
+    maxAmount: num(params.get("max")),
+  };
+  const filtered = searchCompanies(rows, query);
+  const filtering = Boolean(query.q || query.fiscalYear !== undefined || query.flow || query.category || query.minAmount !== undefined || query.maxAmount !== undefined);
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fd = new FormData(e.currentTarget);
+    const next = new URLSearchParams();
+    for (const k of ["q", "year", "flow", "category", "min", "max"]) {
+      const v = String(fd.get(k) ?? "").trim();
+      if (v) next.set(k, v);
+    }
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+  const inputClass =
+    "min-h-11 w-full rounded-lg border border-outline bg-surface px-3 text-base text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-4 sm:px-6">
@@ -40,9 +70,70 @@ export function CompaniesPage() {
         取引の記録があることは、企業と政治家の関係の良し悪しや、行政との関係を示すものではありません。政治団体の収支は議員・市長個人の収支ではありません。
       </p>
 
+      <SectionCard title="企業を探す">
+        <form onSubmit={onSubmit} key={params.toString()} className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="search" aria-label="企業の検索">
+          <label className="text-sm sm:col-span-2">
+            <span className="mb-1 block text-xs text-on-surface-variant">企業名・法人番号・原本での表記・旧商号・政治団体名・政治家名（空白区切りで複数語）</span>
+            <input name="q" type="search" defaultValue={query.q} className={inputClass} />
+          </label>
+          <label className="text-sm">
+            <span className="mb-1 block text-xs text-on-surface-variant">年分</span>
+            <select name="year" defaultValue={query.fiscalYear ?? ""} className={inputClass}>
+              <option value="">すべて</option>
+              {years.map((y) => (
+                <option key={y} value={y}>
+                  {toEraYearLabel(y)}分（{y}年）
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm">
+            <span className="mb-1 block text-xs text-on-surface-variant">区分</span>
+            <select name="flow" defaultValue={query.flow ?? ""} className={inputClass}>
+              <option value="">すべて</option>
+              <option value="paid">政治団体からの支払</option>
+              <option value="donation">政治団体への寄附</option>
+            </select>
+          </label>
+          <label className="text-sm sm:col-span-2">
+            <span className="mb-1 block text-xs text-on-surface-variant">費目</span>
+            <select name="category" defaultValue={query.category ?? ""} className={inputClass}>
+              <option value="">すべて</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm">
+            <span className="mb-1 block text-xs text-on-surface-variant">明細1件の金額（下限・円）</span>
+            <input name="min" type="number" inputMode="numeric" min={0} defaultValue={query.minAmount ?? ""} className={inputClass} />
+          </label>
+          <label className="text-sm">
+            <span className="mb-1 block text-xs text-on-surface-variant">明細1件の金額（上限・円）</span>
+            <input name="max" type="number" inputMode="numeric" min={0} defaultValue={query.maxAmount ?? ""} className={inputClass} />
+          </label>
+          <div className="flex flex-wrap gap-2 sm:col-span-2">
+            <button type="submit" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 text-sm font-medium text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              検索する
+            </button>
+            {filtering && (
+              <Link to="/companies" className={`inline-flex min-h-11 items-center text-sm ${linkClass}`}>
+                条件をすべて解除
+              </Link>
+            )}
+          </div>
+        </form>
+        <p className="mt-2 text-xs text-on-surface-variant" aria-live="polite">
+          {filtering ? `条件に合う企業：${filtered.length}社（全${rows.length}社）。年分・区分・費目・金額は、同じ明細で同時に満たすものがある企業を表示します。` : `全${rows.length}社`}
+        </p>
+      </SectionCard>
+
       <SectionCard title="企業の一覧">
+        {filtered.length === 0 && <p className="text-sm text-on-surface-variant">条件に合う企業は、収録範囲にはありません。</p>}
         <ul className="space-y-2">
-          {rows.map((r) => (
+          {filtered.map((r) => (
             <li key={r.id} className="rounded-xl border border-outline-variant p-3">
               <Link to={`/companies/${r.id}`} className={`inline-flex min-h-11 items-center break-words font-medium ${linkClass}`}>
                 {r.officialName}

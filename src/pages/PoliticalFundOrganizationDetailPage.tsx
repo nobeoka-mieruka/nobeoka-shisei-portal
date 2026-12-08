@@ -23,6 +23,12 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seoDetail";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
+import companyList from "virtual:company-list";
+
+/** 取引のある企業（企業一覧の集計から。TASK-266：企業ページとの双方向リンク）。 */
+function companiesForOrganization(organizationId: string) {
+  return companyList.rows.filter((r) => r.organizations.some((o) => o.id === organizationId));
+}
 
 
 /** 提出先（disclosureAuthority）ごとの、収支報告書を公表している公式サイトのトップページ。 */
@@ -194,6 +200,25 @@ export function PoliticalFundOrganizationDetailPage() {
         {organization.notes && <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">{humanizeDataNote(organization.notes)}</p>}
       </SectionCard>
 
+      {companiesForOrganization(organization.id).length > 0 && (
+        <SectionCard title="取引のある企業">
+          <p className="mb-2 text-xs leading-relaxed text-on-surface-variant">
+            この団体の収支報告書の明細（原本で照合した範囲）に記載された企業です。取引の記録があることは、関係の良し悪しを示すものではありません。
+          </p>
+          <ul className="flex flex-wrap gap-2">
+            {companiesForOrganization(organization.id).map((c) => (
+              <li key={c.id}>
+                <Link
+                  to={`/companies/${c.id}`}
+                  className="inline-flex min-h-11 items-center rounded-full border border-outline-variant px-3 text-sm text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {c.officialName}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </SectionCard>
+      )}
       <SectionCard title="収支報告書">
         {reports.length === 0 ? (
           <div className="space-y-3">
