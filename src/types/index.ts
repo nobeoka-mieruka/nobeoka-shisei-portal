@@ -1931,6 +1931,10 @@ export interface BillVoteItem {
   extractionNotes?: string;
   /** ISO形式。自動抽出処理を実行した日時。 */
   extractedAt?: string;
+  /** 自動検証（形式チェック）を通過した日。人による確認日ではない（src/lib/verificationProvenance.ts）。 */
+  autoCheckedAt?: string;
+  /** 人が公式資料と内容を確認し承認した日（scripts/approve-council-data.mjs が記録する）。 */
+  humanVerifiedAt?: string;
 
   /** 未設定（省略）の場合は"verified"として扱う。 */
   verificationStatus?: BillVerificationStatus;

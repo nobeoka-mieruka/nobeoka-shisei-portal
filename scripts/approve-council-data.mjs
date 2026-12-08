@@ -99,6 +99,8 @@ function approveOne(bill) {
   bill.verificationStatus = "verified";
   bill.publicationStatus = "published";
   bill.lastVerified = todayIso();
+  // 人による確認日は自動処理の日付と分けて記録する（src/lib/verificationProvenance.ts）。
+  bill.humanVerifiedAt = todayIso();
   if (reviewedBy) bill.reviewedBy = reviewedBy;
   delete bill.verificationNote;
   delete bill.unresolvedFields;
