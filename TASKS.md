@@ -11898,6 +11898,6 @@ BLOCKED理由・再開条件：
 
 ### TASK-272 大規模データの読み込みの軽量化（Phase58・重点5）（2026-12-08登録）
 
-状態：IN_PROGRESS（2026-12-08、第1段階：企業ページを企業別の仮想モジュール（2〜15KB）とビルド時のSEO導出で構成し、明細JSON（254KB）・seoDetail（564KB）を読み込まない。残り：councilSpeechSummaries・billVotes を直接 import しているページの置き換え）
+状態：IN_PROGRESS（2026-12-08。第1段階：企業ページ（企業別の仮想モジュール2〜15KB、ビルド時のSEO導出で seoDetail 564KB を読み込まない）、テーマ一覧（テーマ別集計をビルド時に計算し、councilSpeechSummaries 5.2MB を読み込まない：ページの読み込みJS 5,732KB→587KB、表示は本番と同一）。残り：テーマ詳細・議員・議案ページなど councilSpeechSummaries・billVotes を直接 import しているページの置き換え）
 優先度：A
 内容：reports/roadmap-2026-12-08-phase61-112.md の該当項目（依存関係・完了条件・一次資料・テスト計画）を参照。既存の基盤を拡張し、重複開発しない。推測・不正の示唆・独自の評価・個人情報の掲載は禁止。

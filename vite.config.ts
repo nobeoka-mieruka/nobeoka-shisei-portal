@@ -155,6 +155,19 @@ export function memberDetailPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：テーマ一覧（/themes）の集計（src/lib/themeAggregates.ts）。councilSpeechSummaries.json を一覧ページへ送らない。
+ */
+export function themeAggregatesPlugin(): Plugin {
+  type M = { computeThemeAggregates(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-theme-aggregates',
+    sourceFile: 'src/lib/themeAggregates.ts',
+    match: (id) => (id === 'virtual:theme-aggregates' ? 'all' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.computeThemeAggregates())}`,
+  })
+}
+
+/**
  * TASK-265・266：企業プロフィール（src/lib/companyProfileData.ts）。
  * 企業ごとの集計結果だけを `virtual:company-profile:<id>` に分け、`virtual:company-profile-loaders` が
  * id → 動的import の対応表を持つ。一覧（/companies）は `virtual:company-list`。明細JSON全体をブラウザへ送らない。
@@ -220,5 +233,6 @@ export default defineConfig({
     questionsArchivePlugin(),
     memberDetailPlugin(),
     companyProfilePlugin(),
+    themeAggregatesPlugin(),
   ],
 })

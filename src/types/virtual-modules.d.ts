@@ -40,6 +40,12 @@ declare module "virtual:company-profile-loaders" {
   export default loaders;
 }
 
+/** TASK-272：テーマ一覧（/themes）の集計（src/lib/themeAggregates.ts の computeThemeAggregates の戻り値）。 */
+declare module "virtual:theme-aggregates" {
+  const data: ReturnType<typeof import("../lib/councilSpeeches").aggregateSpeechesByTheme>;
+  export default data;
+}
+
 /** 企業一覧（/companies）のデータ。 */
 declare module "virtual:company-list" {
   const data: import("../lib/companyProfileData").CompanyListData;

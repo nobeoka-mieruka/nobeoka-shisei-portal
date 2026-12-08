@@ -1,19 +1,17 @@
 import { Link, useLocation } from "react-router-dom";
 import themesData from "../data/themes.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
+import themeAggregates from "virtual:theme-aggregates";
 import membersData from "../data/members.json";
-import type { CouncilMember, CouncilSpeechSummaryData, Theme } from "../types";
+import type { CouncilMember, Theme } from "../types";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { LastUpdated } from "../components/LastUpdated";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
-import { aggregateSpeechesByTheme } from "../lib/councilSpeeches";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
 import { isPolicyTheme } from "../lib/topicClassificationMeta";
 
 const themes = themesData as Theme[];
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
 const members = membersData as CouncilMember[];
 
 const linkClass =
@@ -24,7 +22,8 @@ export function ThemesPage() {
   const seo = getSeoForPath(location.pathname);
   usePageTitle(seo);
 
-  const aggregates = aggregateSpeechesByTheme(speechSummaryData.members);
+  // TASK-272：テーマごとの集計はビルド時に計算済み（councilSpeechSummaries.json をこのページで読み込まない）。
+  const aggregates = themeAggregates;
   // 「未分類」「その他」は政策テーマではない。前者は自動分類が当たらなかった状態、
   // 後者はキーワードが1つも定義されておらず分類先として選ばれない受け皿。
   // 政策テーマのカードに混ぜると、分類できていないことが1つの政策分野のように見える。
