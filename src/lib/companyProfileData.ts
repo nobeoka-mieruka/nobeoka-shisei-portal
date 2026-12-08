@@ -225,6 +225,14 @@ export interface CompanyListRow {
   donations: AmountCount;
   organizationCount: number;
   fiscalYears: number[];
+  /** 検索用（TASK-266・企業検索）：原本での表記・旧商号・取引のある政治団体・関係する政治家・費目・明細の金額。 */
+  namesInReports: string[];
+  formerNames: string[];
+  organizations: { id: string; name: string }[];
+  politicians: { id: string; name: string }[];
+  categories: string[];
+  /** 明細ごとの年分・向き・費目・金額（検索条件を同じ明細で同時に満たすかを判定するため）。 */
+  itemFacets: { fiscalYear: number; flow: CompanyTransactionRow["flow"]; category: string; amount: number }[];
 }
 
 export interface CompanyListData {
@@ -249,6 +257,12 @@ export function buildCompanyList(): CompanyListData {
       donations: p.donations,
       organizationCount: p.byOrganization.length,
       fiscalYears: p.byYear.map((y) => y.fiscalYear),
+      namesInReports: p.namesInReports,
+      formerNames: c.formerNames,
+      organizations: p.byOrganization.map((o) => ({ id: o.organizationId, name: o.organizationName })),
+      politicians: [...new Map(p.byOrganization.flatMap((o) => o.politicians).map((x) => [x.id, { id: x.id, name: x.name }])).values()],
+      categories: [...new Set(p.items.map((i) => i.category))],
+      itemFacets: p.items.map((i) => ({ fiscalYear: i.fiscalYear, flow: i.flow, category: i.category, amount: i.amount })),
     };
   });
   const registered = new Set(companies.flatMap((c) => c.counterpartyNames));
