@@ -48,6 +48,7 @@ env:
     src/data/billVotes.json
     src/data/updateHistory.json
     src/data/searchIndex.json
+    src/data/searchIndexMeta.json
     src/data/siteUpdate.json
     src/data/blockedTaskClassification.json
     public/council-documents
