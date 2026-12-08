@@ -364,7 +364,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-members-jsonld",
               name: "延岡市議会議員一覧データ",
-              description: "延岡市議会議員のプロフィール、所属会派、所属委員会等を整理した一覧データです。",
+              description: "延岡市議会の現職議員について、プロフィール、所属会派、所属委員会などを、延岡市議会の公開資料、選挙公報、議員本人が公開するホームページ・SNSなどに基づいて整理した一覧データです。特定の議員や会派に対する評価や採点は含みません。",
               url: `${SITE_URL}/`,
               dateModified: lastmod,
             }),
@@ -385,7 +385,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-former-members-jsonld",
               name: "延岡市 元議員データ",
-              description: "現職ではない過去の延岡市議会議員の在職・活動記録を公式資料に基づいて整理したデータです。",
+              description: "現職ではない過去の延岡市議会議員について、在職と議会での活動の記録を、公式資料で確認できた範囲で整理したデータです。資料で確認できない項目は推測で補わず、確認中として区別しています。元議員個人に対する評価や採点は含みません。",
               url: `${SITE_URL}/members/former`,
               dateModified: lastmod,
             }),
@@ -433,7 +433,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-mayors-jsonld",
               name: "延岡市 歴代市長データ",
-              description: "延岡市長の任期・経歴を公式資料に基づいて整理したデータです。",
+              description: "延岡市の歴代市長について、任期と経歴を、公式資料で確認できた範囲で整理したデータです。任期の開始・終了などが資料で確認できない場合は推測で補わずに区別しています。市長個人やその市政に対する評価・採点は行っていません。",
               url: `${SITE_URL}/mayors`,
               dateModified: lastmod,
             }),
@@ -454,7 +454,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-city-special-posts-jsonld",
               name: "延岡市 副市長・教育長・行政委員会委員データ",
-              description: "延岡市の副市長・教育長・農業委員会委員等の現職者を公式資料に基づいて整理したデータです。",
+              description: "延岡市の副市長・教育長・農業委員会委員など、市長以外の特別職と行政委員会委員のうち、市議会の同意を経て就任したことが公式資料で確認できる現職者を整理したデータです。同意を確認できない人物は掲載していません。",
               url: `${SITE_URL}/city-officials`,
               dateModified: lastmod,
             }),
@@ -507,7 +507,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-policies-jsonld",
               name: "延岡市政 政策データ",
-              description: "市長・議員・会派・市の政策を公式資料に基づいて整理したデータです。",
+              description: "延岡市長、市議会議員、会派、延岡市が示した政策を、公式資料の原文と出典に基づいて発信者ごとに整理したデータです。政策の達成・未達成についての独自の判定や、政策どうしの優劣の評価は行っていません。",
               url: `${SITE_URL}/policies`,
               dateModified: lastmod,
             }),
@@ -551,7 +551,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-entertainment-expenses-jsonld",
               name: "市長交際費データ",
-              description: `${entertainmentExpenses.fiscalYearLabel}の市長交際費の支出明細データです。`,
+              description: `${entertainmentExpenses.fiscalYearLabel}の延岡市長の交際費について、延岡市が公表した支出明細と、月別・区分別の合計額を整理したデータです。金額は公表資料の数値をそのまま掲載し、公表されていない支出や内訳を推測で補っていません。`,
               url: `${SITE_URL}/mayor/entertainment-expenses`,
               dateModified: lastmod,
               temporalCoverage: entertainmentExpenses.fiscalYear,
@@ -666,7 +666,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-finance-jsonld",
               name: "延岡市の財政データ",
-              description: `${financeDashboard.fiscalYearLabel}の一般会計の歳入・歳出構成、基金残高、人口推移、財政指標のデータです。`,
+              description: `延岡市の財政の概要として、${financeDashboard.fiscalYearLabel}の一般会計の歳入・歳出の構成、基金残高、人口の推移、財政指標を、公開資料に基づいて整理したデータです。予算と決算、年度と基準日を区別し、確認できない数値は推測で補っていません。`,
               url: `${SITE_URL}/finance`,
               dateModified: lastmod,
               temporalCoverage: financeDashboard.fiscalYear,
@@ -687,7 +687,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-finance-budget-jsonld",
               name: "延岡市 予算・決算規模の年度別データ",
-              description: "延岡市の一般会計当初予算・補正後予算・決算額を年度別に整理したデータです。",
+              description: "延岡市の一般会計について、当初予算額、補正後予算額、決算額を年度ごとに区別して整理した時系列データです。予算と決算は別の数値として扱い、延岡市の公表資料に基づいて掲載しています。資料で確認できない年度の数値は推測で補っていません。",
               url: `${SITE_URL}/finance/budget`,
               dateModified: lastmod,
             }),
@@ -707,7 +707,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-finance-debt-jsonld",
               name: "延岡市 市債の年度別データ",
-              description: "延岡市の市債発行額・残高を年度別・区分別に整理したデータです。",
+              description: "延岡市の市債について、年度ごとの発行額と年度末残高を、一般会計・普通会計・特別会計・企業会計の区分別と、市民一人当たりの額に分けて整理した時系列データです。延岡市の公表資料に基づき、区分の異なる数値を混同しないようにしています。",
               url: `${SITE_URL}/finance/debt`,
               dateModified: lastmod,
             }),
@@ -727,7 +727,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-finance-funds-jsonld",
               name: "延岡市 基金残高の年度別データ",
-              description: "延岡市の年度末基金残高を年度別に整理したデータです。",
+              description: "延岡市の年度末時点の基金残高を、財源調整用基金、その他の特定目的基金などの区分ごとに、年度別に整理した時系列データです。延岡市の公表資料に基づく数値を掲載し、資料で確認できない年度や区分の残高は推測で補っていません。",
               url: `${SITE_URL}/finance/funds`,
               dateModified: lastmod,
             }),
@@ -748,7 +748,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-finance-forest-environment-tax-jsonld",
               name: "延岡市 森林環境譲与税の譲与額と使途",
-              description: "延岡市の森林環境譲与税の年度別譲与額と、令和7年度の事業別決算を整理したデータです。",
+              description: "延岡市が国から受け取った森林環境譲与税について、年度別の譲与額と、令和7年度の使途（森林整備・人材育成・木材利用の事業別決算）を、市の公表資料の数値のまま整理したデータです。使途の内訳は、公表資料で確認できた年度の分だけを掲載しています。",
               url: `${SITE_URL}/finance/forest-environment-tax`,
               dateModified: lastmod,
             }),
@@ -966,7 +966,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-compensation-jsonld",
               name: "市長・市議会議員の報酬比較データ",
-              description: "延岡市長、議長、副議長、市議会議員の月額報酬と近隣・県内自治体との比較データです。",
+              description: "延岡市長・議長・副議長・市議会議員の給料・報酬の月額、期末手当、年間支給見込額とその算出根拠を、宮崎県内・近隣自治体と比較できるように整理したデータです。月額と年額を区別し、基準日を明記しています。退職手当・旅費などは含みません。",
               url: `${SITE_URL}/compensation`,
               dateModified: lastmod,
               temporalCoverage: referenceDate,
@@ -1001,7 +1001,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-bills-jsonld",
               name: "延岡市議会 議案アーカイブデータ",
-              description: "延岡市議会に提出された議案を公式資料に基づいて整理したデータです。",
+              description: "延岡市議会に提出された議案について、件名や審議の結果などを、公式資料の原文と出典に基づいて整理したアーカイブデータです。議員ごとの賛成・反対は、議案ごとの賛否のデータで別に整理しています。議案の内容に対する独自の評価は含みません。",
               url: `${SITE_URL}/bills`,
               dateModified: lastmod,
             }),
@@ -1021,7 +1021,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-ordinances-jsonld",
               name: "延岡市 条例アーカイブデータ",
-              description: "延岡市の条例の制定・改正・廃止を公式資料に基づいて整理したデータです。",
+              description: "延岡市の条例について、制定・改正・廃止の経過を、公式資料の原文と出典に基づいて整理したアーカイブデータです。資料で確認できない経過は推測で補わずに区別しています。条例の内容に対する独自の評価や採点は含みません。",
               url: `${SITE_URL}/ordinances`,
               dateModified: lastmod,
             }),
@@ -1041,7 +1041,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-petitions-jsonld",
               name: "延岡市議会 請願アーカイブデータ",
-              description: "延岡市議会へ提出された請願の審査状況を公式資料に基づいて整理したデータです。",
+              description: "延岡市議会へ提出された請願について、件名と審査の状況・結果を、延岡市議会の公式資料の原文と出典に基づいて整理したアーカイブデータです。請願の内容への賛否や評価は加えず、資料で確認できない審査状況は推測で補っていません。",
               url: `${SITE_URL}/petitions`,
               dateModified: lastmod,
             }),
@@ -1061,7 +1061,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-archive-requests-jsonld",
               name: "延岡市議会 陳情アーカイブデータ",
-              description: "延岡市議会へ提出された陳情の審査状況を公式資料に基づいて整理したデータです。",
+              description: "延岡市議会へ提出された陳情について、件名と審査の状況・結果を、延岡市議会の公式資料の原文と出典に基づいて整理したアーカイブデータです。陳情の内容への賛否や評価は加えず、資料で確認できない審査状況は推測で補っていません。",
               url: `${SITE_URL}/requests`,
               dateModified: lastmod,
             }),
@@ -1081,7 +1081,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-bills-jsonld",
               name: "延岡市議会 議案ごとの賛否データ",
-              description: "延岡市議会に提出された議案の概要、採決結果、議員ごとの賛成・反対のデータです。",
+              description: "延岡市議会に提出された議案ごとに、議案の概要、採決結果、議員ごとの賛成・反対を、延岡市議会の公式資料に基づいて整理したデータです。議員個人の賛否が資料で確認できない議案は、推測で補わずに未確認として区別しています。",
               url: `${SITE_URL}/bills/votes`,
               dateModified: lastmod,
             }),
@@ -1102,7 +1102,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-council-documents-jsonld",
               name: "延岡市議会 定例会・議会資料データ",
-              description: "延岡市議会の定例会・臨時会ごとの議案、審議結果、請願・陳情、会議録、市議会だよりなどの資料一覧データです。",
+              description: "延岡市議会の定例会・臨時会ごとに、議案、審議結果、請願・陳情、会議録、市議会だよりなどの公式PDF資料を整理した一覧データです。資料の原本は再配布せず、延岡市・延岡市議会の公式ホームページへのリンクで案内しています。",
               url: `${SITE_URL}/council-documents`,
               dateModified: lastmod,
             }),
@@ -1122,7 +1122,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-questions-jsonld",
               name: "延岡市議会 一般質問データベース",
-              description: "延岡市議会の一般質問（議員別・テーマ別・年度別）の質問項目・要約・出典のデータです。",
+              description: "延岡市議会の一般質問について、質問した議員、テーマ、年度ごとに、質問項目・要約・出典を整理したデータベースです。議員別・テーマ別・年度別に検索でき、公式会議録などで確認できない内容は推測で補っていません。",
               url: `${SITE_URL}/questions`,
               dateModified: lastmod,
             }),
@@ -1142,7 +1142,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-themes-jsonld",
               name: "延岡市議会 一般質問テーマ別データ",
-              description: "延岡市議会の一般質問・質疑を、公式会議録本文から確認できたテーマ別に整理したデータです。",
+              description: "延岡市議会の一般質問・質疑を、子育て・福祉・防災・財政などのテーマごとに、公式会議録本文から確認できた範囲で分類したデータです。テーマごとに、関連する議案・議決結果・市長公約・予算の事業・委員会の資料もあわせて確認できます。",
               url: `${SITE_URL}/themes`,
               dateModified: lastmod,
             }),
@@ -1162,7 +1162,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
             datasetJsonLd({
               id: "dataset-executive-answers-jsonld",
               name: "延岡市長・執行部答弁データ",
-              description: "延岡市長、副市長、教育長、部長などの答弁を、公式会議録本文から確認できた範囲で整理したデータです。",
+              description: "延岡市議会での延岡市長、副市長、教育長、部長などの答弁を、公式会議録本文から確認できた範囲で整理し、横断検索できるようにしたデータです。会議録で確認できない内容は含めず、答弁への評価や採点も行っていません。",
               url: `${SITE_URL}/executive-answers`,
               dateModified: lastmod,
             }),

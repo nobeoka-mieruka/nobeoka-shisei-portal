@@ -74,6 +74,72 @@ function typesOf(data) {
   return Array.isArray(t) ? t : [t];
 }
 
+/**
+ * Dataset構造化データの検証（2026-12-08、Search Console「項目 description の文字列長が無効です」への対応）。
+ * Google の Dataset の要件：name・description は必須、description は50〜5,000文字。
+ * @graph・hasPart 等に入れ子になった Dataset も対象にする。短い説明文を機械的に水増しせず、エラーとして止める。
+ */
+const DATASET_DESCRIPTION_MIN = 50;
+const DATASET_DESCRIPTION_MAX = 5000;
+/** description → 最初に出力したページ（同じ説明文の使い回しを検出する）。 */
+const datasetDescriptionPages = new Map();
+let datasetCount = 0;
+
+function collectDatasets(obj, path, out, seen = new Set()) {
+  if (!obj || typeof obj !== "object" || seen.has(obj)) return out;
+  seen.add(obj);
+  if (Array.isArray(obj)) {
+    obj.forEach((v, i) => collectDatasets(v, `${path}[${i}]`, out, seen));
+    return out;
+  }
+  if (typesOf(obj).includes("Dataset")) out.push({ path, data: obj });
+  for (const [k, v] of Object.entries(obj)) {
+    if (v && typeof v === "object") collectDatasets(v, `${path}.${k}`, out, seen);
+  }
+  return out;
+}
+
+function checkDatasets(jsonLdEntries, label) {
+  const namesOnPage = new Set();
+  for (const entry of jsonLdEntries) {
+    for (const { path, data } of collectDatasets(entry.data, entry.id ?? "(no id)", [])) {
+      datasetCount += 1;
+      const where = `[${label}] Dataset（${path}）`;
+      const name = data.name;
+      if (typeof name !== "string" || name.trim() === "") {
+        fail(`${where}のnameがありません（必須）`);
+      } else if (namesOnPage.has(name)) {
+        fail(`${where}：同じname「${name}」のDatasetが同じページに重複しています`);
+      } else {
+        namesOnPage.add(name);
+      }
+      const desc = data.description;
+      if (typeof desc !== "string" || desc.trim() === "") {
+        fail(`${where}のdescriptionがありません（必須）`);
+      } else {
+        const len = [...desc.trim()].length;
+        if (len < DATASET_DESCRIPTION_MIN || len > DATASET_DESCRIPTION_MAX) {
+          fail(
+            `${where}のdescriptionが${len}文字です（Googleの要件：${DATASET_DESCRIPTION_MIN}〜${DATASET_DESCRIPTION_MAX}文字）。データの内容・範囲・出典に即した説明文に直してください（意味のない文字の追加は不可）`,
+          );
+        }
+        if (desc !== desc.trim()) fail(`${where}のdescriptionの前後に空白があります`);
+        if (/<[a-z/!][^>]*>/i.test(desc)) fail(`${where}のdescriptionにHTMLタグが含まれています`);
+        if (/undefined|null|NaN|\$\{/.test(desc)) fail(`${where}のdescriptionに未展開の値（undefined・null・NaN・\${）が含まれています`);
+        const firstPage = datasetDescriptionPages.get(desc);
+        if (firstPage && firstPage !== label) {
+          fail(`${where}のdescriptionが ${firstPage} と同じ文章です（データセットごとに個別の説明文にしてください）`);
+        } else {
+          datasetDescriptionPages.set(desc, label);
+        }
+      }
+      if (data.url !== undefined && (typeof data.url !== "string" || !data.url.startsWith(`${SITE_URL}/`))) {
+        fail(`${where}のurlが当サイトの絶対URLではありません（${String(data.url)}）`);
+      }
+    }
+  }
+}
+
 function checkDateModifiedFields(obj, label, path, seen = new Set()) {
   if (!obj || typeof obj !== "object" || seen.has(obj)) return;
   seen.add(obj);
@@ -169,6 +235,7 @@ function checkPage(routePath, { expectIndexable }) {
   for (const entry of jsonLdEntries) {
     checkDateModifiedFields(entry.data, label, entry.id ?? "(no id)");
   }
+  checkDatasets(jsonLdEntries, label);
 
   if (expectIndexable) {
     const expectedCanonical = `${SITE_URL}${routePath}`;
@@ -300,7 +367,7 @@ for (const route of noindexRoutes) {
 
 // --- report ---
 console.log(
-  `[validate-seo] checked ${indexableRoutes.length + noindexRoutes.length + 1} page(s). failures=${failures.length} warnings=${warnings.length}`,
+  `[validate-seo] checked ${indexableRoutes.length + noindexRoutes.length + 1} page(s), Dataset ${datasetCount}件. failures=${failures.length} warnings=${warnings.length}`,
 );
 for (const w of warnings) console.warn(`[WARN] ${w}`);
 for (const f of failures) console.error(`[FAIL] ${f}`);
