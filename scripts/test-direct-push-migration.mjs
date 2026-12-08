@@ -141,7 +141,7 @@ for (const [file, spec] of Object.entries(MIGRATED)) {
   ok(`${file}: 未マージの自動PRを探す（fork のPRは除外）`, /gh pr list[\s\S]{0,200}?--state open/.test(crawl) && /isCrossRepository == false/.test(crawl));
   ok(`${file}: payload Artifact を巡回ジョブから open-pr へ渡す`, crawl.includes(`name: ${spec.artifact}`) && openPr.includes(`name: ${spec.artifact}`));
   ok(`${file}: open-pr は共通スクリプト apply-data-pr.sh でブランチ・PRを作成／更新する`, /bash scripts\/auto-update\/bot-pr\/apply-data-pr\.sh/.test(openPr));
-  ok(`${file}: PR作成・更新後に PR checks を bot ブランチで起動する`, /gh workflow run pr-checks\.yml --ref "\$BOT_BRANCH"/.test(openPr));
+  ok(`${file}: PR作成・更新後に必須チェック（checks・workflow-lint）を bot ブランチで起動する（dispatch-required-checks.sh）`, /bash scripts\/auto-update\/bot-pr\/dispatch-required-checks\.sh/.test(openPr));
   ok(`${file}: 自動PRの履歴を記録する`, /record-history\.mjs/.test(openPr) && /record-history\.mjs/.test(crawl) && /bot-pr-history-/.test(openPr));
   ok(`${file}: open-pr ステップも BOT_PULL_REQUESTS_ENABLED で保護`, openPr.split("- name:").some((s) => s.includes("apply-data-pr.sh") && s.includes(OPT_IN)));
   ok(`${file}: 許可パス（ALLOWED_PATHS）を open-pr へ渡している`, /ALLOWED_PATHS:/.test(code));
