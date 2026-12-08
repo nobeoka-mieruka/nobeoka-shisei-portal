@@ -7,12 +7,10 @@ import archiveMayorTermsData from "../data/archiveMayorTerms.json";
 import citySpecialPostsData from "../data/citySpecialPosts.json";
 import publicCommentsData from "../data/publicComments.json";
 import archiveCouncilDocumentsData from "../data/archiveCouncilDocuments.json";
-import billVotesData from "../data/billVotes.json";
+import dataStatusHeavy from "virtual:data-status-heavy";
 import councilReportsData from "../data/councilReports.json";
 import archivePoliciesData from "../data/archivePolicies.json";
 import archiveFiscalYearsData from "../data/archiveFiscalYears.json";
-import generalQuestionsData from "../data/generalQuestions.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
 // Phase193：ここで使うのは登録件数だけのため、約2.9MBのsearchIndex.json本体ではなく、
 // 同時に生成される件数のみのメタデータを読み込む（件数はsearchIndex.jsonと常に一致する）。
 import searchIndexMetaData from "../data/searchIndexMeta.json";
@@ -28,18 +26,13 @@ import { kohoOcrSearchIndex } from "../lib/kohoSearch";
 import { civicTimelineEvents } from "../lib/civicTimeline";
 import { allFactions, sortedFactionOfficers } from "../lib/factions";
 import { similarMunicipalityFinance } from "../lib/similarMunicipalityFinance";
-import { getAllCurrentMemberActivity, getEvidenceAvailabilitySummary, metricByKey } from "../lib/councilActivityBarometer";
-import { summarizeVoteClassification, countBillsWithKnownProposerType } from "../lib/billVotes";
-import { BILL_EXPLANATION_LEVEL_LABEL, getBillExplanationLevel } from "../lib/billSummaryQuality";
+import { BILL_EXPLANATION_LEVEL_LABEL } from "../lib/billSummaryQuality";
 import { BILL_EXPLAINABILITY_CITIZEN_LABEL } from "../lib/billExplainability";
 import { SOURCE_RETRIEVAL_CATEGORY_LABEL } from "../lib/billSourceRetrieval";
 import { TRUST_LEVEL_LABEL } from "../lib/councilGlossary";
 import { citizenDataFileLabel, humanizeDataNote } from "../lib/citizenTermLabels";
 import { BROKEN_SOURCE_LINK_LABEL } from "../lib/brokenSourceLinks";
 import { formatJapaneseDateIfIso, toEraDateLabel } from "../config/site";
-import { latestCommitteeRosterAsOf } from "../lib/committees";
-import { getAllFormerMembers } from "../lib/formerMemberActivity";
-import { getPeopleDataStatus } from "../lib/people";
 import committeeReportActivityData from "../data/committeeReportActivity.json";
 import archiveCouncilLeadershipData from "../data/archiveCouncilLeadership.json";
 import archiveCommitteeMembersData from "../data/archiveCommitteeMembers.json";
@@ -56,10 +49,7 @@ import { useTodayJst } from "../hooks/useTodayJst";
 import type {
   CouncilMember,
   FormerMember,
-  BillVoteItem,
   CouncilReportItem,
-  GeneralQuestionItem,
-  CouncilSpeechSummaryData,
   MayorPromisesData,
   MayorPromiseMeasureSnapshot,
   CitySpecialPost,
@@ -90,13 +80,7 @@ import { PoliticalFundCoveragePanel } from "../components/politicalFunds/Politic
 import { ChartBarIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
-import {
-  allPublicSpeeches,
-  archiveCoverageRangeLabel,
-  councilSpeechCoverage,
-  questionLikeSpeeches,
-} from "../lib/councilSpeeches";
-import { calculateGeneralQuestionStats, formatScheduledQuestionPeriod } from "../lib/generalQuestionStats";
+import { formatScheduledQuestionPeriod } from "../lib/generalQuestionStats";
 import { blockedTaskStatusCounts } from "../lib/blockedTaskClassification";
 import { documentTypeLabel } from "../lib/archiveCouncilDocuments";
 import { archiveVerificationStatusLabel, findMayorTermGaps, isDayPreciseTerm } from "../lib/archiveMayors";
@@ -148,7 +132,7 @@ import {
   FORMER_MEMBER_DATA_TIER_LABELS,
   FORMER_MEMBER_DATA_TIER_DESCRIPTIONS,
   FORMER_MEMBER_DATA_TIER_DISCLAIMER,
-} from "../lib/formerMemberActivity";
+} from "../lib/formerMemberDataTierLabels";
 import { StatusLegend } from "../components/StatusLegend";
 
 const members = membersData as CouncilMember[];
@@ -163,18 +147,14 @@ const archiveMayorTerms = archiveMayorTermsData as ArchiveMayorTerm[];
 const citySpecialPosts = citySpecialPostsData as CitySpecialPost[];
 const publicComments = publicCommentsData as PublicCommentDataset;
 const archiveCouncilDocuments = archiveCouncilDocumentsData as ArchiveCouncilDocument[];
-const billVotes = billVotesData as BillVoteItem[];
 const councilReports = (councilReportsData as { reports: CouncilReportItem[] }).reports;
 const archivePolicies = archivePoliciesData as ArchivePolicy[];
 const archiveFiscalYears = archiveFiscalYearsData as ArchiveFiscalYear[];
-const generalQuestions = generalQuestionsData as GeneralQuestionItem[];
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
 
 // Phase219：一般質問の収録範囲は固定文字列（「旧任期（令和元年6月〜令和5年3月）」）ではなく、
 // 実データ（councilSpeechSummaries.json × councilSessions.jsonの会期タイトル）から組み立てる。
-const questionArchiveRangeLabel = archiveCoverageRangeLabel(
-  councilSpeechCoverage(speechSummaryData.members, councilSessionsData as { id: string; title: string }[]),
-);
+// TASK-272：一般質問の要約データ（約5.2MB）・議案データ（約2.9MB）を使う集計はビルド時に計算済み（src/lib/dataStatusHeavy.ts）。
+const questionArchiveRangeLabel = dataStatusHeavy.questionArchiveRangeLabel;
 const questionCoverageScope = questionArchiveRangeLabel
   ? `現任期（令和5年5月15日〜）＋旧任期以前の一般質問アーカイブ（${questionArchiveRangeLabel}）`
   : "現任期（令和5年5月15日〜）";
@@ -498,26 +478,25 @@ export function DataStatusPage() {
 
   // --- 議員活動バロメーター（Phase99）：レーダーチャート等の見た目だけでは伝わらない
   // 「どこまでデータが揃っているか」を機械集計する。市民が「全部揃っている」と誤解しないための表示。
-  const activityEntries = getAllCurrentMemberActivity();
-  const formerMemberCount = getAllFormerMembers().length;
-  const peopleStatus = getPeopleDataStatus();
-  const activityTargetCount = activityEntries.length;
-  const countWithCompleteMetric = (key: string) =>
-    activityEntries.filter((e) => metricByKey(e.metrics, key)?.dataStatus === "complete").length;
-  const activityQuestionConfirmed = countWithCompleteMetric("question");
-  const activitySpeechConfirmed = countWithCompleteMetric("speech");
-  const activityVotingConfirmed = countWithCompleteMetric("voting");
-  const activityCommitteeAffiliationConfirmed = activityEntries.filter((e) => e.member.committees.length > 0).length;
-  const activityAllMissingCount = activityEntries.filter((e) => e.metrics.every((m) => m.dataStatus !== "complete")).length;
-  const activityFullCompleteCount = activityEntries.filter((e) => e.metrics.every((m) => m.dataStatus === "complete")).length;
+  const {
+    formerMemberCount,
+    peopleStatus,
+    activityTargetCount,
+    activityQuestionConfirmed,
+    activitySpeechConfirmed,
+    activityVotingConfirmed,
+    activityCommitteeAffiliationConfirmed,
+    activityAllMissingCount,
+    activityFullCompleteCount,
+  } = dataStatusHeavy;
   const activityPartialCount = activityTargetCount - activityAllMissingCount - activityFullCompleteCount;
   const committeeReportMemberIds = new Set(committeeReportActivityData.events.map((e) => e.memberId));
   const committeeReportToPlenaryConfirmedMembers = committeeReportMemberIds.size;
   const committeeReportToPlenaryTotalEvents = committeeReportActivityData.events.length;
-  const evidenceSummary = getEvidenceAvailabilitySummary();
+  const evidenceSummary = dataStatusHeavy.evidenceSummary;
   // Phase238：レーダーチャートの指標数も固定値で書かず、実際の指標配列の長さから数える
   // （指標が増減したときに説明文だけが古い数字のまま残らないようにする）。
-  const activityMetricCount = activityEntries[0]?.metrics.length ?? 0;
+  const activityMetricCount = dataStatusHeavy.activityMetricCount;
 
   // Phase238：会派・会派役員の収録状況。会派数・所属人数・役員人数はいずれも
   // factions.json／members.json の実データから数え、ページへ件数を直書きしない。
@@ -553,12 +532,12 @@ export function DataStatusPage() {
   const memberProfileUrlCount = members.filter((m) => !!m.profileUrl).length;
   const memberSnsCount = members.filter((m) => m.sns && m.sns.length > 0).length;
   const memberCommitteeCount = members.filter((m) => m.committees && m.committees.length > 0).length;
-  const memberBillVoteMemberIds = new Set(billVotes.flatMap((b) => (b.memberVotes ?? []).map((v) => v.memberId)));
+  const memberBillVoteMemberIds = new Set(dataStatusHeavy.memberBillVoteMemberIds);
   const memberWithBillVoteCount = members.filter((m) => memberBillVoteMemberIds.has(m.id)).length;
   // TASK-071：「議員との紐付け人数」（＝個人別賛否が1件以上記録されている議員数）と、
   // 「個人別賛否が確認できた議案そのものの件数」は別の集計軸。前者だけを表示すると
   // 「26/26名」＝「全議案の賛否が取得済み」と誤解されるため、必ず両方を併記する。
-  const individualVoteConfirmedBillCount = billVotes.filter((b) => (b.memberVotes ?? []).length > 0).length;
+  const individualVoteConfirmedBillCount = dataStatusHeavy.individualVoteConfirmedBillCount;
 
   // --- 歴代市長 ---
   const electedMayorTerms = archiveMayorTerms.filter((t) => t.mayorRole !== "acting" && t.mayorRole !== "temporaryActing");
@@ -580,10 +559,8 @@ export function DataStatusPage() {
   // --- 一般質問 ---
   // ページ間の件数不一致を防ぐため、トップページ・ダッシュボード・一般質問一覧と同じ
   // 共通集計関数（src/lib/generalQuestionStats.ts）を使う。
-  const questionStats = calculateGeneralQuestionStats(speechSummaryData.members, generalQuestions);
-  const confirmedQuestionMemberIds = new Set(
-    questionLikeSpeeches(allPublicSpeeches(speechSummaryData.members)).map((s) => s.memberId),
-  );
+  const questionStats = dataStatusHeavy.questionStats;
+  const confirmedQuestionMemberIds = new Set(dataStatusHeavy.confirmedQuestionMemberIds);
   const membersWithoutConfirmedQuestion = members.filter((m) => !confirmedQuestionMemberIds.has(m.id));
 
   // --- 財政 ---
@@ -625,7 +602,7 @@ export function DataStatusPage() {
       count: members.length,
       unit: "名",
       scope: "現在の任期",
-      detail: `顔写真：${memberPhotoCount}／${members.length}名／公式プロフィール：${memberProfileCount}／${members.length}名／公式サイト：${memberProfileUrlCount}／${members.length}名／SNS：${memberSnsCount}／${members.length}名／所属委員会登録：${memberCommitteeCount}／${members.length}名／一般質問（会議録確認済み）：${members.length - membersWithoutConfirmedQuestion.length}／${members.length}名／議案賛否・議員との紐付け（1件以上の個人別賛否が記録されている議員数。全議案の賛否が取得済みという意味ではありません）：${memberWithBillVoteCount}／${members.length}名／個人別賛否が確認できた議案そのものの件数：${formatCount(individualVoteConfirmedBillCount)}／${formatCount(billVotes.length)}件`,
+      detail: `顔写真：${memberPhotoCount}／${members.length}名／公式プロフィール：${memberProfileCount}／${members.length}名／公式サイト：${memberProfileUrlCount}／${members.length}名／SNS：${memberSnsCount}／${members.length}名／所属委員会登録：${memberCommitteeCount}／${members.length}名／一般質問（会議録確認済み）：${members.length - membersWithoutConfirmedQuestion.length}／${members.length}名／議案賛否・議員との紐付け（1件以上の個人別賛否が記録されている議員数。全議案の賛否が取得済みという意味ではありません）：${memberWithBillVoteCount}／${members.length}名／個人別賛否が確認できた議案そのものの件数：${formatCount(individualVoteConfirmedBillCount)}／${formatCount(dataStatusHeavy.billCount)}件`,
       linkTo: "/",
       linkLabel: "議員一覧を見る",
     },
@@ -686,24 +663,26 @@ export function DataStatusPage() {
     linkTo: `/${type === "bill" ? "bills" : type === "ordinance" ? "ordinances" : type === "petition" ? "petitions" : "requests"}`,
   }));
 
-  const voteClassification = summarizeVoteClassification(billVotes);
-  const billVotesVoteMethodKnown = billVotes.filter((b) => b.voteMethod).length;
-  const billVotesCommitteeKnown = billVotes.filter((b) => b.committee).length;
-  const billVotesProposerTypeKnown = countBillsWithKnownProposerType(billVotes);
+  const {
+    voteClassification,
+    billVotesVoteMethodKnown,
+    billVotesCommitteeKnown,
+    billVotesProposerTypeKnown,
+    billVotesDetailedExplanationCount,
+    billVotesSourceLinkedCount,
+    billVotesBodyVerifiedCount,
+  } = dataStatusHeavy;
   // Phase144項目34・35：「出典が紐付いていること」と「一次資料本文に基づく詳しい説明があること」は
   // 別の確認段階（src/lib/billSummaryQuality.ts）のため、別の行として分けて表示する
   // （同じ「確認済み」という言葉でまとめない）。
-  const billVotesDetailedExplanationCount = billVotes.filter((b) => getBillExplanationLevel(b) === 3).length;
   // Phase152項目5：市民向けには内部コード（Level1/2/3等）を出さず、議案総数／出典確認済み／
   // 本文確認済み／詳細説明確認済み／追加確認中の5段階を実データから動的に算出して表示する。
-  const billVotesSourceLinkedCount = billVotes.filter((b) => Boolean(b.sourceFilePath || b.sourceDocumentId)).length;
-  const billVotesBodyVerifiedCount = billVotes.filter((b) => getBillExplanationLevel(b) >= 2).length;
-  const billVotesAdditionalConfirmingCount = billVotes.length - billVotesBodyVerifiedCount;
+  const billVotesAdditionalConfirmingCount = dataStatusHeavy.billCount - billVotesBodyVerifiedCount;
   const councilExtra: DataDomain = {
     label: "議案・採決データベース",
-    count: billVotes.length,
+    count: dataStatusHeavy.billCount,
     unit: "件",
-    detail: `議案総数${formatCount(billVotes.length)}件のうち、出典（審議結果PDF等）確認済み${formatCount(billVotesSourceLinkedCount)}件／一次資料本文（会議録の提案理由説明等）を確認済み${formatCount(billVotesBodyVerifiedCount)}件／その本文に基づく詳細な説明あり${formatCount(billVotesDetailedExplanationCount)}件／詳しい内容は追加確認中${formatCount(billVotesAdditionalConfirmingCount)}件です（「追加確認中」は情報が無いという意味ではなく、議案名・議決結果・出典は確認済みで、議案固有の詳しい提案理由等をまだ整理できていない状態です）。議決結果は${formatCount(billVotes.length)}件全てを登録済み。個人（議員ごと）の賛否内訳（採決方式と公開状況を別軸に整理）：個人別に公開${voteClassification.byDisclosure.individual}件（記名投票等）／個人別賛否非公表${voteClassification.byDisclosure.not_disclosed}件（会議録で個人別の記録がないことを確認済み）／個人別賛否未確認${voteClassification.byDisclosure.aggregate + voteClassification.byDisclosure.unknown}件（うち採決方式は判明${voteClassification.byDisclosure.aggregate}件・採決方式も不明${voteClassification.byDisclosure.unknown}件）／採決なし${voteClassification.byDisclosure.no_vote}件／議決結果未公表${voteClassification.byDisclosure.result_unpublished}件／継続審査${voteClassification.byDisclosure.continued_review}件／撤回${voteClassification.byDisclosure.withdrawn}件（採決なし・議決結果未公表・継続審査・撤回は、個人別の賛否がそもそも生じていない、またはまだ生じていない状態で、「未確認」とは区別しています）。品質項目の確認状況：提出者区分${formatCount(billVotesProposerTypeKnown)}／${formatCount(billVotes.length)}件・採決方法${formatCount(billVotesVoteMethodKnown)}／${formatCount(billVotes.length)}件・付託委員会${formatCount(billVotesCommitteeKnown)}／${formatCount(billVotes.length)}件（付託委員会が未確認の議案は、会期の会議録自体が延岡市議会「会議録検索システム」で未公開の会期に限られます。委員会付託を省略し本会議で直接議決された議案は「付託なし」として確認済みに含めています）。議案の詳細ページでは、提出から委員会審査・本会議採決までの流れを時系列で確認できます。上記の議案・条例・請願・陳情アーカイブとは別管理の既存データベースです。`,
+    detail: `議案総数${formatCount(dataStatusHeavy.billCount)}件のうち、出典（審議結果PDF等）確認済み${formatCount(billVotesSourceLinkedCount)}件／一次資料本文（会議録の提案理由説明等）を確認済み${formatCount(billVotesBodyVerifiedCount)}件／その本文に基づく詳細な説明あり${formatCount(billVotesDetailedExplanationCount)}件／詳しい内容は追加確認中${formatCount(billVotesAdditionalConfirmingCount)}件です（「追加確認中」は情報が無いという意味ではなく、議案名・議決結果・出典は確認済みで、議案固有の詳しい提案理由等をまだ整理できていない状態です）。議決結果は${formatCount(dataStatusHeavy.billCount)}件全てを登録済み。個人（議員ごと）の賛否内訳（採決方式と公開状況を別軸に整理）：個人別に公開${voteClassification.byDisclosure.individual}件（記名投票等）／個人別賛否非公表${voteClassification.byDisclosure.not_disclosed}件（会議録で個人別の記録がないことを確認済み）／個人別賛否未確認${voteClassification.byDisclosure.aggregate + voteClassification.byDisclosure.unknown}件（うち採決方式は判明${voteClassification.byDisclosure.aggregate}件・採決方式も不明${voteClassification.byDisclosure.unknown}件）／採決なし${voteClassification.byDisclosure.no_vote}件／議決結果未公表${voteClassification.byDisclosure.result_unpublished}件／継続審査${voteClassification.byDisclosure.continued_review}件／撤回${voteClassification.byDisclosure.withdrawn}件（採決なし・議決結果未公表・継続審査・撤回は、個人別の賛否がそもそも生じていない、またはまだ生じていない状態で、「未確認」とは区別しています）。品質項目の確認状況：提出者区分${formatCount(billVotesProposerTypeKnown)}／${formatCount(dataStatusHeavy.billCount)}件・採決方法${formatCount(billVotesVoteMethodKnown)}／${formatCount(dataStatusHeavy.billCount)}件・付託委員会${formatCount(billVotesCommitteeKnown)}／${formatCount(dataStatusHeavy.billCount)}件（付託委員会が未確認の議案は、会期の会議録自体が延岡市議会「会議録検索システム」で未公開の会期に限られます。委員会付託を省略し本会議で直接議決された議案は「付託なし」として確認済みに含めています）。議案の詳細ページでは、提出から委員会審査・本会議採決までの流れを時系列で確認できます。上記の議案・条例・請願・陳情アーカイブとは別管理の既存データベースです。`,
     linkTo: "/bills/votes",
     linkLabel: "議案ごとの賛否を見る",
   };
@@ -772,7 +751,7 @@ export function DataStatusPage() {
     .join("・");
 
   // 名簿の基準日は委員会データの出典（各委員会等名簿）から算出する（直書きすると名簿差し替え時に古い日付が残る）。
-  const committeeRosterAsOf = latestCommitteeRosterAsOf(committees);
+  const committeeRosterAsOf = dataStatusHeavy.committeeRosterAsOf;
   const councilCommittees: DataDomain = {
     label: "委員会（常任・議会運営・特別）",
     count: committees.length,
@@ -1077,23 +1056,23 @@ export function DataStatusPage() {
     },
     {
       label: "議案：提出者区分の確認",
-      metric: simpleCompleteness(billVotesProposerTypeKnown, billVotes.length),
+      metric: simpleCompleteness(billVotesProposerTypeKnown, dataStatusHeavy.billCount),
     },
     {
       label: "議案：採決方法の確認",
-      metric: simpleCompleteness(billVotesVoteMethodKnown, billVotes.length),
+      metric: simpleCompleteness(billVotesVoteMethodKnown, dataStatusHeavy.billCount),
     },
     {
       label: "議案：付託委員会の確認",
-      metric: simpleCompleteness(billVotesCommitteeKnown, billVotes.length),
+      metric: simpleCompleteness(billVotesCommitteeKnown, dataStatusHeavy.billCount),
       note: "未確認分は会議録未公開の会期のみ（委員会付託省略案件は「付託なし」として確認済みに計上）",
     },
     {
       label: "議案：一次資料本文に基づく詳しい説明の作成",
-      metric: simpleCompleteness(billVotesDetailedExplanationCount, billVotes.length),
+      metric: simpleCompleteness(billVotesDetailedExplanationCount, dataStatusHeavy.billCount),
       // Phase236：件数は billVotes.json の実件数から組み立てる（固定値の直書きを解消）。
       // 旧値をコメントにも書かない（増えたときに古い数字が残るため）。
-      note: `議案名・議決結果・出典（審議結果PDF等）は全${formatCount(billVotes.length)}件で確認済みです。ここでの「確認済み」は、会議録等の本文を人が読んで作成した独自の説明があることを指します（残りは、件名・議決結果・出典から機械的に組み立てた定型の説明です）。`,
+      note: `議案名・議決結果・出典（審議結果PDF等）は全${formatCount(dataStatusHeavy.billCount)}件で確認済みです。ここでの「確認済み」は、会議録等の本文を人が読んで作成した独自の説明があることを指します（残りは、件名・議決結果・出典から機械的に組み立てた定型の説明です）。`,
     },
     {
       label: "政治資金団体：代表者・会計責任者・当該年分収支の完全確認",
@@ -1267,7 +1246,7 @@ export function DataStatusPage() {
             <dd className="mt-0.5 text-lg font-semibold text-on-surface">
               {formatCount(individualVoteUnconfirmedCount)}件
               <span className="ml-1 text-xs font-medium text-on-surface-variant">
-                （議案全体{formatCount(billVotes.length)}件のうち）
+                （議案全体{formatCount(dataStatusHeavy.billCount)}件のうち）
               </span>
             </dd>
             <dd className="mt-0.5 text-xs leading-relaxed text-on-surface-variant">
@@ -1541,7 +1520,7 @@ export function DataStatusPage() {
 
       <SectionCard title="議会（議案・条例・請願・陳情）">
         <p className="mb-2 text-xs leading-relaxed text-on-surface-variant">
-          「議案・採決データベース」（{formatCount(billVotes.length)}件）と「詳細アーカイブ化済み議案」（{documentTypeCounts.find((d) => d.type === "bill")?.count ?? 0}件）は、同じ「議案」でも数え方が異なる別々の集計です。前者は議案ごとの議決結果を機械的に登録した一覧、後者はその中から提出経緯・審査過程まで人手で詳しく調べて記録したものです。条例・請願・陳情についても同様に、「詳細アーカイブ化済み」は全件一覧ではありません。
+          「議案・採決データベース」（{formatCount(dataStatusHeavy.billCount)}件）と「詳細アーカイブ化済み議案」（{documentTypeCounts.find((d) => d.type === "bill")?.count ?? 0}件）は、同じ「議案」でも数え方が異なる別々の集計です。前者は議案ごとの議決結果を機械的に登録した一覧、後者はその中から提出経緯・審査過程まで人手で詳しく調べて記録したものです。条例・請願・陳情についても同様に、「詳細アーカイブ化済み」は全件一覧ではありません。
         </p>
         <ul className="space-y-2">
           <DomainRow domain={councilExtra} />
@@ -2091,7 +2070,7 @@ export function DataStatusPage() {
           <div className="rounded-lg bg-surface-container-low p-3">
             <dt className="text-xs text-on-surface-variant">個人別賛否確認済み（議案）</dt>
             <dd className="mt-0.5 text-lg font-semibold text-on-surface">
-              {formatCount(individualVoteConfirmedBillCount)}／{formatCount(billVotes.length)}件
+              {formatCount(individualVoteConfirmedBillCount)}／{formatCount(dataStatusHeavy.billCount)}件
             </dd>
           </div>
           <div className="rounded-lg bg-surface-container-low p-3">
@@ -2106,7 +2085,7 @@ export function DataStatusPage() {
           </div>
         </dl>
         <p className="mt-3 text-xs leading-relaxed text-on-surface-variant">
-          「個人別賛否紐付け人数（議員）」は、1件以上の議案で個人別の賛否が記録されている議員の人数です。これが{peopleStatus.currentMemberCount + peopleStatus.formerMemberCount}名中{peopleStatus.voteLinkedCount}名（現職{members.length}名全員等）になっていても、「全議案について全議員の賛否が取得済み」という意味ではありません。実際に個人別の賛否が確認できている議案の件数は「個人別賛否確認済み（議案）」（{formatCount(individualVoteConfirmedBillCount)}／{formatCount(billVotes.length)}件）の方をご覧ください。議案単位の内訳（個人別に公開・採決方式のみ判明・非公開と確認済み・不明）は
+          「個人別賛否紐付け人数（議員）」は、1件以上の議案で個人別の賛否が記録されている議員の人数です。これが{peopleStatus.currentMemberCount + peopleStatus.formerMemberCount}名中{peopleStatus.voteLinkedCount}名（現職{members.length}名全員等）になっていても、「全議案について全議員の賛否が取得済み」という意味ではありません。実際に個人別の賛否が確認できている議案の件数は「個人別賛否確認済み（議案）」（{formatCount(individualVoteConfirmedBillCount)}／{formatCount(dataStatusHeavy.billCount)}件）の方をご覧ください。議案単位の内訳（個人別に公開・採決方式のみ判明・非公開と確認済み・不明）は
           <Link to="/bills/votes" className="font-medium text-primary underline">
             議案ごとの賛否
           </Link>

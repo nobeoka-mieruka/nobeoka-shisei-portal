@@ -369,7 +369,8 @@ check("議案の件数を画面へ出す主要ページが、データからの�
     // Phase294：トップページの件数は src/lib/homeSummary.ts がビルド時に算出する（HomePage.tsxはその結果を表示する）。
     "src/lib/homeSummary.ts",
     "src/pages/DashboardPage.tsx",
-    "src/pages/DataStatusPage.tsx",
+    // TASK-272：データ収録状況ページの件数は src/lib/dataStatusHeavy.ts がビルド時に算出する。
+    "src/lib/dataStatusHeavy.ts",
     "src/pages/CouncilDocumentsArchivePage.tsx",
   ]) {
     assert.ok(
