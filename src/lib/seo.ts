@@ -604,6 +604,32 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/council-minutes":
+      return makeResult(
+        {
+          path: "/council-minutes",
+          pageTitle: "会議録の収録台帳",
+          description:
+            "延岡市議会の本会議の会議録が、公式の会議録検索システムでどの会期・どの日の分まで公開されているかを年ごとに一覧にし、各日の公式会議録へリンクしています。当サイトでは会議録の本文は保存していません。",
+          breadcrumbs: [
+            { label: "ホーム", to: "/" },
+            { label: "定例会・議会資料", to: "/council-documents" },
+            { label: "会議録の収録台帳" },
+          ],
+          extraJsonLd: [
+            datasetJsonLd({
+              id: "dataset-council-minutes-ledger-jsonld",
+              name: "延岡市議会 会議録の収録台帳データ",
+              description:
+                "延岡市議会 会議録検索システムの一覧から、平成12年以降の本会議の会期名・定例会／臨時会の区分・本会議日と公式会議録へのリンクを整理した台帳データです。会議録の本文は含まず、当サイトの会期ページとの対応は本会議日が一致するものだけを記録しています。",
+              url: `${SITE_URL}/council-minutes`,
+              dateModified: lastmod,
+            }),
+          ],
+        },
+        options,
+      );
+
     case "/companies":
       return makeResult(
         {
