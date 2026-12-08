@@ -1316,9 +1316,9 @@ export function DataStatusPage() {
             </dd>
           </div>
           <div className="rounded-lg bg-surface-container-low p-3">
-            <dt className="font-medium text-on-surface">未確認項目UNR-… ／ 照会事項INQ-…</dt>
+            <dt className="font-medium text-on-surface">照会事項INQ-… ／「一次資料で確認できていない事項」</dt>
             <dd className="mt-0.5">
-              いずれも当サイトの作業記録に付けた通し番号です。UNRは「まだ確認できていない点」、INQは「議会事務局等へ確認する候補」を指します。市民の方が参照できる公的な文書番号ではありません。
+              INQ-… は、議会事務局等へ確認する候補に当サイトの作業記録で付けた通し番号です。市民の方が参照できる公的な文書番号ではありません。まだ確認できていない点は、内部の番号ではなく「一次資料で確認できていない事項」「確認中」と表示しています。
             </dd>
           </div>
           <div className="rounded-lg bg-surface-container-low p-3">
