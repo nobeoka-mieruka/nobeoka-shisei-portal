@@ -271,7 +271,7 @@ function themeDetailSeo(slug: string, options?: SeoOptions): SeoResult {
         datasetJsonLd({
           id: "dataset-theme-detail-jsonld",
           name: `延岡市議会 ${theme.name}に関する一般質問データ`,
-          description: `延岡市議会の一般質問のうち、${theme.name}に分類された質問・答弁のデータです。`,
+          description: `延岡市議会の一般質問のうち、「${theme.name}」のテーマに分類された質問と答弁を、公式会議録本文から確認できた範囲で整理したデータです。${description}`,
           url: `${SITE_URL}/themes/${slug}`,
           dateModified: options?.lastmod,
         }),
@@ -581,7 +581,7 @@ function politicalFundOrganizationSeo(id: string, options?: SeoOptions): SeoResu
               datasetJsonLd({
                 id: "dataset-political-fund-jsonld",
                 name: `${organization.name} 政治資金収支報告書データ`,
-                description,
+                description: `${organization.name}（${organization.organizationType}）の政治資金収支報告書について、${organization.disclosureAuthority}の公表資料に基づき、報告年ごとの内容と公表元へのリンクを整理したデータです。団体の収支は政治団体のものであり、関係する政治家個人の収入・資産ではありません。`,
                 url: `${SITE_URL}/political-funds/${id}`,
                 dateModified: options?.lastmod,
               }),
