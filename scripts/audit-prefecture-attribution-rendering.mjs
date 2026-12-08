@@ -25,7 +25,7 @@
  * vite preview は末尾スラッシュ付きのURLで開く（プリレンダリング済みの
  * <path>/index.html を確実に配信させるため）。
  */
-import { spawn } from "node:child_process";
+import { startPreviewServer } from "./lib/managed-process.mjs";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -91,23 +91,6 @@ const FORBIDDEN_ON_CITY_PAGES = [
   { label: "宮崎県の一般会計", re: /宮崎県.{0,8}一般会計/ },
 ];
 
-function waitForServer(url, timeoutMs = 90000) {
-  const started = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = async () => {
-      try {
-        const res = await fetch(url, { method: "GET" });
-        if (res.ok) return resolve(true);
-      } catch {
-        /* まだ起動していない */
-      }
-      if (Date.now() - started > timeoutMs) return reject(new Error(`サーバが起動しませんでした: ${url}`));
-      setTimeout(tick, 400);
-    };
-    tick();
-  });
-}
-
 /**
  * ページ内で、指定した見出し文字列を持つ出来事カードの表示テキストを集める。
  * ブラウザ側で実行するため、外部変数を参照しない。
@@ -140,12 +123,7 @@ async function main() {
   if (!baseUrl) {
     baseUrl = `http://localhost:${PORT}`;
     console.log(`[phase233] vite preview を起動します (${baseUrl})`);
-    server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
-      cwd: root,
-      shell: true,
-      stdio: "ignore",
-    });
-    await waitForServer(`${baseUrl}/`);
+    server = await startPreviewServer({ root, port: PORT, label: "phase233" });
   }
 
   const browser = await chromium.launch({ headless: true });
@@ -255,7 +233,7 @@ async function main() {
     }
   } finally {
     await browser.close();
-    if (server) server.kill();
+    if (server) await server.stop();
   }
 
   const report = {

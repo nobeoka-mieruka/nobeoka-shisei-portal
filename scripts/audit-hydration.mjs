@@ -27,7 +27,7 @@
  * 注意：本番サイトへはアクセスしない。常にローカルの dist/ を対象にする。
  * 検査対象URLのIDは src/data から実データを読んで組み立てる（件数・IDを直書きしない）。
  */
-import { spawn } from "node:child_process";
+import { startPreviewServer } from "./lib/managed-process.mjs";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -171,23 +171,6 @@ const HYDRATION_PATTERNS = [
 ];
 const isHydrationMessage = (text) => HYDRATION_PATTERNS.some((re) => re.test(text));
 
-function waitForServer(url, timeoutMs = 90000) {
-  const started = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = async () => {
-      try {
-        const res = await fetch(url, { method: "GET" });
-        if (res.ok) return resolve(true);
-      } catch {
-        /* まだ起動していない */
-      }
-      if (Date.now() - started > timeoutMs) return reject(new Error(`サーバが起動しませんでした: ${url}`));
-      setTimeout(tick, 400);
-    };
-    tick();
-  });
-}
-
 /** <div id="root"> の中身だけを取り出し、空白差を無視した比較用テキストにする。 */
 function rootText(html) {
   const start = html.indexOf('<div id="root">');
@@ -216,12 +199,7 @@ async function main() {
   if (!baseUrl) {
     baseUrl = `http://localhost:${PORT}`;
     console.log(`[phase240] vite preview を起動します (${baseUrl})`);
-    server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
-      cwd: root,
-      shell: true,
-      stdio: "ignore",
-    });
-    await waitForServer(`${baseUrl}/`);
+    server = await startPreviewServer({ root, port: PORT, label: "phase240" });
   }
 
   const browser = await chromium.launch({ headless: true });
@@ -332,7 +310,7 @@ async function main() {
     }
   } finally {
     await browser.close();
-    if (server) server.kill();
+    if (server) await server.stop();
   }
 
   const hydrationErrors = rows.reduce((a, r) => a + r.hydrationErrors, 0);
