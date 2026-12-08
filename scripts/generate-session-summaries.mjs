@@ -1,6 +1,6 @@
 /**
  * councilSessions.json の各会期（定例会・臨時会）に、shortSummary・summary・summaryStatus・
- * summaryGeneratedAt・summaryVerifiedAt・summarySources を生成する。
+ * summaryGeneratedAt・summarySources を生成する（summaryVerifiedAt＝人による確認日は書き換えない。2026-12-08）。
  *
  * 生成に使うのは、既に登録済みの構造化データのみ（推測・本文抽出はしない）。
  *   - billVotes.json：この会期に属する議案（分類・議決結果・委員会・確認状況）
@@ -81,7 +81,7 @@ function main() {
         session.summary = undefined;
         session.summaryStatus = "unavailable";
         session.summaryGeneratedAt = today;
-        session.summaryVerifiedAt = undefined;
+        // 人の確認日（summaryVerifiedAt）は自動処理で変更しない。
         session.summarySources = undefined;
         updated++;
       } else {
@@ -104,8 +104,10 @@ function main() {
     session.shortSummary = result.shortSummary;
     session.summary = result.summary;
     session.summaryStatus = result.summaryStatus;
+    // summaryGeneratedAt：自動生成した日。summaryVerifiedAt：人が内容を確認した日（2026-12-08）。
+    // 自動生成では人の確認日を書き換えない（既存の値も変更・復元しない）。確認日が生成日より前なら、
+    // 画面で「現在の要約は確認前」と表示する（CouncilSessionDetailPage）。
     session.summaryGeneratedAt = today;
-    session.summaryVerifiedAt = today;
     session.summarySources = result.sources.length > 0 ? result.sources : undefined;
     updated++;
   }
