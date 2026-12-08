@@ -34,7 +34,7 @@
  *
  * 注意：本番サイト（Cloudflare Pages）へはアクセスしない。常にローカルの dist/ を対象にする。
  */
-import { spawn } from "node:child_process";
+import { startPreviewServer } from "./lib/managed-process.mjs";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -343,23 +343,6 @@ function collectTapTargets() {
 }
 /* eslint-enable */
 
-function waitForServer(url, timeoutMs = 90000) {
-  const started = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = async () => {
-      try {
-        const res = await fetch(url, { method: "GET" });
-        if (res.ok) return resolve(true);
-      } catch {
-        /* まだ起動していない */
-      }
-      if (Date.now() - started > timeoutMs) return reject(new Error(`サーバが起動しませんでした: ${url}`));
-      setTimeout(tick, 400);
-    };
-    tick();
-  });
-}
-
 function slug(s) {
   return s.replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "root";
 }
@@ -446,12 +429,7 @@ async function main() {
   if (!baseUrl) {
     baseUrl = `http://localhost:${PORT}`;
     console.log(`[audit-tap-targets] vite preview を起動します (${baseUrl})`);
-    server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
-      cwd: root,
-      shell: true,
-      stdio: "ignore",
-    });
-    await waitForServer(baseUrl);
+    server = await startPreviewServer({ root, port: PORT, label: "audit-tap-targets" });
   }
 
   mkdirSync(OUT_DIR, { recursive: true });
@@ -517,7 +495,7 @@ async function main() {
     }
   } finally {
     await browser.close();
-    if (server) server.kill();
+    if (server) await server.stop();
   }
 
   // ---------- 集約 ----------

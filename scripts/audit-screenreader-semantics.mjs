@@ -18,7 +18,7 @@
  *
  * 出力： reports/phase218-screenreader-semantics.json
  */
-import { spawn } from "node:child_process";
+import { startPreviewServer } from "./lib/managed-process.mjs";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,20 +58,6 @@ const VAGUE_LINK_NAMES = [
   "こちら", "詳細", "詳しく", "詳しくはこちら", "もっと見る", "続き", "リンク",
   "here", "click here", "more", "read more", "link", "→", ">",
 ];
-
-async function waitForServer(url, timeoutMs = 60000) {
-  const started = Date.now();
-  while (Date.now() - started < timeoutMs) {
-    try {
-      const res = await fetch(url, { method: "GET" });
-      if (res.ok) return true;
-    } catch {
-      /* まだ起動していない */
-    }
-    await new Promise((r) => setTimeout(r, 400));
-  }
-  return false;
-}
 
 /** CDP の AXTree をたどり、ignored でないノードを公開順に並べる。 */
 function flattenAxTree(nodes) {
@@ -372,12 +358,7 @@ async function main() {
   let baseUrl = EXTERNAL_BASE_URL;
   if (!baseUrl) {
     baseUrl = `http://localhost:${PORT}`;
-    server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
-      cwd: root,
-      shell: process.platform === "win32",
-      stdio: "ignore",
-    });
-    if (!(await waitForServer(`${baseUrl}/`))) throw new Error("vite preview が起動しませんでした");
+    server = await startPreviewServer({ root, port: PORT, label: "screenreader" });
   }
   baseUrl = baseUrl.replace(/\/$/, "");
 
@@ -399,7 +380,7 @@ async function main() {
     }
   } finally {
     await browser.close();
-    if (server) server.kill();
+    if (server) await server.stop();
   }
 
   const all = report.pages.flatMap((p) => (p.issues ?? []).map((i) => ({ ...i, path: p.path })));

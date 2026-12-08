@@ -25,12 +25,11 @@
  *
  * 注意：本番サイト（Cloudflare Pages）へはアクセスしない。常にローカルの dist/ を対象にする。
  */
-import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { createServer } from "node:net";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { isPortFree, startPreviewServer } from "./lib/managed-process.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -411,32 +410,6 @@ function withTimeout(promise, ms, label) {
   return Promise.race([promise, guard]).finally(() => clearTimeout(timer));
 }
 
-function waitForServer(url, timeoutMs = 90000) {
-  const started = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = async () => {
-      try {
-        const res = await fetch(url, { method: "GET", signal: AbortSignal.timeout(3000) });
-        if (res.ok) return resolve(true);
-      } catch {
-        /* まだ起動していない */
-      }
-      if (Date.now() - started > timeoutMs) return reject(new Error(`サーバが起動しませんでした: ${url}`));
-      setTimeout(tick, 400);
-    };
-    tick();
-  });
-}
-
-function isPortFree(port) {
-  return new Promise((resolve) => {
-    const srv = createServer();
-    srv.once("error", () => resolve(false));
-    srv.once("listening", () => srv.close(() => resolve(true)));
-    srv.listen(port, "localhost");
-  });
-}
-
 /** 前回の監査が残した vite preview 等とぶつからないよう、空いているポートを探す。 */
 async function findFreePort(start) {
   for (let p = start; p < start + 20; p += 1) {
@@ -445,22 +418,9 @@ async function findFreePort(start) {
   throw new Error(`空きポートが見つかりません（${start}〜${start + 19}）`);
 }
 
-/** shell 経由で起動した vite を子孫プロセスごと確実に止める（server.kill() だけでは vite 本体が残る）。 */
+/** 起動した vite preview を子孫プロセスごと止める（同期。lib/managed-process.mjs の killTree）。 */
 function killServer(server) {
-  if (!server || server.exitCode !== null) return;
-  try {
-    if (process.platform === "win32") {
-      spawnSync("taskkill", ["/pid", String(server.pid), "/T", "/F"], { stdio: "ignore" });
-    } else {
-      process.kill(-server.pid, "SIGTERM");
-    }
-  } catch {
-    try {
-      server.kill();
-    } catch {
-      /* すでに終了している */
-    }
-  }
+  server?.kill();
 }
 
 /** 同一オリジン以外（GA・Google Fonts等）への通信は遮断し、外部応答待ちで監査が止まらないようにする。 */
@@ -688,13 +648,7 @@ async function main() {
     const port = await findFreePort(PORT);
     baseUrl = `http://localhost:${port}`;
     console.log(`[audit-responsive] vite preview を起動します (${baseUrl})`);
-    server = spawn("npx", ["vite", "preview", "--port", String(port), "--strictPort"], {
-      cwd: root,
-      shell: true,
-      stdio: "ignore",
-      detached: process.platform !== "win32",
-    });
-    await waitForServer(baseUrl);
+    server = await startPreviewServer({ root, port, label: "audit-responsive" });
   }
   state.baseUrl = baseUrl;
   const baseOrigin = new URL(baseUrl).origin;

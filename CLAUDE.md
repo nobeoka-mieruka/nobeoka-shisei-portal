@@ -215,6 +215,19 @@ npm run build
 
 validate:dataがない場合は、必要性を確認して提案する。
 
+## ローカルのメモリ・プロセス管理
+
+詳細と計測結果は docs/local-memory-operations.md。
+
+・重い処理（build、test、audit:*、Playwright）の開始前に、利用可能メモリ6GB以上、Node.js・Playwrightの残存なしを確認する
+・ビルド・テスト・監査を同時に実行しない（1つずつ）
+・vite previewを起動するスクリプトは scripts/lib/managed-process.mjs を使い、終了時に子孫プロセスまで止める
+・監査の後に、プレビューサーバー、Playwright、監視プロセスが残っていないこと、ポートが解放されたことを確認する
+・残存プロセスを止めるときは、自分が起動したものだけを止める（Node.js、Chrome、Edge、Claude Codeを無条件に終了しない）
+・メモリ不足で停止した場合は自動で再試行せず、記録して原因を確認する
+・作業終了時に、残存プロセスとポートを確認する
+・メモリ保護機能、Node.jsのヒープ上限、仮想メモリの設定は変更しない
+
 ## Git・デプロイ
 
 ・秘密情報をGitHubへコミットしない
