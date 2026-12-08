@@ -9,6 +9,7 @@ import companyProfileLoaders from "virtual:company-profile-loaders";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
+import { CompanyFundFlowSection } from "../components/politicalFunds/CompanyFundFlowSection";
 import { formatJapaneseDate, toEraYearLabel } from "../config/site";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { COMPANY_VERIFICATION_LABELS } from "../lib/companyLabels";
@@ -224,6 +225,8 @@ function CompanyDetailView({ data }: { data: Load }) {
           ))}
         </ul>
       </SectionCard>
+
+      <CompanyFundFlowSection data={data} />
 
       <SectionCard title="明細（原本の該当ページ）">
         <ul className="space-y-2 text-sm">
