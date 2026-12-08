@@ -4,16 +4,17 @@
  * データはビルド時に企業ごとに計算した仮想モジュール（virtual:company-profile:<id>）から読み込む。
  */
 import { use } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import companyProfileLoaders from "virtual:company-profile-loaders";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
 import { formatJapaneseDate, toEraYearLabel } from "../config/site";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { COMPANY_VERIFICATION_LABELS, type CompanyProfileData, type CompanyTransactionRow } from "../lib/companyProfileData";
+import { COMPANY_VERIFICATION_LABELS } from "../lib/companyLabels";
+import type { CompanyProfileData, CompanyTransactionRow } from "../lib/companyProfileData";
 import { formatPoliticalFundYen } from "../lib/politicalFunds";
-import { getSeoForPath } from "../lib/seoDetail";
+import { notFound } from "../lib/seo";
 
 const linkClass =
   "underline decoration-1 underline-offset-2 text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -49,8 +50,9 @@ export function CompanyDetailPage() {
 }
 
 function CompanyDetailView({ data }: { data: Load }) {
-  const location = useLocation();
-  const seo = getSeoForPath(location.pathname);
+  const { id = "" } = useParams<{ id: string }>();
+  // SEO はビルド時に seoDetail の getSeoForPath で導出したもの（プリレンダリングと同一）。
+  const seo = data.kind === "company" ? data.seo : notFound(`/companies/${id}`, "企業が見つかりません");
   usePageTitle(seo);
 
   if (data.kind === "notFound") {

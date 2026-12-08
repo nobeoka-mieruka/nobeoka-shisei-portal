@@ -16,8 +16,10 @@ import type { PoliticalFundTransaction, PoliticalFundTransactionsFile } from "..
 import { politicalFundDataset } from "./politicalFundProfile";
 import { getPolitician, POLITICIAN_ROLE_LABELS } from "./politicalFundPoliticians";
 import { buildResultMeta, categoryOf, isConfirmed, isDonation, pageLink, type TransactionDataset } from "./politicalFundTransactions";
-
-export type CompanyVerificationStatus = "confirmed" | "unconfirmed" | "needs_review";
+import type { SeoResult } from "./seo";
+import { getSeoForPath } from "./seoDetail";
+import { COMPANY_VERIFICATION_LABELS, type CompanyVerificationStatus } from "./companyLabels";
+export { COMPANY_VERIFICATION_LABELS };
 
 export interface CompanyMasterEntry {
   id: string;
@@ -44,12 +46,6 @@ interface CompaniesFile {
   verifiedAt: string;
   companies: CompanyMasterEntry[];
 }
-
-export const COMPANY_VERIFICATION_LABELS: Record<CompanyVerificationStatus, string> = {
-  confirmed: "法人番号を確認済み",
-  unconfirmed: "法人番号は未確認",
-  needs_review: "法人番号の候補あり（要確認）",
-};
 
 const companies = (companiesFile as CompaniesFile).companies;
 const txFile = transactionsFile as unknown as PoliticalFundTransactionsFile;
@@ -96,6 +92,8 @@ export interface CompanyTransactionRow {
 
 export interface CompanyProfileData {
   kind: "company";
+  /** seoDetail の getSeoForPath(`/companies/${id}`) の結果（プリレンダリングと同じ導出）。 */
+  seo: SeoResult;
   company: CompanyMasterEntry;
   paid: AmountCount;
   donations: AmountCount;
@@ -189,6 +187,7 @@ export function buildCompanyProfile(id: string): CompanyProfileData | null {
   const meta = buildResultMeta(dataset(), items, excluded);
   return {
     kind: "company",
+    seo: getSeoForPath(`/companies/${id}`),
     company,
     paid,
     donations,
