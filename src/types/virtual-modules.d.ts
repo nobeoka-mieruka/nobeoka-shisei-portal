@@ -46,6 +46,12 @@ declare module "virtual:theme-aggregates" {
   export default data;
 }
 
+/** TASK-272：執行部の答弁一覧（collectExecutiveAnswers の結果をビルド時に計算）。 */
+declare module "virtual:executive-answers" {
+  const entries: ReturnType<typeof import("../lib/councilSpeeches").collectExecutiveAnswers>;
+  export default entries;
+}
+
 /** TASK-272：データ収録状況ページの、大きなデータを使う集計（ビルド時計算）。 */
 declare module "virtual:data-status-heavy" {
   const data: import("../lib/dataStatusHeavy").DataStatusHeavy;
