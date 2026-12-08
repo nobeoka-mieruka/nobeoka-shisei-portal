@@ -33,3 +33,15 @@ declare module "virtual:member-detail-loaders" {
   const loaders: Record<string, () => Promise<{ default: import("../lib/memberDetailData").MemberDetailData }>>;
   export default loaders;
 }
+
+/** TASK-265・266：vite.config.ts の companyProfilePlugin が生成する、企業ID → 企業別データの動的importの対応表。 */
+declare module "virtual:company-profile-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/companyProfileData").CompanyProfileData }>>;
+  export default loaders;
+}
+
+/** 企業一覧（/companies）のデータ。 */
+declare module "virtual:company-list" {
+  const data: import("../lib/companyProfileData").CompanyListData;
+  export default data;
+}

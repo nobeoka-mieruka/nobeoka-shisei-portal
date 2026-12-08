@@ -10,10 +10,10 @@
   },
   "counts": {
     "validateDataErrors": 0,
-    "validateDataWarnings": 39,
-    "openTasks": 11,
+    "validateDataWarnings": 38,
+    "openTasks": 12,
     "waitingOfficialSource": 0,
-    "humanActionRequired": 11,
+    "humanActionRequired": 12,
     "blocksRelease": 0,
     "byCategory": {
       "WAITING_OFFICIAL_SOURCE": 0,
@@ -225,6 +225,24 @@
       "relatedWarningFile": null
     },
     {
+      "id": "TASK-257",
+      "origin": "blocked-task",
+      "category": "MANUAL_REVIEW",
+      "categoryLabel": "人間による判断・照合が必要",
+      "citizenLabel": "追加確認中",
+      "title": "公式会議録検索システムの利用条件の確認（会議録全文検索の前提）",
+      "domain": "公式会議録検索システムの利用条件の確認",
+      "reason": "会議録検索システムには利用規約・robots.txt が無く、延岡市公式ホームページの方針は引用等を除く複製・転用に担当課への問い合わせを求めている（会議録への言及は無い）。本文を保存して全文検索に使うこと・本文を掲載することの可否が確認できないため、本文の大量取得は行っていない（2026-12-08確認）。",
+      "requiredAction": "needs_human_review",
+      "sourceCandidate": null,
+      "lastCheckedAt": "2026-12-08",
+      "priority": "medium",
+      "blocksRelease": false,
+      "blocksDataPublication": true,
+      "autoRecheck": false,
+      "relatedWarningFile": null
+    },
+    {
       "id": "WARN-councilSessions",
       "origin": "data-warning",
       "category": "ONSITE_CONFIRMATION",
@@ -303,26 +321,6 @@
       "relatedTaskId": null,
       "warningCount": 17,
       "warningFile": "archiveCrawlerState.json"
-    },
-    {
-      "id": "WARN-blockedTaskClassification",
-      "origin": "data-warning",
-      "category": "MANUAL_REVIEW",
-      "categoryLabel": "人間による判断・照合が必要",
-      "citizenLabel": "追加確認中",
-      "title": "blockedTaskClassification.json のwarning",
-      "domain": "blockedTaskClassification.json",
-      "reason": "TASKS.mdの「状態：BLOCKED」件数（12）と、本ファイルの未解決件数（11）が一致しません。両方を更新してください",
-      "requiredAction": null,
-      "sourceCandidate": null,
-      "lastCheckedAt": null,
-      "priority": "medium",
-      "blocksRelease": false,
-      "blocksDataPublication": true,
-      "autoRecheck": false,
-      "relatedTaskId": null,
-      "warningCount": 1,
-      "warningFile": "blockedTaskClassification.json"
     }
   ]
 }

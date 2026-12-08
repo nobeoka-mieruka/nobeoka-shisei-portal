@@ -28,6 +28,7 @@ import themesData from "../data/themes.json";
 import { mayorPressConferences } from "../data/mayorPressConferences";
 import politicalFundOrganizationsData from "../data/politicalFundOrganizations.json";
 import politicalFundReportsData from "../data/politicalFundReports.json";
+import companiesData from "../data/companies.json";
 import committeesData from "../data/committees.json";
 import archiveMayorsData from "../data/archiveMayors.json";
 import archiveMemberProfilesData from "../data/archiveMemberProfiles.json";
@@ -592,6 +593,28 @@ function politicalFundOrganizationSeo(id: string, options?: SeoOptions): SeoResu
   );
 }
 
+/** /companies/:id（TASK-266）。企業名と確認状態だけを使う（金額は説明文に入れない）。 */
+function companyDetailSeo(id: string, options?: SeoOptions): SeoResult {
+  const company = (companiesData as { companies: { id: string; officialName: string; corporateNumber: string | null }[] }).companies.find(
+    (c) => c.id === id,
+  );
+  if (!company) return notFound(`/companies/${id}`, "企業が見つかりません");
+  return makeResult(
+    {
+      path: `/companies/${id}`,
+      pageTitle: `${company.officialName}（政治資金収支報告書の取引先）`,
+      description: `${company.officialName}${company.corporateNumber ? `（法人番号 ${company.corporateNumber}）` : ""}について、政治資金収支報告書の明細に記載された取引を、原本の該当ページとあわせて企業ごとに整理しています。`,
+      breadcrumbs: [
+        { label: "ホーム", to: "/" },
+        { label: "政治資金収支報告書", to: "/political-funds" },
+        { label: "取引先（企業）", to: "/companies" },
+        { label: company.officialName },
+      ],
+    },
+    options,
+  );
+}
+
 /** /elections/:id */
 function electionDetailSeo(id: string, options?: SeoOptions): SeoResult {
   const election = electionResults.find((e) => e.id === id);
@@ -650,6 +673,7 @@ const BILL_VOTE_RE = /^\/bills\/votes\/([^/]+)$/;
 const COUNCIL_SESSION_RE = /^\/council-documents\/([^/]+)$/;
 const PRESS_CONFERENCE_RE = /^\/mayor\/press-conferences\/([^/]+)$/;
 const POLITICAL_FUND_ORGANIZATION_RE = /^\/political-funds\/([^/]+)$/;
+const COMPANY_DETAIL_RE = /^\/companies\/([^/]+)$/;
 const COMMITTEE_DETAIL_RE = /^\/committees\/([^/]+)$/;
 const ELECTION_DETAIL_RE = /^\/elections\/([^/]+)$/;
 const MAYOR_DETAIL_RE = /^\/mayors\/([^/]+)$/;
@@ -717,6 +741,9 @@ export function getSeoForPath(pathname: string, options?: SeoOptions): SeoResult
   if (politicalFundOrganizationMatch) {
     return politicalFundOrganizationSeo(safeDecodeURIComponent(politicalFundOrganizationMatch[1]), options);
   }
+
+  const companyDetailMatch = path.match(COMPANY_DETAIL_RE);
+  if (companyDetailMatch) return companyDetailSeo(safeDecodeURIComponent(companyDetailMatch[1]), options);
 
   const committeeDetailMatch = path.match(COMMITTEE_DETAIL_RE);
   if (committeeDetailMatch) return committeeDetailSeo(safeDecodeURIComponent(committeeDetailMatch[1]), options);

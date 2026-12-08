@@ -155,6 +155,42 @@ export function memberDetailPlugin(): Plugin {
 }
 
 /**
+ * TASK-265・266：企業プロフィール（src/lib/companyProfileData.ts）。
+ * 企業ごとの集計結果だけを `virtual:company-profile:<id>` に分け、`virtual:company-profile-loaders` が
+ * id → 動的import の対応表を持つ。一覧（/companies）は `virtual:company-list`。明細JSON全体をブラウザへ送らない。
+ */
+export function companyProfilePlugin(): Plugin {
+  type M = {
+    companyIds(): string[]
+    buildCompanyProfile(id: string): unknown
+    buildCompanyList(): unknown
+  }
+  const prefix = 'virtual:company-profile:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-company-profile',
+    sourceFile: 'src/lib/companyProfileData.ts',
+    match: (id) =>
+      id === 'virtual:company-profile-loaders'
+        ? ''
+        : id === 'virtual:company-list'
+          ? '#list'
+          : id.startsWith(prefix)
+            ? id.slice(prefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === '#list') return `export default ${JSON.stringify(m.buildCompanyList())}`
+      if (key === '') {
+        const entries = m
+          .companyIds()
+          .map((companyId) => `  ${JSON.stringify(companyId)}: () => import(${JSON.stringify(prefix + companyId)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildCompanyProfile(key))}`
+    },
+  })
+}
+
+/**
  * Phase108〜110：公開するJavaScriptに、src/data の内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK、
  * 監査用の generatedFrom・reviewedBy・_comment）を含めない。
  * リポジトリの src/data は変更しない（調査記録として残す）。ビルド時に import された JSON にだけ
@@ -183,5 +219,6 @@ export default defineConfig({
     homeSummaryPlugin(),
     questionsArchivePlugin(),
     memberDetailPlugin(),
+    companyProfilePlugin(),
   ],
 })
