@@ -81,6 +81,10 @@ const CORE_PAGES = [
   { path: "/finance", kind: "index" },
   { path: "/data-status", kind: "index" },
   { path: "/members/m01", kind: "member-detail" },
+  // 2026-12-08 追加：政治資金・公開資料検索の新しいページ（表・検索フォーム・折りたたみの表を含む）
+  { path: "/political-funds", kind: "index" },
+  { path: "/political-funds/search", kind: "index" },
+  { path: "/documents/search", kind: "index" },
 ];
 
 /** 監査対象ビューポート（full プリセット）。 */
