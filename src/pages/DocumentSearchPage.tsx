@@ -320,7 +320,7 @@ export function DocumentSearchPage() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="例：意見書、防災、人件費、令和6年"
           aria-label="公開資料検索のキーワード"
-          className={`w-full rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant ${linkClass}`}
+          className={`min-h-11 w-full rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant ${linkClass}`}
         />
         <div className="mt-3 flex flex-wrap gap-2">
           {EXAMPLE_KEYWORDS.map((k) => (
