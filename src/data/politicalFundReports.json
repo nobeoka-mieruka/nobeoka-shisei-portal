@@ -4043,14 +4043,33 @@
       "other": 0
     },
     "totalExpenditure": 905288,
-    "expenditureBreakdown": null,
+    "expenditureBreakdown": {
+      "personnelExpenses": 160000,
+      "utilityExpenses": 0,
+      "equipmentExpenses": 56506,
+      "officeExpenses": 307500,
+      "organizationActivityExpenses": 218282,
+      "electionExpenses": 0,
+      "publicationExpenses": 0,
+      "researchExpenses": 163000,
+      "donationsAndGrantsPaid": 0,
+      "other": 0
+    },
     "carriedOverToNextYear": 111609,
     "publishedDate": "2026-11-30",
     "sourceTitle": "自由民主党宮崎県延岡市第三支部 政治資金収支報告書（令和7年分）",
     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2025/seitou/documents/1085.pdf",
     "verifiedAt": "2026-12-08",
-    "notes": "収支の総括表（PDF2ページ）：収入総額1,016,897円（前年からの繰越額366,697円、本年の収入額650,200円）、支出総額905,288円、翌年への繰越額111,609円。収入項目別：個人の負担する党費又は会費100,200円（納入した人の数111人）、寄附は法人その他の団体からの寄附250,000円（個人・政治団体からの寄附、政党匿名寄附は0円）。受付印の日付は令和8年3月4日。資金管理団体の指定「無」（PDF1ページ）。交付金は自由民主党宮崎県支部連合会から300,000円（令和7年9月9日、PDF3ページ）。収入の内訳の合計は本年の収入額と一致。寄附・支出の明細（相手先）は未抽出。",
-    "publicationType": "定期公表"
+    "notes": "収支の総括表（PDF2ページ）：収入総額1,016,897円（前年からの繰越額366,697円、本年の収入額650,200円）、支出総額905,288円、翌年への繰越額111,609円。収入項目別：個人の負担する党費又は会費100,200円（納入した人の数111人）、寄附は法人その他の団体からの寄附250,000円（個人・政治団体からの寄附、政党匿名寄附は0円）。受付印の日付は令和8年3月4日。資金管理団体の指定「無」（PDF1ページ）。交付金は自由民主党宮崎県支部連合会から300,000円（令和7年9月9日、PDF3ページ）。収入の内訳の合計は本年の収入額と一致。支出の総括表（PDF5ページ）の費目別内訳を収録。寄附・交付金の明細は明細検索に収録（2026-12-08）。政治活動費の内訳はすべて「その他の支出」で、個別の支出先の記載はない。",
+    "publicationType": "定期公表",
+    "breakdownSourcePages": {
+      "income": [
+        2
+      ],
+      "expenditure": [
+        5
+      ]
+    }
   },
   {
     "id": "pfr-pf-org-034-r6",
@@ -4071,14 +4090,33 @@
       "other": 0
     },
     "totalExpenditure": 839471,
-    "expenditureBreakdown": null,
+    "expenditureBreakdown": {
+      "personnelExpenses": 254037,
+      "utilityExpenses": 0,
+      "equipmentExpenses": 102254,
+      "officeExpenses": 307500,
+      "organizationActivityExpenses": 97500,
+      "electionExpenses": 0,
+      "publicationExpenses": 0,
+      "researchExpenses": 78180,
+      "donationsAndGrantsPaid": 0,
+      "other": 0
+    },
     "carriedOverToNextYear": 366697,
     "publishedDate": "2025-11-28",
     "sourceTitle": "自由民主党宮崎県延岡市第三支部 政治資金収支報告書（令和6年分）",
     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2024/seitou/documents/1087.pdf",
     "verifiedAt": "2026-12-08",
-    "notes": "収支の総括表（PDF2ページ）：収入総額1,206,168円（前年からの繰越額658,368円、本年の収入額547,800円）、支出総額839,471円、翌年への繰越額366,697円。収入項目別：個人の負担する党費又は会費97,800円（納入した人の数111人）、寄附は法人その他の団体からの寄附250,000円（個人・政治団体からの寄附、政党匿名寄附は0円）。資金管理団体の指定「無」（PDF1ページ）。交付金は自由民主党宮崎県支部連合会から200,000円（令和6年12月10日、PDF3ページ）。収入の内訳の合計は本年の収入額と一致。寄附・支出の明細（相手先）は未抽出。",
-    "publicationType": "定期公表"
+    "notes": "収支の総括表（PDF2ページ）：収入総額1,206,168円（前年からの繰越額658,368円、本年の収入額547,800円）、支出総額839,471円、翌年への繰越額366,697円。収入項目別：個人の負担する党費又は会費97,800円（納入した人の数111人）、寄附は法人その他の団体からの寄附250,000円（個人・政治団体からの寄附、政党匿名寄附は0円）。資金管理団体の指定「無」（PDF1ページ）。交付金は自由民主党宮崎県支部連合会から200,000円（令和6年12月10日、PDF3ページ）。収入の内訳の合計は本年の収入額と一致。支出の総括表（PDF5ページ）の費目別内訳を収録。寄附・交付金の明細は明細検索に収録（2026-12-08）。政治活動費の内訳はすべて「その他の支出」で、個別の支出先の記載はない。",
+    "publicationType": "定期公表",
+    "breakdownSourcePages": {
+      "income": [
+        2
+      ],
+      "expenditure": [
+        5
+      ]
+    }
   },
   {
     "id": "pfr-pf-org-034-r5",
@@ -4099,13 +4137,32 @@
       "other": 0
     },
     "totalExpenditure": 450632,
-    "expenditureBreakdown": null,
+    "expenditureBreakdown": {
+      "personnelExpenses": 44775,
+      "utilityExpenses": 32509,
+      "equipmentExpenses": 69504,
+      "officeExpenses": 17694,
+      "organizationActivityExpenses": 242180,
+      "electionExpenses": 0,
+      "publicationExpenses": 0,
+      "researchExpenses": 43970,
+      "donationsAndGrantsPaid": 0,
+      "other": 0
+    },
     "carriedOverToNextYear": 658368,
     "publishedDate": "2024-11-29",
     "sourceTitle": "自由民主党宮崎県延岡市第三支部 政治資金収支報告書（令和5年分）",
     "sourceUrl": "https://www.pref.miyazaki.lg.jp/senkyo/kense/senkyo/seijishikin/public/teiki/2023/seitou/documents/1087.pdf",
     "verifiedAt": "2026-12-08",
-    "notes": "収支の総括表（PDF2ページ）：収入総額1,109,000円（前年からの繰越額0円、本年の収入額1,109,000円）、支出総額450,632円、翌年への繰越額658,368円。収入項目別：個人の負担する党費又は会費99,000円（納入した人の数111人）、寄附は法人その他の団体からの寄附750,000円（個人・政治団体からの寄附、政党匿名寄附は0円）。受付印の日付は令和6年3月22日。資金管理団体の指定「無」（PDF1ページ）。交付金は自由民主党宮崎県支部連合会から計260,000円（令和5年11月2日 60,000円・同年12月14日 200,000円、PDF3ページ）。収入の内訳の合計は本年の収入額と一致。寄附・支出の明細（相手先）は未抽出。",
-    "publicationType": "定期公表"
+    "notes": "収支の総括表（PDF2ページ）：収入総額1,109,000円（前年からの繰越額0円、本年の収入額1,109,000円）、支出総額450,632円、翌年への繰越額658,368円。収入項目別：個人の負担する党費又は会費99,000円（納入した人の数111人）、寄附は法人その他の団体からの寄附750,000円（個人・政治団体からの寄附、政党匿名寄附は0円）。受付印の日付は令和6年3月22日。資金管理団体の指定「無」（PDF1ページ）。交付金は自由民主党宮崎県支部連合会から計260,000円（令和5年11月2日 60,000円・同年12月14日 200,000円、PDF3ページ）。収入の内訳の合計は本年の収入額と一致。支出の総括表（PDF5ページ）の費目別内訳を収録。寄附・交付金の明細は明細検索に収録（2026-12-08）。政治活動費の内訳はすべて「その他の支出」で、個別の支出先の記載はない。",
+    "publicationType": "定期公表",
+    "breakdownSourcePages": {
+      "income": [
+        2
+      ],
+      "expenditure": [
+        5
+      ]
+    }
   }
 ]

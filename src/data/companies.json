@@ -308,6 +308,46 @@
       "verificationNote": "国税庁 法人番号公表サイトの商号・本店所在地（市区町村）が、収支報告書の原本の名称・住所（市区町村）と一致したため確認済みとしました。",
       "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=9350002004526",
       "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-017",
+      "officialName": "株式会社高浜工業",
+      "counterpartyNames": [
+        "有限会社高浜工業"
+      ],
+      "corporateNumber": "3350002013499",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [
+        "有限会社高浜工業"
+      ],
+      "verificationStatus": "confirmed",
+      "verificationNote": "収支報告書の記載「有限会社高浜工業」は、法人番号公表サイトで令和5年11月1日に「株式会社高浜工業」へ商号変更した同じ法人の旧商号と完全に一致します（フリガナ「タカハマコウギョウ」）。本店所在地（延岡市長浜町）は報告書の記載と町名まで一致し、所在地の変更履歴はありません。宮崎県内で「高浜工業」「高濱工業」の名称の法人はこの1社だけです。令和6・7年分の報告書は商号変更後も旧商号で記載しています（2026-12-08、所在地の番地は掲載しません）。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=3350002013499",
+      "checkedAt": "2026-12-08"
+    },
+    {
+      "id": "co-018",
+      "officialName": "矢野建設株式会社",
+      "counterpartyNames": [
+        "矢野建設株式会社"
+      ],
+      "corporateNumber": "1350001007099",
+      "corporationType": "株式会社",
+      "headOfficePrefecture": "宮崎県",
+      "headOfficeMunicipality": "延岡市",
+      "payeeMunicipalitiesInReports": [
+        "宮崎県延岡市"
+      ],
+      "formerNames": [],
+      "verificationStatus": "confirmed",
+      "verificationNote": "収支報告書の記載「矢野建設株式会社」が法人番号公表サイトの商号と完全に一致し（フリガナ「ヤノケンセツ」）、本店所在地（延岡市北方町）も報告書の記載と町名まで一致します。商号・所在地の変更履歴はありません。宮崎県内の類似名称（有限会社矢野建設〔国富町・串間市〕、矢野建設工業株式会社〔日向市〕）は法人格または所在地が異なります（2026-12-08、所在地の番地は掲載しません）。",
+      "sourceUrl": "https://www.houjin-bangou.nta.go.jp/henkorireki-johoto.html?selHouzinNo=1350001007099",
+      "checkedAt": "2026-12-08"
     }
   ]
 }
