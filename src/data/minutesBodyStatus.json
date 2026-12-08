@@ -1,0 +1,3330 @@
+{
+  "note": "延岡市議会 会議録検索システムの本文を、管理者の判断（2026-12-08）により当サイト内部で取得し、発言単位に機械的に分割した結果の件数。本文・発言者名は公開データに含めない。発言数・討論数・採決の宣告数は機械抽出で、人による原本照合はしていない。",
+  "method": "会議録検索システムの「ダウンロード」機能で1会議日ずつ取得（逐次・5秒以上の間隔）。発言は「○役職（氏名君）」の行で区切る。討論は議長が「討論に入ります」と宣告してから「討論を終わります」と述べるまでの議員の発言。採決の宣告は議長の発言中の「起立全員」「起立多数」「異議なしと認め」「記名投票」等。",
+  "retrievedThrough": "2026-12-08",
+  "totals": {
+    "ledgerDays": 666,
+    "fetchedDays": 662,
+    "agendaOnlyDays": 4,
+    "speeches": 58657,
+    "debates": 177
+  },
+  "agendaOnlyDays": [
+    "H160914A",
+    "H160915A",
+    "H160916A",
+    "H160928A"
+  ],
+  "days": {
+    "H120509A": {
+      "speechCount": 97,
+      "debateCount": 0,
+      "voteStatementCount": 33
+    },
+    "H120606A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H120613A": {
+      "speechCount": 71,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H120614A": {
+      "speechCount": 56,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H120615A": {
+      "speechCount": 36,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H120623A": {
+      "speechCount": 47,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "H120718A": {
+      "speechCount": 23,
+      "debateCount": 1,
+      "voteStatementCount": 5
+    },
+    "H120905A": {
+      "speechCount": 10,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H120912A": {
+      "speechCount": 80,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H120913A": {
+      "speechCount": 60,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H120914A": {
+      "speechCount": 55,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H120925A": {
+      "speechCount": 98,
+      "debateCount": 1,
+      "voteStatementCount": 22
+    },
+    "H121127A": {
+      "speechCount": 24,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H121205A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H121212A": {
+      "speechCount": 72,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H121213A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H121214A": {
+      "speechCount": 75,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H121215A": {
+      "speechCount": 11,
+      "debateCount": 1,
+      "voteStatementCount": 3
+    },
+    "H121222A": {
+      "speechCount": 70,
+      "debateCount": 1,
+      "voteStatementCount": 15
+    },
+    "H130306A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H130313A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H130314A": {
+      "speechCount": 68,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H130315A": {
+      "speechCount": 76,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H130316A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H130329A": {
+      "speechCount": 106,
+      "debateCount": 3,
+      "voteStatementCount": 17
+    },
+    "H130509A": {
+      "speechCount": 60,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H130510A": {
+      "speechCount": 49,
+      "debateCount": 0,
+      "voteStatementCount": 25
+    },
+    "H130605A": {
+      "speechCount": 62,
+      "debateCount": 1,
+      "voteStatementCount": 5
+    },
+    "H130612A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H130613A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H130614A": {
+      "speechCount": 30,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H130622A": {
+      "speechCount": 59,
+      "debateCount": 1,
+      "voteStatementCount": 13
+    },
+    "H130716A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H130904A": {
+      "speechCount": 8,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H130911A": {
+      "speechCount": 76,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H130912A": {
+      "speechCount": 64,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H130913A": {
+      "speechCount": 65,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H130921A": {
+      "speechCount": 59,
+      "debateCount": 1,
+      "voteStatementCount": 13
+    },
+    "H131204A": {
+      "speechCount": 16,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H131211A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H131212A": {
+      "speechCount": 63,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H131213A": {
+      "speechCount": 56,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H131221A": {
+      "speechCount": 73,
+      "debateCount": 3,
+      "voteStatementCount": 15
+    },
+    "H140207A": {
+      "speechCount": 23,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "H140305A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H140312A": {
+      "speechCount": 46,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140313A": {
+      "speechCount": 2,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140314A": {
+      "speechCount": 58,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140315A": {
+      "speechCount": 102,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H140328A": {
+      "speechCount": 108,
+      "debateCount": 9,
+      "voteStatementCount": 17
+    },
+    "H140508A": {
+      "speechCount": 99,
+      "debateCount": 0,
+      "voteStatementCount": 39
+    },
+    "H140604A": {
+      "speechCount": 27,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H140611A": {
+      "speechCount": 95,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140612A": {
+      "speechCount": 72,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140613A": {
+      "speechCount": 64,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140620A": {
+      "speechCount": 59,
+      "debateCount": 0,
+      "voteStatementCount": 17
+    },
+    "H140903A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H140910A": {
+      "speechCount": 79,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140911A": {
+      "speechCount": 76,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H140912A": {
+      "speechCount": 75,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H140924A": {
+      "speechCount": 66,
+      "debateCount": 1,
+      "voteStatementCount": 18
+    },
+    "H141203A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H141210A": {
+      "speechCount": 74,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H141211A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H141212A": {
+      "speechCount": 56,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H141220A": {
+      "speechCount": 96,
+      "debateCount": 2,
+      "voteStatementCount": 24
+    },
+    "H150128A": {
+      "speechCount": 39,
+      "debateCount": 0,
+      "voteStatementCount": 7
+    },
+    "H150304A": {
+      "speechCount": 10,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H150311A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150312A": {
+      "speechCount": 54,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150313A": {
+      "speechCount": 58,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150314A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H150327A": {
+      "speechCount": 115,
+      "debateCount": 2,
+      "voteStatementCount": 22
+    },
+    "H150512A": {
+      "speechCount": 30,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H150513A": {
+      "speechCount": 69,
+      "debateCount": 0,
+      "voteStatementCount": 29
+    },
+    "H150609A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H150616A": {
+      "speechCount": 84,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H150617A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150618A": {
+      "speechCount": 55,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150625A": {
+      "speechCount": 72,
+      "debateCount": 1,
+      "voteStatementCount": 14
+    },
+    "H150902A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H150909A": {
+      "speechCount": 68,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150910A": {
+      "speechCount": 77,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H150911A": {
+      "speechCount": 65,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H150922A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 15
+    },
+    "H151128A": {
+      "speechCount": 27,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "H151209A": {
+      "speechCount": 64,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H151210A": {
+      "speechCount": 60,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H151211A": {
+      "speechCount": 80,
+      "debateCount": 0,
+      "voteStatementCount": 9
+    },
+    "H151219A": {
+      "speechCount": 55,
+      "debateCount": 1,
+      "voteStatementCount": 13
+    },
+    "H160126A": {
+      "speechCount": 18,
+      "debateCount": 1,
+      "voteStatementCount": 4
+    },
+    "H160302A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H160309A": {
+      "speechCount": 40,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H160310A": {
+      "speechCount": 58,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H160311A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H160312A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H160324A": {
+      "speechCount": 90,
+      "debateCount": 2,
+      "voteStatementCount": 15
+    },
+    "H160426A": {
+      "speechCount": 37,
+      "debateCount": 2,
+      "voteStatementCount": 8
+    },
+    "H160511A": {
+      "speechCount": 59,
+      "debateCount": 0,
+      "voteStatementCount": 22
+    },
+    "H160607A": {
+      "speechCount": 23,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H160614A": {
+      "speechCount": 81,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H160615A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H160616A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H160618A": {
+      "speechCount": 15,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H160623A": {
+      "speechCount": 51,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H160907A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H161130A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H161207A": {
+      "speechCount": 84,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H161208A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H161209A": {
+      "speechCount": 68,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H161217A": {
+      "speechCount": 93,
+      "debateCount": 3,
+      "voteStatementCount": 24
+    },
+    "H170128A": {
+      "speechCount": 15,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H170301A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H170308A": {
+      "speechCount": 44,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170309A": {
+      "speechCount": 55,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170310A": {
+      "speechCount": 86,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H170311A": {
+      "speechCount": 6,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170314A": {
+      "speechCount": 15,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H170324A": {
+      "speechCount": 106,
+      "debateCount": 3,
+      "voteStatementCount": 16
+    },
+    "H170510A": {
+      "speechCount": 70,
+      "debateCount": 0,
+      "voteStatementCount": 17
+    },
+    "H170511A": {
+      "speechCount": 43,
+      "debateCount": 0,
+      "voteStatementCount": 22
+    },
+    "H170606A": {
+      "speechCount": 58,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H170614A": {
+      "speechCount": 65,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170615A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170616A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H170624A": {
+      "speechCount": 73,
+      "debateCount": 1,
+      "voteStatementCount": 18
+    },
+    "H170907A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H170914A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170915A": {
+      "speechCount": 63,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H170916A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H170928A": {
+      "speechCount": 53,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "H171129A": {
+      "speechCount": 26,
+      "debateCount": 1,
+      "voteStatementCount": 6
+    },
+    "H171206A": {
+      "speechCount": 86,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H171207A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H171208A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H171216A": {
+      "speechCount": 96,
+      "debateCount": 2,
+      "voteStatementCount": 21
+    },
+    "H180208A": {
+      "speechCount": 34,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "H180228A": {
+      "speechCount": 36,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H180307A": {
+      "speechCount": 70,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180308A": {
+      "speechCount": 81,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180309A": {
+      "speechCount": 68,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180310A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180314A": {
+      "speechCount": 22,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H180323A": {
+      "speechCount": 110,
+      "debateCount": 4,
+      "voteStatementCount": 18
+    },
+    "H180509A": {
+      "speechCount": 82,
+      "debateCount": 0,
+      "voteStatementCount": 31
+    },
+    "H180605A": {
+      "speechCount": 34,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H180613A": {
+      "speechCount": 69,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180614A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180615A": {
+      "speechCount": 72,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180616A": {
+      "speechCount": 90,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180626A": {
+      "speechCount": 87,
+      "debateCount": 3,
+      "voteStatementCount": 26
+    },
+    "H180731A": {
+      "speechCount": 36,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "H180905A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H180912A": {
+      "speechCount": 76,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180913A": {
+      "speechCount": 87,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180914A": {
+      "speechCount": 60,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H180915A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H180926A": {
+      "speechCount": 111,
+      "debateCount": 0,
+      "voteStatementCount": 27
+    },
+    "H181030A": {
+      "speechCount": 28,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H181128A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H181205A": {
+      "speechCount": 74,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H181206A": {
+      "speechCount": 73,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H181207A": {
+      "speechCount": 79,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H181208A": {
+      "speechCount": 30,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H181218A": {
+      "speechCount": 116,
+      "debateCount": 3,
+      "voteStatementCount": 22
+    },
+    "H190227A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190306A": {
+      "speechCount": 79,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H190307A": {
+      "speechCount": 69,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H190308A": {
+      "speechCount": 68,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H190309A": {
+      "speechCount": 71,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190312A": {
+      "speechCount": 24,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H190322A": {
+      "speechCount": 144,
+      "debateCount": 3,
+      "voteStatementCount": 27
+    },
+    "H190509A": {
+      "speechCount": 30,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190510A": {
+      "speechCount": 54,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H190605A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190612A": {
+      "speechCount": 88,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190613A": {
+      "speechCount": 78,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H190614A": {
+      "speechCount": 82,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H190622A": {
+      "speechCount": 68,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H190731A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190904A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190911A": {
+      "speechCount": 161,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190912A": {
+      "speechCount": 160,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H190913A": {
+      "speechCount": 187,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H190925A": {
+      "speechCount": 72,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H191119A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H191127A": {
+      "speechCount": 169,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H191128A": {
+      "speechCount": 196,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H191129A": {
+      "speechCount": 161,
+      "debateCount": 0,
+      "voteStatementCount": 11
+    },
+    "H191217A": {
+      "speechCount": 75,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H200226A": {
+      "speechCount": 15,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H200304A": {
+      "speechCount": 170,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200305A": {
+      "speechCount": 148,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200306A": {
+      "speechCount": 163,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200307A": {
+      "speechCount": 8,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200319A": {
+      "speechCount": 102,
+      "debateCount": 2,
+      "voteStatementCount": 16
+    },
+    "H200502A": {
+      "speechCount": 81,
+      "debateCount": 0,
+      "voteStatementCount": 28
+    },
+    "H200603A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200610A": {
+      "speechCount": 145,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H200611A": {
+      "speechCount": 146,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200612A": {
+      "speechCount": 153,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H200620A": {
+      "speechCount": 71,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H200903A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H200910A": {
+      "speechCount": 143,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H200911A": {
+      "speechCount": 113,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H200912A": {
+      "speechCount": 111,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H200924A": {
+      "speechCount": 76,
+      "debateCount": 0,
+      "voteStatementCount": 20
+    },
+    "H201202A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H201209A": {
+      "speechCount": 136,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H201210A": {
+      "speechCount": 156,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H201211A": {
+      "speechCount": 147,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H201219A": {
+      "speechCount": 84,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "H210224A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H210303A": {
+      "speechCount": 131,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210304A": {
+      "speechCount": 145,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210305A": {
+      "speechCount": 128,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210306A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H210317A": {
+      "speechCount": 5,
+      "debateCount": 0,
+      "voteStatementCount": 0
+    },
+    "H210318A": {
+      "speechCount": 118,
+      "debateCount": 4,
+      "voteStatementCount": 16
+    },
+    "H210507A": {
+      "speechCount": 81,
+      "debateCount": 0,
+      "voteStatementCount": 17
+    },
+    "H210508A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H210529A": {
+      "speechCount": 42,
+      "debateCount": 1,
+      "voteStatementCount": 3
+    },
+    "H210609A": {
+      "speechCount": 133,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210610A": {
+      "speechCount": 112,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210611A": {
+      "speechCount": 140,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H210619A": {
+      "speechCount": 59,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "H210727A": {
+      "speechCount": 23,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H210901A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H210908A": {
+      "speechCount": 168,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210909A": {
+      "speechCount": 135,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H210910A": {
+      "speechCount": 111,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H210918A": {
+      "speechCount": 53,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "H211130A": {
+      "speechCount": 24,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H211208A": {
+      "speechCount": 140,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H211209A": {
+      "speechCount": 175,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H211210A": {
+      "speechCount": 124,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H211218A": {
+      "speechCount": 86,
+      "debateCount": 1,
+      "voteStatementCount": 19
+    },
+    "H220209A": {
+      "speechCount": 32,
+      "debateCount": 0,
+      "voteStatementCount": 7
+    },
+    "H220302A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H220309A": {
+      "speechCount": 142,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H220310A": {
+      "speechCount": 123,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H220311A": {
+      "speechCount": 142,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H220312A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H220326A": {
+      "speechCount": 93,
+      "debateCount": 2,
+      "voteStatementCount": 13
+    },
+    "H220511A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 22
+    },
+    "H220609A": {
+      "speechCount": 35,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H220616A": {
+      "speechCount": 128,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H220617A": {
+      "speechCount": 117,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H220624A": {
+      "speechCount": 75,
+      "debateCount": 1,
+      "voteStatementCount": 15
+    },
+    "H220810A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H220831A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H220907A": {
+      "speechCount": 139,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H220908A": {
+      "speechCount": 191,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H220909A": {
+      "speechCount": 139,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H220915A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H220917A": {
+      "speechCount": 52,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "H221130A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 11
+    },
+    "H221207A": {
+      "speechCount": 139,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H221208A": {
+      "speechCount": 148,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H221209A": {
+      "speechCount": 135,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H221215A": {
+      "speechCount": 6,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H221217A": {
+      "speechCount": 103,
+      "debateCount": 0,
+      "voteStatementCount": 25
+    },
+    "H230210A": {
+      "speechCount": 26,
+      "debateCount": 1,
+      "voteStatementCount": 5
+    },
+    "H230301A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H230308A": {
+      "speechCount": 126,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H230309A": {
+      "speechCount": 134,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H230310A": {
+      "speechCount": 85,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H230311A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H230325A": {
+      "speechCount": 135,
+      "debateCount": 3,
+      "voteStatementCount": 20
+    },
+    "H230512A": {
+      "speechCount": 40,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "H230513A": {
+      "speechCount": 44,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "H230614A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H230621A": {
+      "speechCount": 143,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H230622A": {
+      "speechCount": 153,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H230623A": {
+      "speechCount": 119,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H230629A": {
+      "speechCount": 17,
+      "debateCount": 1,
+      "voteStatementCount": 2
+    },
+    "H230706A": {
+      "speechCount": 108,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H230906A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H230913A": {
+      "speechCount": 182,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H230914A": {
+      "speechCount": 166,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H230915A": {
+      "speechCount": 141,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H230927A": {
+      "speechCount": 75,
+      "debateCount": 0,
+      "voteStatementCount": 15
+    },
+    "H231129A": {
+      "speechCount": 18,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H231206A": {
+      "speechCount": 160,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H231207A": {
+      "speechCount": 153,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H231208A": {
+      "speechCount": 140,
+      "debateCount": 0,
+      "voteStatementCount": 9
+    },
+    "H231216A": {
+      "speechCount": 82,
+      "debateCount": 0,
+      "voteStatementCount": 21
+    },
+    "H240228A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H240306A": {
+      "speechCount": 153,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240307A": {
+      "speechCount": 172,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240308A": {
+      "speechCount": 176,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240309A": {
+      "speechCount": 10,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H240322A": {
+      "speechCount": 88,
+      "debateCount": 2,
+      "voteStatementCount": 14
+    },
+    "H240507A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 20
+    },
+    "H240604A": {
+      "speechCount": 18,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H240612A": {
+      "speechCount": 160,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240613A": {
+      "speechCount": 127,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240614A": {
+      "speechCount": 127,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H240622A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H240904A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H240911A": {
+      "speechCount": 201,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240912A": {
+      "speechCount": 137,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H240913A": {
+      "speechCount": 168,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H240924A": {
+      "speechCount": 66,
+      "debateCount": 1,
+      "voteStatementCount": 17
+    },
+    "H241113A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H241204A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H241211A": {
+      "speechCount": 154,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H241212A": {
+      "speechCount": 128,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H241213A": {
+      "speechCount": 164,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H241221A": {
+      "speechCount": 63,
+      "debateCount": 0,
+      "voteStatementCount": 17
+    },
+    "H250226A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H250305A": {
+      "speechCount": 112,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250306A": {
+      "speechCount": 144,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250307A": {
+      "speechCount": 180,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H250308A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H250318A": {
+      "speechCount": 6,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250321A": {
+      "speechCount": 135,
+      "debateCount": 3,
+      "voteStatementCount": 21
+    },
+    "H250325A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H250508A": {
+      "speechCount": 52,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "H250509A": {
+      "speechCount": 38,
+      "debateCount": 0,
+      "voteStatementCount": 15
+    },
+    "H250603A": {
+      "speechCount": 27,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H250611A": {
+      "speechCount": 203,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250612A": {
+      "speechCount": 137,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250613A": {
+      "speechCount": 157,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H250621A": {
+      "speechCount": 50,
+      "debateCount": 0,
+      "voteStatementCount": 10
+    },
+    "H250628A": {
+      "speechCount": 16,
+      "debateCount": 1,
+      "voteStatementCount": 3
+    },
+    "H250903A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H250910A": {
+      "speechCount": 144,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250911A": {
+      "speechCount": 146,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H250912A": {
+      "speechCount": 174,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H250918A": {
+      "speechCount": 5,
+      "debateCount": 0,
+      "voteStatementCount": 0
+    },
+    "H250924A": {
+      "speechCount": 44,
+      "debateCount": 0,
+      "voteStatementCount": 9
+    },
+    "H251203A": {
+      "speechCount": 24,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "H251210A": {
+      "speechCount": 135,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H251211A": {
+      "speechCount": 170,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H251212A": {
+      "speechCount": 174,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H251220A": {
+      "speechCount": 70,
+      "debateCount": 0,
+      "voteStatementCount": 15
+    },
+    "H260207A": {
+      "speechCount": 16,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H260225A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H260304A": {
+      "speechCount": 149,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260305A": {
+      "speechCount": 154,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260306A": {
+      "speechCount": 121,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260307A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H260319A": {
+      "speechCount": 75,
+      "debateCount": 3,
+      "voteStatementCount": 10
+    },
+    "H260508A": {
+      "speechCount": 58,
+      "debateCount": 0,
+      "voteStatementCount": 18
+    },
+    "H260602A": {
+      "speechCount": 22,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H260610A": {
+      "speechCount": 132,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260611A": {
+      "speechCount": 102,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260612A": {
+      "speechCount": 120,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H260620A": {
+      "speechCount": 67,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "H260902A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "H260909A": {
+      "speechCount": 123,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260910A": {
+      "speechCount": 111,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H260911A": {
+      "speechCount": 131,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H260922A": {
+      "speechCount": 86,
+      "debateCount": 3,
+      "voteStatementCount": 18
+    },
+    "H261202A": {
+      "speechCount": 22,
+      "debateCount": 0,
+      "voteStatementCount": 7
+    },
+    "H261209A": {
+      "speechCount": 75,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H261210A": {
+      "speechCount": 101,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H261211A": {
+      "speechCount": 115,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H261219A": {
+      "speechCount": 77,
+      "debateCount": 0,
+      "voteStatementCount": 17
+    },
+    "H270303A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H270310A": {
+      "speechCount": 173,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270311A": {
+      "speechCount": 103,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270312A": {
+      "speechCount": 170,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270313A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270319A": {
+      "speechCount": 6,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270326A": {
+      "speechCount": 113,
+      "debateCount": 2,
+      "voteStatementCount": 17
+    },
+    "H270519A": {
+      "speechCount": 31,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H270520A": {
+      "speechCount": 48,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "H270615A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H270623A": {
+      "speechCount": 116,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270624A": {
+      "speechCount": 156,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270625A": {
+      "speechCount": 119,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H270630A": {
+      "speechCount": 10,
+      "debateCount": 1,
+      "voteStatementCount": 2
+    },
+    "H270703A": {
+      "speechCount": 92,
+      "debateCount": 4,
+      "voteStatementCount": 12
+    },
+    "H270901A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H270908A": {
+      "speechCount": 155,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H270909A": {
+      "speechCount": 148,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H270910A": {
+      "speechCount": 139,
+      "debateCount": 0,
+      "voteStatementCount": 7
+    },
+    "H270918A": {
+      "speechCount": 66,
+      "debateCount": 1,
+      "voteStatementCount": 14
+    },
+    "H271124A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H271201A": {
+      "speechCount": 106,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H271202A": {
+      "speechCount": 130,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H271203A": {
+      "speechCount": 135,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H271210A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "H271221A": {
+      "speechCount": 73,
+      "debateCount": 3,
+      "voteStatementCount": 17
+    },
+    "H280301A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H280308A": {
+      "speechCount": 151,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280309A": {
+      "speechCount": 84,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280310A": {
+      "speechCount": 325,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H280311A": {
+      "speechCount": 15,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H280316A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280324A": {
+      "speechCount": 111,
+      "debateCount": 3,
+      "voteStatementCount": 16
+    },
+    "H280509A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H280606A": {
+      "speechCount": 38,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H280614A": {
+      "speechCount": 228,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280615A": {
+      "speechCount": 263,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280616A": {
+      "speechCount": 184,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H280620A": {
+      "speechCount": 5,
+      "debateCount": 0,
+      "voteStatementCount": 0
+    },
+    "H280624A": {
+      "speechCount": 52,
+      "debateCount": 0,
+      "voteStatementCount": 10
+    },
+    "H280830A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H280906A": {
+      "speechCount": 291,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280907A": {
+      "speechCount": 212,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H280908A": {
+      "speechCount": 244,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H280916A": {
+      "speechCount": 54,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "H281129A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H281206A": {
+      "speechCount": 241,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H281207A": {
+      "speechCount": 247,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H281208A": {
+      "speechCount": 169,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H281212A": {
+      "speechCount": 5,
+      "debateCount": 0,
+      "voteStatementCount": 0
+    },
+    "H281216A": {
+      "speechCount": 53,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "H290228A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H290307A": {
+      "speechCount": 184,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290308A": {
+      "speechCount": 91,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290309A": {
+      "speechCount": 348,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290310A": {
+      "speechCount": 8,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H290324A": {
+      "speechCount": 99,
+      "debateCount": 2,
+      "voteStatementCount": 17
+    },
+    "H290509A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H290510A": {
+      "speechCount": 39,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "H290605A": {
+      "speechCount": 49,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H290613A": {
+      "speechCount": 256,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290614A": {
+      "speechCount": 229,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290615A": {
+      "speechCount": 216,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H290623A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 9
+    },
+    "H290829A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H290905A": {
+      "speechCount": 303,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290906A": {
+      "speechCount": 282,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H290907A": {
+      "speechCount": 263,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H290915A": {
+      "speechCount": 47,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "H290929A": {
+      "speechCount": 20,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "H291128A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H291205A": {
+      "speechCount": 199,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H291206A": {
+      "speechCount": 211,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H291207A": {
+      "speechCount": 170,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H291215A": {
+      "speechCount": 86,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "H300209A": {
+      "speechCount": 16,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H300227A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H300306A": {
+      "speechCount": 179,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H300307A": {
+      "speechCount": 122,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H300308A": {
+      "speechCount": 352,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H300309A": {
+      "speechCount": 10,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H300322A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H300326A": {
+      "speechCount": 103,
+      "debateCount": 0,
+      "voteStatementCount": 20
+    },
+    "H300509A": {
+      "speechCount": 69,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "H300604A": {
+      "speechCount": 23,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H300612A": {
+      "speechCount": 216,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H300613A": {
+      "speechCount": 220,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H300614A": {
+      "speechCount": 201,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H300622A": {
+      "speechCount": 69,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "H300828A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H300904A": {
+      "speechCount": 262,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H300905A": {
+      "speechCount": 166,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H300906A": {
+      "speechCount": 183,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "H300914A": {
+      "speechCount": 77,
+      "debateCount": 0,
+      "voteStatementCount": 17
+    },
+    "H301001A": {
+      "speechCount": 10,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "H301127A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H301204A": {
+      "speechCount": 202,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H301205A": {
+      "speechCount": 255,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "H301206A": {
+      "speechCount": 225,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "H301214A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 11
+    },
+    "H301226A": {
+      "speechCount": 13,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R010516A": {
+      "speechCount": 40,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R010517A": {
+      "speechCount": 43,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "R010617A": {
+      "speechCount": 36,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R010625A": {
+      "speechCount": 186,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R010626A": {
+      "speechCount": 235,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R010627A": {
+      "speechCount": 188,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R010705A": {
+      "speechCount": 44,
+      "debateCount": 0,
+      "voteStatementCount": 7
+    },
+    "R010827A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R010903A": {
+      "speechCount": 284,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R010904A": {
+      "speechCount": 183,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R010905A": {
+      "speechCount": 231,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R010913A": {
+      "speechCount": 62,
+      "debateCount": 3,
+      "voteStatementCount": 14
+    },
+    "R010926A": {
+      "speechCount": 8,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R010930A": {
+      "speechCount": 38,
+      "debateCount": 5,
+      "voteStatementCount": 9
+    },
+    "R011118A": {
+      "speechCount": 28,
+      "debateCount": 2,
+      "voteStatementCount": 5
+    },
+    "R011126A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R011203A": {
+      "speechCount": 216,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R011204A": {
+      "speechCount": 157,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R011205A": {
+      "speechCount": 184,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R011213A": {
+      "speechCount": 43,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "R020225A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R020303A": {
+      "speechCount": 146,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020304A": {
+      "speechCount": 63,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020305A": {
+      "speechCount": 212,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020306A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R020318A": {
+      "speechCount": 116,
+      "debateCount": 2,
+      "voteStatementCount": 21
+    },
+    "R020508A": {
+      "speechCount": 90,
+      "debateCount": 0,
+      "voteStatementCount": 29
+    },
+    "R020609A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R020616A": {
+      "speechCount": 226,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020617A": {
+      "speechCount": 77,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R020618A": {
+      "speechCount": 6,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020625A": {
+      "speechCount": 64,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "R020901A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R020908A": {
+      "speechCount": 3,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R020914A": {
+      "speechCount": 264,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020915A": {
+      "speechCount": 208,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R020916A": {
+      "speechCount": 200,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R020918A": {
+      "speechCount": 36,
+      "debateCount": 0,
+      "voteStatementCount": 10
+    },
+    "R021002A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "R021130A": {
+      "speechCount": 26,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R021208A": {
+      "speechCount": 219,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R021209A": {
+      "speechCount": 208,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R021210A": {
+      "speechCount": 251,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R021218A": {
+      "speechCount": 75,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "R030210A": {
+      "speechCount": 35,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R030224A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R030302A": {
+      "speechCount": 169,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R030303A": {
+      "speechCount": 93,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R030304A": {
+      "speechCount": 168,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R030305A": {
+      "speechCount": 8,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R030324A": {
+      "speechCount": 77,
+      "debateCount": 0,
+      "voteStatementCount": 15
+    },
+    "R030329A": {
+      "speechCount": 33,
+      "debateCount": 6,
+      "voteStatementCount": 3
+    },
+    "R030506A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "R030507A": {
+      "speechCount": 37,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "R030608A": {
+      "speechCount": 54,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R030615A": {
+      "speechCount": 217,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R030616A": {
+      "speechCount": 301,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R030617A": {
+      "speechCount": 258,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R030625A": {
+      "speechCount": 61,
+      "debateCount": 4,
+      "voteStatementCount": 15
+    },
+    "R030831A": {
+      "speechCount": 20,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "R030907A": {
+      "speechCount": 155,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R030908A": {
+      "speechCount": 185,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R030909A": {
+      "speechCount": 221,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R030913A": {
+      "speechCount": 15,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R030917A": {
+      "speechCount": 54,
+      "debateCount": 0,
+      "voteStatementCount": 9
+    },
+    "R031001A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "R031130A": {
+      "speechCount": 19,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R031207A": {
+      "speechCount": 163,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R031208A": {
+      "speechCount": 174,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R031209A": {
+      "speechCount": 171,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R031217A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "R031228A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R040128A": {
+      "speechCount": 19,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R040209A": {
+      "speechCount": 25,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R040301A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R040308A": {
+      "speechCount": 146,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R040309A": {
+      "speechCount": 93,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R040310A": {
+      "speechCount": 201,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R040311A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R040325A": {
+      "speechCount": 80,
+      "debateCount": 1,
+      "voteStatementCount": 13
+    },
+    "R040405A": {
+      "speechCount": 21,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R040509A": {
+      "speechCount": 61,
+      "debateCount": 0,
+      "voteStatementCount": 19
+    },
+    "R040610A": {
+      "speechCount": 45,
+      "debateCount": 0,
+      "voteStatementCount": 6
+    },
+    "R040621A": {
+      "speechCount": 173,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R040622A": {
+      "speechCount": 188,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R040623A": {
+      "speechCount": 232,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R040628A": {
+      "speechCount": 5,
+      "debateCount": 0,
+      "voteStatementCount": 0
+    },
+    "R040701A": {
+      "speechCount": 46,
+      "debateCount": 1,
+      "voteStatementCount": 12
+    },
+    "R040729A": {
+      "speechCount": 45,
+      "debateCount": 2,
+      "voteStatementCount": 11
+    },
+    "R040826A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R040906A": {
+      "speechCount": 183,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R040907A": {
+      "speechCount": 156,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R040908A": {
+      "speechCount": 144,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R040916A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 11
+    },
+    "R040930A": {
+      "speechCount": 14,
+      "debateCount": 1,
+      "voteStatementCount": 6
+    },
+    "R041011A": {
+      "speechCount": 21,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R041125A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R041206A": {
+      "speechCount": 132,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R041207A": {
+      "speechCount": 151,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R041208A": {
+      "speechCount": 164,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R041216A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "R050224A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R050307A": {
+      "speechCount": 118,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R050308A": {
+      "speechCount": 51,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R050309A": {
+      "speechCount": 197,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R050310A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R050324A": {
+      "speechCount": 82,
+      "debateCount": 1,
+      "voteStatementCount": 15
+    },
+    "R050328A": {
+      "speechCount": 22,
+      "debateCount": 2,
+      "voteStatementCount": 4
+    },
+    "R050515A": {
+      "speechCount": 30,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R050516A": {
+      "speechCount": 43,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "R050530A": {
+      "speechCount": 19,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R050616A": {
+      "speechCount": 34,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R050627A": {
+      "speechCount": 170,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R050628A": {
+      "speechCount": 156,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R050629A": {
+      "speechCount": 162,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R050707A": {
+      "speechCount": 79,
+      "debateCount": 14,
+      "voteStatementCount": 11
+    },
+    "R050711A": {
+      "speechCount": 70,
+      "debateCount": 7,
+      "voteStatementCount": 5
+    },
+    "R050714A": {
+      "speechCount": 14,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R050731A": {
+      "speechCount": 51,
+      "debateCount": 3,
+      "voteStatementCount": 4
+    },
+    "R050825A": {
+      "speechCount": 17,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R050905A": {
+      "speechCount": 245,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R050906A": {
+      "speechCount": 186,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R050907A": {
+      "speechCount": 180,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R050915A": {
+      "speechCount": 50,
+      "debateCount": 0,
+      "voteStatementCount": 10
+    },
+    "R050929A": {
+      "speechCount": 57,
+      "debateCount": 9,
+      "voteStatementCount": 9
+    },
+    "R051124A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R051205A": {
+      "speechCount": 239,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R051206A": {
+      "speechCount": 219,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R051207A": {
+      "speechCount": 263,
+      "debateCount": 0,
+      "voteStatementCount": 10
+    },
+    "R051215A": {
+      "speechCount": 62,
+      "debateCount": 0,
+      "voteStatementCount": 11
+    },
+    "R060222A": {
+      "speechCount": 19,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R060305A": {
+      "speechCount": 164,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R060306A": {
+      "speechCount": 102,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R060307A": {
+      "speechCount": 193,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R060308A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R060322A": {
+      "speechCount": 88,
+      "debateCount": 2,
+      "voteStatementCount": 14
+    },
+    "R060507A": {
+      "speechCount": 78,
+      "debateCount": 0,
+      "voteStatementCount": 24
+    },
+    "R060529A": {
+      "speechCount": 18,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R060614A": {
+      "speechCount": 41,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R060625A": {
+      "speechCount": 237,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R060626A": {
+      "speechCount": 242,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R060627A": {
+      "speechCount": 254,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R060708A": {
+      "speechCount": 95,
+      "debateCount": 4,
+      "voteStatementCount": 14
+    },
+    "R060902A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R060911A": {
+      "speechCount": 283,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R060912A": {
+      "speechCount": 231,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R060913A": {
+      "speechCount": 228,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R060920A": {
+      "speechCount": 84,
+      "debateCount": 0,
+      "voteStatementCount": 18
+    },
+    "R061004A": {
+      "speechCount": 66,
+      "debateCount": 2,
+      "voteStatementCount": 12
+    },
+    "R061122A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R061203A": {
+      "speechCount": 182,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R061204A": {
+      "speechCount": 248,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R061205A": {
+      "speechCount": 190,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R061213A": {
+      "speechCount": 88,
+      "debateCount": 2,
+      "voteStatementCount": 9
+    },
+    "R070121A": {
+      "speechCount": 23,
+      "debateCount": 0,
+      "voteStatementCount": 4
+    },
+    "R070221A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R070304A": {
+      "speechCount": 126,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070305A": {
+      "speechCount": 99,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070306A": {
+      "speechCount": 247,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070307A": {
+      "speechCount": 8,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R070321A": {
+      "speechCount": 106,
+      "debateCount": 0,
+      "voteStatementCount": 13
+    },
+    "R070508A": {
+      "speechCount": 51,
+      "debateCount": 0,
+      "voteStatementCount": 12
+    },
+    "R070509A": {
+      "speechCount": 48,
+      "debateCount": 0,
+      "voteStatementCount": 16
+    },
+    "R070606A": {
+      "speechCount": 38,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R070617A": {
+      "speechCount": 151,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070618A": {
+      "speechCount": 139,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070619A": {
+      "speechCount": 122,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R070627A": {
+      "speechCount": 43,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "R070728A": {
+      "speechCount": 20,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R070812A": {
+      "speechCount": 37,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R070829A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R070909A": {
+      "speechCount": 225,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070910A": {
+      "speechCount": 227,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R070911A": {
+      "speechCount": 201,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R070919A": {
+      "speechCount": 48,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "R071003A": {
+      "speechCount": 35,
+      "debateCount": 0,
+      "voteStatementCount": 8
+    },
+    "R071121A": {
+      "speechCount": 12,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R071202A": {
+      "speechCount": 153,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R071203A": {
+      "speechCount": 178,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R071204A": {
+      "speechCount": 142,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R071212A": {
+      "speechCount": 57,
+      "debateCount": 0,
+      "voteStatementCount": 11
+    },
+    "R071226A": {
+      "speechCount": 18,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R080216A": {
+      "speechCount": 7,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R080225A": {
+      "speechCount": 157,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R080226A": {
+      "speechCount": 114,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R080227A": {
+      "speechCount": 179,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R080302A": {
+      "speechCount": 20,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R080319A": {
+      "speechCount": 102,
+      "debateCount": 1,
+      "voteStatementCount": 23
+    },
+    "R080508A": {
+      "speechCount": 66,
+      "debateCount": 0,
+      "voteStatementCount": 20
+    },
+    "R080612A": {
+      "speechCount": 44,
+      "debateCount": 0,
+      "voteStatementCount": 5
+    },
+    "R080623A": {
+      "speechCount": 184,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R080624A": {
+      "speechCount": 212,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R080625A": {
+      "speechCount": 171,
+      "debateCount": 0,
+      "voteStatementCount": 2
+    },
+    "R080626A": {
+      "speechCount": 9,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R080703A": {
+      "speechCount": 48,
+      "debateCount": 1,
+      "voteStatementCount": 10
+    },
+    "R080828A": {
+      "speechCount": 21,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R080908A": {
+      "speechCount": 233,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R080909A": {
+      "speechCount": 149,
+      "debateCount": 0,
+      "voteStatementCount": 1
+    },
+    "R080910A": {
+      "speechCount": 134,
+      "debateCount": 0,
+      "voteStatementCount": 3
+    },
+    "R080918A": {
+      "speechCount": 69,
+      "debateCount": 0,
+      "voteStatementCount": 14
+    },
+    "R081005A": {
+      "speechCount": 27,
+      "debateCount": 0,
+      "voteStatementCount": 7
+    }
+  }
+}
