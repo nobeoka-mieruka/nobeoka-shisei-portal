@@ -362,7 +362,7 @@ for (const file of workflowFiles) {
   ok(`${file}: 自動PRのブランチ名は固定（日時付きブランチを毎回作らない）`, /BOT_BRANCH:\s*bot\/sync-council-data\s*$/m.test(text) && !/bot\/sync-council-data-\$\(date/.test(text));
   ok(`${file}: 既存の自動PRがあれば作り直さず本文を更新する（gh pr edit）`, /gh pr list[\s\S]{0,300}?--state open/.test(openPr) && /gh pr edit/.test(openPr));
   ok(`${file}: forkからの同名ブランチPRを対象にしない（isCrossRepository == false）`, /isCrossRepository == false/.test(openPr) && /isCrossRepository == false/.test(jobs.sync ?? ""));
-  ok(`${file}: PR作成・更新後に PR checks を workflow_dispatch で起動する`, /gh workflow run pr-checks\.yml --ref/.test(openPr));
+  ok(`${file}: PR作成・更新後に必須チェック（checks・workflow-lint）を workflow_dispatch で起動する（dispatch-required-checks.sh）`, /bash scripts\/auto-update\/bot-pr\/dispatch-required-checks\.sh/.test(openPr));
   ok(`${file}: workflow_dispatch に必要な actions: write は open-pr ジョブにだけ与える`, /actions:\s*write/.test(openPr) && !/actions:\s*write/.test(jobs.sync ?? ""));
   ok(`${file}: 検証（npm run check）を通過した後にだけPR用データを渡す`, /npm run check/.test(jobs.sync ?? "") && /needs:\s*sync/.test(openPr));
   ok(`${file}: PR用データは許可したファイル以外を拒否する`, /想定外のファイル/.test(openPr));
