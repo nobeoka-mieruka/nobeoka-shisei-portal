@@ -329,11 +329,14 @@ export function entriesFromPoliticalFundReports(
       ["本年支出額", r.totalExpenditure],
       ["翌年繰越額", r.carriedOverToNextYear],
     ];
-    const pushItem = (label: string, amount: number | null) => {
+    // 内訳の記載ページ（W6 が原本で確認して登録した breakdownSourcePages）。登録が無ければ null（推測しない）。
+    const incomePage = r.breakdownSourcePages?.income?.[0] ?? null;
+    const expenditurePage = r.breakdownSourcePages?.expenditure?.[0] ?? null;
+    const pushItem = (label: string, amount: number | null, page: number | null = null) => {
       if (amount == null) return;
       out.push({
         documentId,
-        page: null,
+        page,
         kind: "structured-item",
         text: label,
         extractionMethod: "structured",
@@ -346,12 +349,12 @@ export function entriesFromPoliticalFundReports(
     for (const [label, amount] of totals) pushItem(label, amount);
     if (r.incomeBreakdown) {
       for (const [key, label] of Object.entries(POLITICAL_FUND_INCOME_LABELS)) {
-        pushItem(label, r.incomeBreakdown[key as keyof PoliticalFundIncomeBreakdown]);
+        pushItem(label, r.incomeBreakdown[key as keyof PoliticalFundIncomeBreakdown], incomePage);
       }
     }
     if (r.expenditureBreakdown) {
       for (const [key, label] of Object.entries(POLITICAL_FUND_EXPENDITURE_LABELS)) {
-        pushItem(label, r.expenditureBreakdown[key as keyof PoliticalFundExpenditureBreakdown]);
+        pushItem(label, r.expenditureBreakdown[key as keyof PoliticalFundExpenditureBreakdown], expenditurePage);
       }
     }
   }

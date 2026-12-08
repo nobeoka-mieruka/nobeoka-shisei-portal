@@ -246,6 +246,21 @@ test("政治資金：金額は照合済みの構造化データのみconfirmed�
   assert.equal(hit.pageUrl, hit.document.sourceUrl);
 });
 
+test("政治資金：内訳の記載ページが登録された報告書は、費目のヒットから原資料の該当ページ（#page=N）へリンクする", () => {
+  const reports = readJson("src/data/politicalFundReports.json");
+  const r = reports.find((x) => x.id === "pfr-pf-org-006-r7");
+  const page = r.breakdownSourcePages?.expenditure?.[0];
+  assert.ok(Number.isInteger(page), "前提：pf-org-006 令和7年分に支出の内訳ページが登録されている");
+  const hits = searchDocumentRegistry(registry, "組織活動費", { organizationId: "pf-org-006", year: 2025 });
+  const hit = hits.find((h) => h.entry.itemLabel === "組織活動費");
+  assert.ok(hit, "組織活動費のヒットがある");
+  assert.equal(hit.entry.page, page);
+  assert.ok(hit.pageUrl.endsWith(`#page=${page}`), `該当ページへのリンク: ${hit.pageUrl}`);
+  // 総額（前年繰越等）は記載ページを登録していないため、ページ指定なしのまま（推測しない）
+  const [total] = searchDocumentRegistry(registry, "本年支出額", { organizationId: "pf-org-006", year: 2025 });
+  assert.equal(total.entry.page, null);
+});
+
 test("documentSearchUrl・resolveDocumentCategory（政治資金ページからのリンク用）", () => {
   assert.equal(
     documentSearchUrl({ category: "political-fund", org: "pf-org-021" }),
