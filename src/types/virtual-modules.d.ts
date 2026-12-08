@@ -46,6 +46,12 @@ declare module "virtual:theme-aggregates" {
   export default data;
 }
 
+/** TASK-272：テーマ slug → テーマ別の一般質問（findSpeechesByThemeSlug の戻り値）の動的import。 */
+declare module "virtual:theme-speeches-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/councilSpeeches").ThemeSpeechMatch[] }>>;
+  export default loaders;
+}
+
 /** 企業一覧（/companies）のデータ。 */
 declare module "virtual:company-list" {
   const data: import("../lib/companyProfileData").CompanyListData;

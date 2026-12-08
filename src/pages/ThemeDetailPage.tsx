@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { use, useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import themesData from "../data/themes.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
+import themeSpeechesLoaders from "virtual:theme-speeches-loaders";
 import councilSessionsData from "../data/councilSessions.json";
 import membersData from "../data/members.json";
 import formerMembersData from "../data/formerMembers.json";
@@ -15,7 +15,7 @@ import themeCrossLinksData from "../data/themeCrossLinks.json";
 import financeDashboardData from "../data/financeDashboard.json";
 import { KEYWORD_MATCH_DISCLAIMER, KeywordMatchList } from "../components/themes/ThemeKeywordMatches";
 import { citizenStatusLabel } from "../lib/citizenStatusLabels";
-import type { CouncilMember, CouncilSession, CouncilSpeechSummaryData, FormerMember, Theme } from "../types";
+import type { CouncilMember, CouncilSession, FormerMember, Theme } from "../types";
 import type {
   ArchiveAiCategoryCandidate,
   ArchiveCouncilDocument,
@@ -31,7 +31,7 @@ import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { SearchBar } from "../components/SearchBar";
 import { FilterSelect } from "../components/FilterSelect";
 import { SpeechSummaryStatusBadge } from "../components/council/SpeechSummaryStatusBadge";
-import { findSpeechesByThemeSlug, resolveMemberDisplayName } from "../lib/councilSpeeches";
+import { resolveMemberDisplayName, type ThemeSpeechMatch } from "../lib/councilSpeeches";
 import { THEME_TO_POLICY_CATEGORY_IDS } from "../lib/themeClassification";
 import { categoryLabel, policyStatusLabel } from "../lib/archivePolicies";
 import { documentResultLabel, documentTypeLabel } from "../lib/archiveCouncilDocuments";
@@ -41,7 +41,19 @@ import { getSeoForPath } from "../lib/seoDetail";
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 
 const themes = themesData as Theme[];
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
+// TASK-272：テーマごとの一般質問はビルド時に抽出済み（councilSpeechSummaries.json をこのページで読み込まない）。
+// use() に同じ Promise を渡し続けるため、slug ごとに保持する。プリレンダリングでは読み込み完了まで待つ。
+const themeSpeechesCache = new Map<string, Promise<ThemeSpeechMatch[]>>();
+const NO_MATCHES: Promise<ThemeSpeechMatch[]> = Promise.resolve([]);
+function loadThemeSpeeches(slug: string | undefined): Promise<ThemeSpeechMatch[]> {
+  if (!slug || !Object.prototype.hasOwnProperty.call(themeSpeechesLoaders, slug)) return NO_MATCHES;
+  let p = themeSpeechesCache.get(slug);
+  if (!p) {
+    p = themeSpeechesLoaders[slug]().then((m) => m.default);
+    themeSpeechesCache.set(slug, p);
+  }
+  return p;
+}
 const councilSessions = councilSessionsData as CouncilSession[];
 const members = membersData as CouncilMember[];
 const formerMembers = formerMembersData as FormerMember[];
@@ -88,7 +100,7 @@ export function ThemeDetailPage() {
   const [memberId, setMemberId] = useState("all");
 
   const theme = themes.find((t) => t.slug === themeSlug);
-  const matches = useMemo(() => (theme ? findSpeechesByThemeSlug(speechSummaryData.members, theme.slug) : []), [theme]);
+  const matches = use(loadThemeSpeeches(theme?.slug));
 
   const yearOptions = useMemo(
     () =>

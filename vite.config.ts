@@ -168,6 +168,27 @@ export function themeAggregatesPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：テーマ詳細（/themes/:slug）の一般質問（src/lib/themeSpeeches.ts）。テーマごとに該当する発言だけを
+ * `virtual:theme-speeches:<slug>` に分け、`virtual:theme-speeches-loaders` が slug → 動的import の対応表を持つ。
+ */
+export function themeSpeechesPlugin(): Plugin {
+  type M = { themeSlugs(): string[]; themeSpeechMatches(slug: string): unknown }
+  const prefix = 'virtual:theme-speeches:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-theme-speeches',
+    sourceFile: 'src/lib/themeSpeeches.ts',
+    match: (id) => (id === 'virtual:theme-speeches-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined),
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m.themeSlugs().map((slug) => `  ${JSON.stringify(slug)}: () => import(${JSON.stringify(prefix + slug)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.themeSpeechMatches(key))}`
+    },
+  })
+}
+
+/**
  * TASK-265・266：企業プロフィール（src/lib/companyProfileData.ts）。
  * 企業ごとの集計結果だけを `virtual:company-profile:<id>` に分け、`virtual:company-profile-loaders` が
  * id → 動的import の対応表を持つ。一覧（/companies）は `virtual:company-list`。明細JSON全体をブラウザへ送らない。
@@ -234,5 +255,6 @@ export default defineConfig({
     memberDetailPlugin(),
     companyProfilePlugin(),
     themeAggregatesPlugin(),
+    themeSpeechesPlugin(),
   ],
 })
