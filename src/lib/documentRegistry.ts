@@ -701,6 +701,9 @@ export function searchDocumentRegistry(
   const q = query.trim();
   if (!q && !filters.organizationId && !filters.personId) return [];
   const variants = q ? expandEraYearQuery(q).map(normalizeForSearch) : [];
+  // 空白で区切った複数の検索語は、同じページ（エントリ）にすべて含まれるものだけを返す（AND検索）。
+  const terms = q ? q.split(/[\s　]+/).filter(Boolean) : [];
+  const termVariants = terms.length > 1 ? terms.map((t) => expandEraYearQuery(t).map(normalizeForSearch)) : [];
   const personIdsFromQuery = q ? resolvePersonIds(q, people) : [];
   const docById = new Map(registry.documents.map((d) => [d.documentId, d]));
 
@@ -716,7 +719,13 @@ export function searchDocumentRegistry(
     let highlight: DocumentSearchHit["highlight"] = null;
     let matchedPersonIds: string[] = [];
     if (q) {
-      highlight = findHighlight(entry.text, variants);
+      if (termVariants.length > 1) {
+        const normalizedText = normalizeForSearch(entry.text);
+        const allTermsFound = termVariants.every((vs) => vs.some((v) => normalizedText.includes(v)));
+        highlight = allTermsFound ? findHighlight(entry.text, termVariants[0]) : null;
+      } else {
+        highlight = findHighlight(entry.text, variants);
+      }
       if (!highlight) {
         const titleMatch = variants.some((v) => normalizeForSearch(doc.title).includes(v));
         matchedPersonIds = doc.personIds.filter((id) => personIdsFromQuery.includes(id));

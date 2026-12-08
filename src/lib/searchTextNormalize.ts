@@ -18,6 +18,7 @@ const ITAIJI_MAP: Record<string, string> = {
   澤: "沢",
   邉: "辺",
   邊: "辺",
+  瀨: "瀬", // 早瀨（議員名の正式表記）／早瀬
   "\u{20BB7}": "吉", // 𠮷（つちよし）
 };
 
@@ -34,8 +35,13 @@ export function normalizeWidth(text: string): string {
   return text.replace(/[０-９Ａ-Ｚａ-ｚ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0));
 }
 
+/** 半角カタカナを全角へ（濁点・半濁点の合成を含む）。検索語の「ﾃﾞｼﾞﾀﾙ」を「デジタル」として扱う。 */
+export function normalizeHalfwidthKana(text: string): string {
+  return text.replace(/[｡-ﾟ]+/g, (s) => s.normalize("NFKC"));
+}
+
 export function normalizeForSearch(text: string): string {
-  return normalizeWidth(normalizeItaiji(text));
+  return normalizeWidth(normalizeItaiji(normalizeHalfwidthKana(text)));
 }
 
 /** 元号年→西暦年（開始年）。changeYear=改元年（この年の1月1日は西暦=changeYear、そこから起算）。 */
