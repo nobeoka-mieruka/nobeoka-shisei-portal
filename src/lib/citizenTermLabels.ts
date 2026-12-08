@@ -38,6 +38,10 @@
  *   （`reports/…json`・`scripts/…mjs`・`docs/…md`）、データファイル名、整理番号
  *   （`UNR-`・`INQ-`・`TASK-`）、開発フェーズ番号。**削除しない。**
  *   表示時は「整理番号◯◯」等と前置きするか、日本語の呼び名へ言い換える。
+ *   【2026-12-08 変更（Phase108〜110）】データ側は引き続き削除しないが、公開する画面・JavaScript
+ *   からは、調査ログ（「（YYYY-MM-DD再確認）」以降）・BLOCKED・未確認項目の台帳番号（UNR-）・
+ *   Phase・TASK を外す（publicNote.ts の toPublicNote）。「未確認」という事実の文言は残し、
+ *   調査ログは「（最終確認：◯年◯月◯日）」として最終確認日だけを示す。
  * - **B. sourceRef へ移行できるもの**：注記本文に直接書かれた外部資料のURL等。
  *   既存の `sourceRefs` へ構造化できるが、文が壊れる恐れがあるため一括移行はしない。
  * - **C. 人間向けの文章へ変換できるもの**：内部の項目名（`fund.balance` 等）・列挙値
@@ -49,6 +53,8 @@
  * のレイヤー3〜3-3が担保する（3-3 は「英数字だけの識別子らしい語」を形で検出するため、
  * 対応表に無い新しい語が本文へ入り込んでも気付ける）。
  */
+
+import { toPublicNote } from "./publicNote.ts";
 
 /**
  * `src/data` 配下のデータファイル名 → 市民向けの呼び名。
@@ -335,7 +341,9 @@ export function collapseRepeatedTerms(text: string): string {
 export function humanizeDataNote(text?: string | null): string | undefined {
   if (text == null) return undefined;
   if (text === "") return "";
-  let out = text;
+  // 0) 内部調査記録（再確認ログ・BLOCKED・未確認項目の台帳番号UNR・Phase・TASK）を外す（publicNote.ts）。
+  //    公開JavaScript用にビルド時にも同じ処理をしている（vite.config.ts の publicDataNotesPlugin）。
+  let out = toPublicNote(text);
 
   // 1) リポジトリ内のパス（市民には辿れないため、何を指すかだけを日本語で残す）
   out = out.replace(
@@ -347,20 +355,11 @@ export function humanizeDataNote(text?: string | null): string | undefined {
   out = out.replace(/reports\/[A-Za-z0-9._/-]+\.(?:json|md)/g, "当サイトの調査記録");
   out = out.replace(/scripts\/[A-Za-z0-9._/-]+\.(?:mjs|ts|ps1)/g, "当サイトの処理スクリプト");
 
-  // 2) 開発フェーズ番号・作業ブロック番号（Phase212）。
-  //    当サイトを作る側の作業単位を指すだけの番号で、市民が辿れる資料ではない。
-  //    「いつ・何を確認したか」は日付と本文が残るため、番号を外しても意味は失われない。
-  out = out.replace(/[（(]\s*Phase\s?\d+(?:\s?[-–—〜～]\s?\d+)*\s*[)）]/g, "");
-  out = out.replace(/Phase\s?\d+(?:\s?[-–—〜～]\s?\d+)*\s*(?=追記|補足)/g, "");
-  out = out.replace(/Phase\s?\d+(?:\s?[-–—〜～]\s?\d+)*/g, "これまでの確認作業");
+  // 2) 作業ブロック番号（Phase・TASK は 0) で処理済み）
   out = out.replace(/(^|[^A-Za-z0-9_])Block\s?(\d+)/g, "$1調査区分$2");
 
   // 3) 整理番号（内部台帳の番号。何の番号かが分かるよう日本語の見出しを付ける）
-  out = out.replace(/UNR-(\d+)/g, "未確認項目UNR-$1");
   out = out.replace(/INQ-(\d+)/g, "照会事項INQ-$1");
-  // 当サイトの作業単位の番号（TASK-…）は市民が辿れる資料ではないため、Phaseと同じく番号を外す。
-  out = out.replace(/[（(]\s*TASK-\d+\s*[)）]/g, "");
-  out = out.replace(/TASK-\d+/g, "当サイトの調査作業");
   out = out.replace(/disputed-(\d+)/g, "要再確認項目$1");
   out = out.replace(/acl-chair-(\d+)/g, "第$1代");
   // データ側の実際のIDは `acl-vicechair-51`（ハイフン2つ）。旧表記も残しておく。

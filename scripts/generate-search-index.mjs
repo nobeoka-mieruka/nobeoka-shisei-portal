@@ -1,12 +1,14 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { toPublicData } from "../src/lib/publicNote.ts";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 
+// 公開する検索インデックスには内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK）を含めない（Phase108〜110）。
 function readJson(relPath) {
-  return JSON.parse(readFileSync(join(root, relPath), "utf8"));
+  return toPublicData(JSON.parse(readFileSync(join(root, relPath), "utf8")));
 }
 
 function truncate(text, max) {

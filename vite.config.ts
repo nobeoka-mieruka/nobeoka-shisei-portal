@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { toPublicFile } from './src/lib/publicNote.ts'
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url))
 
@@ -33,6 +34,7 @@ export function homeSummaryPlugin(): Plugin {
         configFile: false,
         root: projectRoot,
         logLevel: 'error',
+        plugins: [publicDataNotesPlugin()],
       })
       dependencies = new Set(deps.map((d) => path.resolve(projectRoot, d)))
       for (const dep of dependencies) this.addWatchFile(dep)
@@ -73,7 +75,7 @@ export function buildTimeModulePlugin<M>(options: BuildTimeModuleOptions<M>): Pl
   const loadedIds = new Set<string>()
   const getModule = () => {
     // configFile:false … このvite.config.ts自身を再読込みしない（プラグインの再帰実行を防ぐ）。
-    loaded ??= runnerImport<M>(sourceFile, { configFile: false, root: projectRoot, logLevel: 'error' }).then(
+    loaded ??= runnerImport<M>(sourceFile, { configFile: false, root: projectRoot, logLevel: 'error', plugins: [publicDataNotesPlugin()] }).then(
       ({ module, dependencies }) => ({
         module,
         dependencies: new Set(dependencies.map((d) => path.resolve(projectRoot, d))),
@@ -152,7 +154,34 @@ export function memberDetailPlugin(): Plugin {
   })
 }
 
+/**
+ * Phase108〜110：公開するJavaScriptに、src/data の内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK、
+ * 監査用の generatedFrom・reviewedBy・_comment）を含めない。
+ * リポジトリの src/data は変更しない（調査記録として残す）。ビルド時に import された JSON にだけ
+ * src/lib/publicNote.ts の toPublicData を適用する。クライアント用ビルドとSSRビルドの両方に効くため、
+ * プリレンダリング済みHTMLとハイドレーション時の文字列は一致する。
+ */
+export function publicDataNotesPlugin(): Plugin {
+  const dataDir = path.join(projectRoot, 'src', 'data') + path.sep
+  return {
+    name: 'nobeoka-public-data-notes',
+    enforce: 'pre',
+    transform(code, id) {
+      const file = path.normalize(id.split('?')[0])
+      if (!file.startsWith(dataDir) || !file.endsWith('.json')) return undefined
+      return { code: JSON.stringify(toPublicFile(path.basename(file), JSON.parse(code))), map: null }
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), homeSummaryPlugin(), questionsArchivePlugin(), memberDetailPlugin()],
+  plugins: [
+    publicDataNotesPlugin(),
+    react(),
+    tailwindcss(),
+    homeSummaryPlugin(),
+    questionsArchivePlugin(),
+    memberDetailPlugin(),
+  ],
 })
