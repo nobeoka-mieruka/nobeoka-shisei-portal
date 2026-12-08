@@ -1,0 +1,161 @@
+/**
+ * /council-minutes 会議録の収録台帳（TASK-258）。
+ * 延岡市議会 会議録検索システムの会期・本会議日の一覧から作った台帳（src/data/minutesLedger.json）。
+ * 会議録の本文は取得・保存していない（利用条件の照会中）。当サイトでは会議録本文を検索できないことを明記し、
+ * 本文の検索は公式の会議録検索システムへ案内する。
+ */
+import { useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import ledger from "../data/minutesLedger.json";
+import { Breadcrumbs } from "../components/Breadcrumbs";
+import { JsonLd } from "../components/JsonLd";
+import { SectionCard } from "../components/SectionCard";
+import { formatJapaneseDate, toEraYearLabel } from "../config/site";
+import { usePageTitle } from "../hooks/usePageTitle";
+import { getSeoForPath } from "../lib/seo";
+
+interface LedgerSession {
+  id: string;
+  title: string;
+  year: number;
+  sessionType: string | null;
+  sessionNumber: string | null;
+  firstMeetingDate: string;
+  lastMeetingDate: string;
+  meetingDays: { fileName: string; date: string; label: string }[];
+  siteSessionId: string | null;
+}
+
+/** 会議録検索システムの本会議日のページ（本会議日のファイル名から組み立てる）。 */
+function minutesUrlOf(fileName: string): string {
+  return `https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=${encodeURIComponent(fileName)}&startPos=0`;
+}
+
+const linkClass =
+  "underline decoration-1 underline-offset-2 text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+export function CouncilMinutesLedgerPage() {
+  const location = useLocation();
+  const seo = getSeoForPath(location.pathname);
+  usePageTitle(seo);
+  const sessions = ledger.sessions as LedgerSession[];
+  const years = useMemo(() => {
+    const by = new Map<number, LedgerSession[]>();
+    for (const s of sessions) by.set(s.year, [...(by.get(s.year) ?? []), s]);
+    return [...by.entries()].sort((a, b) => b[0] - a[0]);
+  }, [sessions]);
+  const totalDays = sessions.reduce((a, s) => a + s.meetingDays.length, 0);
+  const linked = sessions.filter((s) => s.siteSessionId).length;
+  // 年ごとの会期一覧は、開いた年だけ描画する（全666日分のリンクを最初から描くとページが重くなるため）。
+  const [openYears, setOpenYears] = useState<Set<number>>(() => new Set());
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-4 px-4 py-4 sm:px-6">
+      {seo.jsonLd.map((entry) => (
+        <JsonLd key={entry.id} id={entry.id} data={entry.data} />
+      ))}
+      <Breadcrumbs items={seo.breadcrumbs} />
+      <h1 className="text-xl font-semibold text-on-surface sm:text-2xl">会議録の収録台帳</h1>
+      <p className="text-sm leading-relaxed text-on-surface-variant">
+        延岡市議会の本会議の会議録が、公式の会議録検索システムでどの会期・どの日の分まで公開されているかを、年ごとに一覧にしたものです。
+        各日の「公式会議録」から、会議録検索システムの該当ページを開けます。
+      </p>
+      <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
+        <strong>当サイトでは会議録の本文を保存しておらず、本文のキーワード検索はできません</strong>（会議録の二次利用の条件を延岡市議会事務局へ確認中のため）。
+        発言内容を探すときは、
+        <a href="https://www.kensakusystem.jp/nobeoka/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+          延岡市議会 会議録検索システム（外部サイト）
+        </a>
+        の検索機能をお使いください。台帳は会議録検索システムの一覧（{formatJapaneseDate(ledger.retrievedAt)}取得）から作っています。
+      </p>
+
+      <SectionCard title="年ごとの収録状況">
+        <p className="mb-2 text-xs text-on-surface-variant">
+          合計：会期 {sessions.length}件・本会議日 {totalDays}日（うち当サイトに会期のページがある会期 {linked}件）。「当サイトの会期ページ」がある会期では、議案・審議結果・一般質問などを当サイトで確認できます。
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[18rem] text-sm">
+            <caption className="sr-only">年ごとの会期数・本会議日数・当サイトの会期ページの数</caption>
+            <thead>
+              <tr className="border-b border-outline-variant text-left text-xs text-on-surface-variant">
+                <th scope="col" className="py-2 pr-2 font-medium">年</th>
+                <th scope="col" className="py-2 pr-2 text-right font-medium">会期（定例会／臨時会）</th>
+                <th scope="col" className="py-2 pr-2 text-right font-medium">本会議日</th>
+                <th scope="col" className="py-2 text-right font-medium">当サイトの会期ページ</th>
+              </tr>
+            </thead>
+            <tbody>
+              {years.map(([y, list]) => (
+                <tr key={y} className="border-b border-outline-variant/50">
+                  <th scope="row" className="py-2 pr-2 text-left font-normal">
+                    <a href={`#year-${y}`} className={`inline-flex min-h-11 items-center ${linkClass}`}>
+                      {y}年（{toEraYearLabel(y)}）
+                    </a>
+                  </th>
+                  <td className="py-2 pr-2 text-right">
+                    {list.length}（{list.filter((s) => s.sessionType === "定例会").length}／{list.filter((s) => s.sessionType === "臨時会").length}）
+                  </td>
+                  <td className="py-2 pr-2 text-right">{list.reduce((a, s) => a + s.meetingDays.length, 0)}</td>
+                  <td className="py-2 text-right">{list.filter((s) => s.siteSessionId).length}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </SectionCard>
+
+      {years.map(([y, list]) => (
+        <section key={y} id={`year-${y}`} className="scroll-mt-20">
+          <details
+            className="rounded-2xl bg-surface-container-low p-4 shadow-e1"
+            onToggle={(e) => {
+              const open = (e.currentTarget as HTMLDetailsElement).open;
+              setOpenYears((prev) => {
+                const next = new Set(prev);
+                if (open) next.add(y);
+                else next.delete(y);
+                return next;
+              });
+            }}
+          >
+            <summary className="flex min-h-11 cursor-pointer items-center text-base font-semibold text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+              {y}年（{toEraYearLabel(y)}）の会期（{list.length}件）
+            </summary>
+            {openYears.has(y) && (
+            <ul className="mt-3 space-y-3">
+              {list.map((s) => (
+                <li key={s.id} className="rounded-xl border border-outline-variant p-3 text-sm">
+                  <p className="font-medium text-on-surface">
+                    {s.title}
+                    {s.sessionType && <span className="ml-2 text-xs font-normal text-on-surface-variant">{s.sessionType}</span>}
+                  </p>
+                  <p className="text-xs text-on-surface-variant">
+                    本会議：{formatJapaneseDate(s.firstMeetingDate)}
+                    {s.lastMeetingDate !== s.firstMeetingDate && `〜${formatJapaneseDate(s.lastMeetingDate)}`}（{s.meetingDays.length}日）
+                  </p>
+                  {s.siteSessionId ? (
+                    <Link to={`/council-documents/${s.siteSessionId}`} className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
+                      当サイトの会期ページ（議案・審議結果・一般質問など）
+                    </Link>
+                  ) : (
+                    <p className="mt-1 text-xs text-on-surface-variant">当サイトには、この会期のページはまだありません。</p>
+                  )}
+                  <ul className="mt-1 flex flex-wrap gap-x-3">
+                    {s.meetingDays.map((d) => (
+                      <li key={d.fileName}>
+                        <a href={minutesUrlOf(d.fileName)} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
+                          {d.label} 公式会議録
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+            )}
+          </details>
+        </section>
+      ))}
+    </div>
+  );
+}
