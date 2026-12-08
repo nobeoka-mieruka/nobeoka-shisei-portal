@@ -1284,6 +1284,33 @@
       "pdfPageCount": null,
       "itemizedLineCount": 1,
       "note": "報告書本体のPDF（インターネットアーカイブ保存版）はアクセス制限（HTTP 429）により2026年12月7日時点で取得できず、制限解除後に再取得予定。代わりに県の公式「収支報告書の要旨」（令和4年11月30日公表、59ページ、https://www.pref.miyazaki.lg.jp/documents/8034/8034_20221130085302-1.pdf ）の寄附の内訳から寄附者を収録した（1件）。支出の相手先は要旨に含まれないため未収録。pdfPageCount は報告書本体のページ数のため記載なし。"
+    },
+    {
+      "reportId": "pfr-pf-org-034-r7",
+      "organizationId": "pf-org-034",
+      "fiscalYear": 2025,
+      "status": "not-processed",
+      "pdfPageCount": 10,
+      "itemizedLineCount": null,
+      "note": "2026-12-08 に政党支部として報告書（収支の総括表）を登録。寄附・支出の明細（相手先）はまだ抽出していない（明細検索の対象外）。"
+    },
+    {
+      "reportId": "pfr-pf-org-034-r6",
+      "organizationId": "pf-org-034",
+      "fiscalYear": 2024,
+      "status": "not-processed",
+      "pdfPageCount": 10,
+      "itemizedLineCount": null,
+      "note": "2026-12-08 に政党支部として報告書（収支の総括表）を登録。寄附・支出の明細（相手先）はまだ抽出していない（明細検索の対象外）。"
+    },
+    {
+      "reportId": "pfr-pf-org-034-r5",
+      "organizationId": "pf-org-034",
+      "fiscalYear": 2023,
+      "status": "not-processed",
+      "pdfPageCount": 11,
+      "itemizedLineCount": null,
+      "note": "2026-12-08 に政党支部として報告書（収支の総括表）を登録。寄附・支出の明細（相手先）はまだ抽出していない（明細検索の対象外）。"
     }
   ],
   "transactions": [
