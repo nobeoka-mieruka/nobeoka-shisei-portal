@@ -189,6 +189,17 @@ export function councilActivityPagePlugin(): Plugin {
   })
 }
 
+/** TASK-272：市長のページの「市長提出議案」欄（src/lib/mayorSubmittedBillsSummary.ts）。議案の賛否の全件を送らない。 */
+export function mayorSubmittedBillsPlugin(): Plugin {
+  type M = { buildMayorSubmittedBillsSummary(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-mayor-submitted-bills',
+    sourceFile: 'src/lib/mayorSubmittedBillsSummary.ts',
+    match: (id) => (id === 'virtual:mayor-submitted-bills' ? 'summary' : undefined),
+    render: (m) => 'export default ' + JSON.stringify(m.buildMayorSubmittedBillsSummary()),
+  })
+}
+
 export function memberDetailPlugin(): Plugin {
   type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
   const prefix = 'virtual:member-detail:'
@@ -396,6 +407,7 @@ export default defineConfig({
     memberDetailPlugin(),
     politicalFundProfilePlugin(),
     councilActivityPagePlugin(),
+    mayorSubmittedBillsPlugin(),
     companyProfilePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
