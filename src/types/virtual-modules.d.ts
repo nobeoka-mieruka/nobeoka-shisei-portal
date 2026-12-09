@@ -75,3 +75,9 @@ declare module "virtual:company-list" {
   const data: import("../lib/companyProfileData").CompanyListData;
   export default data;
 }
+
+/** TASK-272：議員ID → 一般質問・質疑の詳細ページ用の議員別データ（buildMemberSpeechDetail の戻り値）の動的import。 */
+declare module "virtual:member-speech-detail-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/memberSpeechDetailData").MemberSpeechDetailData }>>;
+  export default loaders;
+}

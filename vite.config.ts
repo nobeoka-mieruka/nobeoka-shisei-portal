@@ -228,6 +228,31 @@ export function themeSpeechesPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：一般質問・質疑の詳細（/members/:memberId/questions/:speechId）の議員別データ（src/lib/memberSpeechDetailData.ts）。
+ * 議員ごとに公開済みの質問・質疑だけを `virtual:member-speech-detail:<id>` に分け、
+ * `virtual:member-speech-detail-loaders` が id → 動的import の対応表を持つ。
+ */
+export function memberSpeechDetailPlugin(): Plugin {
+  type M = { memberSpeechDetailIds(): string[]; buildMemberSpeechDetail(id: string): unknown }
+  const prefix = 'virtual:member-speech-detail:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-member-speech-detail',
+    sourceFile: 'src/lib/memberSpeechDetailData.ts',
+    match: (id) =>
+      id === 'virtual:member-speech-detail-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .memberSpeechDetailIds()
+          .map((memberId) => `  ${JSON.stringify(memberId)}: () => import(${JSON.stringify(prefix + memberId)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildMemberSpeechDetail(key))}`
+    },
+  })
+}
+
+/**
  * TASK-265・266：企業プロフィール（src/lib/companyProfileData.ts）。
  * 企業ごとの集計結果だけを `virtual:company-profile:<id>` に分け、`virtual:company-profile-loaders` が
  * id → 動的import の対応表を持つ。一覧（/companies）は `virtual:company-list`。明細JSON全体をブラウザへ送らない。
@@ -298,5 +323,6 @@ export default defineConfig({
     dataStatusHeavyPlugin(),
     executiveAnswersPlugin(),
     formerMemberSpeechCountsPlugin(),
+    memberSpeechDetailPlugin(),
   ],
 })
