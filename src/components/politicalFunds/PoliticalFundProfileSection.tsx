@@ -13,7 +13,7 @@
  * 依存することで Rollup のチャンク構成が変わり、初期ロードの最大チャンクが約20%大きくなった
  * （合計は同じ）ため採用していない。
  */
-import { useId, useState } from "react";
+import { use, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { SectionCard } from "../SectionCard";
 import { FinanceLineChart } from "../finance/FinanceLineChart";
@@ -22,10 +22,10 @@ import { formatJapaneseDate } from "../../config/site";
 import { humanizeDataNote } from "../../lib/citizenTermLabels";
 import {
   POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS,
-  politicalFundDataset,
   politicalFundSurveyCoverage,
   politicalFundYearLabel,
-} from "../../lib/politicalFundProfile";
+} from "../../lib/politicalFundProfileLight";
+import politicalFundProfileLoaders from "virtual:political-fund-profile-loaders";
 import { PoliticalFundPublicationFacts, PoliticalFundReportSource } from "./PoliticalFundReportSource";
 import { PoliticalFundBreakdownCharts } from "./PoliticalFundBreakdownCharts";
 import {
@@ -49,6 +49,7 @@ import {
   organizationSeries,
   reportsOf,
   type LinkedPoliticalFundOrganization,
+  type PoliticalFundDataset,
   type PoliticalFundMetric,
 } from "../../lib/politicalFundProfileCore";
 import type { PoliticalFundReport } from "../../types";
@@ -116,7 +117,7 @@ function ReportFactRow({ label, value }: { label: string; value: string }) {
 }
 
 /** 年分ごとの表示：同じ年分の報告書を団体ごとに並べる（団体をまたいで合算しない）。 */
-function YearView({ linked }: { linked: LinkedPoliticalFundOrganization[] }) {
+function YearView({ linked, politicalFundDataset }: { linked: LinkedPoliticalFundOrganization[]; politicalFundDataset: PoliticalFundDataset }) {
   const rows = linked.flatMap((l) => reportsOf(politicalFundDataset, l.organization.id).map((report) => ({ org: l.organization, report })));
   const years = [...new Set(rows.map((r) => r.report.fiscalYear))].sort(
     (a, b) => (fiscalYearToWesternYear(b) ?? 0) - (fiscalYearToWesternYear(a) ?? 0),
@@ -164,7 +165,15 @@ function YearView({ linked }: { linked: LinkedPoliticalFundOrganization[] }) {
   );
 }
 
-function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalFundOrganization; politicianName: string }) {
+function OrganizationCard({
+  linked,
+  politicianName,
+  politicalFundDataset,
+}: {
+  linked: LinkedPoliticalFundOrganization;
+  politicianName: string;
+  politicalFundDataset: PoliticalFundDataset;
+}) {
   const { organization: org } = linked;
   const reports = reportsOf(politicalFundDataset, org.id);
   const latest = reports.at(-1);
@@ -397,7 +406,23 @@ function OrganizationCard({ linked, politicianName }: { linked: LinkedPoliticalF
   );
 }
 
+// TASK-272：本人分の政治資金データだけを読み込む（ビルド時に政治家ごとに分割）。React の use() に同じPromiseを渡し続けるために保持する。
+const EMPTY_DATASET: PoliticalFundDataset = { organizations: [], reports: [], survey: { politicians: {}, organizationLinks: [], organizationFacts: {} } };
+const profileDatasetCache = new Map<string, Promise<PoliticalFundDataset>>();
+function loadProfileDataset(politicianId: string): Promise<PoliticalFundDataset> {
+  let promise = profileDatasetCache.get(politicianId);
+  if (!promise) {
+    const loader = Object.prototype.hasOwnProperty.call(politicalFundProfileLoaders, politicianId)
+      ? politicalFundProfileLoaders[politicianId]
+      : undefined;
+    promise = loader ? loader().then((m) => m.default) : Promise.resolve(EMPTY_DATASET);
+    profileDatasetCache.set(politicianId, promise);
+  }
+  return promise;
+}
+
 export function PoliticalFundProfileSection({ politicianId, politicianName }: PoliticalFundProfileSectionProps) {
+  const politicalFundDataset = use(loadProfileDataset(politicianId));
   const { status, linked, survey } = derivePoliticalFundProfileStatus(politicalFundDataset, politicianId);
   const coverage = derivePoliticalFundCoverageCategory(
     politicalFundDataset,
@@ -460,7 +485,7 @@ export function PoliticalFundProfileSection({ politicianId, politicianName }: Po
         </div>
       )}
 
-      {hasReports && view === "year" && <YearView linked={linked} />}
+      {hasReports && view === "year" && <YearView linked={linked} politicalFundDataset={politicalFundDataset} />}
 
       {linked.length > 0 && (!hasReports || view === "organization") && (
         <div className="mt-3 space-y-3">
@@ -468,7 +493,7 @@ export function PoliticalFundProfileSection({ politicianId, politicianName }: Po
             <p className="text-xs text-on-surface-variant">関連する政治団体が{linked.length}団体あります。団体ごとに表示しています。</p>
           )}
           {linked.map((l) => (
-            <OrganizationCard key={l.organization.id} linked={l} politicianName={politicianName} />
+            <OrganizationCard key={l.organization.id} linked={l} politicianName={politicianName} politicalFundDataset={politicalFundDataset} />
           ))}
         </div>
       )}

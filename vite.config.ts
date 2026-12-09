@@ -134,6 +134,30 @@ export function questionsArchivePlugin(): Plugin {
  * 議員ごとに表示に必要なデータだけを算出して `virtual:member-detail:<id>` に分け、
  * `virtual:member-detail-loaders` が id → 動的import の対応表を持つ（ページは開いた議員の分だけ読み込む）。
  */
+/**
+ * TASK-272：プロフィールページの政治資金セクション用の、政治家ID → 本人分の政治資金データ（src/lib/politicalFundProfileData.ts）。
+ * 収支報告書の全件（約600KB）をプロフィールページへ送らない。
+ */
+export function politicalFundProfilePlugin(): Plugin {
+  type M = { politicalFundProfileIds(): string[]; buildPoliticalFundProfileDataset(id: string): unknown }
+  const prefix = 'virtual:political-fund-profile:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-political-fund-profile',
+    sourceFile: 'src/lib/politicalFundProfileData.ts',
+    match: (id) =>
+      id === 'virtual:political-fund-profile-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .politicalFundProfileIds()
+          .map((pid) => `  ${JSON.stringify(pid)}: () => import(${JSON.stringify(prefix + pid)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildPoliticalFundProfileDataset(key))}`
+    },
+  })
+}
+
 export function memberDetailPlugin(): Plugin {
   type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
   const prefix = 'virtual:member-detail:'
@@ -339,6 +363,7 @@ export default defineConfig({
     homeSummaryPlugin(),
     questionsArchivePlugin(),
     memberDetailPlugin(),
+    politicalFundProfilePlugin(),
     companyProfilePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
