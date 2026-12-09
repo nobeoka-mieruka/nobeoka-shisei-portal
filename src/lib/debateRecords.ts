@@ -4,6 +4,7 @@ import aiDebateData from "../data/councilDebatesAiVerified.json";
 
 export interface DebateRecord {
   id: string;
+  meetingFileName?: string;
   meetingDate: string | null;
   meetingTitle: string | null;
   agendaTitle: string;
@@ -33,6 +34,11 @@ export const DEBATE_TARGET_LABEL: Record<DebateRecord["stanceTarget"], string> =
   both: "（原案と修正案で立場が異なる）",
   unspecified: "（原案・修正案のどちらに対してかは本文から特定できず）",
 };
+
+/** 確認済みの討論すべて（会議日の新しい順）。 */
+export function debatesForAll(): DebateRecord[] {
+  return [...debates].sort((a, b) => (b.meetingDate ?? "").localeCompare(a.meetingDate ?? ""));
+}
 
 export function debatesForPerson(personId: string): DebateRecord[] {
   return debates

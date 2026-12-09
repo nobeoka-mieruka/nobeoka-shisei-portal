@@ -1,0 +1,48 @@
+// 総合検索の対応状況を、実データから自動集計して src/data/searchCoverage.json に書く。
+// 各データソースについて、公開データの件数・サイト内検索の索引に入っている件数・専用の検索・対応の段階を数える。
+// 分母が分からない資料（取得可能な資料の総数が不明なもの）は網羅率を出さない。
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const read = (p) => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
+const has = (p) => existsSync(join(ROOT, p));
+const arr = (x, key) => (Array.isArray(x) ? x : (key ? x[key] : null) ?? Object.values(x).find(Array.isArray) ?? []);
+const idx = read("src/data/searchIndex.json");
+const inIndex = (type) => idx.filter((e) => e.type === type).length;
+const minutes = has("public/data/minutes-index/manifest.json") ? read("public/data/minutes-index/manifest.json") : null;
+
+const S = [];
+const add = (o) => S.push(o);
+add({ id: "minutes", label: "市議会会議録（本会議の発言）", records: minutes?.totalSpeeches ?? 0, indexed: minutes?.totalSpeeches ?? 0, search: "/council-minutes/search", level: "書誌情報で検索可（本文は非公開）" });
+add({ id: "questions", label: "一般質問（通告書）", records: arr(read("src/data/generalQuestions.json")).length, indexed: inIndex("question"), search: "/search", level: "検索可" });
+add({ id: "answers", label: "一般質問と行政答弁（要約）", records: inIndex("speech"), indexed: inIndex("speech"), search: "/search", level: "検索可（要約は試験的）" });
+add({ id: "bills", label: "議案・議決結果", records: read("src/data/billVotes.json").length, indexed: inIndex("bill"), search: "/bills/votes", level: "検索可" });
+add({ id: "debates", label: "討論（確認済み・複数AI照合）", records: read("src/data/councilDebateSpeeches.json").speeches.length + (has("src/data/councilDebatesAiVerified.json") ? read("src/data/councilDebatesAiVerified.json").debates.length : 0), indexed: null, search: "/council-minutes/search", level: "会議録検索・質問の読み取りで検索可" });
+add({ id: "rollcalls", label: "記名投票（議員ごとの賛否）", records: has("src/data/billVoteEvents.json") ? read("src/data/billVoteEvents.json").events.filter((e) => e.individualVotes).length : 0, indexed: null, search: "/search", level: "質問の読み取りで検索可" });
+add({ id: "members", label: "現職議員", records: read("src/data/members.json").length, indexed: inIndex("member"), search: "/search", level: "検索可" });
+add({ id: "former", label: "元議員", records: read("src/data/formerMembers.json").length, indexed: inIndex("former-member"), search: "/search", level: "検索可" });
+add({ id: "mayors", label: "現職・歴代市長", records: read("src/data/archiveMayors.json").length, indexed: inIndex("mayor"), search: "/search", level: "検索可" });
+add({ id: "promises", label: "市長公約", records: arr(read("src/data/mayorPromises.json"), "promises").length, indexed: inIndex("promise"), search: "/search", level: "検索可" });
+add({ id: "pf-report-files", label: "政治資金収支報告書（報告書）", records: arr(read("src/data/politicalFundReports.json"), "reports").length, indexed: null, search: "/political-funds", level: "団体ページから参照可" });
+add({ id: "pf-reports", label: "政治資金収支報告書（政治団体）", records: arr(read("src/data/politicalFundOrganizations.json")).length, indexed: inIndex("political-fund"), search: "/political-funds/search", level: "検索可" });
+add({ id: "pf-transactions", label: "政治資金の明細", records: arr(read("src/data/politicalFundTransactions.json"), "transactions").length, indexed: null, search: "/political-funds/search", level: "明細検索で検索可" });
+add({ id: "companies", label: "企業", records: arr(read("src/data/companies.json"), "companies").length, indexed: null, search: "/companies", level: "一覧・明細検索で検索可" });
+add({ id: "finance", label: "財政・予算・決算", records: inIndex("finance"), indexed: inIndex("finance"), search: "/search", level: "ページ単位で検索可（数値の横断集計は未対応）" });
+add({ id: "committees", label: "委員会", records: read("src/data/committees.json").length, indexed: inIndex("committee"), search: "/search", level: "検索可" });
+add({ id: "sessions", label: "会期（定例会・臨時会）", records: read("src/data/minutesLedger.json").sessions.length, indexed: inIndex("session"), search: "/council-minutes", level: "会期ページのある会期だけ検索可" });
+add({ id: "council-docs", label: "議会の公式資料（PDF本文）", records: arr(read("src/data/documentPageTexts.json")).length, indexed: null, search: "/documents/search", level: "公開資料検索（試験版）で本文検索可" });
+add({ id: "koho", label: "広報のべおか", records: arr(read("src/data/kohoNobeokaIssues.json")).length, indexed: null, search: "/koho-search", level: "広報検索で検索可" });
+add({ id: "elections", label: "選挙結果", records: read("src/data/electionResults.json").length, indexed: inIndex("election"), search: "/search", level: "検索可" });
+for (const [id, label] of [["contracts", "公共工事・入札・業務委託"], ["designated", "指定管理"], ["subsidies", "補助金・交付金"], ["audits", "監査結果"], ["evaluations", "行政評価"], ["plans", "行政計画"], ["petitions", "請願・陳情（議案データ内で収録）"]])
+  add({ id, label, records: id === "petitions" ? read("src/data/billVotes.json").filter((b) => /^(請願|陳情)/.test(b.billNumber)).length : 0, indexed: null, search: id === "petitions" ? "/bills/votes" : null, level: id === "petitions" ? "検索可" : "未収録（2027年2月の計画）" });
+
+const searchable = S.filter((s) => s.search && s.records > 0).length;
+const out = {
+  generatedAt: new Date().toISOString().slice(0, 10),
+  note: "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
+  totals: { sources: S.length, searchableSources: searchable, searchIndexEntries: idx.length },
+  sources: S,
+};
+writeFileSync(join(ROOT, "src/data/searchCoverage.json"), JSON.stringify(out, null, 1) + "\n");
+console.log(`[search-coverage] ${searchable}/${S.length} ソースが検索可能`);
