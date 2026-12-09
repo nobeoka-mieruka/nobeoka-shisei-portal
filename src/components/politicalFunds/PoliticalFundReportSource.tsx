@@ -109,6 +109,14 @@ export function PoliticalFundReportSource({ report, organizationId, organization
 
   return (
     <div className="mt-3 space-y-2">
+      {report.sourceDocumentKind === "要旨" && (
+        <p className="rounded-lg border border-outline-variant px-3 py-2 text-xs leading-relaxed text-on-surface">
+          <span className="font-semibold">県の「収支報告書の要旨」による収録（報告書本体は未取得）</span>
+          <span className="mt-0.5 block text-on-surface-variant">
+            この年分は、報告書本体の公表期間が終わっているため、宮崎県選挙管理委員会が公表した「収支報告書の要旨」（全団体の総括表）から、収入・支出・繰越の総額と収入の内訳だけを収録しています。支出の内訳と明細は収録していません（0円という意味ではありません）。
+          </span>
+        </p>
+      )}
       {archived && (
         <p className="rounded-lg border border-outline-variant px-3 py-2 text-xs leading-relaxed text-on-surface">
           <span className="font-semibold">{POLITICAL_FUND_ARCHIVE_LABEL}</span>
