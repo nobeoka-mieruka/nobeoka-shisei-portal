@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { BillVoteItem } from "../../types";
 import { committeeFlowStatus, NO_COMMITTEE_REFERRAL } from "../../lib/billVotes";
-import { getCommitteeByName } from "../../lib/committees";
+import { getCommitteeByName } from "../../lib/committeeLookup";
 import { formatJapaneseDate } from "../../config/site";
 import { CheckCircleIcon, ClockIcon } from "../icons";
 

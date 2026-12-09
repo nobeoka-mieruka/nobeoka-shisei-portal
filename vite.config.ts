@@ -253,6 +253,28 @@ export function memberSpeechDetailPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：議案詳細（/bills/votes/:id）の会期別データ（src/lib/billDetailData.ts）。
+ * 会期ごとに、その会期の議案と関連情報だけを `virtual:bill-detail:<sessionId>` に分け、
+ * `virtual:bill-detail-loaders` が会期ID → 動的import の対応表を持つ。議案データ全体をブラウザへ送らない。
+ */
+export function billDetailPlugin(): Plugin {
+  type M = { billDetailSessionIds(): string[]; buildBillDetailSession(id: string): unknown }
+  const prefix = 'virtual:bill-detail:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-bill-detail',
+    sourceFile: 'src/lib/billDetailData.ts',
+    match: (id) => (id === 'virtual:bill-detail-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined),
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m.billDetailSessionIds().map((sid) => `  ${JSON.stringify(sid)}: () => import(${JSON.stringify(prefix + sid)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildBillDetailSession(key))}`
+    },
+  })
+}
+
+/**
  * TASK-265・266：企業プロフィール（src/lib/companyProfileData.ts）。
  * 企業ごとの集計結果だけを `virtual:company-profile:<id>` に分け、`virtual:company-profile-loaders` が
  * id → 動的import の対応表を持つ。一覧（/companies）は `virtual:company-list`。明細JSON全体をブラウザへ送らない。
@@ -324,5 +346,6 @@ export default defineConfig({
     executiveAnswersPlugin(),
     formerMemberSpeechCountsPlugin(),
     memberSpeechDetailPlugin(),
+    billDetailPlugin(),
   ],
 })

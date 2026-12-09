@@ -81,3 +81,9 @@ declare module "virtual:member-speech-detail-loaders" {
   const loaders: Record<string, () => Promise<{ default: import("../lib/memberSpeechDetailData").MemberSpeechDetailData }>>;
   export default loaders;
 }
+
+declare module "virtual:bill-detail-loaders" {
+  import type { BillDetailSession } from "../lib/billDetailData";
+  const loaders: Record<string, () => Promise<{ default: BillDetailSession }>>;
+  export default loaders;
+}

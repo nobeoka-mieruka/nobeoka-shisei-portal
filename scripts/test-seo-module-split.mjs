@@ -35,6 +35,8 @@ const BUILD_TIME_SEO_PAGES = {
   "src/pages/MemberDetailPage.tsx": { virtualModule: "virtual:member-detail-loaders", module: "src/lib/memberDetailData.ts", seoCall: "getSeoForPath(`/members/${id}`)" },
   // TASK-266・272：企業ごとのデータをビルド時に算出するページ（seoDetail をブラウザへ送らない）。
   "src/pages/CompanyDetailPage.tsx": { virtualModule: "virtual:company-profile-loaders", module: "src/lib/companyProfileData.ts", seoCall: "getSeoForPath(`/companies/${id}`)" },
+  // TASK-272：議案詳細は会期ごとのデータをビルド時に算出する（議案データ全体と seoDetail をブラウザへ送らない）。
+  "src/pages/BillVoteDetailPage.tsx": { virtualModule: "virtual:bill-detail-loaders", module: "src/lib/billDetailData.ts", seoCall: "getSeoForPath(`/bills/votes/${bill.id}`)" },
 };
 
 // --- 1. App.tsx のルート定義から、動的セグメントを持つルートのページファイルを求める ---
