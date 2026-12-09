@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ledger from "../data/minutesLedger.json";
 import bodyStatus from "../data/minutesBodyStatus.json";
+import sessionDecisions from "../data/minutesSessionDecisions.json";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
@@ -28,6 +29,9 @@ interface LedgerSession {
 }
 
 /** 会議録検索システムの本会議日のページ（本会議日のファイル名から組み立てる）。 */
+/** 会期ページのない臨時会のうち、会議録から議決事項を整理した会期（/council-minutes/sessions/:id） */
+const decisionSessionIds = new Set((sessionDecisions as { sessions: { id: string }[] }).sessions.map((s) => s.id));
+
 function minutesUrlOf(fileName: string): string {
   return `https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=${encodeURIComponent(fileName)}&startPos=0`;
 }
@@ -164,6 +168,10 @@ export function CouncilMinutesLedgerPage() {
                   {s.siteSessionId ? (
                     <Link to={`/council-documents/${s.siteSessionId}`} className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
                       当サイトの会期ページ（議案・審議結果・一般質問など）
+                    </Link>
+                  ) : decisionSessionIds.has(s.id) ? (
+                    <Link to={`/council-minutes/sessions/${s.id}`} className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
+                      会議録で確認できる議決事項（会期ページ）
                     </Link>
                   ) : (
                     <p className="mt-1 text-xs text-on-surface-variant">当サイトには、この会期のページはまだありません。</p>

@@ -19,6 +19,7 @@ import generalQuestionsData from "../data/generalQuestions.json";
 // 表示する画面側でimportする）。値はbillVotes.jsonからの純粋な抜き出しで内容は同一。
 import billVotesIndexData from "../data/billVotesIndex.json";
 import councilSessionsData from "../data/councilSessions.json";
+import minutesSessionDecisionsData from "../data/minutesSessionDecisions.json";
 // Phase273：本文・状況・分野名だけの軽量インデックスを使う
 // （件数・本文は mayorPromises.json と完全に一致する。検証：scripts/test-data-index-consistency.mjs）。
 import mayorPromisesIndex from "../data/mayorPromisesIndex.json";
@@ -515,6 +516,27 @@ function councilSessionSeo(sessionId: string, options?: SeoOptions): SeoResult {
   );
 }
 
+/** /council-minutes/sessions/:sessionId（会期ページのない臨時会。議決事項がある会期だけ） */
+function minutesSessionSeo(sessionId: string, options?: SeoOptions): SeoResult {
+  const sessions = (minutesSessionDecisionsData as { sessions: { id: string; title: string; decisions: unknown[] }[] }).sessions;
+  const s = sessions.find((x) => x.id === sessionId);
+  if (!s) return notFound(`/council-minutes/sessions/${sessionId}`, "会期情報");
+  return makeResult(
+    {
+      path: `/council-minutes/sessions/${sessionId}`,
+      pageTitle: `${s.title}（会議録で確認できる議決事項）`,
+      description: `延岡市議会${s.title}で議決された議案等（${s.decisions.length}件）の番号・件名・採決方法・結果を、本会議の会議録から整理し、公式の会議録へのリンクとともに掲載しています。`,
+      breadcrumbs: [
+        { label: "ホーム", to: "/" },
+        { label: "定例会・議会資料", to: "/council-documents" },
+        { label: "会議録の収録台帳", to: "/council-minutes" },
+        { label: s.title },
+      ],
+    },
+    options,
+  );
+}
+
 /** /mayor/press-conferences/:date */
 function pressConferenceSeo(date: string, options?: SeoOptions): SeoResult {
   const conference = mayorPressConferences.find((c) => c.date === date);
@@ -650,6 +672,7 @@ const PROMISE_RE = /^\/mayor\/policy-progress\/([^/]+)$/;
 const BILL_VOTE_RE = /^\/bills\/votes\/([^/]+)$/;
 const COUNCIL_SESSION_RE = /^\/council-documents\/([^/]+)$/;
 const PRESS_CONFERENCE_RE = /^\/mayor\/press-conferences\/([^/]+)$/;
+const MINUTES_SESSION_RE = /^\/council-minutes\/sessions\/([^/]+)$/;
 const POLITICAL_FUND_ORGANIZATION_RE = /^\/political-funds\/([^/]+)$/;
 const COMMITTEE_DETAIL_RE = /^\/committees\/([^/]+)$/;
 const ELECTION_DETAIL_RE = /^\/elections\/([^/]+)$/;
@@ -710,6 +733,9 @@ export function getSeoForPath(pathname: string, options?: SeoOptions): SeoResult
 
   const councilSessionMatch = path.match(COUNCIL_SESSION_RE);
   if (councilSessionMatch) return councilSessionSeo(safeDecodeURIComponent(councilSessionMatch[1]), options);
+
+  const minutesSessionMatch = path.match(MINUTES_SESSION_RE);
+  if (minutesSessionMatch) return minutesSessionSeo(safeDecodeURIComponent(minutesSessionMatch[1]), options);
 
   const pressConferenceMatch = path.match(PRESS_CONFERENCE_RE);
   if (pressConferenceMatch) return pressConferenceSeo(safeDecodeURIComponent(pressConferenceMatch[1]), options);
