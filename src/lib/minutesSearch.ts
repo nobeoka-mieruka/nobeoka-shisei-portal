@@ -5,8 +5,6 @@
  * 既存の確認済みデータ（議案の採決箇所・討論）であり、発言の本文は公開ビルドに含めない。
  */
 
-import { toEraYearLabel } from "../config/site.ts";
-
 /** 公開段階のフラグ。第2・第3段階は、本文や索引そのものを公開ビルドに含めていないため、true にしても本文は表示されない。 */
 export const MINUTES_SEARCH_STAGES = {
   /** 第1段階：書誌情報・確認済みデータ・公式会議録へのリンク */
@@ -41,11 +39,6 @@ export function parseYear(input: string): number | null {
   if (!m) return null;
   const n = m[2] === "元" ? 1 : Number(m[2]);
   return ERA[m[1]] + n;
-}
-
-/** 西暦年の和暦表記（2019年は改元の年のため「平成31年／令和元年」）。換算は src/config/site.ts に一本化。 */
-export function eraLabel(year: number): string {
-  return year === 2019 ? "平成31年／令和元年" : toEraYearLabel(year);
 }
 
 export type MatchMode = "and" | "or" | "exact";

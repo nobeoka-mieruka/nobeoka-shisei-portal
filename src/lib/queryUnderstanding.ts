@@ -1,0 +1,216 @@
+/**
+ * 自然な日本語の質問を、既存の検索で使える条件に読み替える（外部のAIサービスは使わない、規則による読み取り）。
+ *
+ * 例：「障がい福祉について質問した議員は誰か」
+ *   → キーワード「障がい福祉」、資料の種類＝一般質問、集計＝人物ごと
+ * 読み取った条件は画面に表示し、利用者が元の文のままの検索に戻せるようにする（読み取りを断定しない）。
+ * 回答の文章は生成しない。結果は既存の検索結果（出典つき）と、プログラムによる集計だけで示す。
+ * 討論と採決は区別する：「討論」という語があるときだけ討論での立場、それ以外の賛成・反対は採決での賛否として扱う。
+ */
+import { parseBillNumber, parseYear } from "./minutesSearch.ts";
+import type { SearchEntryType } from "../types";
+
+export type QuestionIntent = "who" | "list";
+export type StanceIntent = "for" | "against" | null;
+
+export interface PersonRef {
+  id: string;
+  name: string;
+  /** 人物ページのURL */
+  url: string;
+  kind: "member" | "former-member" | "mayor";
+}
+
+export interface UnderstoodQuery {
+  /** 質問文として読み替えたか（false のときは元の文のまま検索する） */
+  isQuestion: boolean;
+  original: string;
+  /** 検索に使うキーワード（空白区切り） */
+  keywords: string;
+  types: SearchEntryType[];
+  intent: QuestionIntent;
+  stance: StanceIntent;
+  billNumber: string | null;
+  fromYear: number | null;
+  toYear: number | null;
+  persons: PersonRef[];
+  wantsMinutes: boolean;
+  wantsDebate: boolean;
+  wantsRollCall: boolean;
+  wantsPoliticalFunds: boolean;
+  /** 読み取った内容の説明（画面に表示する） */
+  readings: string[];
+}
+
+// 質問の言い回し（取り除いてキーワードを残す）
+const QUESTION_PHRASES: RegExp[] = [
+  /(を|に)?(ついて|関して|関する)?(過去に)?(どのような|どんな)(議論|発言|質問|答弁|意見)が(あった|ありました|された|されました)?(か|の)?[？?]?$/,
+  /(について|に関して|に関する|の)?(質問|発言|議論|答弁|討論|反対討論|賛成討論)(を)?(した|している|された|行った)?(議員|人|方)?(は|が)?(誰|だれ|どなた)(か|ですか|でしょうか)?[？?]?$/,
+  /(は|が)?(誰|だれ|どなた)(か|ですか|でしょうか)?[？?]?$/,
+  /(を)?(教えて|知りたい|調べたい|見たい)(ください|下さい)?(。)?$/,
+  /[？?。]$/,
+];
+const FILLER = /(について|に関して|に関する|における|の中で|過去に|これまでに|延岡市の|延岡市議会の|延岡市議会で|議会で|年間)/g;
+const TOPIC_WORDS =
+  /(一般質問|質問|答弁|議論|発言|議案|討論|反対討論|賛成討論|反対|賛成|記名投票|議員別の賛否|個人別の賛否|政治資金|会議録|歴代市長|元議員|元市議|議員|市長)(を|に|は|が|の|で|した|して|する)?/g;
+
+const TYPE_WORDS: [RegExp, SearchEntryType[], string][] = [
+  [/一般質問|質問した/, ["question", "speech"], "一般質問"],
+  [/答弁/, ["speech", "question"], "一般質問と答弁"],
+  [/議案|条例案|予算案|補正予算/, ["bill"], "議案"],
+  [/政治資金|寄附|献金|後援会|政治団体/, ["political-fund"], "政治資金"],
+  [/公約/, ["promise", "policy"], "市長公約"],
+  [/財政|決算|予算|人口(の)?(推移|統計|動態)/, ["finance", "theme", "page"], "財政・統計"],
+  [/委員会/, ["committee"], "委員会"],
+  [/歴代市長|市長/, ["mayor", "press-conference"], "市長"],
+  [/元議員|元市議/, ["former-member"], "元議員"],
+];
+
+const norm = (s: string) =>
+  (s ?? "")
+    .normalize("NFKC")
+    .replace(/[\s　]/g, "")
+    .replace(/瀨/g, "瀬")
+    .replace(/髙/g, "高")
+    .replace(/﨑/g, "崎")
+    .replace(/櫻/g, "桜");
+
+/** 人物の表示名（「（元議員）」などの補足を除く） */
+export const personDisplayName = (p: Pick<PersonRef, "name">) => p.name.replace(/（[^）]*）|\([^)]*\)/g, "").trim();
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+export function understandQuery(raw: string, persons: PersonRef[], currentYear: number): UnderstoodQuery {
+  const original = (raw ?? "").trim();
+  const q = original.normalize("NFKC");
+  const readings: string[] = [];
+  const out: UnderstoodQuery = {
+    isQuestion: false,
+    original,
+    keywords: original,
+    types: [],
+    intent: "list",
+    stance: null,
+    billNumber: null,
+    fromYear: null,
+    toYear: null,
+    persons: [],
+    wantsMinutes: false,
+    wantsDebate: false,
+    wantsRollCall: false,
+    wantsPoliticalFunds: false,
+    readings,
+  };
+  if (!q) return out;
+  const mentioned = persons.filter((p) => {
+    const n = norm(personDisplayName(p));
+    return n.length >= 2 && norm(q).includes(n);
+  });
+  // 空白を含む・短い入力はキーワード検索としてそのまま扱う（質問文ではない）
+  const looksLikeQuestion =
+    q.length >= 8 &&
+    !/\s/.test(q) &&
+    (/(誰|だれ|どなた|どのような|どんな|教えて|について|に関する|に関して|か[？?]?$|[？?]$|した議員|議論|答弁|発言|反対討論|賛成討論|記名投票|過去\d+年)/.test(q) ||
+      (mentioned.length > 0 && /(令和|平成|\d{4}年|の)/.test(q)));
+  if (!looksLikeQuestion) return out;
+  out.isQuestion = true;
+
+  let rest = q;
+  // 年・期間
+  const past = rest.match(/過去(\d{1,2})年(間)?/);
+  if (past) {
+    out.toYear = currentYear;
+    out.fromYear = currentYear - Number(past[1]) + 1;
+    rest = rest.replace(past[0], "");
+  }
+  const range = rest.match(/(令和|平成|R|H)?(元|\d{1,4})年(度)?(から|〜|~|－|-)(令和|平成|R|H)?(元|\d{1,4})年(度)?(まで)?/i);
+  if (range) {
+    const a = parseYear(`${range[1] ?? ""}${range[2]}`);
+    const b = parseYear(`${range[5] ?? range[1] ?? ""}${range[6]}`);
+    if (a && b) {
+      out.fromYear = a;
+      out.toYear = b;
+      rest = rest.replace(range[0], "");
+    }
+  } else if (!past) {
+    const one = rest.match(/(令和|平成|R|H)(元|\d{1,2})年(度)?|(\d{4})年(度)?/i);
+    if (one) {
+      const y = parseYear(one[4] ?? `${one[1]}${one[2]}`);
+      if (y) {
+        out.fromYear = y;
+        out.toYear = y;
+        rest = rest.replace(one[0], "");
+      }
+    }
+  }
+  if (out.fromYear !== null && out.toYear !== null)
+    readings.push(out.fromYear === out.toYear ? `年：${out.fromYear}年` : `期間：${out.fromYear}〜${out.toYear}年`);
+
+  // 議案番号
+  const bill = rest.match(/(議案|決議|意見書|請願|陳情)第?([0-9]{1,4})号?/);
+  if (bill && parseBillNumber(`${bill[1]}第${bill[2]}号`)) {
+    out.billNumber = `${bill[1]}第${bill[2]}号`;
+    rest = rest.replace(bill[0], "");
+    readings.push(`議案番号：${out.billNumber}`);
+  }
+
+  // 討論と採決の区別
+  const stanceWord: StanceIntent = /反対/.test(rest) ? "against" : /賛成/.test(rest) ? "for" : null;
+  if (/討論/.test(rest)) {
+    out.wantsDebate = true;
+    out.stance = stanceWord;
+    readings.push(`討論：${stanceWord === "against" ? "反対の立場" : stanceWord === "for" ? "賛成の立場" : "すべて"}（討論での立場で、採決での賛否ではありません）`);
+  } else if (stanceWord || /記名投票|個人別の賛否|議員別の賛否/.test(rest)) {
+    out.wantsRollCall = true;
+    out.stance = stanceWord;
+    readings.push("採決：議員ごとの賛否は記名投票の場合だけ会議録に記録されています（起立・異議なしの採決では分かりません）");
+  }
+  if (/会議録|発言|答弁|議論/.test(rest)) out.wantsMinutes = true;
+  if (/政治資金|寄附|献金|後援会|政治団体/.test(rest)) out.wantsPoliticalFunds = true;
+
+  // 人物
+  for (const p of mentioned) {
+    const name = personDisplayName(p);
+    out.persons.push({ ...p, name });
+    rest = rest.replace(new RegExp(name.split(/\s+/).map(escapeRe).join("[\\s　]*") + "(議員|市長|氏|さん)?"), " ");
+  }
+  if (out.persons.length) readings.push(`人物：${out.persons.map((p) => p.name).join("、")}`);
+
+  // 資料の種類
+  const typeLabels: string[] = [];
+  for (const [re, types, label] of TYPE_WORDS) {
+    if (re.test(q)) {
+      for (const t of types) if (!out.types.includes(t)) out.types.push(t);
+      typeLabels.push(label);
+    }
+  }
+  if (typeLabels.length) readings.push(`資料の種類：${typeLabels.join("・")}`);
+  if (/(誰|だれ|どなた|どの議員)/.test(q)) {
+    out.intent = "who";
+    readings.push("集計：人物ごとにまとめる");
+  }
+
+  // キーワード：質問の言い回しと、読み取り済みの語を除いた残り
+  for (const re of QUESTION_PHRASES) rest = rest.replace(re, "");
+  rest = rest
+    .replace(FILLER, " ")
+    .replace(TOPIC_WORDS, " ")
+    .replace(/(誰|だれ|どなた)(が|は)?|したか|か$/g, " ")
+    .replace(/[、。，．！!？?「」]/g, " ")
+    .split(/\s+/)
+    .map((w) => w.replace(/^(の|を|に|は|が|で|と|や)+/, "").replace(/(の|を|に|は|が|で|と|や|した|して|する|された)+$/, ""))
+    .filter((w) => w.length > 0)
+    .join(" ");
+  out.keywords = rest;
+  if (rest) readings.unshift(`キーワード：${rest}`);
+  return out;
+}
+
+/** 検索結果のURL・IDから人物を取り出す（一般質問・発言は /members/{id}/… や question-gq…-{id}）。 */
+export function personIdFromResult(url: string, id: string): string | null {
+  const m = url.match(/^\/members\/([a-z]+\d+)(\/|$)/);
+  if (m) return m[1];
+  const q = id.match(/^question-gq\d{4}-\d{2}-([a-z]+\d+)$/);
+  if (q) return q[1];
+  return null;
+}

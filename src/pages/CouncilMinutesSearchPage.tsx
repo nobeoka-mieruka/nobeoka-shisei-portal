@@ -12,7 +12,10 @@ import voteLinks from "../data/billMinutesVoteLinks.json";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
-import { formatJapaneseDate } from "../config/site";
+import { formatJapaneseDate, toEraYearLabel } from "../config/site";
+
+/** 西暦年の和暦表記（2019年は改元の年のため「平成31年／令和元年」）。 */
+const eraLabel = (year: number) => (year === 2019 ? "平成31年／令和元年" : toEraYearLabel(year));
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
 import { DEBATE_STANCE_LABEL, aiVerifiedDebates, type AiVerifiedDebate, type DebateRecord } from "../lib/debateRecords";
@@ -20,7 +23,6 @@ import {
   EMPTY_MINUTES_QUERY as EMPTY,
   MINUTES_SEARCH_STAGES,
   billLabelFromId,
-  eraLabel,
   hasMinutesCondition as hasCondition,
   highlightParts,
   searchMinutesIndex,

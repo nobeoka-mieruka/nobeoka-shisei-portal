@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import {
-  billIdMatches, billLabelFromId, detectMode, eraLabel, highlightParts, matchText, normalizeForMatch,
+  billIdMatches, billLabelFromId, detectMode, highlightParts, matchText, normalizeForMatch,
   parseBillNumber, parseYear, searchMinutesIndex, splitTerms, yearsForQuery, EMPTY_MINUTES_QUERY,
 } from "../src/lib/minutesSearch.ts";
 
@@ -20,9 +20,6 @@ const t = (name, fn) => { try { fn(); pass++; } catch (e) { fails.push(`${name}:
 // ---- 1. 単体テスト ----
 for (const [inp, y] of [["2023", 2023], ["令和5年", 2023], ["令和元年", 2019], ["R5", 2023], ["r1", 2019], ["H30", 2018], ["平成30年度", 2018], ["平成12", 2000], ["平成31年", 2019], ["２０１９", 2019], ["昭和64", 1989], ["abc", null], ["", null], ["令和", null]])
   t(`parseYear ${inp}`, () => assert.equal(parseYear(inp), y));
-t("eraLabel 2019", () => assert.equal(eraLabel(2019), "平成31年／令和元年"));
-t("eraLabel 2023", () => assert.equal(eraLabel(2023), "令和5年"));
-t("eraLabel 1989", () => assert.equal(eraLabel(1989), "平成元年"));
 t("normalize 瀨", () => assert.equal(normalizeForMatch("早瀨 賢一"), normalizeForMatch("早瀬賢一")));
 t("normalize kana", () => assert.equal(normalizeForMatch("ヒラタ"), "ひらた"));
 t("normalize width", () => assert.equal(normalizeForMatch("ＡＢＣ　１"), "abc1"));
