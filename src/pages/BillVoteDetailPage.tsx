@@ -43,7 +43,7 @@ import { VoteScopeNote } from "../components/bills/VoteScopeNote";
 import { BillVoteEventsSection } from "../components/bills/BillVoteEventsSection";
 import { DebateSection } from "../components/council/DebateRecordList";
 import { debatesForBill } from "../lib/debateRecords";
-import { voteOutcomeForBill } from "../lib/billVoteEvents";
+import { voteEventsForBill, voteOutcomeForBill } from "../lib/billVoteEvents";
 import { minutesVoteLinkForBill } from "../lib/billMinutesVoteLinks";
 
 /** 議案IDから会期IDを求める（src/lib/billDetailData.ts の sessionKeyOfBill と同じ式。データを読み込まないため複製）。 */
@@ -659,6 +659,15 @@ export function BillVoteDetailPage() {
       {/* 議員別賛否 */}
       <SectionCard title="議員別の賛否">
         <VoteScopeNote className="mb-3" />
+        {bill.memberVotes.length === 0 && voteEventsForBill(bill.id).some((e) => e.individualVotes) && (
+          <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
+            この議案の再議で行われた記名投票の議員別の賛否は、
+            <a href="#vote-events" className={`text-primary underline ${linkClass}`}>
+              採決の経過
+            </a>
+            に、その採決の記録として掲載しています。
+          </p>
+        )}
         {bill.memberVoteRecordedDate && bill.memberVoteRecordedDate !== bill.votingDate && (
           <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
             ※上記の議決日（{bill.votingDate && formatJapaneseDate(bill.votingDate)}）は議案の主たる議決日です。以下の議員別の賛否は、
