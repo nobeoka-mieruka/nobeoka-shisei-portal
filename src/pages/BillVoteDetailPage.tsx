@@ -44,6 +44,11 @@ import {
 import { RelatedRecords } from "../components/RelatedRecords";
 import { relatedLinksForBill } from "../lib/relatedRecords";
 import { VoteScopeNote } from "../components/bills/VoteScopeNote";
+import { BillVoteEventsSection } from "../components/bills/BillVoteEventsSection";
+import { DebateSection } from "../components/council/DebateRecordList";
+import { debatesForBill } from "../lib/debateRecords";
+import { voteOutcomeForBill } from "../lib/billVoteEvents";
+import { minutesVoteLinkForBill } from "../lib/billMinutesVoteLinks";
 
 const billVotes = publicBills(billVotesData as BillVoteItem[]);
 const generalQuestions = generalQuestionsData as GeneralQuestionItem[];
@@ -621,6 +626,37 @@ export function BillVoteDetailPage() {
         {/* Phase161：「撤回」「廃案」を、議会が内容に反対した「否決」や請願・陳情の「不採択」と
             明確に区別して案内する（既存のresultフィールドの値のみを用いる）。 */}
         <BillResultOutcomeNotice bill={bill} />
+        {(() => {
+          const link = minutesVoteLinkForBill(bill.id);
+          return link ? (
+            <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
+              会議録での採決：{link.method}（
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="会議録で議長が採決の結果を宣告した箇所を新しいタブで開く"
+                className={`text-primary underline ${linkClass}`}
+              >
+                採決の箇所を会議録で見る
+              </a>
+              ）。議案番号と議決日で機械的に対応付け、議決結果・採決方法が一致したものです（人による確認ではありません
+              {link.numberInStatement ? "" : "。一括採決のため、議事日程の議案番号と件数で対応付けています"}）。
+            </p>
+          ) : null;
+        })()}
+        {(() => {
+          const outcome = voteOutcomeForBill(bill.id);
+          return outcome ? (
+            <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+              上記は公式の議案等審議結果の表記です。その後の再議を含む採決の経過と、会議録で確認できる最終的な結果（{outcome.finalResult}）は、
+              <a href="#vote-events" className={`text-primary underline ${linkClass}`}>
+                採決の経過
+              </a>
+              をご覧ください。
+            </p>
+          ) : null;
+        })()}
         {!isVerified && (
           <p className="mt-1 text-xs text-on-surface-variant">
             {bill.unresolvedFields?.includes("result")
@@ -644,6 +680,10 @@ export function BillVoteDetailPage() {
           </div>
         )}
       </SectionCard>
+
+      <BillVoteEventsSection billId={bill.id} />
+
+      <DebateSection records={debatesForBill(bill.id)} showSpeaker title="本会議での討論（この議案だけを議題とした討論）" />
 
       {/* 議員別賛否 */}
       <SectionCard title="議員別の賛否">
