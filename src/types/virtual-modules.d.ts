@@ -47,6 +47,12 @@ declare module "virtual:council-activity-record-loaders" {
   export default loaders;
 }
 
+/** TASK-272：vite.config.ts の mayorSubmittedBillsPlugin が生成する、市長提出議案の件数と新しい順の5件。 */
+declare module "virtual:mayor-submitted-bills" {
+  const data: import("../lib/mayorSubmittedBillsSummary").MayorSubmittedBillsSummary;
+  export default data;
+}
+
 declare module "virtual:member-detail-loaders" {
   const loaders: Record<string, () => Promise<{ default: import("../lib/memberDetailData").MemberDetailData }>>;
   export default loaders;
