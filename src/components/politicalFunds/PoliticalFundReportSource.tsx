@@ -109,6 +109,12 @@ export function PoliticalFundReportSource({ report, organizationId, organization
 
   return (
     <div className="mt-3 space-y-2">
+      {report.interYearDiscrepancy && (
+        <p className="rounded-lg border border-outline-variant bg-error-container/40 px-3 py-2 text-xs leading-relaxed text-on-surface">
+          <span className="font-semibold">前後の年分の資料で繰越額の記載が一致しません（差額 {report.interYearDiscrepancy.difference.toLocaleString()}円）</span>
+          <span className="mt-0.5 block text-on-surface-variant">{report.interYearDiscrepancy.note}</span>
+        </p>
+      )}
       {report.sourceDocumentKind === "要旨" && (
         <p className="rounded-lg border border-outline-variant px-3 py-2 text-xs leading-relaxed text-on-surface">
           <span className="font-semibold">県の「収支報告書の要旨」による収録（報告書本体は未取得）</span>

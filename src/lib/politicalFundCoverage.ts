@@ -21,6 +21,8 @@ export type CoverageCellState =
   | "no-itemized-entries"
   | "no-activity"
   | "summary-income-only"
+  | "summary-totals-only"
+  | "inter-year-mismatch"
   | "not-extracted"
   | "unavailable"
   | "checking"
@@ -32,6 +34,8 @@ export const COVERAGE_CELL_LABELS: Record<CoverageCellState, string> = {
   "no-itemized-entries": "原本に個別明細の記載なし",
   "no-activity": "収支0円（収入・支出ともに0円）",
   "summary-income-only": "県公表の要旨から寄附のみ抽出（支出先は未抽出）",
+  "summary-totals-only": "県公表の要旨から総額のみ収録（報告書本体は未取得・明細は未収録）",
+  "inter-year-mismatch": "前後の年分の繰越額が資料間で一致しない（両方の記載値を保持）",
   "not-extracted": "明細未抽出（企業名検索の対象外）",
   unavailable: "公式資料取得不可",
   checking: "確認中",
@@ -44,6 +48,8 @@ export const COVERAGE_CELL_SHORT_LABELS: Record<CoverageCellState, string> = {
   "no-itemized-entries": "記載なし",
   "no-activity": "収支0円",
   "summary-income-only": "寄附のみ",
+  "summary-totals-only": "要旨",
+  "inter-year-mismatch": "不一致",
   "not-extracted": "未抽出",
   unavailable: "取得不可",
   checking: "確認中",
@@ -67,6 +73,12 @@ export interface CoverageSummary {
   noActivity: number;
   /** 県公表の要旨から寄附の明細だけを抽出した報告書（支出先の明細は未抽出）。 */
   summaryIncomeOnly: number;
+  /** 県公表の要旨から総額のみ収録した報告書（報告書本体は未取得）。 */
+  summaryTotalsOnly: number;
+  /** 前後の年分の繰越額が資料間で一致しない報告書。 */
+  interYearMismatch: number;
+  /** 報告書本体（原本）から収録した報告書の数（要旨からの収録を除く）。 */
+  originalReportCount: number;
   /** 明細未抽出。 */
   notProcessed: number;
   /** 公式資料取得不可（coverage の status が unavailable）。 */
@@ -198,6 +210,8 @@ function emptyCounts(): Record<CoverageCellState, number> {
     "no-itemized-entries": 0,
     "no-activity": 0,
     "summary-income-only": 0,
+    "summary-totals-only": 0,
+    "inter-year-mismatch": 0,
     "not-extracted": 0,
     unavailable: 0,
     checking: 0,
@@ -216,7 +230,12 @@ function reportStates(input: CoverageInput) {
     return {
       report: r,
       year: coverageByReport.get(r.id)?.fiscalYear ?? reportYear(r),
-      state: reportCoverageState(status, items),
+      // 要旨から総額だけを収録した報告書は、明細の有無ではなく出典の種類で区別する（年度間不一致はさらに優先）
+      state: (r as { interYearDiscrepancy?: unknown }).interYearDiscrepancy
+        ? ("inter-year-mismatch" as CoverageCellState)
+        : (r as { sourceDocumentKind?: string }).sourceDocumentKind === "要旨"
+          ? ("summary-totals-only" as CoverageCellState)
+          : reportCoverageState(status, items),
       verifiedItemCount: countBy(active, isConfirmed),
       unverifiedItemCount: countBy(active, (t) => t.verificationStatus !== "verified"),
       pdfAvailable: isPdfAvailable(input, r),
@@ -237,6 +256,9 @@ export function summarizeTransactionCoverage(input: CoverageInput): CoverageSumm
     processedWithoutItems: countBy(states, (s) => s.state === "no-itemized-entries"),
     noActivity: countBy(states, (s) => s.state === "no-activity"),
     summaryIncomeOnly: countBy(states, (s) => s.state === "summary-income-only"),
+    summaryTotalsOnly: countBy(states, (s) => s.state === "summary-totals-only"),
+    interYearMismatch: countBy(states, (s) => s.state === "inter-year-mismatch"),
+    originalReportCount: countBy(states, (s) => (s.report as { sourceDocumentKind?: string }).sourceDocumentKind !== "要旨"),
     notProcessed: countBy(states, (s) => s.state === "not-extracted"),
     unavailable: countBy(states, (s) => s.state === "unavailable"),
     checking: countBy(states, (s) => s.state === "checking"),
