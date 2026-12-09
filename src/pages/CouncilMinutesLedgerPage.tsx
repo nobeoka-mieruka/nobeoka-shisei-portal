@@ -48,7 +48,7 @@ export function CouncilMinutesLedgerPage() {
   const totalDays = sessions.reduce((a, s) => a + s.meetingDays.length, 0);
   const linked = sessions.filter((s) => s.siteSessionId).length;
   // 2026-12-08：会議録本文の取得状況（件数だけの公開データ。本文・発言者名は含めない）
-  const bodyDays = bodyStatus.days as Record<string, { speechCount: number; debateCount: number; voteStatementCount: number }>;
+  const bodyDays = bodyStatus.days as Record<string, { speechCount: number; debateCount: number; voteEventCount: number }>;
   const agendaOnly = new Set(bodyStatus.agendaOnlyDays);
   const fetchedDaysOf = (list: LedgerSession[]) => list.reduce((a, s) => a + s.meetingDays.filter((d) => bodyDays[d.fileName]).length, 0);
   const speechesOf = (list: LedgerSession[]) =>
@@ -81,6 +81,14 @@ export function CouncilMinutesLedgerPage() {
       <SectionCard title="年ごとの収録状況">
         <p className="mb-2 text-xs text-on-surface-variant">
           合計：会期 {sessions.length}件・本会議日 {totalDays}日（うち当サイトに会期のページがある会期 {linked}件）。本文を取得した本会議日 {bodyStatus.totals.fetchedDays}日・発言 {bodyStatus.totals.speeches.toLocaleString("ja-JP")}件（機械抽出。全文検索は未公開）。{bodyStatus.totals.agendaOnlyDays > 0 && `公式の会議録システム上、議事日程だけで本文が無い日が${bodyStatus.totals.agendaOnlyDays}日あります。`}「当サイトの会期ページ」がある会期では、議案・審議結果・一般質問などを当サイトで確認できます。
+        </p>
+        <p className="mb-2 text-xs text-on-surface-variant">
+          本文の機械的な解析の状況（人による確認前・件数のみ）：発言の区切りは、公式の会議録システムの発言一覧と{" "}
+          {bodyStatus.analysis.speakerListMatch.matched.toLocaleString("ja-JP")}／{bodyStatus.analysis.speakerListMatch.speeches.toLocaleString("ja-JP")}件で一致しました。本会議の討論{" "}
+          {bodyStatus.analysis.debates.detected}件を検出し、そのうち人が原文で確認したもの{bodyStatus.analysis.debates.humanVerified}件はすべて検出できています。議長の宣告による採決の単位は
+          {bodyStatus.analysis.voteEvents.substantive.toLocaleString("ja-JP")}件（会期の決定・休会などの議事手続を除く。一括採決は1件と数えるため、議案の数とは一致しません）で、当サイトの議案{" "}
+          {bodyStatus.analysis.billLinks.billsWithVotingDate.toLocaleString("ja-JP")}件のうち{bodyStatus.analysis.billLinks.linked.toLocaleString("ja-JP")}件を会議録の採決と対応付けました。
+          議員ごとの賛否は、記名投票で会議録に氏名が記載された採決（{bodyStatus.analysis.rollCalls.count}回）だけが対象です。起立採決や「異議なし」の採決からは、議員ごとの賛否を判断していません。
         </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[18rem] text-sm">

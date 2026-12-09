@@ -88,3 +88,7 @@ reports/phase191-responsive/audit-latest-summary.json
 # Phase197 タップ領域分類監査の要素切り出し画像（バイナリ・再生成可能）。
 # 分類結果（reports/phase197-*.json、reports/phase197-*.md）はコミットする。
 reports/phase197-screenshots/
+
+# 会議録本文の内部データ（未処理の本文。公開リポジトリに含めない：reports/minutes-storage-design-2026-12-09.md）
+.claude/minutes-raw/
+.claude/minutes-backup/
