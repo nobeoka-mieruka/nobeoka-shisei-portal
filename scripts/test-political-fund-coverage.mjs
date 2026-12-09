@@ -44,6 +44,9 @@ const confirmed = (t) => t.verificationStatus === "verified" && t.correctionStat
 const covByReport = new Map(file.coverage.map((c) => [c.reportId, c]));
 const itemsOf = (reportId) => file.transactions.filter((t) => t.reportId === reportId && t.correctionStatus !== "superseded");
 function expectedState(report) {
+  // 年度間不一致・要旨による収録は、出典の種類で区別する（明細の状態より優先）
+  if (report.interYearDiscrepancy) return "inter-year-mismatch";
+  if (report.sourceDocumentKind === "要旨") return "summary-totals-only";
   const status = covByReport.get(report.id)?.status;
   if (status === "processed") {
     const items = itemsOf(report.id);
@@ -74,7 +77,7 @@ const summary = lib.summarizeTransactionCoverage(input);
 test("登録報告書数＝報告書データの件数、各状態の件数の合計と一致", () => {
   assert.equal(summary.reportCount, reports.length);
   assert.equal(
-    summary.processedWithItems + summary.processedWithoutItems + summary.noActivity + summary.summaryIncomeOnly + summary.notProcessed + summary.unavailable + summary.checking,
+    summary.processedWithItems + summary.processedWithoutItems + summary.noActivity + summary.summaryIncomeOnly + summary.summaryTotalsOnly + summary.interYearMismatch + summary.notProcessed + summary.unavailable + summary.checking,
     reports.length,
     "状態の内訳の合計が登録報告書数と一致しない（どこにも数えられていない報告書がある）",
   );
@@ -87,9 +90,13 @@ test("状態ごとの件数が数え直しと一致", () => {
   assert.equal(summary.notProcessed, stateCount("not-extracted"));
   assert.equal(summary.unavailable, stateCount("unavailable"));
   assert.equal(summary.checking, stateCount("checking"));
+  assert.equal(summary.summaryTotalsOnly, stateCount("summary-totals-only"));
+  assert.equal(summary.interYearMismatch, stateCount("inter-year-mismatch"));
 });
 test("coverage の status 別件数とも一致（processed＝明細あり＋記載なし＋照合待ちのみ）", () => {
-  const byStatus = (s) => file.coverage.filter((c) => c.status === s).length;
+  // 年度間不一致・要旨による収録として区別した報告書は、coverage の status ではなく出典の種類で数えるため除く
+  const overridden = new Set(reports.filter((r) => r.interYearDiscrepancy || r.sourceDocumentKind === "要旨").map((r) => r.id));
+  const byStatus = (s) => file.coverage.filter((c) => c.status === s && !overridden.has(c.reportId)).length;
   assert.equal(summary.noActivity, byStatus("no-activity"));
   assert.equal(summary.summaryIncomeOnly, byStatus("summary-income-only"));
   assert.equal(summary.notProcessed, byStatus("not-processed"));
