@@ -134,6 +134,61 @@ export function questionsArchivePlugin(): Plugin {
  * 議員ごとに表示に必要なデータだけを算出して `virtual:member-detail:<id>` に分け、
  * `virtual:member-detail-loaders` が id → 動的import の対応表を持つ（ページは開いた議員の分だけ読み込む）。
  */
+/**
+ * TASK-272：プロフィールページの政治資金セクション用の、政治家ID → 本人分の政治資金データ（src/lib/politicalFundProfileData.ts）。
+ * 収支報告書の全件（約600KB）をプロフィールページへ送らない。
+ */
+export function politicalFundProfilePlugin(): Plugin {
+  type M = { politicalFundProfileIds(): string[]; buildPoliticalFundProfileDataset(id: string): unknown }
+  const prefix = 'virtual:political-fund-profile:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-political-fund-profile',
+    sourceFile: 'src/lib/politicalFundProfileData.ts',
+    match: (id) =>
+      id === 'virtual:political-fund-profile-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .politicalFundProfileIds()
+          .map((pid) => `  ${JSON.stringify(pid)}: () => import(${JSON.stringify(prefix + pid)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildPoliticalFundProfileDataset(key))}`
+    },
+  })
+}
+
+/**
+ * TASK-272：議会活動の一覧（/council-activity）の表示データ（src/lib/councilActivityPageData.ts）。
+ * 会議録の要約・議案の賛否の全件（合わせて約8MB）を一覧ページへ送らない。比較用の活動記録は議員ごとに分ける。
+ */
+export function councilActivityPagePlugin(): Plugin {
+  type M = { buildCouncilActivityPageData(): unknown; councilActivityRecordIds(): string[]; buildCouncilActivityRecord(id: string): unknown }
+  const recordPrefix = 'virtual:council-activity-record:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-council-activity-page',
+    sourceFile: 'src/lib/councilActivityPageData.ts',
+    match: (id) =>
+      id === 'virtual:council-activity-page'
+        ? 'page'
+        : id === 'virtual:council-activity-record-loaders'
+          ? 'loaders'
+          : id.startsWith(recordPrefix)
+            ? 'record:' + id.slice(recordPrefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === 'page') return `export default ${JSON.stringify(m.buildCouncilActivityPageData())}`
+      if (key === 'loaders') {
+        const entries = m
+          .councilActivityRecordIds()
+          .map((id) => `  ${JSON.stringify(id)}: () => import(${JSON.stringify(recordPrefix + id)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildCouncilActivityRecord(key.slice('record:'.length)))}`
+    },
+  })
+}
+
 export function memberDetailPlugin(): Plugin {
   type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
   const prefix = 'virtual:member-detail:'
@@ -339,6 +394,8 @@ export default defineConfig({
     homeSummaryPlugin(),
     questionsArchivePlugin(),
     memberDetailPlugin(),
+    politicalFundProfilePlugin(),
+    councilActivityPagePlugin(),
     companyProfilePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),

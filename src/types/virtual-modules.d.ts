@@ -29,6 +29,24 @@ declare module "virtual:questions-archive-search" {
  * Phase303：vite.config.ts の memberDetailPlugin が生成する、議員ID → 議員別データの動的importの対応表。
  * 各議員のデータは src/lib/memberDetailData.ts の buildMemberDetailData(id) の戻り値（JSON化したもの）。
  */
+/** TASK-272：vite.config.ts の politicalFundProfilePlugin が生成する、政治家ID → 本人分の政治資金データの動的importの対応表。 */
+declare module "virtual:political-fund-profile-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/politicalFundProfileCore").PoliticalFundDataset }>>;
+  export default loaders;
+}
+
+/** TASK-272：vite.config.ts の councilActivityPagePlugin が生成する、議会活動の一覧の表示データ。 */
+declare module "virtual:council-activity-page" {
+  const data: import("../lib/councilActivityPageData").CouncilActivityPageData;
+  export default data;
+}
+
+/** TASK-272：議員ID → 比較に使う活動記録の動的importの対応表。 */
+declare module "virtual:council-activity-record-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/councilActivityPageData").CouncilActivityRecordData }>>;
+  export default loaders;
+}
+
 declare module "virtual:member-detail-loaders" {
   const loaders: Record<string, () => Promise<{ default: import("../lib/memberDetailData").MemberDetailData }>>;
   export default loaders;

@@ -14,7 +14,7 @@ import { BROKEN_SOURCE_LINK_LABEL, isKnownBrokenSourceLink } from "../../lib/bro
 import {
   POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED,
   politicalFundDocumentSearchHref,
-} from "../../lib/politicalFundProfile";
+} from "../../lib/politicalFundProfileLight";
 import {
   POLITICAL_FUND_ARCHIVE_LABEL,
   isArchivedSourceUrl,
