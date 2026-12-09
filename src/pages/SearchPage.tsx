@@ -483,6 +483,7 @@ export function SearchPage() {
             results={allResults}
             personName={personName}
             formatJapaneseDate={formatJapaneseDate}
+            bodiesLoaded={bodiesLoaded}
             literalHref={`/search?q=${encodeURIComponent(query)}&literal=1`}
           />
           </Suspense>

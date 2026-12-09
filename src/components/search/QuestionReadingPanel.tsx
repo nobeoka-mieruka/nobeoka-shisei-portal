@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { SearchResult } from "../../lib/search";
 import { personIdFromResult, type UnderstoodQuery } from "../../lib/queryUnderstanding";
+import { AiAnswerBox } from "./AiAnswerBox";
 
 const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -36,6 +37,7 @@ export function QuestionReadingPanel({
   personName,
   literalHref,
   formatJapaneseDate,
+  bodiesLoaded = false,
 }: {
   understood: UnderstoodQuery;
   results: SearchResult[];
@@ -43,6 +45,8 @@ export function QuestionReadingPanel({
   literalHref: string;
   /** 日付の和暦表記（config/site の関数を検索ページから受け取る。共有チャンクの分け方を変えないため） */
   formatJapaneseDate: (iso: string) => string;
+  /** 検索の本文データを読み込み済みか（生成AIの根拠に本文の先頭を使うため） */
+  bodiesLoaded?: boolean;
 }) {
   const u = understood;
   const [debates, setDebates] = useState<DebateRow[] | null>(null);
@@ -137,6 +141,10 @@ export function QuestionReadingPanel({
         </Link>
         できます。
       </p>
+
+      {!u.wantsDebate && !u.wantsRollCall && results.length > 0 && (
+        <AiAnswerBox question={u.original} results={u.types.length ? results.filter((r) => u.types.includes(r.entry.type)).concat(results.filter((r) => !u.types.includes(r.entry.type))) : results} bodiesLoaded={bodiesLoaded} />
+      )}
 
       {byPerson.length > 0 && (
         <div className="mt-3">
