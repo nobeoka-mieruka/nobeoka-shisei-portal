@@ -224,4 +224,22 @@ test("収録状況パネルは件数をライブラリから表示し、数字�
     assert.ok(readText(page).includes("PoliticalFundCoveragePanel"), `${page} に収録状況パネルがない`);
 });
 
+test("人物別の収録状況：件数（本体・要旨・不一致）と年分が報告書データの数え直しと一致", () => {
+  const persons = lib.buildPersonCoverage({ reports, organizations });
+  assert.ok(persons.length > 0);
+  for (const p of persons) {
+    const ids = new Set(p.organizations.map((o) => o.id));
+    const rs = reports.filter((r) => ids.has(r.organizationId));
+    assert.equal(p.summaryCount, rs.filter((r) => r.sourceDocumentKind === "要旨").length, p.personName);
+    assert.equal(p.originalCount, rs.filter((r) => r.sourceDocumentKind !== "要旨").length, p.personName);
+    assert.equal(p.mismatchCount, rs.filter((r) => r.interYearDiscrepancy).length, p.personName);
+    assert.deepEqual(p.years, [...p.years].sort((a, b) => a - b));
+    assert.ok(!/0円/.test(lib.personYearsLabel(p.years)));
+  }
+  // 1つの政治団体は1人にだけまとめる
+  const orgIds = persons.flatMap((p) => p.organizations.map((o) => o.id));
+  assert.equal(new Set(orgIds).size, orgIds.length);
+  assert.equal(lib.personYearsLabel([2013, 2014, 2016]), "平成25年分〜平成28年分のうち3年分（途中に未収録の年分あり）");
+});
+
 console.log(`[test-political-fund-coverage] ${passed} tests passed (reports=${summary.reportCount}, withItems=${summary.processedWithItems}, noItems=${summary.processedWithoutItems}, noActivity=${summary.noActivity}, notProcessed=${summary.notProcessed}, unavailable=${summary.unavailable}, verifiedItems=${summary.verifiedItemCount}, corporations=${summary.searchableCorporationCount}, groups=${summary.searchablePoliticalGroupCount})`);
