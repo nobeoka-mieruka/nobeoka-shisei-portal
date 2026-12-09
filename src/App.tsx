@@ -44,6 +44,7 @@ const PoliticalFundSearchPage = lazy(() =>
 );
 const CouncilMinutesLedgerPage = lazy(() => import("./pages/CouncilMinutesLedgerPage").then((m) => ({ default: m.CouncilMinutesLedgerPage })));
 const CouncilMinutesSearchPage = lazy(() => import("./pages/CouncilMinutesSearchPage").then((m) => ({ default: m.CouncilMinutesSearchPage })));
+const MinutesSessionPage = lazy(() => import("./pages/MinutesSessionPage").then((m) => ({ default: m.MinutesSessionPage })));
 const CompaniesPage = lazy(() => import("./pages/CompaniesPage").then((m) => ({ default: m.CompaniesPage })));
 const CompanyDetailPage = lazy(() => import("./pages/CompanyDetailPage").then((m) => ({ default: m.CompanyDetailPage })));
 const PoliticalFundOrganizationDetailPage = lazy(() =>
@@ -334,6 +335,7 @@ function App() {
               <Route path="/council-documents/:sessionId" element={<CouncilSessionDetailPage />} />
           <Route path="/council-minutes" element={<CouncilMinutesLedgerPage />} />
           <Route path="/council-minutes/search" element={<CouncilMinutesSearchPage />} />
+          <Route path="/council-minutes/sessions/:sessionId" element={<MinutesSessionPage />} />
               <Route path="/questions" element={<GeneralQuestionsPage />} />
               <Route path="/questions/:id" element={<GeneralQuestionDetailPage />} />
               <Route path="/themes" element={<ThemesPage />} />

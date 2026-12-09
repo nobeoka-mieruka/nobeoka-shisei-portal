@@ -1,0 +1,778 @@
+{
+ "description": "当サイトに会期ページのない臨時会について、本会議の会議録（公式の会議録検索システム）から、議決された議案等の番号・件名・採決方法・結果を整理したもの。2つのAIが互いの結論を見ずに抽出して照合し、不一致は原文の追加解析で確定した（複数AI独立照合済み。人による確認ではない）。選挙・辞職の許可などは含めていない。",
+ "generatedAt": "2026-12-09",
+ "sessions": [
+  {
+   "id": "R01-01",
+   "title": "令和元年 第1回臨時会",
+   "year": 2019,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R010516A",
+     "date": "2019-05-16",
+     "label": "（第1号5月16日）"
+    },
+    {
+     "fileName": "R010517A",
+     "date": "2019-05-17",
+     "label": "（第2号5月17日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2019-05-16",
+     "itemNumber": "議案第4号",
+     "title": "延岡市議会委員会条例の一部を改正する条例の制定",
+     "subject": "原案",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010516A/15082/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2019-05-17",
+     "itemNumber": "議案第3号",
+     "title": "監査委員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010517A/8336/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2019-05-17",
+     "itemNumber": "議案第1号",
+     "title": "固定資産評価員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010517A/10002/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2019-05-17",
+     "itemNumber": "議案第2号",
+     "title": "専決処分の承認（延岡市税条例の一部を改正する条例の制定）",
+     "subject": "承認すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010517A/11832/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R01-04",
+   "title": "令和元年 第4回臨時会",
+   "year": 2019,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R011118A",
+     "date": "2019-11-18",
+     "label": "（第1号11月18日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2019-11-18",
+     "itemNumber": "議案第58号",
+     "title": "令和元年度延岡市一般会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R011118A/10724/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2019-11-18",
+     "itemNumber": "議案第59号",
+     "title": "延岡市水道事業給水条例の一部を改正する条例の制定",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "起立",
+     "result": "起立多数、原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R011118A/27596/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R02-07",
+   "title": "令和2年 第7回臨時会",
+   "year": 2020,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R020508A",
+     "date": "2020-05-08",
+     "label": "（第1号5月8日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第1号",
+     "title": "公平委員会委員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/4948/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第2号",
+     "title": "公平委員会委員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/4948/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第3号",
+     "title": "固定資産評価員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/6528/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第5号",
+     "title": "延岡市税条例の一部を改正する条例の制定",
+     "subject": "原案",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/11034/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第6号",
+     "title": "延岡市介護保険条例の一部を改正する条例の制定",
+     "subject": "原案",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/11034/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第7号",
+     "title": "専決処分の承認（延岡市税条例等の一部を改正する条例の制定）",
+     "subject": "承認すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/11270/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第8号",
+     "title": "専決処分の承認（令和二年度延岡市一般会計補正予算）",
+     "subject": "委員長報告（承認）のとおり決すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/20844/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第4号",
+     "title": "令和二年度延岡市一般会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/21142/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2020-05-08",
+     "itemNumber": "議案第9号",
+     "title": "監査委員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R020508A/28570/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R03-11",
+   "title": "令和3年 第11回臨時会",
+   "year": 2021,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R030210A",
+     "date": "2021-02-10",
+     "label": "（第1号2月10日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2021-02-10",
+     "itemNumber": "議案第107号",
+     "title": "工事請負契約の締結（野口遵記念館建設 建築主体工事）",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030210A/12330/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-02-10",
+     "itemNumber": "議案第108号",
+     "title": "工事請負契約の締結（野口遵記念館建設 電気設備工事）",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030210A/14916/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-02-10",
+     "itemNumber": "議案第109号",
+     "title": "工事請負契約の締結（野口遵記念館建設 空気調和設備工事）",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030210A/14916/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-02-10",
+     "itemNumber": "議案第110号",
+     "title": "工事請負契約の締結（野口遵記念館建設 舞台機構設備工事）",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030210A/14916/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-02-10",
+     "itemNumber": "議案第111号",
+     "title": "専決処分の承認（令和二年度延岡市一般会計補正予算（一月補正））",
+     "subject": "委員長報告（承認）のとおり決すること",
+     "method": "異議の有無",
+     "result": "原案のとおり承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030210A/18866/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-02-10",
+     "itemNumber": "議案第112号",
+     "title": "専決処分の承認（令和二年度延岡市一般会計補正予算（一月補正二次分））",
+     "subject": "委員長報告（承認）のとおり決すること",
+     "method": "異議の有無",
+     "result": "原案のとおり承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030210A/18866/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R03-13",
+   "title": "令和3年 第13回臨時会",
+   "year": 2021,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R030329A",
+     "date": "2021-03-29",
+     "label": "（第1号3月29日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2021-03-29",
+     "itemNumber": "議案第146号",
+     "title": "令和三年度延岡市一般会計補正予算に対する再議",
+     "subject": "さきの議決のとおり決すること",
+     "method": "記名投票",
+     "result": "さきの議決のとおり決定（賛成二十一票、反対六票、投票総数二十七票。出席議員二十七名の三分の二＝十八名以上）",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030329A/40290/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R03-14",
+   "title": "令和3年 第14回臨時会",
+   "year": 2021,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R030506A",
+     "date": "2021-05-06",
+     "label": "（第1号5月6日）"
+    },
+    {
+     "fileName": "R030507A",
+     "date": "2021-05-07",
+     "label": "（第2号5月7日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2021-05-06",
+     "itemNumber": "議案第1号",
+     "title": "延岡市固定資産評価審査委員会条例の一部を改正する条例の制定",
+     "subject": "原案",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030506A/3514/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-05-06",
+     "itemNumber": "議案第2号",
+     "title": "専決処分の承認（延岡市税条例の一部を改正する条例の制定）",
+     "subject": "承認すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030506A/6366/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-05-06",
+     "itemNumber": "議案第3号",
+     "title": "専決処分の承認（令和三年度延岡市一般会計補正予算）",
+     "subject": "承認すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030506A/6366/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-05-07",
+     "itemNumber": "議案第4号",
+     "title": "監査委員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "原案のとおり選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030507A/4330/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R03-18",
+   "title": "令和3年 第18回臨時会",
+   "year": 2021,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R031228A",
+     "date": "2021-12-28",
+     "label": "（第1号12月28日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2021-12-28",
+     "itemNumber": "議案第107号",
+     "title": "令和三年度延岡市一般会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R031228A/8902/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2021-12-28",
+     "itemNumber": "議案第108号",
+     "title": "令和三年度延岡市下水道事業会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R031228A/8902/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R04-19",
+   "title": "令和4年 第19回臨時会",
+   "year": 2022,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R040128A",
+     "date": "2022-01-28",
+     "label": "（第1号1月28日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2022-01-28",
+     "itemNumber": "議案第109号",
+     "title": "令和三年度延岡市一般会計補正予算（二次分）",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040128A/13574/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-01-28",
+     "itemNumber": "議案第110号",
+     "title": "専決処分の承認（令和三年度延岡市一般会計補正予算）",
+     "subject": "委員長報告（承認）のとおり決すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040128A/13868/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R04-20",
+   "title": "令和4年 第20回臨時会",
+   "year": 2022,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R040209A",
+     "date": "2022-02-09",
+     "label": "（第1号2月9日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2022-02-09",
+     "itemNumber": "議案第111号",
+     "title": "令和三年度延岡市一般会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040209A/22948/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-02-09",
+     "itemNumber": "議案第112号",
+     "title": "延岡市企業版ふるさと創生応援基金条例の制定",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040209A/25052/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R04-22",
+   "title": "令和4年 第22回臨時会",
+   "year": 2022,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R040405A",
+     "date": "2022-04-05",
+     "label": "（第1号4月5日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2022-04-05",
+     "itemNumber": "議案第2号",
+     "title": "専決処分の承認（延岡市税条例の一部を改正する条例の制定）",
+     "subject": "承認すること",
+     "method": "異議の有無",
+     "result": "承認",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040405A/3036/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-04-05",
+     "itemNumber": "議案第1号",
+     "title": "令和四年度延岡市一般会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040405A/12520/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R04-23",
+   "title": "令和4年 第23回臨時会",
+   "year": 2022,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R040509A",
+     "date": "2022-05-09",
+     "label": "（第1号5月9日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2022-05-09",
+     "itemNumber": "議案第3号",
+     "title": "延岡市一般職職員給与条例の一部を改正する条例の制定",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "起立",
+     "result": "起立多数、原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040509A/8000/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-05-09",
+     "itemNumber": "議案第4号",
+     "title": "延岡市特別職職員給与条例の一部を改正する条例の制定",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040509A/8432/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-05-09",
+     "itemNumber": "議案第5号",
+     "title": "延岡市一般職の任期付職員の採用等に関する条例の一部を改正する条例の制定",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040509A/8432/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-05-09",
+     "itemNumber": "議案第6号",
+     "title": "監査委員の選任",
+     "subject": "原案（選任に同意すること）",
+     "method": "異議の有無",
+     "result": "選任に同意することに決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040509A/15556/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R04-25",
+   "title": "令和4年 第25回臨時会",
+   "year": 2022,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R040729A",
+     "date": "2022-07-29",
+     "label": "（第1号7月29日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2022-07-29",
+     "itemNumber": "議案第27号",
+     "title": "令和四年度延岡市一般会計補正予算",
+     "subject": "委員会修正案",
+     "method": "起立",
+     "result": "起立多数、委員会の修正案は可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040729A/24364/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-07-29",
+     "itemNumber": "議案第27号",
+     "title": "令和四年度延岡市一般会計補正予算",
+     "subject": "修正部分を除く原案",
+     "method": "異議の有無",
+     "result": "修正部分を除くその他の部分は原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040729A/24636/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-07-29",
+     "itemNumber": "決議第4号",
+     "title": "議案第二七号令和四年度延岡市一般会計補正予算に対する附帯決議（案）",
+     "subject": "原案",
+     "method": "起立（異議の有無で異議があったため）",
+     "result": "起立多数、原案のとおり決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040729A/28554/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-07-29",
+     "itemNumber": "決議第5号",
+     "title": "延岡市駅前複合施設「エンクロス」の次期指定管理者公募手続の一時停止及び公募方針等の見直しを求める決議（案）",
+     "subject": "原案",
+     "method": "起立（異議の有無で異議があったため）",
+     "result": "起立多数、原案のとおり決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R040729A/34980/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R04-27",
+   "title": "令和4年 第27回臨時会",
+   "year": 2022,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R041011A",
+     "date": "2022-10-11",
+     "label": "（第1号10月11日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2022-10-11",
+     "itemNumber": "議案第66号",
+     "title": "令和四年度延岡市一般会計補正予算",
+     "subject": "原案（委員長報告：原案可決）",
+     "method": "異議の有無",
+     "result": "原案のとおり可決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R041011A/10468/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2022-10-11",
+     "itemNumber": "意見書第17号",
+     "title": "令和四年台風第十四号による被害に対する支援を求める意見書（案）",
+     "subject": "原案",
+     "method": "異議の有無",
+     "result": "原案のとおり決定",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R041011A/12676/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    }
+   ]
+  },
+  {
+   "id": "R05-30",
+   "title": "令和5年 第30回臨時会",
+   "year": 2023,
+   "sessionType": "臨時会",
+   "meetingDays": [
+    {
+     "fileName": "R050328A",
+     "date": "2023-03-28",
+     "label": "（第1号3月28日）"
+    }
+   ],
+   "decisions": [
+    {
+     "date": "2023-03-28",
+     "itemNumber": "議案第108号",
+     "title": "令和五年度延岡市一般会計予算に対する再議",
+     "subject": "さきの議決のとおり決すること",
+     "method": "記名投票",
+     "result": "否決（賛成十三票、反対十二票、投票総数二十五票。出席議員二十五名の三分の二＝十七名に達せず）",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050328A/20868/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A（機械抽出）と AI-B（独立抽出）が、宣告の発言・結果・採決方法・件名とも一致",
+     "humanVerifiedAt": null
+    },
+    {
+     "date": "2023-03-28",
+     "itemNumber": "議案第108号",
+     "title": "令和五年度延岡市一般会計予算",
+     "subject": "原案",
+     "method": "起立（可否同数のため議長裁決）",
+     "result": "可否同数、地方自治法第116条第1項により議長が否決と裁決",
+     "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050328A/22478/10/1//0/0",
+     "verificationStage": "multi-ai-collated",
+     "verificationMethod": "AI-A が一括採決の表記等を読み落とし、AI-B の抽出を原文の追加解析で確認して確定",
+     "humanVerifiedAt": null
+    }
+   ]
+  }
+ ]
+}

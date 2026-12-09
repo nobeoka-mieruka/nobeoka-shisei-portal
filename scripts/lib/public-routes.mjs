@@ -548,6 +548,9 @@ export function getIndexableRoutes() {
   for (const b of billVotes) {
     urls.push({ path: `/bills/votes/${b.id}`, lastmod: resolveLastmod(`/bills/votes/${b.id}`, [b.lastVerified], ["src/data/billVotes.json"]) });
   }
+  for (const s of readJson("src/data/minutesSessionDecisions.json").sessions) {
+    urls.push({ path: `/council-minutes/sessions/${s.id}`, lastmod: resolveLastmod(`/council-minutes/sessions/${s.id}`, [], ["src/data/minutesSessionDecisions.json"]) });
+  }
   for (const s of councilSessions) {
     urls.push({
       path: `/council-documents/${s.id}`,
