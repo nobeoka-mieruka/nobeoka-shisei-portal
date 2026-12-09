@@ -158,6 +158,37 @@ export function politicalFundProfilePlugin(): Plugin {
   })
 }
 
+/**
+ * TASK-272：議会活動の一覧（/council-activity）の表示データ（src/lib/councilActivityPageData.ts）。
+ * 会議録の要約・議案の賛否の全件（合わせて約8MB）を一覧ページへ送らない。比較用の活動記録は議員ごとに分ける。
+ */
+export function councilActivityPagePlugin(): Plugin {
+  type M = { buildCouncilActivityPageData(): unknown; councilActivityRecordIds(): string[]; buildCouncilActivityRecord(id: string): unknown }
+  const recordPrefix = 'virtual:council-activity-record:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-council-activity-page',
+    sourceFile: 'src/lib/councilActivityPageData.ts',
+    match: (id) =>
+      id === 'virtual:council-activity-page'
+        ? 'page'
+        : id === 'virtual:council-activity-record-loaders'
+          ? 'loaders'
+          : id.startsWith(recordPrefix)
+            ? 'record:' + id.slice(recordPrefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === 'page') return `export default ${JSON.stringify(m.buildCouncilActivityPageData())}`
+      if (key === 'loaders') {
+        const entries = m
+          .councilActivityRecordIds()
+          .map((id) => `  ${JSON.stringify(id)}: () => import(${JSON.stringify(recordPrefix + id)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildCouncilActivityRecord(key.slice('record:'.length)))}`
+    },
+  })
+}
+
 export function memberDetailPlugin(): Plugin {
   type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
   const prefix = 'virtual:member-detail:'
@@ -364,6 +395,7 @@ export default defineConfig({
     questionsArchivePlugin(),
     memberDetailPlugin(),
     politicalFundProfilePlugin(),
+    councilActivityPagePlugin(),
     companyProfilePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
