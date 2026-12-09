@@ -1,0 +1,66 @@
+{
+ "checkedAt": "2026-12-09T05:59:47.012Z",
+ "thresholds": {
+  "delayWarnHours": 6,
+  "missedHours": 36
+ },
+ "rows": [
+  {
+   "file": "sync-council-data.yml",
+   "label": "市議会データの同期（03:30 JST）",
+   "gateStep": "Classify fetch errors and structure changes (重要度判定)",
+   "cron": "30 18 * * *",
+   "expectedAt": "2026-12-08T18:30:00.000Z",
+   "startedAt": "2026-12-09T03:49:18Z",
+   "delayHours": 9.3,
+   "latestConclusion": "success",
+   "lastSuccessAt": "2026-12-09T03:49:18Z",
+   "consecutiveFailures": 0,
+   "headSha": "ceaec81a",
+   "state": "DELAYED",
+   "note": "予定時刻から 9.3時間遅れて開始（GitHub の schedule の遅れ。再起動は不要）／前回の正常な巡回から120時間未満のため巡回をスキップ（設計どおり。失敗ではない）"
+  },
+  {
+   "file": "update-council-documents.yml",
+   "label": "議会資料の更新（06:00 JST）",
+   "cron": "0 21 * * *",
+   "expectedAt": "2026-12-08T21:00:00.000Z",
+   "startedAt": "2026-12-09T05:11:27Z",
+   "delayHours": 8.2,
+   "latestConclusion": "failure",
+   "lastSuccessAt": "2026-12-08T06:55:27Z",
+   "consecutiveFailures": 1,
+   "headSha": "93f6ebe3",
+   "state": "FAILED",
+   "note": ""
+  },
+  {
+   "file": "auto-update-dryrun.yml",
+   "label": "自動更新の dry-run 監査（18:00 JST）",
+   "cron": "0 9 * * *",
+   "expectedAt": "2026-12-08T09:00:00.000Z",
+   "startedAt": "2026-12-08T21:16:09Z",
+   "delayHours": 12.3,
+   "latestConclusion": "success",
+   "lastSuccessAt": "2026-12-08T21:16:09Z",
+   "consecutiveFailures": 0,
+   "headSha": "7e03d80e",
+   "state": "DELAYED",
+   "note": "予定時刻から 12.3時間遅れて開始（GitHub の schedule の遅れ。再起動は不要）"
+  },
+  {
+   "file": "civic-archive-sync.yml",
+   "label": "市政アーカイブの巡回（04:00 JST）",
+   "cron": "0 19 * * *",
+   "expectedAt": "2026-12-08T19:00:00.000Z",
+   "startedAt": "2026-12-09T04:01:10Z",
+   "delayHours": 9,
+   "latestConclusion": "success",
+   "lastSuccessAt": "2026-12-09T04:01:10Z",
+   "consecutiveFailures": 0,
+   "headSha": "42f9280a",
+   "state": "DELAYED",
+   "note": "予定時刻から 9時間遅れて開始（GitHub の schedule の遅れ。再起動は不要）"
+  }
+ ]
+}

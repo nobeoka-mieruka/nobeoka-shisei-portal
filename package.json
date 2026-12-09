@@ -84,7 +84,8 @@
     "preview": "vite preview",
     "deploy": "wrangler deploy",
     "check:external-links": "node scripts/check-external-links.mjs",
-    "test:bot-pr-decision": "node scripts/test-bot-pr-decision-and-health.mjs"
+    "test:bot-pr-decision": "node scripts/test-bot-pr-decision-and-health.mjs",
+    "check:schedule-health": "node scripts/auto-update/check-schedule-health.mjs"
   },
   "dependencies": {
     "iconv-lite": "^0.7.3",
