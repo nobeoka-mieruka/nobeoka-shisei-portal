@@ -8,8 +8,9 @@ import memberDetailLoaders from "virtual:member-detail-loaders";
 import type { BillCategory, CouncilMember } from "../types";
 import type { CurrentMemberDetailData, FormerMemberDetailData, MemberDetailData } from "../lib/memberDetailData";
 import { MemberRollCallSection } from "../components/bills/MemberRollCallSection";
-import { DebateSection } from "../components/council/DebateRecordList";
-import { debatesForPerson } from "../lib/debateRecords";
+import { AiDebateSection, DebateSection } from "../components/council/DebateRecordList";
+import { MinutesSearchLink } from "../components/council/MinutesSearchLink";
+import { aiDebatesForPerson, debatesForPerson } from "../lib/debateRecords";
 import { formatFactionOfficersNote, getFaction, getFactionOfficerRole } from "../lib/factions";
 import {
   councilSessionPhaseForSessionName,
@@ -267,6 +268,10 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
         <MemberRollCallSection memberId={formerMember.id} memberName={formerMember.name} />
 
         <DebateSection records={debatesForPerson(formerMember.id)} showSpeaker={false} title="本会議での討論" />
+
+        <AiDebateSection records={aiDebatesForPerson(formerMember.id)} />
+
+        <MinutesSearchLink personId={formerMember.id} name={formerMember.name} roleLabel="議員" />
 
         <PoliticalFundProfileSection politicianId={formerMember.id} politicianName={formerMember.name} />
 
@@ -1081,6 +1086,10 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
       <MemberRollCallSection memberId={member.id} memberName={member.name} />
 
       <DebateSection records={debatesForPerson(member.id)} showSpeaker={false} title="本会議での討論" />
+
+      <AiDebateSection records={aiDebatesForPerson(member.id)} />
+
+      <MinutesSearchLink personId={member.id} name={member.name} roleLabel="議員" />
 
       <PoliticalFundProfileSection politicianId={member.id} politicianName={member.name} />
 

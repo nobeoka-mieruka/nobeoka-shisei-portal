@@ -1,0 +1,1709 @@
+{
+ "persons": {
+  "m01": {
+   "name": "稲田雅之",
+   "kana": "いなだまさゆき",
+   "path": "/members/m01"
+  },
+  "m02": {
+   "name": "猪之鼻哲",
+   "kana": "いのはなさとし",
+   "path": "/members/m02"
+  },
+  "m03": {
+   "name": "上杉泰洋",
+   "kana": "うえすぎやすひろ",
+   "path": "/members/m03"
+  },
+  "m04": {
+   "name": "小野正二",
+   "kana": "おのしょうじ",
+   "path": "/members/m04"
+  },
+  "m05": {
+   "name": "小野挙",
+   "kana": "おのたかし",
+   "path": "/members/m05"
+  },
+  "m06": {
+   "name": "甲斐行雄",
+   "kana": "かいいくお",
+   "path": "/members/m06"
+  },
+  "m07": {
+   "name": "甲斐忠篤",
+   "kana": "かいただあつ",
+   "path": "/members/m07"
+  },
+  "m08": {
+   "name": "甲斐正幸",
+   "kana": "かいまさゆき",
+   "path": "/members/m08"
+  },
+  "m09": {
+   "name": "梶本英一",
+   "kana": "かじもとえいいち",
+   "path": "/members/m09"
+  },
+  "m10": {
+   "name": "河野治満",
+   "kana": "かわのはるみつ",
+   "path": "/members/m10"
+  },
+  "m11": {
+   "name": "北林幹雄",
+   "kana": "きたばやしみきお",
+   "path": "/members/m11"
+  },
+  "m12": {
+   "name": "後藤司光",
+   "kana": "ごとうもりみつ",
+   "path": "/members/m12"
+  },
+  "m13": {
+   "name": "小御門綾",
+   "kana": "こみかどあや",
+   "path": "/members/m13"
+  },
+  "m14": {
+   "name": "柴浩信",
+   "kana": "しばひろのぶ",
+   "path": "/members/m14"
+  },
+  "m15": {
+   "name": "中島誠治",
+   "kana": "なかしまよしはる",
+   "path": "/members/m15"
+  },
+  "m16": {
+   "name": "中城あかね",
+   "kana": "なかじょうあかね",
+   "path": "/members/m16"
+  },
+  "m17": {
+   "name": "長友幸子",
+   "kana": "ながともさちこ",
+   "path": "/members/m17"
+  },
+  "m18": {
+   "name": "早瀬賢一",
+   "kana": "はやせけんいち",
+   "path": "/members/m18"
+  },
+  "m19": {
+   "name": "比江島久美子",
+   "kana": "ひえじまくみこ",
+   "path": "/members/m19"
+  },
+  "m20": {
+   "name": "平田信広",
+   "kana": "ひらたのぶひろ",
+   "path": "/members/m20"
+  },
+  "m21": {
+   "name": "前田遼",
+   "kana": "まえだりょう",
+   "path": "/members/m21"
+  },
+  "m23": {
+   "name": "峯田克明",
+   "kana": "みねだかつあき",
+   "path": "/members/m23"
+  },
+  "m24": {
+   "name": "宮田博徳",
+   "kana": "みやたひろのり",
+   "path": "/members/m24"
+  },
+  "m25": {
+   "name": "山本珠美",
+   "kana": "やまもとあけみ",
+   "path": "/members/m25"
+  },
+  "m26": {
+   "name": "吉田茂仁",
+   "kana": "よしだしげひと",
+   "path": "/members/m26"
+  },
+  "fm01": {
+   "name": "吉本靖",
+   "kana": "よしもとやすし",
+   "path": "/members/fm01"
+  },
+  "fm02": {
+   "name": "佐藤誠",
+   "kana": "さとうまこと",
+   "path": "/members/fm02"
+  },
+  "fm03": {
+   "name": "松田和己",
+   "kana": "まつだかずみ",
+   "path": "/members/fm03"
+  },
+  "fm04": {
+   "name": "三上毅",
+   "kana": "みかみたけし",
+   "path": "/members/fm04"
+  },
+  "fm05": {
+   "name": "白石良盛",
+   "kana": "しらいしよしもり",
+   "path": "/members/fm05"
+  },
+  "fm06": {
+   "name": "田村吉宏",
+   "kana": "たむらよしひろ",
+   "path": "/members/fm06"
+  },
+  "fm07": {
+   "name": "松本哲也",
+   "kana": "まつもとてつや",
+   "path": "/members/fm07"
+  },
+  "fm08": {
+   "name": "下田英樹",
+   "kana": "しもだえいじゅ",
+   "path": "/members/fm08"
+  },
+  "fm09": {
+   "name": "松田勝則",
+   "kana": "まつだかつのり",
+   "path": "/members/fm09"
+  },
+  "fm10": {
+   "name": "本部仁俊",
+   "kana": "ほんぶやすとし",
+   "path": "/members/fm10"
+  },
+  "fm11": {
+   "name": "佐藤正人",
+   "kana": "さとうまさと",
+   "path": "/members/fm11"
+  },
+  "fm12": {
+   "name": "猪股秀明",
+   "kana": "いのまたひであき",
+   "path": "/members/fm12"
+  },
+  "fm13": {
+   "name": "坂本純一",
+   "kana": "さかもとじゅんいち",
+   "path": "/members/fm13"
+  },
+  "fm14": {
+   "name": "後藤哲朗",
+   "kana": "ごとうてつろう",
+   "path": "/members/fm14"
+  },
+  "fm15": {
+   "name": "福良博",
+   "kana": "ふくらひろし",
+   "path": "/members/fm15"
+  },
+  "fm16": {
+   "name": "甲斐武",
+   "kana": "かいたけし",
+   "path": "/members/fm16"
+  },
+  "fm17": {
+   "name": "湯浅啓祐",
+   "kana": "ゆあさけいすけ",
+   "path": "/members/fm17"
+  },
+  "fm18": {
+   "name": "西原茂樹",
+   "kana": "にしはらしげき",
+   "path": "/members/fm18"
+  },
+  "fm19": {
+   "name": "高橋匠",
+   "kana": "たかはしたくみ",
+   "path": "/members/fm19"
+  },
+  "fm20": {
+   "name": "牧定七",
+   "kana": "まきさだしち",
+   "path": "/members/fm20"
+  },
+  "fm21": {
+   "name": "高橋勝",
+   "kana": "たかはしまさる",
+   "path": "/members/fm21"
+  },
+  "fm22": {
+   "name": "稲田和利",
+   "kana": "いなだかずとし",
+   "path": "/members/fm22"
+  },
+  "fm23": {
+   "name": "新名種歳",
+   "kana": "にいなたねとし",
+   "path": "/members/fm23"
+  },
+  "fm24": {
+   "name": "山田良市",
+   "kana": "やまだりょういち",
+   "path": "/members/fm24"
+  },
+  "fm25": {
+   "name": "下清水一正",
+   "kana": "しもしみずかずまさ",
+   "path": "/members/fm25"
+  },
+  "fm26": {
+   "name": "佐藤道男",
+   "kana": "さとうみちお",
+   "path": "/members/fm26"
+  },
+  "fm27": {
+   "name": "大西幸二",
+   "kana": "おおにしこうじ",
+   "path": "/members/fm27"
+  },
+  "fm28": {
+   "name": "宮原則秋",
+   "kana": "みやはらのりあき",
+   "path": "/members/fm28"
+  },
+  "fm29": {
+   "name": "川口大海",
+   "kana": "かわぐちひろみ",
+   "path": "/members/fm29"
+  },
+  "fm30": {
+   "name": "甲斐英孝",
+   "kana": "かいよしたか",
+   "path": "/members/fm30"
+  },
+  "fm31": {
+   "name": "内田喜基",
+   "kana": "うちだよしもと",
+   "path": "/members/fm31"
+  },
+  "fm32": {
+   "name": "戸田行徳",
+   "kana": "とだゆきのり",
+   "path": "/members/fm32"
+  },
+  "fm33": {
+   "name": "甲斐勝吉",
+   "kana": "かいかつよし",
+   "path": "/members/fm33"
+  },
+  "fm34": {
+   "name": "熊本貞司",
+   "kana": "くまもとていし",
+   "path": "/members/fm34"
+  },
+  "fm35": {
+   "name": "松崎吟子",
+   "kana": "まつざきぎんこ",
+   "path": "/members/fm35"
+  },
+  "fm36": {
+   "name": "新井敏文",
+   "kana": "あらいとしふみ",
+   "path": "/members/fm36"
+  },
+  "fm37": {
+   "name": "小川善太郎",
+   "kana": "おがわぜんたろう",
+   "path": "/members/fm37"
+  },
+  "fm38": {
+   "name": "黒田忠巳",
+   "kana": "くろだただみ",
+   "path": "/members/fm38"
+  },
+  "fm39": {
+   "name": "貫慶雄",
+   "kana": "ぬきけいお",
+   "path": "/members/fm39"
+  },
+  "fm40": {
+   "name": "太田龍",
+   "kana": "おおたりゅう",
+   "path": "/members/fm40"
+  },
+  "fm41": {
+   "name": "田口雄二",
+   "kana": "たぐちゆうじ",
+   "path": "/members/fm41"
+  },
+  "fm42": {
+   "name": "吉井茂広",
+   "kana": "よしいしげひろ",
+   "path": "/members/fm42"
+  },
+  "fm43": {
+   "name": "金子盛光",
+   "kana": "かねこもりみつ",
+   "path": "/members/fm43"
+  },
+  "fm44": {
+   "name": "木原万里子",
+   "kana": "きはらまりこ",
+   "path": "/members/fm44"
+  },
+  "fm45": {
+   "name": "白石武仁",
+   "kana": "しらいしたけひと",
+   "path": "/members/fm45"
+  },
+  "fm46": {
+   "name": "佐藤大志",
+   "kana": "さとうふとし",
+   "path": "/members/fm46"
+  },
+  "fm47": {
+   "name": "内田理佐",
+   "kana": "うちだりさ",
+   "path": "/members/fm47"
+  },
+  "fm48": {
+   "name": "酒井一孝",
+   "kana": "さかいかずたか",
+   "path": "/members/fm48"
+  },
+  "fm49": {
+   "name": "矢野戦一郎",
+   "kana": "やのせんいちろう",
+   "path": "/members/fm49"
+  },
+  "fm50": {
+   "name": "大金賢二",
+   "kana": "おおがねけんじ",
+   "path": "/members/fm50"
+  },
+  "fm51": {
+   "name": "小田忠良",
+   "kana": "おだただよし",
+   "path": "/members/fm51"
+  },
+  "fm52": {
+   "name": "かつらぎ隆信",
+   "kana": "かつらぎたかのぶ",
+   "path": "/members/fm52"
+  },
+  "fm53": {
+   "name": "三宅為二",
+   "kana": "みやけためじ",
+   "path": "/members/fm53"
+  },
+  "fm54": {
+   "name": "矢野仁祺",
+   "kana": "やのひとき",
+   "path": "/members/fm54"
+  },
+  "fm55": {
+   "name": "上田美利",
+   "kana": "うえだみとし",
+   "path": "/members/fm55"
+  },
+  "fm56": {
+   "name": "佐藤勉",
+   "kana": "さとうつとむ",
+   "path": "/members/fm56"
+  },
+  "fm57": {
+   "name": "高木ますお",
+   "kana": "たかきますお",
+   "path": "/members/fm57"
+  },
+  "fm58": {
+   "name": "佐藤裕臣",
+   "kana": "さとうひろおみ",
+   "path": "/members/fm58"
+  },
+  "m22": {
+   "name": "松田満男",
+   "kana": "まつだみつお",
+   "path": "/members/m22"
+  },
+  "mayor-01": {
+   "name": "三浦久知",
+   "kana": "みうらひさとも",
+   "path": "/mayors/miura-hisatomo"
+  },
+  "mayor-02": {
+   "name": "首藤正治",
+   "kana": "すどうまさはる",
+   "path": "/mayors/sudo-masaharu"
+  },
+  "mayor-03": {
+   "name": "読谷山洋司",
+   "kana": "よみやまようじ",
+   "path": "/mayors/yomiyama-yoji"
+  },
+  "mayor-04": {
+   "name": "仲田又次郎",
+   "kana": "なかたまたじろう",
+   "path": "/mayors/nakata-matajiro"
+  },
+  "mayor-05": {
+   "name": "鈴木憲太郎",
+   "kana": "すずきけんたろう",
+   "path": "/mayors/suzuki-kentaro"
+  },
+  "mayor-06": {
+   "name": "大島文彦",
+   "kana": "おおしまふみひこ",
+   "path": "/mayors/oshima-fumihiko"
+  },
+  "mayor-07": {
+   "name": "三浦虎雄",
+   "kana": "みうらとらお",
+   "path": "/mayors/miura-torao"
+  },
+  "mayor-08": {
+   "name": "佐藤千吉郎",
+   "kana": "",
+   "path": "/mayors/sato-senkichiro"
+  },
+  "mayor-09": {
+   "name": "青木善祐",
+   "kana": "あおきよしすけ",
+   "path": "/mayors/aoki-yoshisuke"
+  },
+  "mayor-10": {
+   "name": "折小野良一",
+   "kana": "おりおのりょういち",
+   "path": "/mayors/orikono-ryoichi"
+  },
+  "mayor-11": {
+   "name": "房野博",
+   "kana": "",
+   "path": "/mayors/fusano-hiroshi"
+  },
+  "mayor-12": {
+   "name": "早生隆彦",
+   "kana": "",
+   "path": "/mayors/sousei-takahiko"
+  },
+  "mayor-13": {
+   "name": "櫻井哲雄",
+   "kana": "さくらいてつお",
+   "path": "/mayors/sakurai-tetsuo"
+  },
+  "mayor-14": {
+   "name": "山本一丸",
+   "kana": "やまもとかずまる",
+   "path": "/mayors/yamamoto-kazumaru"
+  }
+ },
+ "sessions": [
+  {
+   "id": "H12-08",
+   "title": "平成12年 第8回臨時会",
+   "year": 2000,
+   "siteSessionId": null
+  },
+  {
+   "id": "H12-09",
+   "title": "平成12年 第9回定例会",
+   "year": 2000,
+   "siteSessionId": null
+  },
+  {
+   "id": "H12-10",
+   "title": "平成12年 第10回臨時会",
+   "year": 2000,
+   "siteSessionId": null
+  },
+  {
+   "id": "H12-11",
+   "title": "平成12年 第11回定例会",
+   "year": 2000,
+   "siteSessionId": "2000-09"
+  },
+  {
+   "id": "H12-12",
+   "title": "平成12年 第12回臨時会",
+   "year": 2000,
+   "siteSessionId": null
+  },
+  {
+   "id": "H12-13",
+   "title": "平成12年 第13回定例会",
+   "year": 2000,
+   "siteSessionId": null
+  },
+  {
+   "id": "H13-14",
+   "title": "平成13年 第14回定例会",
+   "year": 2001,
+   "siteSessionId": null
+  },
+  {
+   "id": "H13-15",
+   "title": "平成13年 第15回臨時会",
+   "year": 2001,
+   "siteSessionId": null
+  },
+  {
+   "id": "H13-16",
+   "title": "平成13年 第16回定例会",
+   "year": 2001,
+   "siteSessionId": null
+  },
+  {
+   "id": "H13-17",
+   "title": "平成13年 第17回臨時会",
+   "year": 2001,
+   "siteSessionId": null
+  },
+  {
+   "id": "H13-18",
+   "title": "平成13年 第18回定例会",
+   "year": 2001,
+   "siteSessionId": null
+  },
+  {
+   "id": "H13-19",
+   "title": "平成13年 第19回定例会",
+   "year": 2001,
+   "siteSessionId": null
+  },
+  {
+   "id": "H14-20",
+   "title": "平成14年 第20回臨時会",
+   "year": 2002,
+   "siteSessionId": null
+  },
+  {
+   "id": "H14-21",
+   "title": "平成14年 第21回定例会",
+   "year": 2002,
+   "siteSessionId": null
+  },
+  {
+   "id": "H14-22",
+   "title": "平成14年 第22回臨時会",
+   "year": 2002,
+   "siteSessionId": null
+  },
+  {
+   "id": "H14-23",
+   "title": "平成14年 第23回定例会",
+   "year": 2002,
+   "siteSessionId": null
+  },
+  {
+   "id": "H14-24",
+   "title": "平成14年 第24回定例会",
+   "year": 2002,
+   "siteSessionId": null
+  },
+  {
+   "id": "H14-25",
+   "title": "平成14年 第25回定例会",
+   "year": 2002,
+   "siteSessionId": null
+  },
+  {
+   "id": "H15-26",
+   "title": "平成15年 第26回臨時会",
+   "year": 2003,
+   "siteSessionId": null
+  },
+  {
+   "id": "H15-27",
+   "title": "平成15年 第27回定例会",
+   "year": 2003,
+   "siteSessionId": null
+  },
+  {
+   "id": "H15-01",
+   "title": "平成15年 第1回臨時会",
+   "year": 2003,
+   "siteSessionId": null
+  },
+  {
+   "id": "H15-02",
+   "title": "平成15年 第2回定例会",
+   "year": 2003,
+   "siteSessionId": null
+  },
+  {
+   "id": "H15-03",
+   "title": "平成15年 第3回定例会",
+   "year": 2003,
+   "siteSessionId": null
+  },
+  {
+   "id": "H15-04",
+   "title": "平成15年 第4回定例会",
+   "year": 2003,
+   "siteSessionId": null
+  },
+  {
+   "id": "H16-05",
+   "title": "平成16年 第5回臨時会",
+   "year": 2004,
+   "siteSessionId": null
+  },
+  {
+   "id": "H16-06",
+   "title": "平成16年 第6回定例会",
+   "year": 2004,
+   "siteSessionId": null
+  },
+  {
+   "id": "H16-07",
+   "title": "平成16年 第7回臨時会",
+   "year": 2004,
+   "siteSessionId": null
+  },
+  {
+   "id": "H16-08",
+   "title": "平成16年 第8回臨時会",
+   "year": 2004,
+   "siteSessionId": null
+  },
+  {
+   "id": "H16-09",
+   "title": "平成16年 第9回定例会",
+   "year": 2004,
+   "siteSessionId": "2004-06"
+  },
+  {
+   "id": "H16-10",
+   "title": "平成16年 第10回定例会",
+   "year": 2004,
+   "siteSessionId": null
+  },
+  {
+   "id": "H16-11",
+   "title": "平成16年 第11回定例会",
+   "year": 2004,
+   "siteSessionId": null
+  },
+  {
+   "id": "H17-12",
+   "title": "平成17年 第12回臨時会",
+   "year": 2005,
+   "siteSessionId": null
+  },
+  {
+   "id": "H17-13",
+   "title": "平成17年 第13回定例会",
+   "year": 2005,
+   "siteSessionId": null
+  },
+  {
+   "id": "H17-14",
+   "title": "平成17年 第14回臨時会",
+   "year": 2005,
+   "siteSessionId": null
+  },
+  {
+   "id": "H17-15",
+   "title": "平成17年 第15回定例会",
+   "year": 2005,
+   "siteSessionId": null
+  },
+  {
+   "id": "H17-16",
+   "title": "平成17年 第16回定例会",
+   "year": 2005,
+   "siteSessionId": "2005-09"
+  },
+  {
+   "id": "H17-17",
+   "title": "平成17年 第17回定例会",
+   "year": 2005,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-18",
+   "title": "平成18年 第18回臨時会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-19",
+   "title": "平成18年 第19回定例会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-20",
+   "title": "平成18年 第20回臨時会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-21",
+   "title": "平成18年 第21回定例会",
+   "year": 2006,
+   "siteSessionId": "2006-06"
+  },
+  {
+   "id": "H18-22",
+   "title": "平成18年 第22回臨時会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-23",
+   "title": "平成18年 第23回定例会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-24",
+   "title": "平成18年 第24回臨時会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H18-25",
+   "title": "平成18年 第25回定例会",
+   "year": 2006,
+   "siteSessionId": null
+  },
+  {
+   "id": "H19-26",
+   "title": "平成19年 第26回定例会",
+   "year": 2007,
+   "siteSessionId": null
+  },
+  {
+   "id": "H19-01",
+   "title": "平成19年 第1回臨時会",
+   "year": 2007,
+   "siteSessionId": null
+  },
+  {
+   "id": "H19-02",
+   "title": "平成19年 第2回定例会",
+   "year": 2007,
+   "siteSessionId": "2007-06"
+  },
+  {
+   "id": "H19-03",
+   "title": "平成19年 第3回臨時会",
+   "year": 2007,
+   "siteSessionId": null
+  },
+  {
+   "id": "H19-04",
+   "title": "平成19年 第4回定例会",
+   "year": 2007,
+   "siteSessionId": null
+  },
+  {
+   "id": "H19-05",
+   "title": "平成19年 第5回定例会",
+   "year": 2007,
+   "siteSessionId": null
+  },
+  {
+   "id": "H20-06",
+   "title": "平成20年 第6回定例会",
+   "year": 2008,
+   "siteSessionId": null
+  },
+  {
+   "id": "H20-07",
+   "title": "平成20年 第7回臨時会",
+   "year": 2008,
+   "siteSessionId": null
+  },
+  {
+   "id": "H20-08",
+   "title": "平成20年 第8回定例会",
+   "year": 2008,
+   "siteSessionId": null
+  },
+  {
+   "id": "H20-09",
+   "title": "平成20年 第9回定例会",
+   "year": 2008,
+   "siteSessionId": "2008-09"
+  },
+  {
+   "id": "H20-10",
+   "title": "平成20年 第10回定例会",
+   "year": 2008,
+   "siteSessionId": null
+  },
+  {
+   "id": "H21-11",
+   "title": "平成21年 第11回定例会",
+   "year": 2009,
+   "siteSessionId": null
+  },
+  {
+   "id": "H21-12",
+   "title": "平成21年 第12回臨時会",
+   "year": 2009,
+   "siteSessionId": null
+  },
+  {
+   "id": "H21-13",
+   "title": "平成21年 第13回定例会",
+   "year": 2009,
+   "siteSessionId": null
+  },
+  {
+   "id": "H21-14",
+   "title": "平成21年 第14回臨時会",
+   "year": 2009,
+   "siteSessionId": null
+  },
+  {
+   "id": "H21-15",
+   "title": "平成21年 第15回定例会",
+   "year": 2009,
+   "siteSessionId": "2009-09"
+  },
+  {
+   "id": "H21-16",
+   "title": "平成21年 第16回定例会",
+   "year": 2009,
+   "siteSessionId": null
+  },
+  {
+   "id": "H22-17",
+   "title": "平成22年 第17回臨時会",
+   "year": 2010,
+   "siteSessionId": null
+  },
+  {
+   "id": "H22-18",
+   "title": "平成22年 第18回定例会",
+   "year": 2010,
+   "siteSessionId": null
+  },
+  {
+   "id": "H22-19",
+   "title": "平成22年 第19回臨時会",
+   "year": 2010,
+   "siteSessionId": null
+  },
+  {
+   "id": "H22-20",
+   "title": "平成22年 第20回定例会",
+   "year": 2010,
+   "siteSessionId": "2010-06"
+  },
+  {
+   "id": "H22-21",
+   "title": "平成22年 第21回臨時会",
+   "year": 2010,
+   "siteSessionId": null
+  },
+  {
+   "id": "H22-22",
+   "title": "平成22年 第22回定例会",
+   "year": 2010,
+   "siteSessionId": null
+  },
+  {
+   "id": "H22-23",
+   "title": "平成22年 第23回定例会",
+   "year": 2010,
+   "siteSessionId": null
+  },
+  {
+   "id": "H23-24",
+   "title": "平成23年 第24回臨時会",
+   "year": 2011,
+   "siteSessionId": null
+  },
+  {
+   "id": "H23-25",
+   "title": "平成23年 第25回定例会",
+   "year": 2011,
+   "siteSessionId": "2011-03"
+  },
+  {
+   "id": "H23-01",
+   "title": "平成23年 第1回臨時会",
+   "year": 2011,
+   "siteSessionId": null
+  },
+  {
+   "id": "H23-02",
+   "title": "平成23年 第2回定例会",
+   "year": 2011,
+   "siteSessionId": null
+  },
+  {
+   "id": "H23-03",
+   "title": "平成23年 第3回定例会",
+   "year": 2011,
+   "siteSessionId": null
+  },
+  {
+   "id": "H23-04",
+   "title": "平成23年 第4回定例会",
+   "year": 2011,
+   "siteSessionId": null
+  },
+  {
+   "id": "H24-05",
+   "title": "平成24年 第5回定例会",
+   "year": 2012,
+   "siteSessionId": null
+  },
+  {
+   "id": "H24-06",
+   "title": "平成24年 第6回臨時会",
+   "year": 2012,
+   "siteSessionId": null
+  },
+  {
+   "id": "H24-07",
+   "title": "平成24年 第7回定例会",
+   "year": 2012,
+   "siteSessionId": null
+  },
+  {
+   "id": "H24-08",
+   "title": "平成24年 第8回定例会",
+   "year": 2012,
+   "siteSessionId": "2012-09"
+  },
+  {
+   "id": "H24-09",
+   "title": "平成24年 第9回臨時会",
+   "year": 2012,
+   "siteSessionId": null
+  },
+  {
+   "id": "H24-10",
+   "title": "平成24年 第10回定例会",
+   "year": 2012,
+   "siteSessionId": null
+  },
+  {
+   "id": "H25-11",
+   "title": "平成25年 第11回定例会",
+   "year": 2013,
+   "siteSessionId": null
+  },
+  {
+   "id": "H25-12",
+   "title": "平成25年 第12回臨時会",
+   "year": 2013,
+   "siteSessionId": null
+  },
+  {
+   "id": "H25-13",
+   "title": "平成25年 第13回臨時会",
+   "year": 2013,
+   "siteSessionId": null
+  },
+  {
+   "id": "H25-14",
+   "title": "平成25年 第14回定例会",
+   "year": 2013,
+   "siteSessionId": "2013-06"
+  },
+  {
+   "id": "H25-15",
+   "title": "平成25年 第15回臨時会",
+   "year": 2013,
+   "siteSessionId": null
+  },
+  {
+   "id": "H25-16",
+   "title": "平成25年 第16回定例会",
+   "year": 2013,
+   "siteSessionId": "2013-09"
+  },
+  {
+   "id": "H25-17",
+   "title": "平成25年 第17回定例会",
+   "year": 2013,
+   "siteSessionId": null
+  },
+  {
+   "id": "H26-18",
+   "title": "平成26年 第18回臨時会",
+   "year": 2014,
+   "siteSessionId": null
+  },
+  {
+   "id": "H26-19",
+   "title": "平成26年 第19回定例会",
+   "year": 2014,
+   "siteSessionId": "2014-03"
+  },
+  {
+   "id": "H26-20",
+   "title": "平成26年 第20回臨時会",
+   "year": 2014,
+   "siteSessionId": null
+  },
+  {
+   "id": "H26-21",
+   "title": "平成26年 第21回定例会",
+   "year": 2014,
+   "siteSessionId": null
+  },
+  {
+   "id": "H26-22",
+   "title": "平成26年 第22回定例会",
+   "year": 2014,
+   "siteSessionId": "2014-09"
+  },
+  {
+   "id": "H26-23",
+   "title": "平成26年 第23回定例会",
+   "year": 2014,
+   "siteSessionId": null
+  },
+  {
+   "id": "H27-24",
+   "title": "平成27年 第24回定例会",
+   "year": 2015,
+   "siteSessionId": null
+  },
+  {
+   "id": "H27-01",
+   "title": "平成27年 第1回臨時会",
+   "year": 2015,
+   "siteSessionId": null
+  },
+  {
+   "id": "H27-02",
+   "title": "平成27年 第2回定例会",
+   "year": 2015,
+   "siteSessionId": null
+  },
+  {
+   "id": "H27-03",
+   "title": "平成27年 第3回定例会",
+   "year": 2015,
+   "siteSessionId": "2015-09"
+  },
+  {
+   "id": "H27-04",
+   "title": "平成27年 第4回定例会",
+   "year": 2015,
+   "siteSessionId": null
+  },
+  {
+   "id": "H28-05",
+   "title": "平成28年 第5回定例会",
+   "year": 2016,
+   "siteSessionId": null
+  },
+  {
+   "id": "H28-06",
+   "title": "平成28年 第6回臨時会",
+   "year": 2016,
+   "siteSessionId": null
+  },
+  {
+   "id": "H28-07",
+   "title": "平成28年 第7回定例会",
+   "year": 2016,
+   "siteSessionId": null
+  },
+  {
+   "id": "H28-08",
+   "title": "平成28年 第8回定例会",
+   "year": 2016,
+   "siteSessionId": "2016-09"
+  },
+  {
+   "id": "H28-09",
+   "title": "平成28年 第9回定例会",
+   "year": 2016,
+   "siteSessionId": null
+  },
+  {
+   "id": "H29-10",
+   "title": "平成29年 第10回定例会",
+   "year": 2017,
+   "siteSessionId": null
+  },
+  {
+   "id": "H29-11",
+   "title": "平成29年 第11回臨時会",
+   "year": 2017,
+   "siteSessionId": null
+  },
+  {
+   "id": "H29-12",
+   "title": "平成29年 第12回定例会",
+   "year": 2017,
+   "siteSessionId": "2017-06"
+  },
+  {
+   "id": "H29-13",
+   "title": "平成29年 第13回定例会",
+   "year": 2017,
+   "siteSessionId": null
+  },
+  {
+   "id": "H29-14",
+   "title": "平成29年 第14回定例会",
+   "year": 2017,
+   "siteSessionId": null
+  },
+  {
+   "id": "H30-15",
+   "title": "平成30年 第15回臨時会",
+   "year": 2018,
+   "siteSessionId": null
+  },
+  {
+   "id": "H30-16",
+   "title": "平成30年 第16回定例会",
+   "year": 2018,
+   "siteSessionId": null
+  },
+  {
+   "id": "H30-17",
+   "title": "平成30年 第17回臨時会",
+   "year": 2018,
+   "siteSessionId": null
+  },
+  {
+   "id": "H30-18",
+   "title": "平成30年 第18回定例会",
+   "year": 2018,
+   "siteSessionId": null
+  },
+  {
+   "id": "H30-19",
+   "title": "平成30年 第19回定例会",
+   "year": 2018,
+   "siteSessionId": null
+  },
+  {
+   "id": "H30-20",
+   "title": "平成30年 第20回定例会",
+   "year": 2018,
+   "siteSessionId": "2018-12"
+  },
+  {
+   "id": "H30-21",
+   "title": "平成30年 第21回臨時会",
+   "year": 2018,
+   "siteSessionId": null
+  },
+  {
+   "id": "R01-01",
+   "title": "令和元年 第1回臨時会",
+   "year": 2019,
+   "siteSessionId": null
+  },
+  {
+   "id": "R01-02",
+   "title": "令和元年 第2回定例会",
+   "year": 2019,
+   "siteSessionId": "2019-06"
+  },
+  {
+   "id": "R01-03",
+   "title": "令和元年 第3回定例会",
+   "year": 2019,
+   "siteSessionId": "2019-09"
+  },
+  {
+   "id": "R01-04",
+   "title": "令和元年 第4回臨時会",
+   "year": 2019,
+   "siteSessionId": null
+  },
+  {
+   "id": "R01-05",
+   "title": "令和元年 第5回定例会",
+   "year": 2019,
+   "siteSessionId": "2019-12"
+  },
+  {
+   "id": "R02-06",
+   "title": "令和 2年 第6回定例会",
+   "year": 2020,
+   "siteSessionId": "2020-03"
+  },
+  {
+   "id": "R02-07",
+   "title": "令和 2年 第7回臨時会",
+   "year": 2020,
+   "siteSessionId": null
+  },
+  {
+   "id": "R02-08",
+   "title": "令和 2年 第8回定例会",
+   "year": 2020,
+   "siteSessionId": "2020-06"
+  },
+  {
+   "id": "R02-09",
+   "title": "令和 2年 第9回定例会",
+   "year": 2020,
+   "siteSessionId": "2020-09"
+  },
+  {
+   "id": "R02-10",
+   "title": "令和 2年 第10回定例会",
+   "year": 2020,
+   "siteSessionId": "2020-12"
+  },
+  {
+   "id": "R03-11",
+   "title": "令和 3年 第11回臨時会",
+   "year": 2021,
+   "siteSessionId": null
+  },
+  {
+   "id": "R03-12",
+   "title": "令和 3年 第12回定例会",
+   "year": 2021,
+   "siteSessionId": "2021-03"
+  },
+  {
+   "id": "R03-13",
+   "title": "令和 3年 第13回臨時会",
+   "year": 2021,
+   "siteSessionId": null
+  },
+  {
+   "id": "R03-14",
+   "title": "令和 3年 第14回臨時会",
+   "year": 2021,
+   "siteSessionId": null
+  },
+  {
+   "id": "R03-15",
+   "title": "令和 3年 第15回定例会",
+   "year": 2021,
+   "siteSessionId": "2021-06"
+  },
+  {
+   "id": "R03-16",
+   "title": "令和 3年 第16回定例会",
+   "year": 2021,
+   "siteSessionId": "2021-09"
+  },
+  {
+   "id": "R03-17",
+   "title": "令和 3年 第17回定例会",
+   "year": 2021,
+   "siteSessionId": "2021-12"
+  },
+  {
+   "id": "R03-18",
+   "title": "令和 3年 第18回臨時会",
+   "year": 2021,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-19",
+   "title": "令和 4年 第19回臨時会",
+   "year": 2022,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-20",
+   "title": "令和 4年 第20回臨時会",
+   "year": 2022,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-21",
+   "title": "令和 4年 第21回定例会",
+   "year": 2022,
+   "siteSessionId": "2022-03"
+  },
+  {
+   "id": "R04-22",
+   "title": "令和 4年 第22回臨時会",
+   "year": 2022,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-23",
+   "title": "令和 4年 第23回臨時会",
+   "year": 2022,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-24",
+   "title": "令和 4年 第24回定例会",
+   "year": 2022,
+   "siteSessionId": "2022-06"
+  },
+  {
+   "id": "R04-25",
+   "title": "令和 4年 第25回臨時会",
+   "year": 2022,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-26",
+   "title": "令和 4年 第26回定例会",
+   "year": 2022,
+   "siteSessionId": "2022-09"
+  },
+  {
+   "id": "R04-27",
+   "title": "令和 4年 第27回臨時会",
+   "year": 2022,
+   "siteSessionId": null
+  },
+  {
+   "id": "R04-28",
+   "title": "令和 4年 第28回定例会",
+   "year": 2022,
+   "siteSessionId": "2022-12"
+  },
+  {
+   "id": "R05-29",
+   "title": "令和 5年 第29回定例会",
+   "year": 2023,
+   "siteSessionId": "2023-03"
+  },
+  {
+   "id": "R05-30",
+   "title": "令和 5年 第30回臨時会",
+   "year": 2023,
+   "siteSessionId": null
+  },
+  {
+   "id": "R05-01",
+   "title": "令和 5年 第1回臨時会",
+   "year": 2023,
+   "siteSessionId": "2023-05-extraordinary"
+  },
+  {
+   "id": "R05-02",
+   "title": "令和 5年 第2回臨時会",
+   "year": 2023,
+   "siteSessionId": "2023-05"
+  },
+  {
+   "id": "R05-03",
+   "title": "令和 5年 第3回定例会",
+   "year": 2023,
+   "siteSessionId": "2023-06"
+  },
+  {
+   "id": "R05-04",
+   "title": "令和 5年 第4回臨時会",
+   "year": 2023,
+   "siteSessionId": "2023-07-extraordinary-01"
+  },
+  {
+   "id": "R05-05",
+   "title": "令和 5年 第5回臨時会",
+   "year": 2023,
+   "siteSessionId": "2023-07-extraordinary-02"
+  },
+  {
+   "id": "R05-06",
+   "title": "令和 5年 第6回臨時会",
+   "year": 2023,
+   "siteSessionId": "2023-07-extraordinary-03"
+  },
+  {
+   "id": "R05-07",
+   "title": "令和 5年 第7回定例会",
+   "year": 2023,
+   "siteSessionId": "2023-09"
+  },
+  {
+   "id": "R05-08",
+   "title": "令和 5年 第8回定例会",
+   "year": 2023,
+   "siteSessionId": "2023-12"
+  },
+  {
+   "id": "R06-09",
+   "title": "令和 6年 第9回定例会",
+   "year": 2024,
+   "siteSessionId": "2024-03"
+  },
+  {
+   "id": "R06-10",
+   "title": "令和 6年 第10回臨時会",
+   "year": 2024,
+   "siteSessionId": "2024-05-extraordinary-02"
+  },
+  {
+   "id": "R06-11",
+   "title": "令和 6年 第11回臨時会",
+   "year": 2024,
+   "siteSessionId": "2024-05-extraordinary-01"
+  },
+  {
+   "id": "R06-12",
+   "title": "令和 6年 第12回定例会",
+   "year": 2024,
+   "siteSessionId": "2024-06"
+  },
+  {
+   "id": "R06-13",
+   "title": "令和 6年 第13回定例会",
+   "year": 2024,
+   "siteSessionId": "2024-09"
+  },
+  {
+   "id": "R06-14",
+   "title": "令和 6年 第14回定例会",
+   "year": 2024,
+   "siteSessionId": "2024-12"
+  },
+  {
+   "id": "R07-15",
+   "title": "令和 7年 第15回臨時会",
+   "year": 2025,
+   "siteSessionId": "2025-01-extraordinary"
+  },
+  {
+   "id": "R07-16",
+   "title": "令和 7年 第16回定例会",
+   "year": 2025,
+   "siteSessionId": "2025-03"
+  },
+  {
+   "id": "R07-17",
+   "title": "令和 7年 第17回臨時会",
+   "year": 2025,
+   "siteSessionId": "2025-05-extraordinary"
+  },
+  {
+   "id": "R07-18",
+   "title": "令和 7年 第18回定例会",
+   "year": 2025,
+   "siteSessionId": "2025-06"
+  },
+  {
+   "id": "R07-19",
+   "title": "令和 7年 第19回臨時会",
+   "year": 2025,
+   "siteSessionId": "2025-07-extraordinary"
+  },
+  {
+   "id": "R07-20",
+   "title": "令和 7年 第20回臨時会",
+   "year": 2025,
+   "siteSessionId": "2025-08-extraordinary"
+  },
+  {
+   "id": "R07-21",
+   "title": "令和 7年 第21回定例会",
+   "year": 2025,
+   "siteSessionId": "2025-09"
+  },
+  {
+   "id": "R07-22",
+   "title": "令和 7年 第22回定例会",
+   "year": 2025,
+   "siteSessionId": "2025-12"
+  },
+  {
+   "id": "R07-23",
+   "title": "令和 7年 第23回臨時会",
+   "year": 2025,
+   "siteSessionId": "2025-12-extraordinary"
+  },
+  {
+   "id": "R08-24",
+   "title": "令和 8年 第24回定例会",
+   "year": 2026,
+   "siteSessionId": "2026-03"
+  },
+  {
+   "id": "R08-25",
+   "title": "令和 8年 第25回臨時会",
+   "year": 2026,
+   "siteSessionId": "2026-05-extraordinary"
+  },
+  {
+   "id": "R08-26",
+   "title": "令和 8年 第26回定例会",
+   "year": 2026,
+   "siteSessionId": "2026-06"
+  },
+  {
+   "id": "R08-27",
+   "title": "令和 8年 第27回定例会",
+   "year": 2026,
+   "siteSessionId": "2026-09"
+  }
+ ],
+ "generatedAt": "2026-12-09",
+ "stage": "bibliographic",
+ "kinds": [
+  "議事進行",
+  "議員の発言",
+  "委員長の報告等",
+  "市長・職員等の発言"
+ ],
+ "urlTemplate": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/{fileName}/{pos}/10/1//0/0",
+ "years": [
+  {
+   "year": 2000,
+   "days": 19,
+   "speeches": 961,
+   "bytes": 22021
+  },
+  {
+   "year": 2001,
+   "days": 24,
+   "speeches": 1269,
+   "bytes": 28807
+  },
+  {
+   "year": 2002,
+   "days": 23,
+   "speeches": 1360,
+   "bytes": 30513
+  },
+  {
+   "year": 2003,
+   "days": 24,
+   "speeches": 1288,
+   "bytes": 29627
+  },
+  {
+   "year": 2004,
+   "days": 21,
+   "speeches": 1003,
+   "bytes": 23005
+  },
+  {
+   "year": 2005,
+   "days": 25,
+   "speeches": 1354,
+   "bytes": 30828
+  },
+  {
+   "year": 2006,
+   "days": 29,
+   "speeches": 1823,
+   "bytes": 41182
+  },
+  {
+   "year": 2007,
+   "days": 25,
+   "speeches": 2078,
+   "bytes": 46594
+  },
+  {
+   "year": 2008,
+   "days": 22,
+   "speeches": 2195,
+   "bytes": 48521
+  },
+  {
+   "year": 2009,
+   "days": 25,
+   "speeches": 2202,
+   "bytes": 48935
+  },
+  {
+   "year": 2010,
+   "days": 25,
+   "speeches": 2097,
+   "bytes": 46238
+  },
+  {
+   "year": 2011,
+   "days": 25,
+   "speeches": 2283,
+   "bytes": 49815
+  },
+  {
+   "year": 2012,
+   "days": 23,
+   "speeches": 2287,
+   "bytes": 48628
+  },
+  {
+   "year": 2013,
+   "days": 27,
+   "speeches": 2386,
+   "bytes": 51046
+  },
+  {
+   "year": 2014,
+   "days": 23,
+   "speeches": 1901,
+   "bytes": 41454
+  },
+  {
+   "year": 2015,
+   "days": 26,
+   "speeches": 2146,
+   "bytes": 46420
+  },
+  {
+   "year": 2016,
+   "days": 25,
+   "speeches": 3077,
+   "bytes": 63992
+  },
+  {
+   "year": 2017,
+   "days": 24,
+   "speeches": 3223,
+   "bytes": 67330
+  },
+  {
+   "year": 2018,
+   "days": 26,
+   "speeches": 3060,
+   "bytes": 67060
+  },
+  {
+   "year": 2019,
+   "days": 20,
+   "speeches": 2220,
+   "bytes": 47565
+  },
+  {
+   "year": 2020,
+   "days": 24,
+   "speeches": 2588,
+   "bytes": 55411
+  },
+  {
+   "year": 2021,
+   "days": 28,
+   "speeches": 2839,
+   "bytes": 61335
+  },
+  {
+   "year": 2022,
+   "days": 29,
+   "speeches": 2514,
+   "bytes": 55319
+  },
+  {
+   "year": 2023,
+   "days": 29,
+   "speeches": 2844,
+   "bytes": 61694
+  },
+  {
+   "year": 2024,
+   "days": 24,
+   "speeches": 3154,
+   "bytes": 67158
+  },
+  {
+   "year": 2025,
+   "days": 28,
+   "speeches": 2568,
+   "bytes": 54649
+  },
+  {
+   "year": 2026,
+   "days": 19,
+   "speeches": 1946,
+   "bytes": 41420
+  }
+ ],
+ "totalSpeeches": 58666,
+ "speechesWithPersonId": 40867
+}
