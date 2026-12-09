@@ -20,7 +20,7 @@ let speeches = 0;
 let debates = 0;
 for (const [fileName, d] of Object.entries(status.days)) {
   ok(ledgerDays.has(fileName), `${fileName}: 台帳に存在する会議日`);
-  ok(Object.keys(d).every((k) => ["speechCount", "debateCount", "voteStatementCount"].includes(k)), `${fileName}: 件数以外の項目を持たない`);
+  ok(Object.keys(d).every((k) => ["speechCount", "debateCount", "voteEventCount"].includes(k)), `${fileName}: 件数以外の項目を持たない`);
   ok(Object.values(d).every((v) => Number.isInteger(v) && v >= 0), `${fileName}: 件数は0以上の整数`);
   ok(d.speechCount > 0, `${fileName}: 取得済みの日は発言が1件以上`);
   speeches += d.speechCount;

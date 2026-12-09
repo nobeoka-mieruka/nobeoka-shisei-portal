@@ -1,13 +1,13 @@
 {
-  "note": "延岡市議会 会議録検索システムの本文を、管理者の判断（2026-12-08）により当サイト内部で取得し、発言単位に機械的に分割した結果の件数。本文・発言者名は公開データに含めない。発言数・討論数・採決の宣告数は機械抽出で、人による原本照合はしていない。",
-  "method": "会議録検索システムの「ダウンロード」機能で1会議日ずつ取得（逐次・5秒以上の間隔）。発言は「○役職（氏名君）」の行で区切る。討論は議長が「討論に入ります」と宣告してから「討論を終わります」と述べるまでの議員の発言。採決の宣告は議長の発言中の「起立全員」「起立多数」「異議なしと認め」「記名投票」等。",
+  "note": "延岡市議会 会議録検索システムの本文を、管理者の判断（2026-12-08）により当サイト内部で取得し、発言単位に機械的に分割した結果の件数。本文・発言者名は公開データに含めない。発言数・討論数・採決の単位の数は機械抽出で、人による原本照合はしていない（討論のうち人が確認したものは councilDebateSpeeches.json の分だけ）。",
+  "method": "会議録検索システムの「ダウンロード」機能で1会議日ずつ取得（逐次・5秒以上の間隔）。発言は「○役職（氏名君）」の行で区切る。討論は議長が「討論に入ります」と宣告してから「討論を終わります」と述べるまでの議員の発言。採決の単位は、議長の「よって、〜可決されました」等の宣告1つを1件とし、会期の決定・休会・付託の省略などの議事手続を除いたもの（一括採決は1件。議案数や個人別の投票数ではない）。",
   "retrievedThrough": "2026-12-08",
   "totals": {
     "ledgerDays": 666,
     "fetchedDays": 662,
     "agendaOnlyDays": 4,
-    "speeches": 58657,
-    "debates": 177
+    "speeches": 58666,
+    "debates": 175
   },
   "agendaOnlyDays": [
     "H160914A",
@@ -15,3316 +15,3362 @@
     "H160916A",
     "H160928A"
   ],
+  "analysis": {
+    "note": "機械抽出による解析の件数（人による確認前）。個人別の賛否は、記名投票の会議録に氏名が記載されたものだけを対象とし、起立採決・異議なしの採決から個人別の賛否は作らない。討論の立場は人による確認前のため公開しない。",
+    "speakerListMatch": {
+      "speeches": 58666,
+      "matched": 58666
+    },
+    "debates": {
+      "detected": 175,
+      "humanVerified": 43,
+      "humanVerifiedMatched": 43
+    },
+    "voteEvents": {
+      "substantive": 1653,
+      "byMethod": {
+        "起立（多数）": 198,
+        "異議の有無（異議なし）": 1268,
+        "無記名投票": 1,
+        "不明": 100,
+        "起立（少数）": 51,
+        "採決なし（みなし採択）": 30,
+        "記名投票": 4,
+        "可否同数（議長裁決）": 1
+      },
+      "byResult": {
+        "その他": 296,
+        "同意": 208,
+        "原案可決": 974,
+        "継続審査": 17,
+        "不採択": 76,
+        "採択": 66,
+        "否決": 10,
+        "分類不能": 4,
+        "修正可決": 2
+      }
+    },
+    "billLinks": {
+      "billsWithVotingDate": 1206,
+      "linked": 1083,
+      "resultMatch": 1081,
+      "methodMatch": 1071
+    },
+    "rollCalls": {
+      "count": 4,
+      "individualVotes": 106
+    }
+  },
   "days": {
     "H120509A": {
       "speechCount": 97,
       "debateCount": 0,
-      "voteStatementCount": 33
+      "voteEventCount": 8
     },
     "H120606A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H120613A": {
       "speechCount": 71,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H120614A": {
       "speechCount": 56,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H120615A": {
       "speechCount": 36,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H120623A": {
       "speechCount": 47,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 7
     },
     "H120718A": {
       "speechCount": 23,
       "debateCount": 1,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "H120905A": {
       "speechCount": 10,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 0
     },
     "H120912A": {
       "speechCount": 80,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H120913A": {
       "speechCount": 60,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H120914A": {
       "speechCount": 55,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H120925A": {
       "speechCount": 98,
       "debateCount": 1,
-      "voteStatementCount": 22
+      "voteEventCount": 15
     },
     "H121127A": {
       "speechCount": 24,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H121205A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H121212A": {
       "speechCount": 72,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H121213A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H121214A": {
       "speechCount": 75,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H121215A": {
       "speechCount": 11,
       "debateCount": 1,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H121222A": {
       "speechCount": 70,
       "debateCount": 1,
-      "voteStatementCount": 15
+      "voteEventCount": 10
     },
     "H130306A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H130313A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H130314A": {
       "speechCount": 68,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H130315A": {
       "speechCount": 76,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H130316A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H130329A": {
       "speechCount": 106,
       "debateCount": 3,
-      "voteStatementCount": 17
+      "voteEventCount": 12
     },
     "H130509A": {
       "speechCount": 60,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 5
     },
     "H130510A": {
       "speechCount": 49,
       "debateCount": 0,
-      "voteStatementCount": 25
+      "voteEventCount": 4
     },
     "H130605A": {
       "speechCount": 62,
       "debateCount": 1,
-      "voteStatementCount": 5
+      "voteEventCount": 1
     },
     "H130612A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H130613A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H130614A": {
       "speechCount": 30,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H130622A": {
       "speechCount": 59,
       "debateCount": 1,
-      "voteStatementCount": 13
+      "voteEventCount": 8
     },
     "H130716A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H130904A": {
       "speechCount": 8,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H130911A": {
       "speechCount": 76,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H130912A": {
       "speechCount": 64,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H130913A": {
       "speechCount": 65,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 1
     },
     "H130921A": {
       "speechCount": 59,
       "debateCount": 1,
-      "voteStatementCount": 13
+      "voteEventCount": 8
     },
     "H131204A": {
       "speechCount": 16,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 1
     },
     "H131211A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H131212A": {
       "speechCount": 63,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H131213A": {
       "speechCount": 56,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H131221A": {
       "speechCount": 73,
       "debateCount": 3,
-      "voteStatementCount": 15
+      "voteEventCount": 12
     },
     "H140207A": {
       "speechCount": 23,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 2
     },
     "H140305A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H140312A": {
       "speechCount": 46,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140313A": {
       "speechCount": 2,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140314A": {
       "speechCount": 58,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140315A": {
       "speechCount": 102,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 1
     },
     "H140328A": {
       "speechCount": 108,
       "debateCount": 9,
-      "voteStatementCount": 17
+      "voteEventCount": 14
     },
     "H140508A": {
       "speechCount": 99,
       "debateCount": 0,
-      "voteStatementCount": 39
+      "voteEventCount": 9
     },
     "H140604A": {
       "speechCount": 27,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H140611A": {
       "speechCount": 95,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140612A": {
       "speechCount": 72,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140613A": {
       "speechCount": 64,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140620A": {
       "speechCount": 59,
       "debateCount": 0,
-      "voteStatementCount": 17
+      "voteEventCount": 10
     },
     "H140903A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H140910A": {
       "speechCount": 79,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140911A": {
       "speechCount": 76,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H140912A": {
       "speechCount": 75,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H140924A": {
       "speechCount": 66,
       "debateCount": 1,
-      "voteStatementCount": 18
+      "voteEventCount": 11
     },
     "H141203A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H141210A": {
       "speechCount": 74,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H141211A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H141212A": {
       "speechCount": 56,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 0
     },
     "H141220A": {
       "speechCount": 96,
       "debateCount": 2,
-      "voteStatementCount": 24
+      "voteEventCount": 17
     },
     "H150128A": {
       "speechCount": 39,
       "debateCount": 0,
-      "voteStatementCount": 7
+      "voteEventCount": 2
     },
     "H150304A": {
       "speechCount": 10,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H150311A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150312A": {
       "speechCount": 54,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150313A": {
       "speechCount": 58,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150314A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H150327A": {
       "speechCount": 115,
       "debateCount": 2,
-      "voteStatementCount": 22
+      "voteEventCount": 15
     },
     "H150512A": {
       "speechCount": 30,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 2
     },
     "H150513A": {
       "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 29
+      "voteEventCount": 8
     },
     "H150609A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H150616A": {
       "speechCount": 84,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H150617A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150618A": {
       "speechCount": 55,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150625A": {
-      "speechCount": 72,
+      "speechCount": 73,
       "debateCount": 1,
-      "voteStatementCount": 14
+      "voteEventCount": 8
     },
     "H150902A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H150909A": {
       "speechCount": 68,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150910A": {
       "speechCount": 77,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H150911A": {
       "speechCount": 65,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H150922A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 15
+      "voteEventCount": 10
     },
     "H151128A": {
       "speechCount": 27,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 4
     },
     "H151209A": {
       "speechCount": 64,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H151210A": {
       "speechCount": 60,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H151211A": {
       "speechCount": 80,
       "debateCount": 0,
-      "voteStatementCount": 9
+      "voteEventCount": 2
     },
     "H151219A": {
       "speechCount": 55,
       "debateCount": 1,
-      "voteStatementCount": 13
+      "voteEventCount": 10
     },
     "H160126A": {
       "speechCount": 18,
       "debateCount": 1,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "H160302A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H160309A": {
       "speechCount": 40,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H160310A": {
       "speechCount": 58,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H160311A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H160312A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H160324A": {
       "speechCount": 90,
       "debateCount": 2,
-      "voteStatementCount": 15
+      "voteEventCount": 11
     },
     "H160426A": {
       "speechCount": 37,
       "debateCount": 2,
-      "voteStatementCount": 8
+      "voteEventCount": 4
     },
     "H160511A": {
       "speechCount": 59,
       "debateCount": 0,
-      "voteStatementCount": 22
+      "voteEventCount": 4
     },
     "H160607A": {
       "speechCount": 23,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H160614A": {
       "speechCount": 81,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H160615A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H160616A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H160618A": {
       "speechCount": 15,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "H160623A": {
       "speechCount": 51,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 9
     },
     "H160907A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H161130A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 1
     },
     "H161207A": {
       "speechCount": 84,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H161208A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H161209A": {
       "speechCount": 68,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H161217A": {
       "speechCount": 93,
       "debateCount": 3,
-      "voteStatementCount": 24
+      "voteEventCount": 14
     },
     "H170128A": {
       "speechCount": 15,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "H170301A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H170308A": {
       "speechCount": 44,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170309A": {
       "speechCount": 55,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170310A": {
       "speechCount": 86,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H170311A": {
       "speechCount": 6,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170314A": {
       "speechCount": 15,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 3
     },
     "H170324A": {
       "speechCount": 106,
       "debateCount": 3,
-      "voteStatementCount": 16
+      "voteEventCount": 14
     },
     "H170510A": {
       "speechCount": 70,
       "debateCount": 0,
-      "voteStatementCount": 17
+      "voteEventCount": 6
     },
     "H170511A": {
       "speechCount": 43,
       "debateCount": 0,
-      "voteStatementCount": 22
+      "voteEventCount": 3
     },
     "H170606A": {
       "speechCount": 58,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 0
     },
     "H170614A": {
       "speechCount": 65,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170615A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170616A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H170624A": {
       "speechCount": 73,
       "debateCount": 1,
-      "voteStatementCount": 18
+      "voteEventCount": 13
     },
     "H170907A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H170914A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170915A": {
       "speechCount": 63,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H170916A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H170928A": {
       "speechCount": 53,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 10
     },
     "H171129A": {
       "speechCount": 26,
       "debateCount": 1,
-      "voteStatementCount": 6
+      "voteEventCount": 4
     },
     "H171206A": {
       "speechCount": 86,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H171207A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H171208A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H171216A": {
       "speechCount": 96,
       "debateCount": 2,
-      "voteStatementCount": 21
+      "voteEventCount": 16
     },
     "H180208A": {
       "speechCount": 34,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 4
     },
     "H180228A": {
       "speechCount": 36,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 3
     },
     "H180307A": {
       "speechCount": 70,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180308A": {
       "speechCount": 81,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180309A": {
       "speechCount": 68,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180310A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180314A": {
       "speechCount": 22,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H180323A": {
       "speechCount": 110,
       "debateCount": 4,
-      "voteStatementCount": 18
+      "voteEventCount": 16
     },
     "H180509A": {
       "speechCount": 82,
       "debateCount": 0,
-      "voteStatementCount": 31
+      "voteEventCount": 6
     },
     "H180605A": {
-      "speechCount": 34,
+      "speechCount": 35,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H180613A": {
       "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180614A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180615A": {
       "speechCount": 72,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180616A": {
       "speechCount": 90,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180626A": {
       "speechCount": 87,
       "debateCount": 3,
-      "voteStatementCount": 26
+      "voteEventCount": 16
     },
     "H180731A": {
       "speechCount": 36,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 4
     },
     "H180905A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H180912A": {
       "speechCount": 76,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180913A": {
       "speechCount": 87,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180914A": {
       "speechCount": 60,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H180915A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "H180926A": {
       "speechCount": 111,
       "debateCount": 0,
-      "voteStatementCount": 27
+      "voteEventCount": 15
     },
     "H181030A": {
       "speechCount": 28,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "H181128A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H181205A": {
       "speechCount": 74,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H181206A": {
       "speechCount": 73,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H181207A": {
       "speechCount": 79,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H181208A": {
       "speechCount": 30,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H181218A": {
       "speechCount": 116,
       "debateCount": 3,
-      "voteStatementCount": 22
+      "voteEventCount": 17
     },
     "H190227A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190306A": {
       "speechCount": 79,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H190307A": {
       "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H190308A": {
       "speechCount": 68,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H190309A": {
       "speechCount": 71,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190312A": {
       "speechCount": 24,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H190322A": {
       "speechCount": 144,
       "debateCount": 3,
-      "voteStatementCount": 27
+      "voteEventCount": 21
     },
     "H190509A": {
       "speechCount": 30,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 2
     },
     "H190510A": {
       "speechCount": 54,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 6
     },
     "H190605A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190612A": {
       "speechCount": 88,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190613A": {
       "speechCount": 78,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H190614A": {
       "speechCount": 82,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H190622A": {
-      "speechCount": 68,
+      "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 7
     },
     "H190731A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H190904A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190911A": {
       "speechCount": 161,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190912A": {
       "speechCount": 160,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H190913A": {
       "speechCount": 187,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H190925A": {
       "speechCount": 72,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 11
     },
     "H191119A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H191127A": {
       "speechCount": 169,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H191128A": {
       "speechCount": 196,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H191129A": {
       "speechCount": 161,
       "debateCount": 0,
-      "voteStatementCount": 11
+      "voteEventCount": 2
     },
     "H191217A": {
       "speechCount": 75,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 15
     },
     "H200226A": {
       "speechCount": 15,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H200304A": {
       "speechCount": 170,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H200305A": {
       "speechCount": 148,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H200306A": {
       "speechCount": 163,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H200307A": {
       "speechCount": 8,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H200319A": {
       "speechCount": 102,
       "debateCount": 2,
-      "voteStatementCount": 16
+      "voteEventCount": 13
     },
     "H200502A": {
       "speechCount": 81,
       "debateCount": 0,
-      "voteStatementCount": 28
+      "voteEventCount": 9
     },
     "H200603A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H200610A": {
       "speechCount": 145,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H200611A": {
       "speechCount": 146,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H200612A": {
       "speechCount": 153,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 0
     },
     "H200620A": {
       "speechCount": 71,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 12
     },
     "H200903A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H200910A": {
       "speechCount": 143,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H200911A": {
       "speechCount": 113,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H200912A": {
       "speechCount": 111,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H200924A": {
       "speechCount": 76,
       "debateCount": 0,
-      "voteStatementCount": 20
+      "voteEventCount": 14
     },
     "H201202A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H201209A": {
       "speechCount": 136,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H201210A": {
       "speechCount": 156,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H201211A": {
       "speechCount": 147,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H201219A": {
       "speechCount": 84,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 12
     },
     "H210224A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H210303A": {
       "speechCount": 131,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210304A": {
       "speechCount": 145,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210305A": {
       "speechCount": 128,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210306A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H210317A": {
       "speechCount": 5,
       "debateCount": 0,
-      "voteStatementCount": 0
+      "voteEventCount": 0
     },
     "H210318A": {
       "speechCount": 118,
       "debateCount": 4,
-      "voteStatementCount": 16
+      "voteEventCount": 16
     },
     "H210507A": {
       "speechCount": 81,
       "debateCount": 0,
-      "voteStatementCount": 17
+      "voteEventCount": 8
     },
     "H210508A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 4
     },
     "H210529A": {
-      "speechCount": 42,
+      "speechCount": 43,
       "debateCount": 1,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H210609A": {
       "speechCount": 133,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210610A": {
       "speechCount": 112,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210611A": {
       "speechCount": 140,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H210619A": {
       "speechCount": 59,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 11
     },
     "H210727A": {
       "speechCount": 23,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "H210901A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H210908A": {
       "speechCount": 168,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210909A": {
       "speechCount": 135,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H210910A": {
       "speechCount": 111,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H210918A": {
       "speechCount": 53,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 7
     },
     "H211130A": {
       "speechCount": 24,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "H211208A": {
       "speechCount": 140,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H211209A": {
       "speechCount": 175,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H211210A": {
       "speechCount": 124,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H211218A": {
       "speechCount": 86,
       "debateCount": 1,
-      "voteStatementCount": 19
+      "voteEventCount": 15
     },
     "H220209A": {
       "speechCount": 32,
       "debateCount": 0,
-      "voteStatementCount": 7
+      "voteEventCount": 2
     },
     "H220302A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H220309A": {
       "speechCount": 142,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H220310A": {
       "speechCount": 123,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H220311A": {
       "speechCount": 142,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H220312A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H220326A": {
       "speechCount": 93,
       "debateCount": 2,
-      "voteStatementCount": 13
+      "voteEventCount": 11
     },
     "H220511A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 22
+      "voteEventCount": 6
     },
     "H220609A": {
       "speechCount": 35,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "H220616A": {
       "speechCount": 128,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H220617A": {
       "speechCount": 117,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H220624A": {
       "speechCount": 75,
       "debateCount": 1,
-      "voteStatementCount": 15
+      "voteEventCount": 14
     },
     "H220810A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H220831A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H220907A": {
       "speechCount": 139,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H220908A": {
       "speechCount": 191,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H220909A": {
       "speechCount": 139,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H220915A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H220917A": {
       "speechCount": 52,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 7
     },
     "H221130A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 11
+      "voteEventCount": 3
     },
     "H221207A": {
       "speechCount": 139,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H221208A": {
       "speechCount": 148,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H221209A": {
       "speechCount": 135,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H221215A": {
       "speechCount": 6,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H221217A": {
       "speechCount": 103,
       "debateCount": 0,
-      "voteStatementCount": 25
+      "voteEventCount": 22
     },
     "H230210A": {
       "speechCount": 26,
       "debateCount": 1,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "H230301A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H230308A": {
       "speechCount": 126,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H230309A": {
       "speechCount": 134,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H230310A": {
       "speechCount": 85,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H230311A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H230325A": {
       "speechCount": 135,
       "debateCount": 3,
-      "voteStatementCount": 20
+      "voteEventCount": 18
     },
     "H230512A": {
       "speechCount": 40,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "H230513A": {
       "speechCount": 44,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 5
     },
     "H230614A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H230621A": {
       "speechCount": 143,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H230622A": {
       "speechCount": 153,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H230623A": {
       "speechCount": 119,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H230629A": {
       "speechCount": 17,
       "debateCount": 1,
-      "voteStatementCount": 2
+      "voteEventCount": 2
     },
     "H230706A": {
-      "speechCount": 108,
+      "speechCount": 109,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 14
     },
     "H230906A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H230913A": {
       "speechCount": 182,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H230914A": {
       "speechCount": 166,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H230915A": {
       "speechCount": 141,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H230927A": {
       "speechCount": 75,
       "debateCount": 0,
-      "voteStatementCount": 15
+      "voteEventCount": 12
     },
     "H231129A": {
       "speechCount": 18,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H231206A": {
       "speechCount": 160,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H231207A": {
       "speechCount": 153,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H231208A": {
       "speechCount": 140,
       "debateCount": 0,
-      "voteStatementCount": 9
+      "voteEventCount": 2
     },
     "H231216A": {
       "speechCount": 82,
       "debateCount": 0,
-      "voteStatementCount": 21
+      "voteEventCount": 14
     },
     "H240228A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H240306A": {
       "speechCount": 153,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240307A": {
       "speechCount": 172,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240308A": {
       "speechCount": 176,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240309A": {
       "speechCount": 10,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H240322A": {
       "speechCount": 88,
       "debateCount": 2,
-      "voteStatementCount": 14
+      "voteEventCount": 10
     },
     "H240507A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 20
+      "voteEventCount": 5
     },
     "H240604A": {
-      "speechCount": 18,
+      "speechCount": 19,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H240612A": {
       "speechCount": 160,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240613A": {
       "speechCount": 127,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240614A": {
       "speechCount": 127,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H240622A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 8
     },
     "H240904A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H240911A": {
       "speechCount": 201,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240912A": {
       "speechCount": 137,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H240913A": {
       "speechCount": 168,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H240924A": {
       "speechCount": 66,
       "debateCount": 1,
-      "voteStatementCount": 17
+      "voteEventCount": 10
     },
     "H241113A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H241204A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H241211A": {
       "speechCount": 154,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H241212A": {
       "speechCount": 128,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H241213A": {
       "speechCount": 164,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H241221A": {
       "speechCount": 63,
       "debateCount": 0,
-      "voteStatementCount": 17
+      "voteEventCount": 12
     },
     "H250226A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H250305A": {
       "speechCount": 112,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250306A": {
       "speechCount": 144,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250307A": {
       "speechCount": 180,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H250308A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H250318A": {
       "speechCount": 6,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250321A": {
       "speechCount": 135,
       "debateCount": 3,
-      "voteStatementCount": 21
+      "voteEventCount": 22
     },
     "H250325A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H250508A": {
       "speechCount": 52,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 4
     },
     "H250509A": {
       "speechCount": 38,
       "debateCount": 0,
-      "voteStatementCount": 15
+      "voteEventCount": 3
     },
     "H250603A": {
       "speechCount": 27,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H250611A": {
       "speechCount": 203,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250612A": {
       "speechCount": 137,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250613A": {
       "speechCount": 157,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H250621A": {
       "speechCount": 50,
       "debateCount": 0,
-      "voteStatementCount": 10
+      "voteEventCount": 7
     },
     "H250628A": {
       "speechCount": 16,
       "debateCount": 1,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "H250903A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H250910A": {
       "speechCount": 144,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250911A": {
       "speechCount": 146,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H250912A": {
       "speechCount": 174,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H250918A": {
       "speechCount": 5,
       "debateCount": 0,
-      "voteStatementCount": 0
+      "voteEventCount": 0
     },
     "H250924A": {
       "speechCount": 44,
       "debateCount": 0,
-      "voteStatementCount": 9
+      "voteEventCount": 7
     },
     "H251203A": {
       "speechCount": 24,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 2
     },
     "H251210A": {
       "speechCount": 135,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H251211A": {
       "speechCount": 170,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H251212A": {
       "speechCount": 174,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H251220A": {
       "speechCount": 70,
       "debateCount": 0,
-      "voteStatementCount": 15
+      "voteEventCount": 11
     },
     "H260207A": {
       "speechCount": 16,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H260225A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H260304A": {
       "speechCount": 149,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260305A": {
       "speechCount": 154,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260306A": {
       "speechCount": 121,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260307A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H260319A": {
       "speechCount": 75,
       "debateCount": 3,
-      "voteStatementCount": 10
+      "voteEventCount": 9
     },
     "H260508A": {
       "speechCount": 58,
       "debateCount": 0,
-      "voteStatementCount": 18
+      "voteEventCount": 5
     },
     "H260602A": {
-      "speechCount": 22,
+      "speechCount": 23,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H260610A": {
       "speechCount": 132,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260611A": {
       "speechCount": 102,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260612A": {
       "speechCount": 120,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H260620A": {
       "speechCount": 67,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 11
     },
     "H260902A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 2
     },
     "H260909A": {
       "speechCount": 123,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260910A": {
       "speechCount": 111,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H260911A": {
       "speechCount": 131,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H260922A": {
       "speechCount": 86,
       "debateCount": 3,
-      "voteStatementCount": 18
+      "voteEventCount": 16
     },
     "H261202A": {
       "speechCount": 22,
       "debateCount": 0,
-      "voteStatementCount": 7
+      "voteEventCount": 3
     },
     "H261209A": {
       "speechCount": 75,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H261210A": {
       "speechCount": 101,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H261211A": {
       "speechCount": 115,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H261219A": {
       "speechCount": 77,
       "debateCount": 0,
-      "voteStatementCount": 17
+      "voteEventCount": 14
     },
     "H270303A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H270310A": {
       "speechCount": 173,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270311A": {
       "speechCount": 103,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270312A": {
       "speechCount": 170,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270313A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 1
     },
     "H270319A": {
       "speechCount": 6,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270326A": {
       "speechCount": 113,
       "debateCount": 2,
-      "voteStatementCount": 17
+      "voteEventCount": 15
     },
     "H270519A": {
       "speechCount": 31,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 2
     },
     "H270520A": {
       "speechCount": 48,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 5
     },
     "H270615A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H270623A": {
       "speechCount": 116,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270624A": {
       "speechCount": 156,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270625A": {
       "speechCount": 119,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H270630A": {
       "speechCount": 10,
       "debateCount": 1,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H270703A": {
-      "speechCount": 92,
+      "speechCount": 93,
       "debateCount": 4,
-      "voteStatementCount": 12
+      "voteEventCount": 9
     },
     "H270901A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H270908A": {
       "speechCount": 155,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H270909A": {
       "speechCount": 148,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H270910A": {
       "speechCount": 139,
       "debateCount": 0,
-      "voteStatementCount": 7
+      "voteEventCount": 2
     },
     "H270918A": {
       "speechCount": 66,
       "debateCount": 1,
-      "voteStatementCount": 14
+      "voteEventCount": 9
     },
     "H271124A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H271201A": {
       "speechCount": 106,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H271202A": {
       "speechCount": 130,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H271203A": {
       "speechCount": 135,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H271210A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 2
     },
     "H271221A": {
       "speechCount": 73,
       "debateCount": 3,
-      "voteStatementCount": 17
+      "voteEventCount": 13
     },
     "H280301A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H280308A": {
       "speechCount": 151,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280309A": {
       "speechCount": 84,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280310A": {
       "speechCount": 325,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H280311A": {
       "speechCount": 15,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 3
     },
     "H280316A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280324A": {
       "speechCount": 111,
       "debateCount": 3,
-      "voteStatementCount": 16
+      "voteEventCount": 14
     },
     "H280509A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 5
     },
     "H280606A": {
-      "speechCount": 38,
+      "speechCount": 39,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "H280614A": {
       "speechCount": 228,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280615A": {
       "speechCount": 263,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280616A": {
       "speechCount": 184,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H280620A": {
       "speechCount": 5,
       "debateCount": 0,
-      "voteStatementCount": 0
+      "voteEventCount": 0
     },
     "H280624A": {
       "speechCount": 52,
       "debateCount": 0,
-      "voteStatementCount": 10
+      "voteEventCount": 7
     },
     "H280830A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H280906A": {
       "speechCount": 291,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280907A": {
       "speechCount": 212,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H280908A": {
       "speechCount": 244,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H280916A": {
       "speechCount": 54,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 9
     },
     "H281129A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H281206A": {
       "speechCount": 241,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H281207A": {
       "speechCount": 247,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H281208A": {
       "speechCount": 169,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H281212A": {
       "speechCount": 5,
       "debateCount": 0,
-      "voteStatementCount": 0
+      "voteEventCount": 0
     },
     "H281216A": {
       "speechCount": 53,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 9
     },
     "H290228A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H290307A": {
       "speechCount": 184,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290308A": {
       "speechCount": 91,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290309A": {
       "speechCount": 348,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290310A": {
       "speechCount": 8,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H290324A": {
       "speechCount": 99,
       "debateCount": 2,
-      "voteStatementCount": 17
+      "voteEventCount": 12
     },
     "H290509A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 4
     },
     "H290510A": {
       "speechCount": 39,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 3
     },
     "H290605A": {
       "speechCount": 49,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H290613A": {
       "speechCount": 256,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290614A": {
       "speechCount": 229,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290615A": {
       "speechCount": 216,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H290623A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 9
+      "voteEventCount": 6
     },
     "H290829A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H290905A": {
       "speechCount": 303,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290906A": {
       "speechCount": 282,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H290907A": {
       "speechCount": 263,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H290915A": {
       "speechCount": 47,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 6
     },
     "H290929A": {
       "speechCount": 20,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 4
     },
     "H291128A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H291205A": {
       "speechCount": 199,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H291206A": {
       "speechCount": 211,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H291207A": {
       "speechCount": 170,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H291215A": {
       "speechCount": 86,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 12
     },
     "H300209A": {
       "speechCount": 16,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "H300227A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H300306A": {
       "speechCount": 179,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H300307A": {
       "speechCount": 122,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H300308A": {
       "speechCount": 352,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H300309A": {
       "speechCount": 10,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "H300322A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H300326A": {
       "speechCount": 103,
       "debateCount": 0,
-      "voteStatementCount": 20
+      "voteEventCount": 17
     },
     "H300509A": {
       "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 5
     },
     "H300604A": {
       "speechCount": 23,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H300612A": {
       "speechCount": 216,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H300613A": {
       "speechCount": 220,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H300614A": {
       "speechCount": 201,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H300622A": {
       "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 11
     },
     "H300828A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H300904A": {
       "speechCount": 262,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H300905A": {
       "speechCount": 166,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H300906A": {
       "speechCount": 183,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "H300914A": {
       "speechCount": 77,
       "debateCount": 0,
-      "voteStatementCount": 17
+      "voteEventCount": 11
     },
     "H301001A": {
       "speechCount": 10,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "H301127A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H301204A": {
       "speechCount": 202,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H301205A": {
       "speechCount": 255,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "H301206A": {
       "speechCount": 225,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "H301214A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 11
+      "voteEventCount": 9
     },
     "H301226A": {
       "speechCount": 13,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "R010516A": {
       "speechCount": 40,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "R010517A": {
       "speechCount": 43,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 4
     },
     "R010617A": {
       "speechCount": 36,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "R010625A": {
       "speechCount": 186,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R010626A": {
       "speechCount": 235,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R010627A": {
       "speechCount": 188,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "R010705A": {
       "speechCount": 44,
       "debateCount": 0,
-      "voteStatementCount": 7
+      "voteEventCount": 7
     },
     "R010827A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R010903A": {
       "speechCount": 284,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R010904A": {
       "speechCount": 183,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R010905A": {
       "speechCount": 231,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R010913A": {
       "speechCount": 62,
       "debateCount": 3,
-      "voteStatementCount": 14
+      "voteEventCount": 11
     },
     "R010926A": {
       "speechCount": 8,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R010930A": {
       "speechCount": 38,
       "debateCount": 5,
-      "voteStatementCount": 9
+      "voteEventCount": 5
     },
     "R011118A": {
       "speechCount": 28,
       "debateCount": 2,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "R011126A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R011203A": {
       "speechCount": 216,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R011204A": {
       "speechCount": 157,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R011205A": {
       "speechCount": 184,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R011213A": {
       "speechCount": 43,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 7
     },
     "R020225A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R020303A": {
       "speechCount": 146,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020304A": {
       "speechCount": 63,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020305A": {
       "speechCount": 212,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020306A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R020318A": {
       "speechCount": 116,
       "debateCount": 2,
-      "voteStatementCount": 21
+      "voteEventCount": 15
     },
     "R020508A": {
       "speechCount": 90,
       "debateCount": 0,
-      "voteStatementCount": 29
+      "voteEventCount": 10
     },
     "R020609A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "R020616A": {
       "speechCount": 226,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020617A": {
       "speechCount": 77,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R020618A": {
       "speechCount": 6,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020625A": {
       "speechCount": 64,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 7
     },
     "R020901A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R020908A": {
       "speechCount": 3,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R020914A": {
       "speechCount": 264,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020915A": {
       "speechCount": 208,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R020916A": {
       "speechCount": 200,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 0
     },
     "R020918A": {
       "speechCount": 36,
       "debateCount": 0,
-      "voteStatementCount": 10
+      "voteEventCount": 6
     },
     "R021002A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 10
     },
     "R021130A": {
       "speechCount": 26,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R021208A": {
       "speechCount": 219,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R021209A": {
       "speechCount": 208,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R021210A": {
       "speechCount": 251,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R021218A": {
       "speechCount": 75,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 11
     },
     "R030210A": {
       "speechCount": 35,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "R030224A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R030302A": {
       "speechCount": 169,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R030303A": {
       "speechCount": 93,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R030304A": {
       "speechCount": 168,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R030305A": {
       "speechCount": 8,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "R030324A": {
       "speechCount": 77,
       "debateCount": 0,
-      "voteStatementCount": 15
+      "voteEventCount": 14
     },
     "R030329A": {
       "speechCount": 33,
       "debateCount": 6,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R030506A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 4
     },
     "R030507A": {
       "speechCount": 37,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 2
     },
     "R030608A": {
       "speechCount": 54,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "R030615A": {
       "speechCount": 217,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R030616A": {
       "speechCount": 301,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R030617A": {
       "speechCount": 258,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R030625A": {
       "speechCount": 61,
       "debateCount": 4,
-      "voteStatementCount": 15
+      "voteEventCount": 11
     },
     "R030831A": {
       "speechCount": 20,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 3
     },
     "R030907A": {
       "speechCount": 155,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R030908A": {
       "speechCount": 185,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R030909A": {
       "speechCount": 221,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R030913A": {
       "speechCount": 15,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 3
     },
     "R030917A": {
       "speechCount": 54,
       "debateCount": 0,
-      "voteStatementCount": 9
+      "voteEventCount": 6
     },
     "R031001A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 4
     },
     "R031130A": {
       "speechCount": 19,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "R031207A": {
       "speechCount": 163,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R031208A": {
       "speechCount": 174,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R031209A": {
       "speechCount": 171,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R031217A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 8
     },
     "R031228A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R040128A": {
       "speechCount": 19,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "R040209A": {
       "speechCount": 25,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "R040301A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "R040308A": {
       "speechCount": 146,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R040309A": {
       "speechCount": 93,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R040310A": {
       "speechCount": 201,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R040311A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R040325A": {
       "speechCount": 80,
       "debateCount": 1,
-      "voteStatementCount": 13
+      "voteEventCount": 10
     },
     "R040405A": {
       "speechCount": 21,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "R040509A": {
       "speechCount": 61,
       "debateCount": 0,
-      "voteStatementCount": 19
+      "voteEventCount": 5
     },
     "R040610A": {
       "speechCount": 45,
       "debateCount": 0,
-      "voteStatementCount": 6
+      "voteEventCount": 2
     },
     "R040621A": {
       "speechCount": 173,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R040622A": {
       "speechCount": 188,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R040623A": {
       "speechCount": 232,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R040628A": {
       "speechCount": 5,
       "debateCount": 0,
-      "voteStatementCount": 0
+      "voteEventCount": 0
     },
     "R040701A": {
       "speechCount": 46,
       "debateCount": 1,
-      "voteStatementCount": 12
+      "voteEventCount": 9
     },
     "R040729A": {
       "speechCount": 45,
       "debateCount": 2,
-      "voteStatementCount": 11
+      "voteEventCount": 5
     },
     "R040826A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R040906A": {
       "speechCount": 183,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R040907A": {
       "speechCount": 156,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R040908A": {
       "speechCount": 144,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R040916A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 11
+      "voteEventCount": 9
     },
     "R040930A": {
       "speechCount": 14,
       "debateCount": 1,
-      "voteStatementCount": 6
+      "voteEventCount": 4
     },
     "R041011A": {
       "speechCount": 21,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "R041125A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R041206A": {
       "speechCount": 132,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R041207A": {
       "speechCount": 151,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R041208A": {
       "speechCount": 164,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R041216A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 8
     },
     "R050224A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R050307A": {
       "speechCount": 118,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R050308A": {
       "speechCount": 51,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R050309A": {
       "speechCount": 197,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R050310A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R050324A": {
       "speechCount": 82,
       "debateCount": 1,
-      "voteStatementCount": 15
+      "voteEventCount": 12
     },
     "R050328A": {
       "speechCount": 22,
       "debateCount": 2,
-      "voteStatementCount": 4
+      "voteEventCount": 3
     },
     "R050515A": {
       "speechCount": 30,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 2
     },
     "R050516A": {
       "speechCount": 43,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 4
     },
     "R050530A": {
       "speechCount": 19,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "R050616A": {
       "speechCount": 34,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "R050627A": {
       "speechCount": 170,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "R050628A": {
       "speechCount": 156,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R050629A": {
       "speechCount": 162,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 1
     },
     "R050707A": {
       "speechCount": 79,
-      "debateCount": 14,
-      "voteStatementCount": 11
+      "debateCount": 11,
+      "voteEventCount": 9
     },
     "R050711A": {
       "speechCount": 70,
       "debateCount": 7,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "R050714A": {
       "speechCount": 14,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R050731A": {
       "speechCount": 51,
       "debateCount": 3,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "R050825A": {
       "speechCount": 17,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R050905A": {
       "speechCount": 245,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R050906A": {
       "speechCount": 186,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R050907A": {
       "speechCount": 180,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R050915A": {
       "speechCount": 50,
       "debateCount": 0,
-      "voteStatementCount": 10
+      "voteEventCount": 7
     },
     "R050929A": {
       "speechCount": 57,
-      "debateCount": 9,
-      "voteStatementCount": 9
+      "debateCount": 8,
+      "voteEventCount": 6
     },
     "R051124A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R051205A": {
       "speechCount": 239,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R051206A": {
       "speechCount": 219,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R051207A": {
       "speechCount": 263,
       "debateCount": 0,
-      "voteStatementCount": 10
+      "voteEventCount": 2
     },
     "R051215A": {
       "speechCount": 62,
       "debateCount": 0,
-      "voteStatementCount": 11
+      "voteEventCount": 8
     },
     "R060222A": {
       "speechCount": 19,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R060305A": {
       "speechCount": 164,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "R060306A": {
       "speechCount": 102,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R060307A": {
       "speechCount": 193,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R060308A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R060322A": {
       "speechCount": 88,
       "debateCount": 2,
-      "voteStatementCount": 14
+      "voteEventCount": 11
     },
     "R060507A": {
       "speechCount": 78,
       "debateCount": 0,
-      "voteStatementCount": 24
+      "voteEventCount": 7
     },
     "R060529A": {
       "speechCount": 18,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R060614A": {
       "speechCount": 41,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "R060625A": {
       "speechCount": 237,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R060626A": {
       "speechCount": 242,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R060627A": {
       "speechCount": 254,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R060708A": {
       "speechCount": 95,
       "debateCount": 4,
-      "voteStatementCount": 14
+      "voteEventCount": 11
     },
     "R060902A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R060911A": {
       "speechCount": 283,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R060912A": {
       "speechCount": 231,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R060913A": {
       "speechCount": 228,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R060920A": {
       "speechCount": 84,
       "debateCount": 0,
-      "voteStatementCount": 18
+      "voteEventCount": 11
     },
     "R061004A": {
       "speechCount": 66,
-      "debateCount": 2,
-      "voteStatementCount": 12
+      "debateCount": 4,
+      "voteEventCount": 8
     },
     "R061122A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R061203A": {
       "speechCount": 182,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R061204A": {
       "speechCount": 248,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R061205A": {
       "speechCount": 190,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R061213A": {
       "speechCount": 88,
       "debateCount": 2,
-      "voteStatementCount": 9
+      "voteEventCount": 7
     },
     "R070121A": {
       "speechCount": 23,
       "debateCount": 0,
-      "voteStatementCount": 4
+      "voteEventCount": 2
     },
     "R070221A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R070304A": {
       "speechCount": 126,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070305A": {
       "speechCount": 99,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070306A": {
       "speechCount": 247,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070307A": {
       "speechCount": 8,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 1
     },
     "R070321A": {
       "speechCount": 106,
       "debateCount": 0,
-      "voteStatementCount": 13
+      "voteEventCount": 11
     },
     "R070508A": {
       "speechCount": 51,
       "debateCount": 0,
-      "voteStatementCount": 12
+      "voteEventCount": 4
     },
     "R070509A": {
       "speechCount": 48,
       "debateCount": 0,
-      "voteStatementCount": 16
+      "voteEventCount": 4
     },
     "R070606A": {
       "speechCount": 38,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 1
     },
     "R070617A": {
       "speechCount": 151,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070618A": {
       "speechCount": 139,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070619A": {
       "speechCount": 122,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R070627A": {
       "speechCount": 43,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 5
     },
     "R070728A": {
       "speechCount": 20,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R070812A": {
       "speechCount": 37,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R070829A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R070909A": {
       "speechCount": 225,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070910A": {
       "speechCount": 227,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R070911A": {
       "speechCount": 201,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R070919A": {
       "speechCount": 48,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 6
     },
     "R071003A": {
       "speechCount": 35,
       "debateCount": 0,
-      "voteStatementCount": 8
+      "voteEventCount": 5
     },
     "R071121A": {
       "speechCount": 12,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R071202A": {
       "speechCount": 153,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R071203A": {
       "speechCount": 178,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R071204A": {
       "speechCount": 142,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R071212A": {
       "speechCount": 57,
       "debateCount": 0,
-      "voteStatementCount": 11
+      "voteEventCount": 7
     },
     "R071226A": {
       "speechCount": 18,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R080216A": {
       "speechCount": 7,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R080225A": {
       "speechCount": 157,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R080226A": {
       "speechCount": 114,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R080227A": {
       "speechCount": 179,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R080302A": {
       "speechCount": 20,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 3
     },
     "R080319A": {
       "speechCount": 102,
       "debateCount": 1,
-      "voteStatementCount": 23
+      "voteEventCount": 17
     },
     "R080508A": {
       "speechCount": 66,
       "debateCount": 0,
-      "voteStatementCount": 20
+      "voteEventCount": 5
     },
     "R080612A": {
       "speechCount": 44,
       "debateCount": 0,
-      "voteStatementCount": 5
+      "voteEventCount": 2
     },
     "R080623A": {
       "speechCount": 184,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R080624A": {
       "speechCount": 212,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R080625A": {
       "speechCount": 171,
       "debateCount": 0,
-      "voteStatementCount": 2
+      "voteEventCount": 0
     },
     "R080626A": {
       "speechCount": 9,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 2
     },
     "R080703A": {
       "speechCount": 48,
       "debateCount": 1,
-      "voteStatementCount": 10
+      "voteEventCount": 7
     },
     "R080828A": {
       "speechCount": 21,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 1
     },
     "R080908A": {
       "speechCount": 233,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R080909A": {
       "speechCount": 149,
       "debateCount": 0,
-      "voteStatementCount": 1
+      "voteEventCount": 0
     },
     "R080910A": {
       "speechCount": 134,
       "debateCount": 0,
-      "voteStatementCount": 3
+      "voteEventCount": 0
     },
     "R080918A": {
       "speechCount": 69,
       "debateCount": 0,
-      "voteStatementCount": 14
+      "voteEventCount": 10
     },
     "R081005A": {
       "speechCount": 27,
       "debateCount": 0,
-      "voteStatementCount": 7
+      "voteEventCount": 6
     }
   }
 }
