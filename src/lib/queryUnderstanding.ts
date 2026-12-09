@@ -108,10 +108,11 @@ export function understandQuery(raw: string, persons: PersonRef[], currentYear: 
   });
   // 空白を含む・短い入力はキーワード検索としてそのまま扱う（質問文ではない）
   const looksLikeQuestion =
-    q.length >= 8 &&
     !/\s/.test(q) &&
-    (/(誰|だれ|どなた|どのような|どんな|教えて|について|に関する|に関して|か[？?]?$|[？?]$|した議員|議論|答弁|発言|反対討論|賛成討論|記名投票|過去\d+年)/.test(q) ||
-      (mentioned.length > 0 && /(令和|平成|\d{4}年|の)/.test(q)));
+    ((q.length >= 8 &&
+      /(誰|だれ|どなた|どのような|どんな|教えて|について|に関する|に関して|か[？?]?$|[？?]$|した議員|議論|答弁|発言|質問|討論|記名投票|過去\d+年)/.test(q)) ||
+      // 人物名を含む短い問い（例：「松田和己の発言」）
+      (mentioned.length > 0 && q.length >= 5 && /(令和|平成|\d{4}年|の|発言|質問|答弁|討論)/.test(q)));
   if (!looksLikeQuestion) return out;
   out.isQuestion = true;
 

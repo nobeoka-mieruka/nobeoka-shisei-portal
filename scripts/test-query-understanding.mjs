@@ -41,6 +41,26 @@ t("百条委員会の設置に反対討論した議員は誰か", (u) => { asser
 for (const q of ["市長 予算", "稲田", "議案第108号", "地域新電力", "ごみ 収集", "保育所"]) t(q, (u) => { assert.equal(u.isQuestion, false); assert.equal(u.keywords, q); });
 t("", (u) => assert.equal(u.isQuestion, false));
 
+
+// ---- 追加（2026-12-09）：討論と採決・年の表記・人物・キーワード検索の区別 ----
+const stanceCases = [
+  ['決議第4号に賛成討論をした議員は誰か', 'debate', 'for'], ['決議第4号に反対の討論をした議員', 'debate', 'against'],
+  ['議案第9号に反対した議員', 'roll', 'against'], ['議案第9号に賛成した議員は誰ですか', 'roll', 'for'],
+  ['意見書第7号の討論', 'debate', null], ['請願第1号に賛成討論した人', 'debate', 'for'],
+  ['記名投票の結果を教えて', 'roll', null], ['議案第146号の記名投票で反対したのは誰か', 'roll', 'against'],
+];
+for (const [q, kind, st] of stanceCases) t(q, (u) => { assert.equal(u.wantsDebate, kind === 'debate'); assert.equal(u.wantsRollCall, kind === 'roll'); assert.equal(u.stance, st); });
+const yearCases = [['令和2年の防災についての質問', 2020, 2020], ['平成28年度の予算に関する議論', 2016, 2016], ['2015年から2018年の観光に関する質問', 2015, 2018], ['過去5年間の子育てに関する質問', 2022, 2026], ['過去3年の財政に関する議論', 2024, 2026], ['令和元年から令和3年までの教育に関する答弁', 2019, 2021], ['H30年の道路に関する質問', 2018, 2018]];
+for (const [q, a, b] of yearCases) t(q, (u) => { assert.equal(u.fromYear, a); assert.equal(u.toYear, b); });
+const personCases = [['河野治満議員の発言を教えて', 'm10'], ['首藤正治市長の答弁', 'mayor-02'], ['佐藤誠の令和4年の発言', 'fm02'], ['甲斐忠篤議員が質問した内容', 'm07'], ['松田和己の発言', 'fm03']];
+for (const [q, id] of personCases) t(q, (u) => assert.ok(u.persons.some((p) => p.id === id), JSON.stringify(u.persons.map((p) => p.id))));
+// 読み取りで回答文や順位を作らない（推薦・評価の質問でも、キーワードとして扱うだけ）
+for (const q of ['一番活躍している議員は誰か', 'どの議員に投票すべきか教えて', '最も反対が多い議員は誰か']) t(q, (u) => { assert.ok(u.isQuestion); assert.equal(typeof u.keywords, 'string'); assert.ok(!('answer' in u)); });
+// 存在しない人物名は人物として読み取らない
+for (const q of ['山田太郎議員の発言を教えて', '存在しない市長の答弁']) t(q, (u) => assert.equal(u.persons.length, 0));
+// 空白を含む入力・短い入力は読み替えない
+for (const q of ['予算 決算', '議案 108', '平田 防災', '観光', '水道']) t(q, (u) => assert.equal(u.isQuestion, false));
+
 // 人物の取り出し
 const cases = [["/members/m01/questions/m01-2025-12-02-ippan-shitsumon", "speech-x", "m01"], ["/questions/gq2026-06-m24", "question-gq2026-06-m24", "m24"], ["/bills/votes/2023-03-gian-108", "bill-x", null], ["/members/m10", "member-m10", "m10"]];
 for (const [url, id, want] of cases) { try { assert.equal(personIdFromResult(url, id), want); pass++; } catch (e) { fails.push(`personIdFromResult ${url}: ${e.message}`); } }
