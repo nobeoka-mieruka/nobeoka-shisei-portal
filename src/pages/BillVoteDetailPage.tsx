@@ -1,11 +1,9 @@
 import { VERIFICATION_STAGE_DESCRIPTION, VERIFICATION_STAGE_LABEL, billDateLabel, billVerificationStage } from "../lib/verificationProvenance";
-import { useState } from "react";
+import { use, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import billVotesData from "../data/billVotes.json";
-import generalQuestionsData from "../data/generalQuestions.json";
-import mayorPromisesData from "../data/mayorPromises.json";
-import councilSessionsData from "../data/councilSessions.json";
-import type { BillMemberVoteStatus, BillVoteItem, CouncilSession, GeneralQuestionItem, MayorPromisesData } from "../types";
+import billDetailLoaders from "virtual:bill-detail-loaders";
+import type { BillDetailSession, CouncilDocumentLink } from "../lib/billDetailData";
+import type { BillMemberVoteStatus, BillVoteItem } from "../types";
 import { SectionCard } from "../components/SectionCard";
 import { BackLink } from "../components/BackLink";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
@@ -15,17 +13,16 @@ import {
   billVoteLabels,
   committeeFlowStatus,
   memberVotesUnavailableReason,
-  publicBills,
   verificationStatusOf,
 } from "../lib/billVotes";
-import { getCommitteeByName } from "../lib/committees";
+import { getCommitteeByName } from "../lib/committeeLookup";
 import { VerificationStatusBadge } from "../components/bills/VerificationStatusBadge";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
 import { GlobeIcon } from "../components/icons";
-import { getSeoForPath } from "../lib/seoDetail";
+import { getSeoForPath } from "../lib/seo";
 import { ReviewFlowTimeline } from "../components/bills/ReviewFlowTimeline";
 import { GlossaryNote } from "../components/GlossaryNote";
 import { COUNCIL_GLOSSARY } from "../lib/councilGlossary";
@@ -42,7 +39,6 @@ import {
   displayFiscalYearLabel,
 } from "../lib/billFiscalYear";
 import { RelatedRecords } from "../components/RelatedRecords";
-import { relatedLinksForBill } from "../lib/relatedRecords";
 import { VoteScopeNote } from "../components/bills/VoteScopeNote";
 import { BillVoteEventsSection } from "../components/bills/BillVoteEventsSection";
 import { DebateSection } from "../components/council/DebateRecordList";
@@ -50,10 +46,22 @@ import { debatesForBill } from "../lib/debateRecords";
 import { voteOutcomeForBill } from "../lib/billVoteEvents";
 import { minutesVoteLinkForBill } from "../lib/billMinutesVoteLinks";
 
-const billVotes = publicBills(billVotesData as BillVoteItem[]);
-const generalQuestions = generalQuestionsData as GeneralQuestionItem[];
-const councilSessions = councilSessionsData as CouncilSession[];
-const mayorPromises = (mayorPromisesData as MayorPromisesData).promises;
+/** 議案IDから会期IDを求める（src/lib/billDetailData.ts の sessionKeyOfBill と同じ式。データを読み込まないため複製）。 */
+const sessionKeyOfBill = (id: string) => id.replace(/-(gian|ketsugi|ikensho|seigan|chinjo)-\d+$/, "");
+
+// TASK-272：会期ごとの議案データ（virtual:bill-detail:<sessionId>）。use() に同じ Promise を渡し続けるため会期IDごとに保持する。
+// プリレンダリングでは読み込み完了まで待つ。
+const sessionCache = new Map<string, Promise<BillDetailSession | null>>();
+function loadBillDetailSession(id: string | undefined): Promise<BillDetailSession | null> {
+  const key = id ? sessionKeyOfBill(id) : "";
+  let p = sessionCache.get(key);
+  if (!p) {
+    const loader = billDetailLoaders[key];
+    p = loader ? loader().then((m) => m.default) : Promise.resolve(null);
+    sessionCache.set(key, p);
+  }
+  return p;
+}
 
 const voteOrder: BillMemberVoteStatus[] = [
   "approve",
@@ -90,49 +98,18 @@ function collectDocuments(bill: BillVoteItem): DocumentLink[] {
   return docs;
 }
 
-interface CouncilDocumentLink {
-  /** PDFを開くURL。sourcePageが分かる場合は #page=N を付与する（対応ブラウザでは該当ページへ直接移動する）。 */
-  url: string;
-  /** 延岡市議会公式サイト上のURL（storageTypeがlocalの場合のみ、urlとは別に案内する）。 */
-  officialUrl?: string;
-  title: string;
-  sessionId: string;
-  sessionTitle: string;
-  sourcePage?: number;
-}
-
-/** 議案データのsessionId/sourceDocumentIdから、対応する定例会資料PDFへのリンクを解決する（確認できた場合のみ）。 */
-function resolveCouncilDocumentLink(bill: BillVoteItem): CouncilDocumentLink | undefined {
-  if (!bill.sessionId) return undefined;
-  const session = councilSessions.find((s) => s.id === bill.sessionId);
-  if (!session) return undefined;
-  const doc = bill.sourceDocumentId
-    ? session.documents.find((d) => d.id === bill.sourceDocumentId)
-    : session.documents.find((d) => d.category === "results");
-  const isLocal = doc?.storageType === "local";
-  const baseUrl = (isLocal ? doc.filePath : doc?.sourceUrl) ?? bill.sourceFilePath;
-  if (!baseUrl) return undefined;
-  const sourcePage = bill.sourcePage;
-  // ブラウザによってはPDFの#page=フラグメントに対応していないため、画面上にも該当ページ数を文字で併記する。
-  const url = sourcePage != null ? `${baseUrl}#page=${sourcePage}` : baseUrl;
-  return {
-    url,
-    officialUrl: isLocal ? doc?.sourceUrl : undefined,
-    title: doc?.title ?? "議案等審議結果",
-    sessionId: session.id,
-    sessionTitle: session.title,
-    sourcePage,
-  };
-}
-
 export function BillVoteDetailPage() {
   const { id } = useParams<{ id: string }>();
   const location = useLocation();
+  const detail = use(loadBillDetailSession(id));
+  const billVotes = detail?.bills ?? [];
   const bill = billVotes.find((b) => b.id === id);
+  const extras = bill ? detail?.extras[bill.id] : undefined;
   const budgetLink = bill ? budgetRevisionForBill(bill.id) : undefined;
   // この議案の会計の事業だけを表示する（同じ補正の別会計の事業を混ぜない）。
   const accountProjects = budgetLink ? budgetLink.revision.projects.filter((p) => p.accountName === budgetLink.account.accountName) : [];
-  const seo = getSeoForPath(location.pathname);
+  // SEO情報はビルド時に会期別データへ入れたもの（seoDetail と同じ導出）。議案が無いときだけ汎用の結果を使う。
+  const seo = extras?.seo ?? getSeoForPath(location.pathname);
   const [copied, setCopied] = useState(false);
 
   usePageTitle(seo);
@@ -149,18 +126,14 @@ export function BillVoteDetailPage() {
   }
 
   const documents = collectDocuments(bill);
-  const councilDocumentLink = resolveCouncilDocumentLink(bill);
+  const councilDocumentLink: CouncilDocumentLink | undefined = extras?.councilDocumentLink ?? undefined;
   const committeeForBill = bill.committee ? getCommitteeByName(bill.committee) : undefined;
   const flowStatus = committeeFlowStatus(bill, billVotes);
   const isPetitionLike = bill.category === "請願" || bill.category === "陳情";
   // Phase220：議案名に書かれた年度と会期年度が食い違う議案（当初予算・決算など）だけ、その理由を説明する。
   const fiscalYearNote = billTitleFiscalYearNote(bill);
-  const relatedQuestions = (bill.relatedQuestionIds ?? [])
-    .map((qId) => generalQuestions.find((q) => q.id === qId))
-    .filter((q): q is GeneralQuestionItem => !!q);
-  const relatedPromises = (bill.relatedMayorPromiseIds ?? [])
-    .map((pId) => mayorPromises.find((p) => p.id === pId))
-    .filter((p): p is (typeof mayorPromises)[number] => !!p);
+  const relatedQuestions = extras?.relatedQuestions ?? [];
+  const relatedPromises = extras?.relatedPromises ?? [];
   const hasOverview =
     bill.reason ||
     (bill.mainChanges && bill.mainChanges.length > 0) ||
@@ -173,9 +146,7 @@ export function BillVoteDetailPage() {
     (bill.relatedCommitteeActivityIds && bill.relatedCommitteeActivityIds.length > 0) ||
     (bill.relatedMayorPromiseIds && bill.relatedMayorPromiseIds.length > 0) ||
     (bill.relatedFinanceItems && bill.relatedFinanceItems.length > 0);
-  const relatedBills = (bill.relatedBillIds ?? [])
-    .map((id) => billVotes.find((b) => b.id === id))
-    .filter((b): b is BillVoteItem => !!b);
+  const relatedBills = extras?.relatedBills ?? [];
 
   const verification = verificationStatusOf(bill);
   const isVerified = verification === "verified";
@@ -823,10 +794,7 @@ export function BillVoteDetailPage() {
 
       {/* 関連情報 */}
       <RelatedRecords
-        links={relatedLinksForBill(bill.id, (pid) => {
-          const p = mayorPromises.find((x) => x.id === pid);
-          return p ? `公約${p.id}「${p.promiseText.length > 30 ? `${p.promiseText.slice(0, 30)}…` : p.promiseText}」` : `公約${pid}`;
-        })}
+        links={extras?.relatedLinks ?? []}
       />
 
       <SectionCard title="関連情報">
