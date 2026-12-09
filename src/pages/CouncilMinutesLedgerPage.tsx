@@ -67,6 +67,11 @@ export function CouncilMinutesLedgerPage() {
         延岡市議会の本会議の会議録が、公式の会議録検索システムでどの会期・どの日の分まで公開されているかを、年ごとに一覧にしたものです。
         各日の「公式会議録」から、会議録検索システムの該当ページを開けます。
       </p>
+      <p className="text-sm">
+        <Link to="/council-minutes/search" className="inline-flex min-h-11 items-center font-medium text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          会議録検索（発言者・会議日・会期・議案番号で探す）
+        </Link>
+      </p>
       <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
         <strong>会議録の本文は、当サイトでは公開しておらず、本文のキーワード検索はまだできません。</strong>
         管理者の判断（2026年12月8日）により、本文を当サイト内部で取得して発言単位に分割する作業を進めています（下の表の「本文を取得した日」「発言」。いずれも機械的な処理で、人による原本照合はしていません）。

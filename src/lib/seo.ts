@@ -610,7 +610,7 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
           path: "/council-minutes",
           pageTitle: "会議録の収録台帳",
           description:
-            "延岡市議会の本会議の会議録が、公式の会議録検索システムでどの会期・どの日の分まで公開されているかを年ごとに一覧にし、各日の公式会議録へリンクしています。当サイトでは会議録の本文は保存していません。",
+            "延岡市議会の本会議の会議録が、公式の会議録検索システムでどの会期・どの日の分まで公開されているかを年ごとに一覧にし、各日の公式会議録へリンクしています。会議録の本文は当サイトでは公開していません。",
           breadcrumbs: [
             { label: "ホーム", to: "/" },
             { label: "定例会・議会資料", to: "/council-documents" },
@@ -625,6 +625,23 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
               url: `${SITE_URL}/council-minutes`,
               dateModified: lastmod,
             }),
+          ],
+        },
+        options,
+      );
+
+    case "/council-minutes/search":
+      return makeResult(
+        {
+          path: "/council-minutes/search",
+          pageTitle: "会議録検索（発言者・会議日・会期）",
+          description:
+            "延岡市議会の本会議の会議録（平成12年以降）から、会議日・会期・発言者・発言当時の役職・議案番号で発言を探し、公式の会議録検索システムの該当箇所へ移動できます。発言の本文は表示していません。",
+          breadcrumbs: [
+            { label: "ホーム", to: "/" },
+            { label: "定例会・議会資料", to: "/council-documents" },
+            { label: "会議録の収録台帳", to: "/council-minutes" },
+            { label: "会議録検索" },
           ],
         },
         options,

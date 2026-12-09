@@ -5,6 +5,8 @@ import {
   DEBATE_SCOPE_NOTE,
   DEBATE_STANCE_LABEL as STANCE_LABEL,
   DEBATE_TARGET_LABEL as TARGET_LABEL,
+  AI_DEBATE_STAGE_NOTE,
+  type AiVerifiedDebate,
   type DebateRecord,
 } from "../../lib/debateRecords";
 
@@ -84,6 +86,37 @@ export function DebateSection({ records, showSpeaker, title }: { records: Debate
     <SectionCard title={title} id="debates">
       <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">{DEBATE_SCOPE_NOTE}</p>
       <DebateRecordList records={records} showSpeaker={showSpeaker} />
+    </SectionCard>
+  );
+}
+
+/** 複数AI独立照合の討論（人による確認前）の欄。既存の確認済みの討論とは別の欄に出す。 */
+export function AiDebateSection({ records }: { records: AiVerifiedDebate[] }) {
+  if (records.length === 0) return null;
+  return (
+    <SectionCard title={`本会議での討論（AIによる独立照合・${records.length}件）`} id="debates-ai">
+      <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">{AI_DEBATE_STAGE_NOTE}</p>
+      <ul className="space-y-2">
+        {records.map((d) => (
+          <li key={d.id} className="rounded-lg border border-outline-variant p-3">
+            <p className="text-xs text-on-surface-variant">{formatJapaneseDate(d.meetingDate)}</p>
+            <p className="mt-1 text-sm text-on-surface">
+              討論での立場：{STANCE_LABEL[d.stance]}
+              {d.targetBills.length > 0 && `（${d.targetBills.join("、")}）`}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">本人の発言（立場の根拠）：「{d.declarationQuote}」</p>
+            <a
+              href={d.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${formatJapaneseDate(d.meetingDate)}の${d.speakerName}議員の討論を公式の会議録で開く（新しいタブ）`}
+              className={`mt-1 inline-flex min-h-11 items-center text-xs text-primary underline ${linkClass}`}
+            >
+              会議録（討論の全文）
+            </a>
+          </li>
+        ))}
+      </ul>
     </SectionCard>
   );
 }

@@ -28,6 +28,7 @@ import { civicTimelineEventsForPerson, civicTimelineEventFiscalYear } from "../l
 import { humanizeDataNote } from "../lib/citizenTermLabels";
 import { classifySourceMedium } from "../lib/sourceMedium";
 import { PoliticalFundProfileSection } from "../components/politicalFunds/PoliticalFundProfileSection";
+import { MinutesSearchLink } from "../components/council/MinutesSearchLink";
 
 const archiveMayors = archiveMayorsData as ArchiveMayor[];
 const archiveMayorTerms = archiveMayorTermsData as ArchiveMayorTerm[];
@@ -277,6 +278,8 @@ export function MayorDetailPage() {
           。各出典の種別は、下の「出典・確認状況」欄に1件ずつ表示しています。
         </p>
       </section>
+
+      {terms.some((t) => (t.termEnd ?? "9999") >= "2000-05-01") && <MinutesSearchLink personId={mayor.id} name={mayor.name} roleLabel="市長" />}
 
       <section id="tenure" className="scroll-mt-20 rounded-xl bg-surface-container-low p-4 shadow-e1 sm:p-5">
         <h2 className="text-base font-semibold text-on-surface">

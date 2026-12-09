@@ -1,5 +1,6 @@
 /** 本会議の討論（councilDebateSpeeches.json）を議員ページ・議案ページで使うための読み出し。 */
 import debateData from "../data/councilDebateSpeeches.json";
+import aiDebateData from "../data/councilDebatesAiVerified.json";
 
 export interface DebateRecord {
   id: string;
@@ -45,3 +46,32 @@ export function debatesForBill(billId: string): DebateRecord[] {
 
 export const DEBATE_SCOPE_NOTE =
   "討論は、採決の前に議員が賛成・反対の理由を述べる発言です。討論での立場は本人の発言から読み取れたものだけを載せており、実際の採決での賛否とは別のものです（討論をしたことから採決での賛否を推測していません）。件数は議員活動の評価ではありません。";
+
+/** 複数AI独立照合で立場が一致した討論（既存の確認済み43件とは別。人による確認ではない）。 */
+
+export interface AiVerifiedDebate {
+  id: string;
+  speechId: string;
+  meetingFileName: string;
+  meetingDate: string;
+  speakerName: string;
+  personId: string | null;
+  stance: "for" | "against" | "mixed";
+  targetBills: string[];
+  targetKind: string | null;
+  declarationQuote: string;
+  sourceUrl: string;
+  verificationStage: "multi-ai-collated";
+  verificationMethod: string;
+  collatedAt: string;
+  humanVerifiedAt: null;
+}
+
+export const aiVerifiedDebates = (aiDebateData as unknown as { debates: AiVerifiedDebate[] }).debates;
+
+export function aiDebatesForPerson(personId: string): AiVerifiedDebate[] {
+  return aiVerifiedDebates.filter((d) => d.personId === personId).sort((a, b) => b.meetingDate.localeCompare(a.meetingDate));
+}
+
+export const AI_DEBATE_STAGE_NOTE =
+  "この欄の討論は、公式の会議録原文を2つのAIがそれぞれ独立に読み取り、本人が述べた立場が一致したものです（複数AIによる独立照合。人による確認はまだです）。立場は本人の発言から読み取れた範囲で、実際の採決での賛否ではありません。";
