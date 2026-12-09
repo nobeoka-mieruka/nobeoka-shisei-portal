@@ -65,8 +65,8 @@ const legalFold = (name) =>
     .replace(/\(有\)|㈲|^有\)/g, "有限会社");
 const distinctNames = (kind) => new Set(file.transactions.filter((t) => confirmed(t) && t.counterpartyKind === kind).map((t) => t.corporateNumber ?? legalFold(t.counterpartyNameOriginal))).size;
 const toWestern = (label) => {
-  const m = /^令和(元|\d+)年/.exec(label.normalize("NFKC"));
-  return m ? 2018 + (m[1] === "元" ? 1 : Number(m[1])) : null;
+  const m = /^(令和|平成)(元|\d+)年/.exec(label.normalize("NFKC"));
+  return m ? (m[1] === "令和" ? 2018 : 1988) + (m[2] === "元" ? 1 : Number(m[2])) : null;
 };
 
 const summary = lib.summarizeTransactionCoverage(input);
