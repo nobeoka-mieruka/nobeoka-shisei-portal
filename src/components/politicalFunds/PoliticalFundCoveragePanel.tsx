@@ -6,6 +6,8 @@ import { loadPoliticalFundTransactionsFile } from "../../lib/politicalFundTransa
 import { isKnownBrokenSourceLink } from "../../lib/brokenSourceLinks";
 import {
   COVERAGE_CELL_LABELS,
+  buildPersonCoverage,
+  personYearsLabel,
   COVERAGE_CELL_SHORT_LABELS,
   NOT_EXTRACTED_SEARCH_NOTE,
   PDF_AVAILABLE_LABEL,
@@ -130,7 +132,7 @@ export function PoliticalFundCoveragePanel({
     if (!file) return null;
     const input = { file, reports, organizations, isBrokenUrl: (url: string) => isKnownBrokenSourceLink(url) };
     const summary = summarizeTransactionCoverage(input);
-    return { summary, matrix: buildCoverageMatrix(input), scopeNote: companySearchScopeNote(summary) };
+    return { summary, matrix: buildCoverageMatrix(input), scopeNote: companySearchScopeNote(summary), persons: buildPersonCoverage(input) };
   }, [file, reports, organizations]);
 
   if (!computed) {
@@ -252,6 +254,36 @@ export function PoliticalFundCoveragePanel({
           </li>
         ))}
       </ul>
+
+      <details className="rounded-lg border border-outline-variant p-2.5">
+        <summary className={`flex min-h-11 cursor-pointer items-center text-sm font-semibold text-on-surface ${focusRing}`}>
+          人物別の収録状況（{computed.persons.length}人）
+        </summary>
+        <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+          公式資料で関連が確認できた政治団体を、人物ごとにまとめています。「要旨」は県が公表した収支報告書の要旨から総額だけを収録したもの、「本体」は報告書本体から収録したものです。収録していない年分は、報告がなかった・0円だったという意味ではありません。
+        </p>
+        <ul className="mt-2 space-y-1.5">
+          {computed.persons.map((p) => (
+            <li key={p.personId ?? p.personName} className="rounded-lg bg-surface-container-low p-2 text-xs leading-relaxed">
+              <p className="font-semibold text-on-surface">{p.personName}</p>
+              <p className="text-on-surface-variant">
+                {p.organizations.map((o, i) => (
+                  <span key={o.id}>
+                    {i > 0 && "・"}
+                    <Link to={`/political-funds/${o.id}`} className={`text-primary underline ${focusRing}`}>
+                      {o.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+              <p className="text-on-surface">
+                {personYearsLabel(p.years)}／本体{p.originalCount}件・要旨{p.summaryCount}件
+                {p.mismatchCount > 0 && `／年度間不一致${p.mismatchCount}件`}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }
