@@ -73,6 +73,7 @@ import { JsonLd } from "../components/JsonLd";
 import { LastUpdated } from "../components/LastUpdated";
 import { SectionCard } from "../components/SectionCard";
 import { PoliticalFundCoveragePanel } from "../components/politicalFunds/PoliticalFundCoveragePanel";
+import { PoliticalFundMatrixPanel } from "../components/politicalFunds/PoliticalFundMatrixPanel";
 import { ChartBarIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
@@ -1535,6 +1536,10 @@ export function DataStatusPage() {
         <Link to="/political-funds/search" className={`mt-2 inline-flex min-h-11 items-center text-xs font-medium text-primary underline ${linkClass}`}>
           政治資金の明細検索を見る →
         </Link>
+      </SectionCard>
+
+      <SectionCard title="政治資金の人物×政治団体×年分の収録マトリクス" id="political-fund-matrix">
+        <PoliticalFundMatrixPanel matrix={dataStatusHeavy.politicalFundMatrix} />
       </SectionCard>
 
       <SectionCard title="公開資料検索（本文検索）の収録状況" id="document-search-coverage-link">
