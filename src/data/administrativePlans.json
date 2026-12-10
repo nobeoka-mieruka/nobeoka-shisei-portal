@@ -1,0 +1,26 @@
+{
+ "schemaVersion": 1,
+ "description": "延岡市公式ホームページに掲載された行政計画の書誌情報（計画名・計画期間・担当課・ページの更新日・公式ページ）と、公表された行政評価の結果（件数）。計画期間・担当課はページに書かれているものだけを記載し、書かれていないものは null。計画本文（PDF）は公式ページで確認する。",
+ "checkedAt": "2026-12-10",
+ "plans": [
+  { "id": "plan-long-term-7", "name": "第7次延岡市長期総合計画（基本構想および前期基本計画）", "category": "総合計画", "period": null, "department": "総合政策部 総合政策課", "pageUpdated": "2026-06-02", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/13200.html" },
+  { "id": "plan-sousei-2", "name": "第2期延岡新時代創生総合戦略・第2期延岡市人口ビジョン", "category": "総合戦略", "period": "令和3年度から令和7年度まで（総合戦略）", "department": "総合政策部 総合政策課", "pageUpdated": "2021-04-16", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/1321.html" },
+  { "id": "plan-public-facilities", "name": "延岡市公共施設維持管理計画（令和4年2月改訂）", "category": "公共施設", "period": null, "department": "総務部 行政改革推進課", "pageUpdated": "2022-04-18", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/8/1344.html" },
+  { "id": "plan-teiju-vision", "name": "宮崎県北定住自立圏共生ビジョン", "category": "広域連携", "period": "令和6年度から令和10年度", "department": null, "pageUpdated": "2026-03-31", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/4/1360.html" },
+  { "id": "plan-city-history", "name": "延岡市史編さん基本計画・延岡市史刊行計画", "category": "文化", "period": null, "department": "教育委員会 文化財・市史編さん課", "pageUpdated": "2021-08-01", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/62/3475.html" },
+  { "id": "plan-education-taikou", "name": "延岡市教育大綱", "category": "教育", "period": null, "department": "総合政策部 総合政策課", "pageUpdated": "2021-11-01", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/12527.html" },
+  { "id": "plan-sports-infra", "name": "社会資本総合整備計画（スポーツ施設整備）", "category": "スポーツ施設", "period": "第2期（防災・安全）令和7年度から令和8年度まで", "department": "教育委員会 アスリートタウン推進課", "pageUpdated": "2025-06-09", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/60/3182.html" },
+  { "id": "plan-children-poverty-2", "name": "第2期のべおか子どもの豊かな未来応援プラン（第2期延岡市子どもの貧困対策推進計画）", "category": "子ども・福祉", "period": "令和5年度から令和9年度", "department": "健康福祉部 おやこ保健福祉課", "pageUpdated": "2023-03-31", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/32/25270.html" },
+  { "id": "plan-agriculture", "name": "延岡市農林水産業振興計画", "category": "農林水産", "period": null, "department": "農林水産部 総合農政課", "pageUpdated": "2022-06-28", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/36/2750.html" },
+  { "id": "plan-gender-3", "name": "第3次のべおか男女共同参画プラン", "category": "男女共同参画", "period": null, "department": "総合政策部 男女共同参画推進室", "pageUpdated": "2022-04-09", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/11/15548.html" },
+  { "id": "plan-heartful-21", "name": "第9期延岡市高齢者保健福祉計画・介護保険事業計画（ハートフルプラン21）", "category": "高齢者福祉・介護", "period": "令和6～8年度", "department": null, "pageUpdated": "2021-08-01", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/28/1150.html" },
+  { "id": "plan-bukka-koufukin", "name": "物価高騰対応重点支援地方創生臨時交付金実施計画", "category": "交付金", "period": null, "department": null, "pageUpdated": "2026-03-16", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/49128.html" }
+ ],
+ "evaluations": [
+  { "id": "eval-gyokaku-8-r5", "name": "第8次延岡市行財政改革 令和5年度の進捗状況", "summary": "96項目のうち87項目に取り組み、進捗評価は「Ａ」（成果が計画や想定を上回った）10項目、「Ｂ」（概ね計画通り）73項目、「Ｃ」（成果が計画や想定に届かなかった）3項目", "counts": { "items": 96, "worked": 87, "A": 10, "B": 73, "C": 3 }, "evaluator": "延岡市（行財政改革の自己評価）", "pageUpdated": "2024-06-21", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/35528.html" },
+  { "id": "eval-sousei-kpi-r7", "name": "令和7年度 延岡市地方創生有識者会議での効果検証（第2期総合戦略のKPI）", "summary": "総合戦略の各施策のKPI 83項目中37項目は達成、20項目は目標値の8割以上、その他の26項目も取組を進めている。デジタル田園都市国家構想交付金（地方創生推進タイプ）は目標19項目中13項目、（デジタル実装タイプ）は目標40項目中15項目を達成", "counts": { "kpiItems": 83, "achieved": 37, "over80percent": 20, "others": 26 }, "evaluator": "延岡市地方創生有識者会議（令和7年8月20日）での効果検証", "pageUpdated": "2025-08-25", "url": "https://www.city.nobeoka.miyazaki.jp/soshiki/1/44165.html" }
+ ],
+ "notPublished": [
+  { "name": "事務事業評価の個別の評価シート", "note": "市の公式ホームページでは公表されていない（実施件数のみ行財政改革の資料に記載）" }
+ ]
+}

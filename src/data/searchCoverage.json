@@ -3,8 +3,8 @@
  "note": "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
  "totals": {
   "sources": 27,
-  "searchableSources": 24,
-  "searchIndexEntries": 3381
+  "searchableSources": 27,
+  "searchIndexEntries": 4030
  },
  "sources": [
   {
@@ -136,6 +136,30 @@
    "level": "サイト内検索・施設ごとの一覧で検索可（団体名は会議録で確認できたものだけ）"
   },
   {
+   "id": "subsidies",
+   "label": "負担金・補助金・交付金（令和8年度当初予算の明細）",
+   "records": 634,
+   "indexed": 634,
+   "search": "/subsidies",
+   "level": "サイト内検索・明細の一覧で検索可（予算額。交付実績・交付先一覧は市の公表なし）"
+  },
+  {
+   "id": "evaluations",
+   "label": "行政評価（行財政改革の進捗評価・総合戦略KPIの効果検証）",
+   "records": 2,
+   "indexed": 14,
+   "search": "/plans",
+   "level": "公表された評価の件数を掲載（事務事業評価の個票は市の公表なし）"
+  },
+  {
+   "id": "plans",
+   "label": "行政計画（書誌情報）",
+   "records": 12,
+   "indexed": 14,
+   "search": "/plans",
+   "level": "計画名・計画期間・担当課で検索可（本文は公式PDF）"
+  },
+  {
    "id": "companies",
    "label": "企業",
    "records": 18,
@@ -190,30 +214,6 @@
    "indexed": 39,
    "search": "/search",
    "level": "検索可"
-  },
-  {
-   "id": "subsidies",
-   "label": "補助金・交付金",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "evaluations",
-   "label": "行政評価",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "plans",
-   "label": "行政計画",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
   },
   {
    "id": "petitions",

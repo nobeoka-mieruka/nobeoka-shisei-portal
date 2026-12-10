@@ -685,6 +685,30 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/subsidies":
+      return makeResult(
+        {
+          path: "/subsidies",
+          pageTitle: "負担金・補助金・交付金（令和8年度当初予算）",
+          description:
+            "延岡市の令和8年度予算編成概要に掲載された負担金・補助金・交付金の明細（事項名と当初予算額）を、会計ごとの合計と照合して整理しています。交付の実績ではなく予算額です。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "負担金・補助金・交付金" }],
+        },
+        options,
+      );
+
+    case "/plans":
+      return makeResult(
+        {
+          path: "/plans",
+          pageTitle: "行政計画と行政評価",
+          description:
+            "延岡市の公式ホームページに掲載された主な行政計画（計画名・計画期間・担当課）と、公表されている行政評価（行財政改革の進捗評価・総合戦略KPIの効果検証）の結果を整理しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "行政計画と行政評価" }],
+        },
+        options,
+      );
+
     case "/audits":
       return makeResult(
         {
