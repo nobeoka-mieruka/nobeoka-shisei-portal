@@ -210,7 +210,12 @@
       "Bash(pkill -f \"serve -l 4323\")",
       "Bash(npx wrangler@4.120.0 pages deployment list --project-name=nobeoka-shisei-portal)",
       "Bash(iconv -f SHIFT_JIS -t UTF-8 \"C:/Users/ym198/AppData/Local/Temp/claude/E--nobeoka-gikai/a0ab3c1e-6a08-4fdd-b6b7-e5843ba42854/scratchpad/search_page.html\")",
-      "Bash(iconv -f SHIFT_JIS -t UTF-8 \"C:/Users/ym198/AppData/Local/Temp/claude/E--nobeoka-gikai/a0ab3c1e-6a08-4fdd-b6b7-e5843ba42854/scratchpad/see_page.html\")"
+      "Bash(iconv -f SHIFT_JIS -t UTF-8 \"C:/Users/ym198/AppData/Local/Temp/claude/E--nobeoka-gikai/a0ab3c1e-6a08-4fdd-b6b7-e5843ba42854/scratchpad/see_page.html\")",
+      "Bash(sort -k5 -n -r)",
+      "Bash(git log *)",
+      "PowerShell(Get-CimInstance *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Stop-Process *)"
     ]
   }
 }

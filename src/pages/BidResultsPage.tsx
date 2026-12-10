@@ -11,7 +11,7 @@ import type { BidRecord } from "../lib/bidResultsData";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
-import { formatJapaneseDate } from "../config/site";
+import { formatJapaneseDate, toEraFiscalYearLabel } from "../config/site";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useHydratedSearchParams } from "../hooks/useHydratedSearchParams";
 import { getSeoForPath } from "../lib/seo";
@@ -22,7 +22,7 @@ const inputClass =
   "min-h-11 w-full rounded-lg border border-outline bg-surface px-3 text-base text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 const yen = (n: number | null) => (n === null ? "記載なし" : `${n.toLocaleString("ja-JP")}円`);
-const fyLabel = (fy: number) => `令和${fy - 2018}年度`;
+const fyLabel = (fy: number) => toEraFiscalYearLabel(fy);
 const norm = (s: string) => s.normalize("NFKC").replace(/\s+/g, "").toLowerCase();
 
 type Row = Omit<BidRecord, "bidders"> & { bidders?: BidRecord["bidders"] };
