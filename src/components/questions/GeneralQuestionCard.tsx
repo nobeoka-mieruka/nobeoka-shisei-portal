@@ -129,7 +129,7 @@ export function GeneralQuestionCard({
               href={item.noticeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${item.title}の質問通告書を新しいタブで開く`}
+              aria-label={`質問通告書を見る（${item.title}の質問通告書を新しいタブで開く）`}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface transition hover:bg-surface-container-high ${linkClass}`}
             >
               <GlobeIcon className="h-3.5 w-3.5" />
@@ -141,7 +141,7 @@ export function GeneralQuestionCard({
               href={item.newsletterUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${item.newsletterTitle ?? "市議会だより"}を新しいタブで開く`}
+              aria-label={`市議会だよりを見る（${item.newsletterTitle ?? "市議会だより"}を新しいタブで開く）`}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface transition hover:bg-surface-container-high ${linkClass}`}
             >
               <GlobeIcon className="h-3.5 w-3.5" />
@@ -153,7 +153,7 @@ export function GeneralQuestionCard({
               href={item.transcriptUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${item.title}の会議録を新しいタブで開く`}
+              aria-label={`会議録を見る（${item.title}の会議録を新しいタブで開く）`}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface transition hover:bg-surface-container-high ${linkClass}`}
             >
               <GlobeIcon className="h-3.5 w-3.5" />
@@ -177,7 +177,7 @@ export function GeneralQuestionCard({
               href={item.videoSourcePageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${item.title}の録画配信（延岡市議会の配信ページ、公式記録ではありません）を新しいタブで開く`}
+              aria-label={`録画配信（公式記録ではありません）（${item.title}の録画配信（延岡市議会の配信ページ、公式記録ではありません）を新しいタブで開く）`}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface transition hover:bg-surface-container-high ${linkClass}`}
             >
               <PlayIcon className="h-3.5 w-3.5" />
@@ -189,7 +189,7 @@ export function GeneralQuestionCard({
               href={item.documentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${item.title}の質問資料を新しいタブで開く`}
+              aria-label={`質問資料を見る（${item.title}の質問資料を新しいタブで開く）`}
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface transition hover:bg-surface-container-high ${linkClass}`}
             >
               <GlobeIcon className="h-3.5 w-3.5" />

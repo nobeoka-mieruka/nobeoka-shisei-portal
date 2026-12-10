@@ -1106,7 +1106,7 @@ function MemberDetailView({ data }: { data: MemberDetailLoad }) {
                     href={r.url}
                     target="_blank"
                     rel="noreferrer noopener"
-                    aria-label={`${r.title}の詳細を新しいタブで開く`}
+                    aria-label={`詳しく見る（${r.title}の詳細を新しいタブで開く）`}
                     className={`mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary underline ${linkClass}`}
                   >
                     詳しく見る

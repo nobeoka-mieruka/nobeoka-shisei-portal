@@ -114,7 +114,7 @@ export function MayorPage() {
             href={mayor.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="このページの情報源を新しいタブで開く"
+            aria-label="情報源を見る（このページの情報源を新しいタブで開く）"
             className={`mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-4 py-2 text-sm font-medium text-on-surface-variant transition hover:bg-surface-container-high ${linkClass}`}
           >
             <GlobeIcon className="h-4 w-4" />
