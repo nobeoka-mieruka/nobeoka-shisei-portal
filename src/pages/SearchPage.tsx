@@ -190,13 +190,14 @@ export function SearchPage() {
   const [understood, setUnderstood] = useState<UnderstoodQuery | null>(null);
   useEffect(() => {
     let cancelled = false;
-    // 空白を含む短い入力は質問文として扱わないため、読み取りの処理を読み込まない
-    if (literal || query.trim().length < 8 || /\s/.test(query.trim())) {
+    // 4文字未満の入力は質問文として扱わないため、読み取りの処理を読み込まない。
+    // 質問として扱うかの判定は評価スクリプトと共通（isQuestionCandidate → understandQuery）
+    if (literal || query.trim().replace(/\s/g, "").length < 4) {
       setUnderstood(null);
       return;
     }
     import("../lib/queryUnderstanding").then((m) => {
-      if (!cancelled) setUnderstood(m.understandQuery(query, persons, new Date().getFullYear()));
+      if (!cancelled && m.isQuestionCandidate(query)) setUnderstood(m.understandQuery(query, persons, new Date().getFullYear()));
     });
     return () => {
       cancelled = true;

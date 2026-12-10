@@ -115,17 +115,27 @@ export function understandQuery(raw: string, persons: PersonRef[], currentYear: 
     const n = norm(personDisplayName(p));
     return n.length >= 2 && norm(q).includes(n);
   });
-  // 空白を含む・短い入力はキーワード検索としてそのまま扱う（質問文ではない）
+  // 空白を含む・短い入力は、原則としてキーワード検索としてそのまま扱う（質問文ではない）。
+  // ただし文末が問いの形（「〜は」「〜か」「？」「教えて」「誰」「いつ」「いくら」など）なら、短くても・空白があっても質問として読む
+  // （例：「人口は？」「稲田 雅之 議員の 会派は」）。「予算 決算」「観光」のような語の並びは読み替えない。
+  const compactQ = q.replace(/\s/g, "");
+  const strongQuestion = compactQ.length >= 4 && /(誰|だれ|どなた|教えて|いつ|いくら|何件|何人|[？?]$|[^いう]か$|は$)/.test(compactQ);
   const looksLikeQuestion =
-    !/\s/.test(q) &&
-    ((q.length >= 8 &&
-      /(誰|だれ|どなた|どのような|どんな|教えて|について|に関する|に関して|か[？?]?$|[？?]$|は$|いつ|いくら|何件|何人|した議員|議論|答弁|発言|質問|討論|記名投票|過去\d+年)/.test(q)) ||
-      // 人物名を含む短い問い（例：「松田和己の発言」）
-      (mentioned.length > 0 && q.length >= 5 && /(令和|平成|\d{4}年|の|発言|質問|答弁|討論)/.test(q)));
+    strongQuestion ||
+    (!/\s/.test(q) &&
+      ((q.length >= 8 &&
+        /(誰|だれ|どなた|どのような|どんな|教えて|について|に関する|に関して|か[？?]?$|[？?]$|は$|いつ|いくら|何件|何人|した議員|議論|答弁|発言|質問|討論|記名投票|過去\d+年)/.test(q)) ||
+        // 人物名を含む短い問い（例：「松田和己の発言」）
+        (mentioned.length > 0 && q.length >= 5 && /(令和|平成|\d{4}年|の|発言|質問|答弁|討論)/.test(q))));
   if (!looksLikeQuestion) return out;
   out.isQuestion = true;
 
-  let rest = q;
+  // 「」で囲まれた語（件名など）は1つの語として扱い、中の年（例：「令和7年度〇〇工事」）を年の条件として読まない
+  const quoted: string[] = [];
+  let rest = q.replace(/「([^」]+)」/g, (_m, inner: string) => {
+    quoted.push(inner);
+    return ` 〔Q${quoted.length - 1}〕 `;
+  });
   // 年・期間
   const past = rest.match(/過去(\d{1,2})年(間)?/);
   if (past) {
@@ -210,6 +220,8 @@ export function understandQuery(raw: string, persons: PersonRef[], currentYear: 
     .split(/\s+/)
     .map((w) => w.replace(/^(の|を|に|は|が|で|と|や)+/, "").replace(/(の|を|に|は|が|で|と|や|した|して|する|された)+$/, ""))
     .filter((w) => w.length > 0)
+    .map((w) => w.replace(/〔Q(\d+)〕/g, (_m, i: string) => quoted[Number(i)] ?? ""))
+    .filter((w) => w.length > 0)
     .join(" ");
   out.keywords = rest;
   if (rest) readings.unshift(`キーワード：${rest}`);
@@ -223,4 +235,12 @@ export function personIdFromResult(url: string, id: string): string | null {
   const q = id.match(/^question-gq\d{4}-\d{2}-([a-z]+\d+)$/);
   if (q) return q[1];
   return null;
+}
+
+/**
+ * 検索ページと評価スクリプト（scripts/eval-ai-answer.mjs）で共通の、質問の読み取りを試すかどうかの判定。
+ * 実際に質問として扱うかは understandQuery の isQuestion で決まる（短い語・語の並びは読み替えない）。
+ */
+export function isQuestionCandidate(query: string): boolean {
+  return query.trim().replace(/\s/g, "").length >= 4;
 }

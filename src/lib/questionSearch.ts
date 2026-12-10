@@ -10,7 +10,8 @@ import type { SearchIndexEntry } from "../types";
  *    長い語（例：「12月定例会の会期」）は助詞で区切った語も使う。
  *    例：「前田遼議員の所属会派は」は「所属会派」という語が資料にないため、人物名で一致したものを表示する。
  *    ゆるめたことは relaxed で返し、画面に表示する。新しさ・種類などによる独自の加点はしない。
- * 3. 読み取った年・期間で絞る（年の分からない記録は残す）。「令和8年3月定例会」のように暦年で書かれた質問もあるため、
+ * 2'. 条件をゆるめても、人物名・議案番号・法人番号（13桁）は外さない。
+ * 3. 読み取った年・期間で絞る（年の分からない記録は残す。年の条件は外さない）。「令和8年3月定例会」のように暦年で書かれた質問もあるため、
  *    年度（fiscalYear）と日付の年のどちらかが範囲に入れば残す。
  */
 export function searchUnderstoodQuery(
@@ -47,6 +48,12 @@ export function searchUnderstoodQuery(
       });
     let list = [...hits.values()];
     if (names.length) list = list.filter((h) => nameHit.has(h.result.entry.id));
+    // 重要な条件（議案番号・13桁の法人番号）は、条件をゆるめるときも必ず満たすものだけにする（無断で外さない）
+    const required = [...(u.billNumber ? [u.billNumber] : []), ...words.filter((w) => /^\d{13}$/.test(w))];
+    for (const req of required) {
+      const ok = new Set(searchEntries(entries, req, options).map((r) => r.entry.id));
+      list = list.filter((h) => ok.has(h.result.entry.id));
+    }
     list.sort((a, b) => b.count - a.count || a.bestRank - b.bestRank || a.result.entry.id.localeCompare(b.result.entry.id));
     results = list.map((h) => h.result);
     relaxed = results.length > 0;
@@ -57,9 +64,8 @@ export function searchUnderstoodQuery(
       if (years.length === 0) return true;
       return years.some((y) => (u.fromYear === null || y >= u.fromYear) && (u.toYear === null || y <= u.toYear));
     });
-    // 年が件名の一部だった場合（例：「令和7年度〇〇工事」を令和8年度に入札）に0件にしない。年で絞らずに表示し、その旨を示す
-    if (inYear.length === 0 && results.length > 0) relaxed = true;
-    else results = inYear;
+    // 読み取った年・期間は外さない（0件ならそのまま0件。件名の中の年は「」で囲めば年の条件として読まない）
+    results = inYear;
   }
   return { results, relaxed };
 }

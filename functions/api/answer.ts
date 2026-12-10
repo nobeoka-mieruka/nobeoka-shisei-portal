@@ -87,7 +87,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     if (!/^\/[^\s]*$/.test(e.url)) continue;
     evidence.push(e);
   }
-  if (evidence.length === 0) return json({ ok: false, status: "insufficient", message: "根拠となる資料が見つかりませんでした。" });
+  if (evidence.length === 0) return json({ ok: false, status: "insufficient", message: "登録資料からは確認できません。" });
 
   // 根拠がサイトの公開データと一字一句同じかを確かめる
   const cache = caches.default;
@@ -165,7 +165,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   if (errorCode) return json({ ok: false, status: "unavailable", errorCode, message: "AIによる回答を作れませんでした（混雑または無料枠の上限）。通常の検索結果をご覧ください。" });
   // 思考過程のタグなどを除く
   text = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-  if (!text || /根拠となる資料が見つかりませんでした/.test(text)) return json({ ok: false, status: "insufficient", message: "根拠となる資料から答えられませんでした。通常の検索結果をご覧ください。" });
+  // 旧い指示の言い回し（キャッシュ等）も保留として扱う
+  if (!text || /登録資料からは確認できません|根拠となる資料が見つかりませんでした/.test(text)) return json({ ok: false, status: "insufficient", message: "登録資料からは確認できません。通常の検索結果をご覧ください。" });
   const check = checkAnswer(text, verified);
   if (!check.ok) return json({ ok: false, status: "rejected", message: `AIの回答が確認の条件を満たさなかったため表示していません（${check.reason}）。通常の検索結果をご覧ください。` });
 
