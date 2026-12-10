@@ -27,6 +27,7 @@ add({ id: "promises", label: "市長公約", records: arr(read("src/data/mayorPr
 add({ id: "pf-report-files", label: "政治資金収支報告書（報告書）", records: arr(read("src/data/politicalFundReports.json"), "reports").length, indexed: null, search: "/political-funds", level: "団体ページから参照可" });
 add({ id: "pf-reports", label: "政治資金収支報告書（政治団体）", records: arr(read("src/data/politicalFundOrganizations.json")).length, indexed: inIndex("political-fund"), search: "/political-funds/search", level: "検索可" });
 add({ id: "pf-transactions", label: "政治資金の明細", records: arr(read("src/data/politicalFundTransactions.json"), "transactions").length, indexed: null, search: "/political-funds/search", level: "明細検索で検索可" });
+add({ id: "contracts", label: "公共工事・入札（建設工事等の入札結果）", records: arr(read("src/data/bidResults.json"), "records").length, indexed: null, search: "/bids", level: "入札結果の一覧で検索可（物品・役務は未収録）" });
 add({ id: "companies", label: "企業", records: arr(read("src/data/companies.json"), "companies").length, indexed: null, search: "/companies", level: "一覧・明細検索で検索可" });
 add({ id: "finance", label: "財政・予算・決算", records: inIndex("finance"), indexed: inIndex("finance"), search: "/search", level: "ページ単位で検索可（数値の横断集計は未対応）" });
 add({ id: "committees", label: "委員会", records: read("src/data/committees.json").length, indexed: inIndex("committee"), search: "/search", level: "検索可" });
@@ -34,7 +35,7 @@ add({ id: "sessions", label: "会期（定例会・臨時会）", records: read(
 add({ id: "council-docs", label: "議会の公式資料（PDF本文）", records: arr(read("src/data/documentPageTexts.json")).length, indexed: null, search: "/documents/search", level: "公開資料検索（試験版）で本文検索可" });
 add({ id: "koho", label: "広報のべおか", records: arr(read("src/data/kohoNobeokaIssues.json")).length, indexed: null, search: "/koho-search", level: "広報検索で検索可" });
 add({ id: "elections", label: "選挙結果", records: read("src/data/electionResults.json").length, indexed: inIndex("election"), search: "/search", level: "検索可" });
-for (const [id, label] of [["contracts", "公共工事・入札・業務委託"], ["designated", "指定管理"], ["subsidies", "補助金・交付金"], ["audits", "監査結果"], ["evaluations", "行政評価"], ["plans", "行政計画"], ["petitions", "請願・陳情（議案データ内で収録）"]])
+for (const [id, label] of [["designated", "指定管理"], ["subsidies", "補助金・交付金"], ["audits", "監査結果"], ["evaluations", "行政評価"], ["plans", "行政計画"], ["petitions", "請願・陳情（議案データ内で収録）"]])
   add({ id, label, records: id === "petitions" ? read("src/data/billVotes.json").filter((b) => /^(請願|陳情)/.test(b.billNumber)).length : 0, indexed: null, search: id === "petitions" ? "/bills/votes" : null, level: id === "petitions" ? "検索可" : "未収録（2027年2月の計画）" });
 
 const searchable = S.filter((s) => s.search && s.records > 0).length;

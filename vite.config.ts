@@ -377,6 +377,39 @@ export function companyProfilePlugin(): Plugin {
 }
 
 /**
+ * 入札結果（src/lib/bidResultsData.ts）。一覧の初回表示用の集計は `virtual:bid-results-summary`、
+ * 年度ごとの全件は `virtual:bid-results-year:<年度>`（`virtual:bid-results-loaders` が年度 → 動的import の対応表）。
+ */
+export function bidResultsPlugin(): Plugin {
+  type M = {
+    bidResultYears(): number[]
+    buildBidResultYear(fy: number): unknown
+    buildBidResultsSummary(): unknown
+  }
+  const prefix = 'virtual:bid-results-year:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-bid-results',
+    sourceFile: 'src/lib/bidResultsData.ts',
+    match: (id) =>
+      id === 'virtual:bid-results-loaders'
+        ? ''
+        : id === 'virtual:bid-results-summary'
+          ? '#summary'
+          : id.startsWith(prefix)
+            ? id.slice(prefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === '#summary') return `export default ${JSON.stringify(m.buildBidResultsSummary())}`
+      if (key === '') {
+        const entries = m.bidResultYears().map((fy) => `  ${JSON.stringify(String(fy))}: () => import(${JSON.stringify(prefix + fy)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildBidResultYear(Number(key)))}`
+    },
+  })
+}
+
+/**
  * Phase108〜110：公開するJavaScriptに、src/data の内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK、
  * 監査用の generatedFrom・reviewedBy・_comment）を含めない。
  * リポジトリの src/data は変更しない（調査記録として残す）。ビルド時に import された JSON にだけ
@@ -409,6 +442,7 @@ export default defineConfig({
     councilActivityPagePlugin(),
     mayorSubmittedBillsPlugin(),
     companyProfilePlugin(),
+    bidResultsPlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
