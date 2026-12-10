@@ -3,8 +3,8 @@
  "note": "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
  "totals": {
   "sources": 27,
-  "searchableSources": 22,
-  "searchIndexEntries": 3291
+  "searchableSources": 23,
+  "searchIndexEntries": 3314
  },
  "sources": [
   {
@@ -120,6 +120,14 @@
    "level": "サイト内検索・入札結果の一覧で検索可（物品・役務は未収録）"
   },
   {
+   "id": "audits",
+   "label": "監査結果（定期監査・財政援助団体等監査・健全化判断比率審査）",
+   "records": 36,
+   "indexed": 22,
+   "search": "/audits",
+   "level": "サイト内検索・監査結果の一覧で検索可（決算審査意見書は書誌情報のみ）"
+  },
+  {
    "id": "companies",
    "label": "企業",
    "records": 18,
@@ -186,14 +194,6 @@
   {
    "id": "subsidies",
    "label": "補助金・交付金",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "audits",
-   "label": "監査結果",
    "records": 0,
    "indexed": null,
    "search": null,

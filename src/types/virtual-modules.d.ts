@@ -123,3 +123,9 @@ declare module "virtual:bid-results-loaders" {
   const loaders: Record<string, () => Promise<{ default: import("../lib/bidResultsData").BidRecord[] }>>;
   export default loaders;
 }
+
+/** 監査結果（/audits）。 */
+declare module "virtual:audit-reports" {
+  const data: ReturnType<typeof import("../lib/auditReportsData").buildAuditReports>;
+  export default data;
+}

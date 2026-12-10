@@ -409,6 +409,17 @@ export function bidResultsPlugin(): Plugin {
   })
 }
 
+/** 監査結果（src/lib/auditReportsData.ts）。一覧ページ用に整理した結果を `virtual:audit-reports` に入れる。 */
+export function auditReportsPlugin(): Plugin {
+  type M = { buildAuditReports(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-audit-reports',
+    sourceFile: 'src/lib/auditReportsData.ts',
+    match: (id) => (id === 'virtual:audit-reports' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.buildAuditReports())}`,
+  })
+}
+
 /**
  * Phase108〜110：公開するJavaScriptに、src/data の内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK、
  * 監査用の generatedFrom・reviewedBy・_comment）を含めない。
@@ -443,6 +454,7 @@ export default defineConfig({
     mayorSubmittedBillsPlugin(),
     companyProfilePlugin(),
     bidResultsPlugin(),
+    auditReportsPlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
