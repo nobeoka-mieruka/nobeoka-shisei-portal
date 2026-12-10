@@ -60,7 +60,7 @@ import type {
 } from "../types/historicalArchive";
 import type { ElectionResult } from "../types/election";
 import { aggregateSpeechesByTheme, findPublishedSpeech } from "./councilSpeeches";
-import { SITE_URL } from "../config/site";
+import { SITE_URL, toEraYearLabel } from "../config/site";
 import { billOgImage, memberOgImage } from "./ogImage";
 import { normalizePathname, safeDecodeURIComponent } from "./normalizePathname";
 import { publicDocuments } from "./councilDocuments";
@@ -453,6 +453,13 @@ function promiseSeo(id: string, options?: SeoOptions): SeoResult {
   );
 }
 
+/** 議案IDの先頭（例：2024-12-gian-112、2025-05-extraordinary-gian-2）から会期の表記を作る（例：「令和6年12月定例会 」）。読めないIDは空。 */
+function billSessionLabel(id: string): string {
+  const m = id.match(/^(\d{4})-(\d{2})/);
+  if (!m) return "";
+  return `${toEraYearLabel(Number(m[1]))}${Number(m[2])}月${/extraordinary/.test(id) ? "臨時会" : "定例会"} `;
+}
+
 /** /bills/votes/:id */
 function billVoteSeo(id: string, options?: SeoOptions): SeoResult {
   const bill = billVotes.find((b) => b.id === id);
@@ -467,7 +474,7 @@ function billVoteSeo(id: string, options?: SeoOptions): SeoResult {
     {
       path: `/bills/votes/${id}`,
       // 同じ議案番号・件名が別の会期にもあるため、会期を付けてページのタイトルを一意にする（重複タイトル95組の解消）
-      pageTitle: `${bill.session} ${bill.billNumber}「${bill.billTitle}」｜採決結果・議員別賛否`,
+      pageTitle: `${billSessionLabel(bill.id)}${bill.billNumber}「${bill.billTitle}」｜採決結果・議員別賛否`,
       description,
       image: billOgImage(bill.id),
       ogType: "article",
