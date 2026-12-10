@@ -106,6 +106,7 @@ export const STATIC_INDEXABLE_PAGES = [
   "/political-funds/search",
   "/companies",
   "/bids",
+  "/audits",
   "/council-minutes",
   "/council-minutes/search",
   "/committees",
@@ -479,6 +480,8 @@ function staticPageLastmod(path, data) {
       return resolveLastmod(path, [], ["public/data/minutes-index/manifest.json", "src/pages/CouncilMinutesSearchPage.tsx"]);
     case "/companies":
       return resolveLastmod(path, [data.companies.verifiedAt], ["src/data/companies.json", "src/data/politicalFundTransactions.json", "src/pages/CompaniesPage.tsx"]);
+    case "/audits":
+      return resolveLastmod(path, [JSON.parse(readFileSync(join(root, "src/data/auditReports.json"), "utf8")).checkedAt], ["src/data/auditReports.json", "src/pages/AuditReportsPage.tsx"]);
     case "/bids":
       return resolveLastmod(path, [JSON.parse(readFileSync(join(root, "src/data/bidResults.json"), "utf8")).checkedAt], ["src/data/bidResults.json", "src/pages/BidResultsPage.tsx"]);
     case "/committees":

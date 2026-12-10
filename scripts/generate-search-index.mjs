@@ -697,6 +697,28 @@ for (const org of politicalFundOrganizations) {
   }
 }
 
+// --- audit reports（監査結果。延岡市監査委員、2026-12-10） ---
+// 報告書ごとに1件。指摘の本文は含めない（見出し・対象課・件数だけ）。指摘は違法行為の認定ではない。
+{
+  const docs = readJson("src/data/auditReports.json").documents.filter((d) => d.structured && d.kind !== "措置状況");
+  for (const d of docs) {
+    const flagged = (d.targets ?? []).filter((t) => t.result === "指摘あり");
+    entries.push({
+      id: d.id,
+      type: "audit",
+      title: d.title,
+      description: [d.kind, d.issuedDate ? `公表 ${d.issuedDate}` : null, `対象${(d.targets ?? []).length}件`, `指摘事項あり${flagged.length}件`, ...(d.ratios ?? []).map((r) => `${r.name} ${r.value}`)].filter(Boolean).join("／"),
+      url: `/audits#${d.id}`,
+      keywords: [...new Set(["監査", "監査結果", d.kind, ...(d.targets ?? []).flatMap((t) => [t.department, t.unit])].filter(Boolean))],
+      content: flagged.map((t) => `${t.department}${t.unit ? " " + t.unit : ""}：${t.findings.map((f) => f.heading).filter(Boolean).join("、")}`).join(" "),
+      date: d.issuedDate ?? undefined,
+      fiscalYear: d.fiscalYear ?? undefined,
+      sourceId: d.id,
+      sourceRefs: [{ label: "延岡市監査委員（公式PDF）", url: d.pdfUrl }],
+    });
+  }
+}
+
 // --- election results（選挙結果。Phase55で新規登録） ---
 // dataCompleteness.candidateListConfirmed が false の選挙は、候補者一覧・得票数が
 // 未確認（＝当選者のみ登録された状態）であり、candidates.length（通常1）を候補者数として

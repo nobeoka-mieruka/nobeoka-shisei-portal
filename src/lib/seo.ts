@@ -673,6 +673,28 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/audits":
+      return makeResult(
+        {
+          path: "/audits",
+          pageTitle: "監査結果（延岡市監査委員）",
+          description:
+            "延岡市監査委員が公表した定期監査報告書・財政援助団体等監査報告書・健全化判断比率等審査意見書について、部局・課ごとの監査結果と指摘事項の見出し・件数・措置日を公式PDFの記載どおりに整理しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "監査結果" }],
+          extraJsonLd: [
+            datasetJsonLd({
+              id: "dataset-audits-jsonld",
+              name: "延岡市の監査結果の一覧データ",
+              description:
+                "延岡市監査委員が公表した監査報告書から、監査の対象（部局・課・団体）ごとの結果、指摘事項の見出し・件数、措置日を構造化したデータです。指摘事項は事務処理の改善を求めたもので、違法行為の認定ではありません。",
+              url: `${SITE_URL}/audits`,
+              dateModified: lastmod,
+            }),
+          ],
+        },
+        options,
+      );
+
     case "/bids":
       return makeResult(
         {

@@ -1,0 +1,3224 @@
+{
+ "schemaVersion": 1,
+ "description": "延岡市監査委員が公表した監査報告書等。部局・課ごとの監査結果と指摘事項の見出し・件数・措置日を、公式PDFの記載どおりに整理したもの（指摘の本文は公式PDFで確認）。2つのAIによる独立した読み取りを機械的に照合して一致したものだけを収録（人による確認ではない）。",
+ "sourceIndexUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1213.html",
+ "checkedAt": "2026-12-10",
+ "documents": [
+  {
+   "id": "audit-29431",
+   "title": "令和7年度　健全化判断比率及び資金不足比率審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29431.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1209.html",
+   "kind": "健全化判断比率等審査意見書",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": "延監第53号",
+   "issuedDate": "2026-08-20",
+   "auditPeriod": {
+    "from": "2026-08-03",
+    "to": "2026-08-10"
+   },
+   "auditors": [
+    "後藤博文",
+    "服部俊明",
+    "甲斐正幸"
+   ],
+   "ratios": [
+    {
+     "name": "実質赤字比率",
+     "value": "－",
+     "standard": "11.66"
+    },
+    {
+     "name": "連結実質赤字比率",
+     "value": "－",
+     "standard": "16.66"
+    },
+    {
+     "name": "実質公債費比率",
+     "value": "8.7",
+     "standard": "25.0"
+    },
+    {
+     "name": "将来負担比率",
+     "value": "32.3",
+     "standard": "350.0"
+    }
+   ],
+   "targets": []
+  },
+  {
+   "id": "audit-26236",
+   "title": "令和7年度　財政援助団体等監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26236.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1208.html",
+   "kind": "財政援助団体等監査報告書",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": "延監第157号",
+   "issuedDate": "2026-03-13",
+   "auditPeriod": {
+    "from": "2025-08-29",
+    "to": "2026-02-02"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "比江島久美子"
+   ],
+   "targets": [
+    {
+     "department": "延岡市自衛防疫推進協議会",
+     "unit": "のべおか家畜防疫強化事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "農林水産部 農業畜産課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "海鮮！山鮮！きたうら市！実行委員会",
+     "unit": "海鮮！山鮮！きたうら市！補助金",
+     "category": "補助団体",
+     "supervisingDivision": "北浦総合支所 地域振興課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "株式会社 ジェイレック",
+     "unit": "延岡市恒富地区高齢者コミュニティセンター",
+     "category": "指定管理者",
+     "supervisingDivision": "健康福祉部 総合福祉課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "社会福祉法人 延岡市社会福祉協議会",
+     "unit": "延岡市北川老人福祉館",
+     "category": "指定管理者",
+     "supervisingDivision": "健康福祉部 総合福祉課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "社会福祉法人 すこやか福祉会",
+     "unit": "延岡市まちなか子育て交流広場「まちなかキッズホーム」",
+     "category": "指定管理者",
+     "supervisingDivision": "健康福祉部 こども保育課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "株式会社 まちづくり延岡",
+     "unit": "株式会社 まちづくり延岡",
+     "category": "出資団体",
+     "supervisingDivision": "商工観光文化部 商業・駅まち振興課",
+     "result": "概ね適正",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "id": "audit-26182",
+   "title": "令和7年12月～令和8年1月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26182.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": "延監第155号",
+   "issuedDate": "2026-03-09",
+   "auditPeriod": {
+    "from": "2025-12-03",
+    "to": "2026-02-09"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "比江島久美子"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "人権推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "男女共同参画推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "情報政策課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "管財課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "危機管理部",
+     "unit": "危機管理企画課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "危機管理部",
+     "unit": "災害支援課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "歴史・文化都市推進課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築住宅課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築指導課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "空家施策推進室",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "高速道対策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "図書館",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農業委員会事務局",
+     "unit": null,
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    }
+   ],
+   "measuresDocumentId": "audit-27094"
+  },
+  {
+   "id": "audit-25871",
+   "title": "令和7年10～12月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25871.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": "延監第143号",
+   "issuedDate": "2026-02-13",
+   "auditPeriod": {
+    "from": "2025-10-16",
+    "to": "2026-01-07"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "比江島久美子"
+   ],
+   "targets": [
+    {
+     "department": "健康福祉部",
+     "unit": "介護保険課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "総合農政課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "農業畜産課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "林務課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "商業・駅まち振興課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "観光戦略課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 1,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "新財源確保推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "地域振興課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "市民サービス課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北川分室",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "市立小中学校",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "監査委員事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "議会事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-26785"
+  },
+  {
+   "id": "audit-25086",
+   "title": "令和7年9～10月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25086.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": "延監第118号",
+   "issuedDate": "2025-12-02",
+   "auditPeriod": {
+    "from": "2025-09-04",
+    "to": "2025-11-07"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "比江島久美子"
+   ],
+   "targets": [
+    {
+     "department": "総務部",
+     "unit": "総務課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "廃棄物処理施設整備室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "資源対策課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "一般廃棄物処理手数料（指定ごみ袋）に関する事務",
+       "count": 3,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "市民環境部",
+     "unit": "清掃工場",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "総合福祉課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "土木課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "上下水道局",
+     "unit": "業務課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "上下水道局",
+     "unit": "水道課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "上下水道局",
+     "unit": "下水道課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "選挙管理委員会事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-25714"
+  },
+  {
+   "id": "audit-24927",
+   "title": "令和7年8～9月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24927.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": "延監第111号",
+   "issuedDate": "2025-11-17",
+   "auditPeriod": {
+    "from": "2025-08-15",
+    "to": "2025-10-15"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "比江島久美子"
+   ],
+   "targets": [
+    {
+     "department": "健康福祉部",
+     "unit": "生活福祉課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "地域振興課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "市民サービス課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "社会教育課",
+     "result": "概ね適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "文化財・市史編さん課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北浦分室",
+     "result": "概ね適正",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "id": "audit-25714",
+   "title": "監査結果に対する措置状況（令和7年9月～10月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25714.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": null,
+   "issuedDate": null,
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "市民環境部",
+     "unit": "資源対策課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "一般廃棄物処理手数料（指定ごみ袋）に関する事務",
+       "count": 3,
+       "measureDate": "2025-12-19"
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "土木課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": "2025-11-12"
+      },
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": "2025-11-12"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-25086"
+  },
+  {
+   "id": "audit-26785",
+   "title": "監査結果に対する措置状況（令和7年10月～12月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26785.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2025,
+   "structured": true,
+   "documentNumber": null,
+   "issuedDate": null,
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "商工観光文化部",
+     "unit": "観光戦略課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 1,
+       "measureDate": "2025-08-06"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-25871"
+  },
+  {
+   "id": "audit-27094",
+   "title": "監査結果に対する措置状況（令和7年12月～令和8年1月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27094.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2025,
+   "structured": false,
+   "note": "画像のみのPDFのため文字を読み取れず、内容は収録していません",
+   "reportDocumentId": "audit-26182"
+  },
+  {
+   "id": "audit-29429",
+   "title": "令和7年度　歳入歳出決算審査意見書・基金運用状況審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29429.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+   "kind": "決算審査意見書",
+   "fiscalYear": 2025,
+   "structured": false,
+   "note": "書誌情報のみ（内容は公式PDFで確認してください）"
+  },
+  {
+   "id": "audit-29430",
+   "title": "令和7年度　公営企業会計決算審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29430.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+   "kind": "決算審査意見書",
+   "fiscalYear": 2025,
+   "structured": false,
+   "note": "書誌情報のみ（内容は公式PDFで確認してください）"
+  },
+  {
+   "id": "audit-24567",
+   "title": "令和6年度　健全化判断比率及び資金不足比率審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24567.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1209.html",
+   "kind": "健全化判断比率等審査意見書",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監第74号",
+   "issuedDate": "2025-08-19",
+   "auditPeriod": {
+    "from": "2025-08-01",
+    "to": "2025-08-08"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "比江島久美子"
+   ],
+   "ratios": [
+    {
+     "name": "実質赤字比率",
+     "value": "－",
+     "standard": "11.69"
+    },
+    {
+     "name": "連結実質赤字比率",
+     "value": "－",
+     "standard": "16.69"
+    },
+    {
+     "name": "実質公債費比率",
+     "value": "8.6",
+     "standard": "25.0"
+    },
+    {
+     "name": "将来負担比率",
+     "value": "15.9",
+     "standard": "350.0"
+    }
+   ],
+   "targets": []
+  },
+  {
+   "id": "audit-22364",
+   "title": "監査結果に対する措置状況（令和6年12月～令和7年1月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/22364.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監公表第7－6号",
+   "issuedDate": "2025-04-09",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "健康福祉部",
+     "unit": "こども保育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 5,
+       "measureDate": "2025-02-21"
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "健康長寿課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "補助金等の交付に関する事務",
+       "count": null,
+       "measureDate": "2025-02-26"
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "アスリートタウン推進課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 19,
+       "measureDate": "2025-03-12"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-21583"
+  },
+  {
+   "id": "audit-22101",
+   "title": "監査結果に対する措置状況（令和6年10月～12月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/22101.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監公表第7－5号",
+   "issuedDate": "2025-03-28",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "市民環境部",
+     "unit": "国民健康保険課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 4,
+       "measureDate": "2025-02-20"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-21431"
+  },
+  {
+   "id": "audit-21762",
+   "title": "令和6年度　財政援助団体等監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21762.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1208.html",
+   "kind": "財政援助団体等監査報告書",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監第210号",
+   "issuedDate": "2025-03-14",
+   "auditPeriod": {
+    "from": "2024-08-26",
+    "to": "2025-02-10"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "甲斐行雄",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "延岡地区防犯協会",
+     "unit": "延岡地区防犯協会補助金",
+     "category": "補助団体",
+     "supervisingDivision": "市民環境部 生活環境課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡市省エネ家電買い替え応援キャンペーン事務局",
+     "unit": "延岡市省エネ家電買い替え促進支援事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "市民環境部 脱炭素政策室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡市健康長寿推進市民会議",
+     "unit": "延岡市健康長寿ポイント特典制度補助金",
+     "category": "補助団体",
+     "supervisingDivision": "健康福祉部 健康長寿課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡市水産物産地販売強化推進協議会",
+     "unit": "「のべおかの魚」発信事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "農林水産部 水産課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "夏まつりきたかた実行委員会",
+     "unit": "「夏まつり きたかた」補助金",
+     "category": "補助団体",
+     "supervisingDivision": "北方総合支所 地域振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "干支の町フェスティバル推進協議会",
+     "unit": "「干支の町フェスティバル」補助金",
+     "category": "補助団体",
+     "supervisingDivision": "北方総合支所 地域振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡西日本マラソン大会",
+     "unit": "第62回延岡西日本マラソン支援事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "教育委員会 アスリートタウン推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "グッドスタッフ・K・Pクリエイションズ共同事業体",
+     "unit": "延岡城・内藤記念博物館",
+     "category": "指定管理者",
+     "supervisingDivision": "商工観光文化部 歴史・文化都市推進課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "使用料の算定誤り",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "JBグループ延岡",
+     "unit": "西階公園陸上競技場ほか18施設",
+     "category": "指定管理者",
+     "supervisingDivision": "教育委員会 アスリートタウン推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "株式会社 文化コーポレーション",
+     "unit": "西階公園遊泳場、浜川公園遊泳場",
+     "category": "指定管理者",
+     "supervisingDivision": "教育委員会 アスリートタウン推進課",
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-22805"
+  },
+  {
+   "id": "audit-21583",
+   "title": "令和6年12月～令和7年1月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21583.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監第211号",
+   "issuedDate": "2025-03-07",
+   "auditPeriod": {
+    "from": "2024-12-03",
+    "to": "2025-02-12"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "契約管理課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "こども保育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 5,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "健康長寿課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "補助金等の交付に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "地域医療政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "都市計画課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "区画整理課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "アスリートタウン推進課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 19,
+       "measureDate": null
+      }
+     ]
+    }
+   ],
+   "measuresDocumentId": "audit-22364"
+  },
+  {
+   "id": "audit-21431",
+   "title": "令和6年10～12月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21431.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監第198号",
+   "issuedDate": "2025-02-19",
+   "auditPeriod": {
+    "from": "2024-10-02",
+    "to": "2025-01-22"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "総務部",
+     "unit": "市民税課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "資産税課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "納税課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "国民健康保険課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 4,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "市民環境部",
+     "unit": "市民課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "水産課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北方総合支所",
+     "unit": "地域振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北方総合支所",
+     "unit": "市民サービス課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北方総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "教育政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "学校支援課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "学校教育課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北方分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "市立小中学校及び義務教育学校",
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-22101"
+  },
+  {
+   "id": "audit-21334",
+   "title": "監査結果に対する措置状況（令和6年8月～10月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21334.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監公表第7－1号",
+   "issuedDate": "2025-02-13",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "健康福祉部",
+     "unit": "おやこ保健福祉課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 4,
+       "measureDate": "2025-01-09"
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "障がい福祉課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 2,
+       "measureDate": "2024-12-24"
+      }
+     ]
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "人材政策・移住定住推進室",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": 1,
+       "measureDate": "2024-12-17"
+      },
+      {
+       "heading": "補助金等の交付に関する事務",
+       "count": 1,
+       "measureDate": "2024-07-16"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-20612"
+  },
+  {
+   "id": "audit-20612",
+   "title": "令和6年8～10月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20612.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2024,
+   "structured": true,
+   "documentNumber": "延監第149号",
+   "issuedDate": "2024-12-11",
+   "auditPeriod": {
+    "from": "2024-08-16",
+    "to": "2024-11-13"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "甲斐行雄",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "企画課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "地域・離島・交通政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "経営政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "スマートシティ推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "国スポ・障スポ推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "職員課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "財政課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "生活環境課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "脱炭素政策室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "おやこ保健福祉課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 4,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "障がい福祉課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 2,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "工業振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "人材政策・移住定住推進室",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": 1,
+       "measureDate": null
+      },
+      {
+       "heading": "補助金等の交付に関する事務",
+       "count": 1,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "用地調査課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "会計課",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "消防本部・消防署",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-21334"
+  },
+  {
+   "id": "audit-24565",
+   "title": "令和6年度　歳入歳出決算審査意見書・基金運用状況審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24565.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+   "kind": "決算審査意見書",
+   "fiscalYear": 2024,
+   "structured": false,
+   "note": "書誌情報のみ（内容は公式PDFで確認してください）"
+  },
+  {
+   "id": "audit-24566",
+   "title": "令和6年度　公営企業会計決算審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/24566.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+   "kind": "決算審査意見書",
+   "fiscalYear": 2024,
+   "structured": false,
+   "note": "書誌情報のみ（内容は公式PDFで確認してください）"
+  },
+  {
+   "id": "audit-20034",
+   "title": "令和5年度　健全化判断比率及び資金不足比率審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20034.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1209.html",
+   "kind": "健全化判断比率等審査意見書",
+   "fiscalYear": 2023,
+   "structured": true,
+   "documentNumber": "延監第90号",
+   "issuedDate": "2024-08-21",
+   "auditPeriod": {
+    "from": "2024-08-02",
+    "to": "2024-08-16"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "甲斐行雄"
+   ],
+   "ratios": [
+    {
+     "name": "実質赤字比率",
+     "value": "－",
+     "standard": "11.70"
+    },
+    {
+     "name": "連結実質赤字比率",
+     "value": "－",
+     "standard": "16.70"
+    },
+    {
+     "name": "実質公債費比率",
+     "value": "8.1",
+     "standard": "25.0"
+    },
+    {
+     "name": "将来負担比率",
+     "value": "2.1",
+     "standard": "350.0"
+    }
+   ],
+   "targets": []
+  },
+  {
+   "id": "audit-17260",
+   "title": "令和5年度　財政援助団体等監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/17260.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1208.html",
+   "kind": "財政援助団体等監査報告書",
+   "fiscalYear": 2023,
+   "structured": true,
+   "documentNumber": "延監第167号",
+   "issuedDate": "2024-03-15",
+   "auditPeriod": {
+    "from": "2023-10-02",
+    "to": "2024-02-21"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "延岡市野生鳥獣被害対策協議会",
+     "unit": "鳥獣被害防止総合対策事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "農林水産部 林務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡市野生鳥獣被害対策協議会",
+     "unit": "野生猿特別捕獲班活動支援事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "農林水産部 林務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡市有害鳥獣対策協議会",
+     "unit": "鳥獣被害防止緊急捕獲活動支援事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "農林水産部 林務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "延岡市有害鳥獣対策協議会",
+     "unit": "有害鳥獣捕獲班活動支援事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "農林水産部 林務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "のぼりざるフェスタ実行委員会",
+     "unit": "のぼりざるフェスタTogether補助金",
+     "category": "補助団体",
+     "supervisingDivision": "商工観光文化部 観光戦略課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "ひむか遊パークうみウララ推進委員会",
+     "unit": "ひむか遊パークうみウララ観光推進事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "商工観光文化部 観光戦略課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "ひむか遊パークうみウララ推進委員会",
+     "unit": "食を活かした誘客推進事業補助金",
+     "category": "補助団体",
+     "supervisingDivision": "商工観光文化部 観光戦略課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "きたうら納涼花火大会実行委員会",
+     "unit": "第36回きたうら納涼花火大会補助金",
+     "category": "補助団体",
+     "supervisingDivision": "北浦総合支所 地域振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北川ふるさと夏まつり実行委員会",
+     "unit": "北川ふるさと夏まつり補助金",
+     "category": "補助団体",
+     "supervisingDivision": "北川総合支所 地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "他団体への流用について",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北川町産業文化祭実行委員会",
+     "unit": "北川町産業文化祭補助金",
+     "category": "補助団体",
+     "supervisingDivision": "北川総合支所 地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "他団体からの流用について",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北浦さくらマラソン実行委員会",
+     "unit": "第25回北浦さくらマラソン大会補助金",
+     "category": "補助団体",
+     "supervisingDivision": "教育委員会 北浦分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "七福神わかあゆロードレース大会実行委員会",
+     "unit": "第41回七福神わかあゆロードレース大会補助金",
+     "category": "補助団体",
+     "supervisingDivision": "教育委員会 北川分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "社会福祉法人すこやか福祉会",
+     "unit": "延岡市子育て支援総合拠点施設「えんキッズ」",
+     "category": "指定管理者",
+     "supervisingDivision": "健康福祉部 こども保育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "会計伝票の未作成について",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "延岡市東海コミュニティセンター管理運営協議会",
+     "unit": "延岡市東海コミュニティセンター",
+     "category": "指定管理者",
+     "supervisingDivision": "農林水産部 総合農政課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "利用料金の算定誤りについて",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "利用料金の二重徴収について",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "利用許可書の未交付について",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    }
+   ],
+   "measuresDocumentId": "audit-18293"
+  },
+  {
+   "id": "audit-16981",
+   "title": "令和5年12月～令和6年1月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16981.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2023,
+   "structured": true,
+   "documentNumber": "延監第158号",
+   "issuedDate": "2024-02-28",
+   "auditPeriod": {
+    "from": "2023-12-05",
+    "to": "2024-02-13"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "人権推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "男女共同参画推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "危機管理課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "総合農政課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "農業畜産課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "林務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "社会教育課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "文化財・市史編さん課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "監査委員事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "id": "audit-16819",
+   "title": "監査結果に対する措置状況（令和5年8～10月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16819.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2023,
+   "structured": true,
+   "documentNumber": "延監公表第6－1号",
+   "issuedDate": "2024-02-06",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "情報政策課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": null,
+       "measureDate": "2024-01-11"
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "土木課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": "2023-12-20"
+      },
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": "2023-12-20"
+      }
+     ]
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 34,
+       "measureDate": "2023-12-19"
+      }
+     ]
+    },
+    {
+     "department": "上下水道局",
+     "unit": "業務課・下水道課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": 2,
+       "measureDate": "2023-08-28"
+      },
+      {
+       "heading": "財産の管理に関する事務",
+       "count": 1,
+       "measureDate": "2024-01-04"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-16402"
+  },
+  {
+   "id": "audit-16807",
+   "title": "令和5年10～12月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16807.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2023,
+   "structured": true,
+   "documentNumber": "延監第137号",
+   "issuedDate": "2024-02-02",
+   "auditPeriod": {
+    "from": "2023-10-02",
+    "to": "2024-01-15"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "総務部",
+     "unit": "総務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "資源対策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "清掃工場",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "商業・駅まち振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "観光戦略課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "新財源確保推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "高速道対策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "地域振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "市民サービス課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "図書館",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北浦分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "市立小中学校及び幼稚園",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "情報セキュリティに関する事務（名水小学校）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "選挙管理委員会事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ]
+  },
+  {
+   "id": "audit-16402",
+   "title": "令和5年8～10月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16402.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2023,
+   "structured": true,
+   "documentNumber": "延監第117号",
+   "issuedDate": "2023-12-11",
+   "auditPeriod": {
+    "from": "2023-08-16",
+    "to": "2023-11-13"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "中城あかね"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "情報政策課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "総務部",
+     "unit": "管財課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "総合福祉課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "介護保険課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "生活福祉課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "歴史・文化都市推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "土木課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築住宅課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築指導課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 34,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "市民サービス課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "上下水道局",
+     "unit": "業務課・水道課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "上下水道局",
+     "unit": "業務課・下水道課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": 2,
+       "measureDate": null
+      },
+      {
+       "heading": "財産の管理に関する事務",
+       "count": 1,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北川分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "議会事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農業委員会事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-16819"
+  },
+  {
+   "id": "audit-20032",
+   "title": "令和5年度　歳入歳出決算審査意見書・基金運用状況審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20032.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+   "kind": "決算審査意見書",
+   "fiscalYear": 2023,
+   "structured": false,
+   "note": "書誌情報のみ（内容は公式PDFで確認してください）"
+  },
+  {
+   "id": "audit-20033",
+   "title": "令和5年度　公営企業会計決算審査意見書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20033.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1210.html",
+   "kind": "決算審査意見書",
+   "fiscalYear": 2023,
+   "structured": false,
+   "note": "書誌情報のみ（内容は公式PDFで確認してください）"
+  },
+  {
+   "id": "audit-13888",
+   "title": "監査結果に対する措置状況（令和4年12月～令和5年2月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/13888.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2022,
+   "structured": true,
+   "documentNumber": "延監公表第5－6号",
+   "issuedDate": "2023-04-19",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "市民環境部",
+     "unit": "生活環境課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 2,
+       "measureDate": "2023-03-29"
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "保健体育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": "2023-03-14"
+      },
+      {
+       "heading": "公園の使用及び占用許可に関する事務",
+       "count": null,
+       "measureDate": "2023-03-14"
+      },
+      {
+       "heading": "指定管理者の手続に関する事務",
+       "count": null,
+       "measureDate": "2023-03-15"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-13225"
+  },
+  {
+   "id": "audit-13887",
+   "title": "監査結果に対する措置状況（令和4年10～11月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/13887.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2022,
+   "structured": true,
+   "documentNumber": "延監公表第5－5号",
+   "issuedDate": "2023-03-22",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "市民環境部",
+     "unit": "市民課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": "2022-12-13"
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "水産課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 3,
+       "measureDate": "2023-01-30"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-12957"
+  },
+  {
+   "id": "audit-13225",
+   "title": "令和4年12月～令和5年2月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/13225.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2022,
+   "structured": true,
+   "documentNumber": "延監第145号",
+   "issuedDate": "2023-03-16",
+   "auditPeriod": {
+    "from": "2022-12-01",
+    "to": "2023-02-01"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "小野正二"
+   ],
+   "targets": [
+    {
+     "department": "市民環境部",
+     "unit": "国民健康保険課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "生活環境課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 2,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "健康長寿課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "地域医療政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "都市計画課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "区画整理課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北方総合支所",
+     "unit": "地域振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北方総合支所",
+     "unit": "市民サービス課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北方総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "保健体育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "公園の使用及び占用許可に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "指定管理者の手続に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北方分室",
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-13888"
+  },
+  {
+   "id": "audit-13886",
+   "title": "監査結果に対する措置状況（令和4年8～10月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/13886.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2022,
+   "structured": true,
+   "documentNumber": "延監公表第5－2号",
+   "issuedDate": "2023-02-20",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "健康福祉部",
+     "unit": "こども保育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 2,
+       "measureDate": null
+      },
+      {
+       "heading": "保育所利用者負担金の収納に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "障がい福祉課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 3,
+       "measureDate": "2022-12-13"
+      },
+      {
+       "heading": "助成給付に関する事務",
+       "count": 1,
+       "measureDate": "2022-12-13"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-12423"
+  },
+  {
+   "id": "audit-12957",
+   "title": "令和4年10～11月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12957.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2022,
+   "structured": true,
+   "documentNumber": "延監第129号",
+   "issuedDate": "2023-02-10",
+   "auditPeriod": {
+    "from": "2022-10-03",
+    "to": "2022-11-29"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "小野正二"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "契約管理課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "市民税課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "資産税課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "納税課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "市民課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "水産課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 3,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "総務課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "学校教育課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "市立小中学校及び義務教育学校",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約事務（恒富中学校、北浦中学校）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    }
+   ],
+   "measuresDocumentId": "audit-13887"
+  },
+  {
+   "id": "audit-12423",
+   "title": "令和4年8～10月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12423.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2022,
+   "structured": true,
+   "documentNumber": "延監第112号",
+   "issuedDate": "2022-12-13",
+   "auditPeriod": {
+    "from": "2022-08-16",
+    "to": "2022-10-14"
+   },
+   "auditors": [
+    "野下美智江",
+    "服部俊明",
+    "小野正二"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "企画課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "地域・離島・交通政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "経営政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "職員課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "財政課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "こども保育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 2,
+       "measureDate": null
+      },
+      {
+       "heading": "保育所利用者負担金の収納に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "おやこ保健福祉課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "障がい福祉課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 3,
+       "measureDate": null
+      },
+      {
+       "heading": "助成給付に関する事務",
+       "count": 1,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "工業振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光文化部",
+     "unit": "人材政策・移住定住推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "用地調査課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "会計課",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "消防本部・消防署",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-13886"
+  },
+  {
+   "id": "audit-8776",
+   "title": "監査結果に対する措置状況（令和3年12月～令和4年1月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/8776.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2021,
+   "structured": true,
+   "documentNumber": "延監公表第4－7号",
+   "issuedDate": "2022-04-12",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "市民環境部",
+     "unit": "資源対策課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "一般廃棄物処理手数料（指定ごみ袋）に関する事務",
+       "count": null,
+       "measureDate": "2022-01-31"
+      },
+      {
+       "heading": "一般廃棄物収集運搬業、一般廃棄物処分業及び浄化槽清掃業の許可に関する事務",
+       "count": null,
+       "measureDate": "2022-02-09"
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "土木課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": "2021-06-01"
+      },
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": "2022-02-21"
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築住宅課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": "2022-02-15"
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築指導課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": "2022-03-02"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-8218"
+  },
+  {
+   "id": "audit-8750",
+   "title": "監査結果に対する措置状況（令和3年10～12月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/8750.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2021,
+   "structured": true,
+   "documentNumber": "延監公表第4－6号",
+   "issuedDate": "2022-04-04",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "健康福祉部",
+     "unit": "介護保険課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "介護保険料の減免に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "総合農政課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": "2022-02-09"
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "農業畜産課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "使用料の収納に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "準公金に該当する補助金等の取扱い（農業用廃プラスチック適正処理推進対策事業補助金）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "林務課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 1,
+       "measureDate": "2022-03-07"
+      },
+      {
+       "heading": "準公金に該当する補助金等の取扱い（シカ捕獲特別対策事業補助金、有害鳥獣捕獲班活動支援事業補助金、林業成長産業化地域創出モデル事業補助金）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 4,
+       "measureDate": "2022-02-25"
+      },
+      {
+       "heading": "指定管理者の手続に関する事務（祝子川温泉美人の湯、祝子川森林レクリエーション施設）",
+       "count": null,
+       "measureDate": "2022-02-28"
+      }
+     ]
+    },
+    {
+     "department": "議会事務局",
+     "unit": null,
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": null,
+       "measureDate": "2022-02-02"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-7963"
+  },
+  {
+   "id": "audit-8218",
+   "title": "令和3年12月～令和4年1月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/8218.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2021,
+   "structured": true,
+   "documentNumber": "延監第132号",
+   "issuedDate": "2022-02-25",
+   "auditPeriod": {
+    "from": "2021-12-06",
+    "to": "2022-01-31"
+   },
+   "auditors": [
+    "野下美智江",
+    "林田淳子",
+    "服部俊明",
+    "上杉泰洋"
+   ],
+   "targets": [
+    {
+     "department": "総務部",
+     "unit": "管財課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "市民環境部",
+     "unit": "資源対策課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "一般廃棄物処理手数料（指定ごみ袋）に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "一般廃棄物収集運搬業、一般廃棄物処分業及び浄化槽清掃業の許可に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "市民環境部",
+     "unit": "清掃工場",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "都市建設部",
+     "unit": "土木課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築住宅課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "建築指導課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "都市建設部",
+     "unit": "高速道対策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農業委員会事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "監査委員事務局",
+     "unit": null,
+     "result": "適正",
+     "findings": []
+    }
+   ],
+   "measuresDocumentId": "audit-8776"
+  },
+  {
+   "id": "audit-8749",
+   "title": "監査結果に対する措置状況（令和3年8～10月実施分）",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/8749.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "措置状況",
+   "fiscalYear": 2021,
+   "structured": true,
+   "documentNumber": "延監公表第4－2号",
+   "issuedDate": "2022-02-22",
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "総務部",
+     "unit": "総務課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": "2022-01-04"
+      }
+     ]
+    },
+    {
+     "department": "商工観光部",
+     "unit": "観光戦略課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": "2021-12-10"
+      },
+      {
+       "heading": "指定管理者の手続に関する事務（かわまち広場、道の駅等施設、須美江家族旅行村）",
+       "count": null,
+       "measureDate": "2022-01-24"
+      }
+     ]
+    },
+    {
+     "department": "商工観光部",
+     "unit": "新財源確保推進室",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "ふるさと寄附金の収納に関する事務",
+       "count": null,
+       "measureDate": "2021-10-01"
+      }
+     ]
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "光きたうらネット利用料の未収金に関する事務",
+       "count": null,
+       "measureDate": "2021-12-15"
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "社会教育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "指定管理者の手続に関する事務（一ケ岡コミュニティセンター）",
+       "count": null,
+       "measureDate": "2021-12-09"
+      }
+     ]
+    },
+    {
+     "department": "選挙管理委員会事務局",
+     "unit": null,
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": "2022-02-03"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-7198"
+  },
+  {
+   "id": "audit-7963",
+   "title": "令和3年10～12月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7963.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2021,
+   "structured": true,
+   "documentNumber": "延監第126号",
+   "issuedDate": "2022-02-07",
+   "auditPeriod": {
+    "from": "2021-10-04",
+    "to": "2021-12-03"
+   },
+   "auditors": [
+    "野下美智江",
+    "林田淳子",
+    "上杉泰洋"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "情報政策課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "高齢福祉課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "介護保険課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "介護保険料の減免に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "健康福祉部",
+     "unit": "生活福祉課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "農林水産部",
+     "unit": "総合農政課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "農業畜産課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "使用料の収納に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "財産の管理に関する事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "準公金に該当する補助金等の取扱い（農業用廃プラスチック適正処理推進対策事業補助金）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "農林水産部",
+     "unit": "林務課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 1,
+       "measureDate": null
+      },
+      {
+       "heading": "準公金に該当する補助金等の取扱い（シカ捕獲特別対策事業補助金、有害鳥獣捕獲班活動支援事業補助金、林業成長産業化地域創出モデル事業補助金）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": 4,
+       "measureDate": null
+      },
+      {
+       "heading": "指定管理者の手続に関する事務（祝子川温泉美人の湯、祝子川森林レクリエーション施設）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "市民サービス課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北川総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "上下水道局",
+     "unit": "業務課（水道業務）・水道課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "上下水道局",
+     "unit": "業務課（下水道業務）・下水道課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北川分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "市立小中学校・幼稚園",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "備品購入の契約事務（港小学校、土々呂小学校、岡富中学校、東海中学校）",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "就学援助費の交付事務（南小学校、川島小学校、土々呂中学校）",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "郵便切手類の管理（南小学校）",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "ＵＳＢメモリの管理（南小学校、一ケ岡小学校、東海東小学校、岡富中学校）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "議会事務局",
+     "unit": null,
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "契約に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    }
+   ],
+   "measuresDocumentId": "audit-8750"
+  },
+  {
+   "id": "audit-7198",
+   "title": "令和3年8～10月実施分定期監査報告書",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7198.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/31306.html",
+   "kind": "定期監査報告書",
+   "fiscalYear": 2021,
+   "structured": true,
+   "documentNumber": "延監第109号",
+   "issuedDate": "2021-12-08",
+   "auditPeriod": {
+    "from": "2021-08-16",
+    "to": "2021-10-15"
+   },
+   "auditors": [
+    "野下美智江",
+    "林田淳子",
+    "上杉泰洋"
+   ],
+   "targets": [
+    {
+     "department": "企画部",
+     "unit": "人権推進課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "企画部",
+     "unit": "男女共同参画推進室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "総務部",
+     "unit": "総務課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "総務部",
+     "unit": "危機管理課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光部",
+     "unit": "商業・駅まち振興課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "商工観光部",
+     "unit": "観光戦略課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "歳入事務",
+       "count": null,
+       "measureDate": null
+      },
+      {
+       "heading": "指定管理者の手続に関する事務（かわまち広場、道の駅等施設、須美江家族旅行村）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "商工観光部",
+     "unit": "新財源確保推進室",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "ふるさと寄附金の収納に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "光きたうらネット利用料の未収金に関する事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "市民サービス課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "北浦総合支所",
+     "unit": "産業建設課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "社会教育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "指定管理者の手続に関する事務（一ケ岡コミュニティセンター）",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    },
+    {
+     "department": "教育委員会",
+     "unit": "文化課",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "野口遵記念館建設室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "図書館",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "教育委員会",
+     "unit": "北浦分室",
+     "result": "適正",
+     "findings": []
+    },
+    {
+     "department": "選挙管理委員会事務局",
+     "unit": null,
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "物品等の管理事務",
+       "count": null,
+       "measureDate": null
+      }
+     ]
+    }
+   ],
+   "measuresDocumentId": "audit-8749"
+  },
+  {
+   "id": "audit-18293",
+   "title": "令和5年度　財政援助団体等監査報告書に対する措置の状況",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/18293.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1208.html",
+   "kind": "措置状況",
+   "fiscalYear": null,
+   "structured": true,
+   "documentNumber": null,
+   "issuedDate": null,
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "北川ふるさと夏まつり実行委員会",
+     "unit": null,
+     "supervisingDivision": "北川総合支所 地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "他団体への流用について",
+       "count": null,
+       "measureDate": "2024-03-22"
+      }
+     ]
+    },
+    {
+     "department": "北川町産業文化祭実行委員会",
+     "unit": null,
+     "supervisingDivision": "北川総合支所 地域振興課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "他団体からの流用について",
+       "count": null,
+       "measureDate": "2024-03-22"
+      }
+     ]
+    },
+    {
+     "department": "社会福祉法人すこやか福祉会",
+     "unit": null,
+     "supervisingDivision": "こども保育課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "会計伝票の未作成について",
+       "count": null,
+       "measureDate": "2024-04-01"
+      }
+     ]
+    },
+    {
+     "department": "延岡市東海コミュニティセンター",
+     "unit": null,
+     "supervisingDivision": "総合農政課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "利用料金の算定誤りについて",
+       "count": null,
+       "measureDate": "2024-03-01"
+      },
+      {
+       "heading": "利用料金の二重徴収について",
+       "count": null,
+       "measureDate": "2024-04-10"
+      },
+      {
+       "heading": "利用許可書の未交付について",
+       "count": null,
+       "measureDate": "2024-03-15"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-17260"
+  },
+  {
+   "id": "audit-22805",
+   "title": "令和6年度　財政援助団体等監査報告書に対する措置の状況",
+   "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/22805.pdf",
+   "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/78/1208.html",
+   "kind": "措置状況",
+   "fiscalYear": null,
+   "structured": true,
+   "documentNumber": null,
+   "issuedDate": null,
+   "auditPeriod": null,
+   "auditors": [],
+   "targets": [
+    {
+     "department": "グッドスタッフ・K・Pクリエイションズ共同事業体",
+     "unit": null,
+     "supervisingDivision": "歴史・文化都市推進課",
+     "result": "指摘あり",
+     "findings": [
+      {
+       "heading": "使用料の算定誤り",
+       "count": null,
+       "measureDate": "2025-03-15"
+      }
+     ]
+    }
+   ],
+   "reportDocumentId": "audit-21762"
+  }
+ ]
+}
