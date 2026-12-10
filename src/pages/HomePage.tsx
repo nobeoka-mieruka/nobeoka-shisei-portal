@@ -281,7 +281,7 @@ export function HomePage() {
       {/* ① ヒーロー */}
       <div className="mb-5 rounded-2xl bg-gradient-to-br from-primary-container to-surface-container-low p-5 shadow-e1 sm:p-7">
         <p className="inline-flex items-center rounded-full border border-on-primary-container/30 bg-surface px-3 py-1 text-xs font-semibold text-on-primary-container">
-          非公式サイト（延岡市・延岡市議会の公式サイトではありません）
+          非公式サイト（市・市議会の公式サイトではありません）
         </p>
         <h1 className="mt-3 text-2xl font-bold leading-snug text-on-primary-container sm:text-3xl">延岡の市政を、知ろう。</h1>
         <p className="mt-2 text-base leading-relaxed text-on-primary-container/80">
