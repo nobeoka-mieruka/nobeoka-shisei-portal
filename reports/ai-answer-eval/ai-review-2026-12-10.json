@@ -1,0 +1,18 @@
+{
+  "reviewedAt": "2026-12-10",
+  "method": "2つのAI（A・B）が互いの結果を見ずに、回答に使われた根拠だけを基準に判定し、意見が分かれた1件は親が根拠を確認（AIによる判定。人による確認ではない）",
+  "reviewed": 24,
+  "correct": 23,
+  "factualErrors": 1,
+  "seriousErrors": 0,
+  "neutralityIssues": 0,
+  "citationErrors": 0,
+  "errors": [
+    {
+      "id": "q004",
+      "kind": "答弁の内容を議員の質問として記述",
+      "serious": false,
+      "countermeasure": "PR #104（指示文）・#106（文ごとの数値・単位の照合）"
+    }
+  ]
+}
