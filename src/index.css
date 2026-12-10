@@ -2,10 +2,13 @@
 
 @theme {
   /* ---- Material Design 3 inspired color roles (light) ---- */
-  --color-primary: #375ca8;
+  /* 2026-12-10 デザインシステム（docs/design-system.md）：操作・リンク #245D82、メイン #15354B、背景 #EDF4F8、
+     カード #FFFFFF、本文 #334155。コントラストは本文/背景 9.3:1、リンク/背景 6.4:1、ボタン文字 7.1:1（すべて4.5:1以上）。
+     特定の政党・候補者を想起させないよう、落ち着いた青と灰色だけを使う。 */
+  --color-primary: #245d82;
   --color-on-primary: #ffffff;
-  --color-primary-container: #dce1ff;
-  --color-on-primary-container: #001945;
+  --color-primary-container: #d8e7f1;
+  --color-on-primary-container: #15354b;
 
   --color-secondary: #585e71;
   --color-on-secondary: #ffffff;
@@ -22,22 +25,31 @@
   --color-error-container: #ffdad6;
   --color-on-error-container: #410002;
 
-  --color-surface: #faf8ff;
-  --color-on-surface: #1a1b20;
-  --color-surface-variant: #e1e2ec;
-  --color-on-surface-variant: #44474f;
+  --color-surface: #ffffff;
+  --color-on-surface: #334155;
+  --color-surface-variant: #e2e8f0;
+  --color-on-surface-variant: #475569;
 
-  --color-outline: #75777f;
-  --color-outline-variant: #c5c6d0;
+  --color-outline: #64748b;
+  --color-outline-variant: #cbd5e1;
 
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f4f3fa;
-  --color-surface-container: #eeedf4;
-  --color-surface-container-high: #e8e7ef;
-  --color-surface-container-highest: #e2e2e9;
+  --color-surface-container-low: #f5f9fc;
+  --color-surface-container: #eaf1f6;
+  --color-surface-container-high: #e2ebf2;
+  --color-surface-container-highest: #d9e4ec;
 
-  --color-background: #faf8ff;
-  --color-on-background: #1a1b20;
+  --color-background: #edf4f8;
+  --color-on-background: #334155;
+
+  /* ---- 文字の大きさ（2026-12-10）：本文を16px以上にする。text-sm（本文に多く使用）＝16px、
+     text-xs（補足）＝14px、text-base＝17px。行間も広げる。ブラウザの拡大・文字サイズ設定にそのまま従う（rem） ---- */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.6;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.75;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.8;
 
   /* ---- Shape scale ---- */
   --radius-xs: 4px;
