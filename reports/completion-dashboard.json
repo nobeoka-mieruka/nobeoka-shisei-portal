@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T06:49:48.928Z",
+  "generatedAt": "2026-12-10T07:54:03.158Z",
   "rubric": "docs/master-roadmap-2027-04.md「総合評価100点の採点基準」",
   "note": "実測データとリポジトリの状態だけから集計。未測定の基準は0点。AIによる判定は人による確認ではない。",
-  "totalScore": 48.3,
-  "answerQuestionsEvaluated": 28,
+  "totalScore": 31.1,
+  "answerQuestionsEvaluated": 48,
   "workstreams": [
     {
       "id": "W1",
@@ -93,8 +93,8 @@
           "id": "w2-found",
           "label": "独立評価：正解資料の検索 98%以上",
           "points": 3,
-          "status": "partial",
-          "ratio": 0.9387755102040817,
+          "status": "unmet",
+          "ratio": 0,
           "value": 92,
           "target": "98以上",
           "evidence": "search-only-holdout2-2026-12-10.json"
@@ -103,8 +103,8 @@
           "id": "w2-top8",
           "label": "独立評価：上位8件 95%以上",
           "points": 4,
-          "status": "partial",
-          "ratio": 0.9242105263157895,
+          "status": "unmet",
+          "ratio": 0,
           "value": 87.8,
           "target": "95以上",
           "evidence": "search-only-holdout2-2026-12-10.json"
@@ -113,8 +113,8 @@
           "id": "w2-top1",
           "label": "独立評価：1位 85%以上",
           "points": 3,
-          "status": "partial",
-          "ratio": 0.9188235294117646,
+          "status": "unmet",
+          "ratio": 0,
           "value": 78.1,
           "target": "85以上",
           "evidence": "search-only-holdout2-2026-12-10.json"
@@ -143,8 +143,8 @@
           "id": "w2-accuracy",
           "label": "回答正確率 98%以上（複数AIの独立判定。人による確認ではない）",
           "points": 4,
-          "status": "partial",
-          "ratio": 0.9775510204081632,
+          "status": "unmet",
+          "ratio": 0,
           "value": 95.8,
           "target": "98以上",
           "evidence": "ai-review-2026-12-10.json"
@@ -160,7 +160,7 @@
           "evidence": "ai-review-2026-12-10.json"
         }
       ],
-      "score": 19.2,
+      "score": 6,
       "achievedCriteria": 3,
       "totalCriteria": 7,
       "progressRate": 42.9,
@@ -174,7 +174,7 @@
         {
           "id": "w3-coverage",
           "label": "検索対応 27/27分類",
-          "points": 6,
+          "points": 5,
           "status": "met",
           "ratio": 1,
           "value": "27/27",
@@ -184,7 +184,7 @@
         {
           "id": "w3-source",
           "label": "検索データの出典管理（出典の付いた件数の割合）",
-          "points": 4,
+          "points": 3,
           "status": "met",
           "ratio": 1,
           "value": "95.9%",
@@ -204,7 +204,7 @@
         {
           "id": "w3-uncovered",
           "label": "未収録範囲の明示（収録状況の各分類に説明）",
-          "points": 3,
+          "points": 2,
           "status": "met",
           "ratio": 1,
           "value": "全分類に説明",
@@ -212,9 +212,19 @@
           "evidence": "src/data/searchCoverage.json"
         },
         {
+          "id": "w3-gaps",
+          "label": "既知の未収録・未確認項目の解消（項目ごとの解消率の平均）",
+          "points": 4,
+          "status": "unmet",
+          "ratio": 0,
+          "value": "0%（6項目）",
+          "target": "100%",
+          "evidence": "reports/data-gaps.json"
+        },
+        {
           "id": "w3-auto",
           "label": "検索インデックスの自動登録と鮮度検査（data:derive・CI）",
-          "points": 4,
+          "points": 3,
           "status": "met",
           "ratio": 1,
           "value": "data:derive と CI の鮮度検査",
@@ -222,10 +232,10 @@
           "evidence": "package.json, .github/workflows/pr-checks.yml"
         }
       ],
-      "score": 20,
+      "score": 16,
       "achievedCriteria": 5,
-      "totalCriteria": 5,
-      "progressRate": 100,
+      "totalCriteria": 6,
+      "progressRate": 83.3,
       "unmeasured": []
     },
     {
@@ -351,8 +361,8 @@
           "label": "定期実行が直近7日間で失敗なし",
           "points": 3,
           "status": "partial",
-          "ratio": 0.9230769230769231,
-          "value": "26回中 失敗2回",
+          "ratio": 0.9259259259259259,
+          "value": "27回中 失敗2回",
           "target": "失敗0件",
           "evidence": "gh run list"
         },

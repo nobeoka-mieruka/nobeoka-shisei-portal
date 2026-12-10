@@ -1,0 +1,12 @@
+{
+ "note": "既知の未収録・未確認の項目（W3 採点基準「既知の未収録・未確認項目の解消」）。件数は各データ・報告書から数えたもの。解消は一次資料で確認できた件数だけを数える。",
+ "updatedAt": "2026-12-10",
+ "items": [
+  { "id": "pf-originals-r3r4", "label": "政治資金：令和3・4年分の未取得原本", "total": 21, "resolved": 0, "source": "TASK-234（県選管への照会文案は未送信）" },
+  { "id": "designated-unconfirmed", "label": "指定管理者：指定先の団体名が未確認の議案", "total": 63, "resolved": 0, "source": "src/data/designatedManagers.json（95議案中32件のみ確認）" },
+  { "id": "goods-bids", "label": "入札：物品の入札結果（単価・単位が未確定のため未収録の案件）", "total": 187, "resolved": 0, "source": ".claude/bids-20261210/out/other.json（物品187件）" },
+  { "id": "minutes-unlinked", "label": "会議録：人物未連携で個別確認が必要な発言", "total": 326, "resolved": 0, "source": "reports/minutes-unlinked-speakers-audit-2026-12-09.md" },
+  { "id": "subsidy-actuals", "label": "補助金：交付実績（決算）の年度", "total": 1, "resolved": 0, "source": "src/data/subsidies.json は令和8年度当初予算のみ" },
+  { "id": "session-pages", "label": "会期：詳細ページのない会期", "total": 110, "resolved": 0, "source": "src/data/minutesLedger.json 173会期のうち会期ページ63" }
+ ]
+}
