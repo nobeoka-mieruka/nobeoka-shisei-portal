@@ -3646,6 +3646,8 @@ const VALID_SEARCH_TYPES = new Set([
   "bid",
   "audit",
   "designated",
+  "subsidy",
+  "plan",
   "policy",
   "council-document",
   "political-fund",

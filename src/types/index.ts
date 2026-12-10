@@ -2784,6 +2784,8 @@ export type SearchEntryType =
   | "bid"
   | "audit"
   | "designated"
+  | "subsidy"
+  | "plan"
   | "page";
 
 /**

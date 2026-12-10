@@ -408,6 +408,8 @@ export const SEARCH_TYPE_LABELS: Record<SearchEntryType, string> = {
   bid: "入札結果",
   audit: "監査結果",
   designated: "指定管理者",
+  subsidy: "補助金・交付金",
+  plan: "行政計画・評価",
   page: "ページ",
 };
 

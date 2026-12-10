@@ -107,6 +107,8 @@ export const STATIC_INDEXABLE_PAGES = [
   "/companies",
   "/bids",
   "/audits",
+  "/subsidies",
+  "/plans",
   "/designated-managers",
   "/council-minutes",
   "/council-minutes/search",
@@ -483,6 +485,10 @@ function staticPageLastmod(path, data) {
       return resolveLastmod(path, [data.companies.verifiedAt], ["src/data/companies.json", "src/data/politicalFundTransactions.json", "src/pages/CompaniesPage.tsx"]);
     case "/designated-managers":
       return resolveLastmod(path, [JSON.parse(readFileSync(join(root, "src/data/designatedManagers.json"), "utf8")).checkedAt], ["src/data/designatedManagers.json", "src/pages/DesignatedManagersPage.tsx"]);
+    case "/subsidies":
+      return resolveLastmod(path, [JSON.parse(readFileSync(join(root, "src/data/subsidies.json"), "utf8")).checkedAt], ["src/data/subsidies.json", "src/pages/SubsidiesPage.tsx"]);
+    case "/plans":
+      return resolveLastmod(path, [JSON.parse(readFileSync(join(root, "src/data/administrativePlans.json"), "utf8")).checkedAt], ["src/data/administrativePlans.json", "src/pages/AdministrativePlansPage.tsx"]);
     case "/audits":
       return resolveLastmod(path, [JSON.parse(readFileSync(join(root, "src/data/auditReports.json"), "utf8")).checkedAt], ["src/data/auditReports.json", "src/pages/AuditReportsPage.tsx"]);
     case "/bids":

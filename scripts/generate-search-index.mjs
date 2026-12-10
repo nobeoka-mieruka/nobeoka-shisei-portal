@@ -709,8 +709,9 @@ for (const org of politicalFundOrganizations) {
       title: d.title,
       description: [d.kind, d.issuedDate ? `公表 ${d.issuedDate}` : null, `対象${(d.targets ?? []).length}件`, `指摘事項あり${flagged.length}件`, ...(d.ratios ?? []).map((r) => `${r.name} ${r.value}`)].filter(Boolean).join("／"),
       url: `/audits#${d.id}`,
-      keywords: [...new Set(["監査", "監査結果", d.kind, ...(d.targets ?? []).flatMap((t) => [t.department, t.unit])].filter(Boolean))],
-      content: flagged.map((t) => `${t.department}${t.unit ? " " + t.unit : ""}：${t.findings.map((f) => f.heading).filter(Boolean).join("、")}`).join(" "),
+      // 対象の部局・課はキーワード（完全一致の段階）に入れず本文に入れる（課名だけの検索で監査報告書が先頭に並ばないように）
+      keywords: ["監査", "監査結果", d.kind],
+      content: [`対象：${(d.targets ?? []).map((t) => `${t.department}${t.unit ? " " + t.unit : ""}`).join("、")}`, ...flagged.map((t) => `指摘 ${t.department}${t.unit ? " " + t.unit : ""}：${t.findings.map((f) => f.heading).filter(Boolean).join("、")}`)].join(" "),
       date: d.issuedDate ?? undefined,
       fiscalYear: d.fiscalYear ?? undefined,
       sourceId: d.id,
@@ -738,6 +739,33 @@ for (const org of politicalFundOrganizations) {
       sourceId: f.id,
     });
   }
+}
+
+// --- subsidies（負担金・補助金・交付金。令和8年度当初予算の明細、2026-12-10） ---
+{
+  const sub = readJson("src/data/subsidies.json");
+  for (const i of sub.items) {
+    entries.push({
+      id: i.id,
+      type: "subsidy",
+      title: i.name,
+      description: `令和8年度当初予算／${i.account}・${i.kan ?? ""}${i.moku ? "・" + i.moku : ""}／${i.kind}／${i.amountThousandYen.toLocaleString("ja-JP")}千円（予算額）`,
+      url: `/subsidies?q=${i.id}`,
+      keywords: [i.kind, i.account, i.kan, i.moku, "予算"].filter(Boolean),
+      fiscalYear: 2026,
+      sourceId: i.id,
+      sourceRefs: [{ label: "延岡市 令和8年度予算編成概要（PDF）", url: sub.source.pdfUrl }],
+    });
+  }
+}
+
+// --- administrative plans / evaluations（行政計画・行政評価。2026-12-10） ---
+{
+  const ap = readJson("src/data/administrativePlans.json");
+  for (const p of ap.plans)
+    entries.push({ id: p.id, type: "plan", title: p.name, description: `行政計画／${p.category}／計画期間 ${p.period ?? "ページに記載なし"}／担当 ${p.department ?? "ページに記載なし"}`, url: `/plans#${p.id}`, keywords: ["行政計画", "計画", p.category, p.department].filter(Boolean), date: p.pageUpdated, sourceId: p.id, sourceRefs: [{ label: "延岡市公式ホームページ", url: p.url }] });
+  for (const e of ap.evaluations)
+    entries.push({ id: e.id, type: "plan", title: e.name, description: `行政評価／${e.summary}`, url: `/plans#${e.id}`, keywords: ["行政評価", "評価", "KPI", "行財政改革"], date: e.pageUpdated, sourceId: e.id, sourceRefs: [{ label: "延岡市公式ホームページ", url: e.url }] });
 }
 
 // --- election results（選挙結果。Phase55で新規登録） ---
