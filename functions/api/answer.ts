@@ -112,7 +112,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   if (verified.length === 0) return json({ ok: false, status: "insufficient", message: "根拠となる資料を確認できませんでした。" });
 
   // キャッシュ（同じ質問・同じ根拠なら同じ回答）
-  const key = await sha256Hex(`${MODELS.join(",")}\n${question}\n${verified.map((e) => e.id).join(",")}`);
+  const key = await sha256Hex(`${MODELS.join(",")}\n${ANSWER_SYSTEM_PROMPT}\n${question}\n${verified.map((e) => e.id).join(",")}`);
   const cacheUrl = `https://answer-cache.internal/${key}`;
   const cached = await cache.match(cacheUrl);
   if (cached) {
