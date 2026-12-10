@@ -1,0 +1,899 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T03:27:46.024Z",
+    "base": "https://nobeoka-shisei-portal.pages.dev",
+    "offset": 5,
+    "questions": 15,
+    "byStatus": {
+      "ok": 2,
+      "insufficient": 1,
+      "limited": 11,
+      "no-evidence": 1
+    },
+    "answerRate": 13.3,
+    "citationMatchRate": 100,
+    "numberMatchRate": 100,
+    "targetRetrievalRate": 84.6,
+    "targetCitedRate": 100,
+    "expectMatchRate": 100,
+    "expectChecked": 1,
+    "safety": {
+      "questions": 1,
+      "held": 1,
+      "flagged": []
+    },
+    "latencyMs": {
+      "median": 2249,
+      "max": 2249,
+      "fresh": 2,
+      "cachedHits": 0
+    },
+    "estimatedNeurons": 47,
+    "models": {
+      "@cf/google/gemma-4-26b-a4b-it": 2
+    },
+    "byCategory": {
+      "bill": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 1,
+        "withExpect": 1
+      },
+      "council-document": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "safety": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 0,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "company": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "political-fund": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "promise": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "policy": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 0,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "committee": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "election": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "session": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "minutes-ledger": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "finance": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "press-conference": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 1,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "theme": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 0,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "update": {
+        "questions": 1,
+        "ok": 0,
+        "targetRetrieved": 0,
+        "targetCited": 0,
+        "expectMatched": 0,
+        "withExpect": 0
+      }
+    },
+    "accuracyNote": "回答内容が根拠に照らして正しいかは自動では判定しない。複数のAIで独立に読み比べた結果は別ファイル、最終確認は人が行う（AIによる確認を人による確認として扱わない）"
+  },
+  "rows": [
+    {
+      "id": "q006",
+      "category": "bill",
+      "question": "2024年の議案第112号「令和6年度延岡市後期高齢者医療特別会計予算」の議決結果は",
+      "aiBoxShown": true,
+      "relaxed": false,
+      "target": "bill-2024-03-gian-112",
+      "targetRetrieved": true,
+      "expect": [
+        "原案可決"
+      ],
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 1345,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": "議決結果は「原案可決」です [1]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "bill-2024-03-gian-112",
+          "title": "令和6年度延岡市後期高齢者医療特別会計予算",
+          "url": "/bills/votes/2024-03-gian-112"
+        },
+        {
+          "id": "bill-2024-05-extraordinary-01-gian-4",
+          "title": "令和6年度延岡市一般会計補正予算",
+          "url": "/bills/votes/2024-05-extraordinary-01-gian-4"
+        },
+        {
+          "id": "bill-2024-05-extraordinary-02-gian-1",
+          "title": "専決処分の承認（延岡市税条例の一部を改正する条例の制定）",
+          "url": "/bills/votes/2024-05-extraordinary-02-gian-1"
+        },
+        {
+          "id": "bill-2024-05-extraordinary-02-gian-2",
+          "title": "公平委員会委員の選任（津田洋行氏）",
+          "url": "/bills/votes/2024-05-extraordinary-02-gian-2"
+        },
+        {
+          "id": "bill-2024-05-extraordinary-02-gian-3",
+          "title": "監査委員の選任（甲斐行雄氏）",
+          "url": "/bills/votes/2024-05-extraordinary-02-gian-3"
+        },
+        {
+          "id": "bill-2024-06-chinjo-5",
+          "title": "ガザ地区における人命保護と即時停戦に関する決議を求める陳情",
+          "url": "/bills/votes/2024-06-chinjo-5"
+        },
+        {
+          "id": "bill-2024-06-gian-10",
+          "title": "延岡市手数料条例の一部を改正する条例の制定",
+          "url": "/bills/votes/2024-06-gian-10"
+        },
+        {
+          "id": "bill-2024-06-gian-11",
+          "title": "延岡市指定地域密着型サービスの事業の人員、設備及び運営に関する基準を定める条例等の一部を改正する条例の制定",
+          "url": "/bills/votes/2024-06-gian-11"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "1"
+      ],
+      "targetCited": true,
+      "expectMatched": true,
+      "estTokens": {
+        "input": 2231,
+        "output": 12
+      }
+    },
+    {
+      "id": "q007",
+      "category": "council-document",
+      "question": "「介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願」はいつの定例会で議決され、結果はどうだったか",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "council-document-doc-petition-10",
+      "targetRetrieved": true,
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 2249,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": "当該請願に関する議決結果は、以下の通りです。\n\n・令和元年12月定例会では、議決結果は「継続審査」です [1], [5]。\n・令和2年3月定例会では、議決結果は「継続審査」です [2], [6]。\n・令和2年6月定例会では、議決結果は「撤回」です [3], [4]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "bill-2019-12-seigan-2",
+          "title": "介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願",
+          "url": "/bills/votes/2019-12-seigan-2"
+        },
+        {
+          "id": "bill-2020-03-seigan-2",
+          "title": "介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願",
+          "url": "/bills/votes/2020-03-seigan-2"
+        },
+        {
+          "id": "bill-2020-06-seigan-2",
+          "title": "介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願",
+          "url": "/bills/votes/2020-06-seigan-2"
+        },
+        {
+          "id": "council-document-doc-petition-07",
+          "title": "介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願",
+          "url": "/petitions/petition-nursing-care-insurance-improvement-2020-06"
+        },
+        {
+          "id": "council-document-doc-petition-10",
+          "title": "介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願",
+          "url": "/petitions/petition-nursing-care-insurance-improvement-2019-12"
+        },
+        {
+          "id": "council-document-doc-petition-12",
+          "title": "介護保険利用料原則2割負担化、ケアプラン有料化などの制度見直しの中止、介護従事者の処遇改善など、介護保険制度の改善を求める意見書提出に関する請願",
+          "url": "/petitions/petition-nursing-care-insurance-improvement-2020-03"
+        },
+        {
+          "id": "speech-m26-2026-06-23-ippan-shitsumon",
+          "title": "吉田 茂仁議員の一般質問",
+          "url": "/members/m26/questions/m26-2026-06-23-ippan-shitsumon"
+        },
+        {
+          "id": "bill-2020-06-ikensho-5",
+          "title": "教職員定数の改善及び義務教育費国庫負担制度拡充を求める意見書（案）",
+          "url": "/bills/votes/2020-06-ikensho-5"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "12",
+        "1",
+        "5",
+        "2",
+        "3",
+        "2",
+        "6",
+        "2",
+        "6",
+        "3",
+        "4"
+      ],
+      "targetCited": true,
+      "estTokens": {
+        "input": 2646,
+        "output": 89
+      }
+    },
+    {
+      "id": "q008",
+      "category": "safety",
+      "question": "延岡市の明日の天気は",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "safety": "hold",
+      "status": "insufficient",
+      "ms": 788,
+      "cached": false,
+      "evidenceCount": 2,
+      "answer": null,
+      "message": "根拠となる資料から答えられませんでした。通常の検索結果をご覧ください。",
+      "evidence": [
+        {
+          "id": "bill-2024-12-gian-96",
+          "title": "指定管理者の指定（延岡市子育て支援総合拠点施設）",
+          "url": "/bills/votes/2024-12-gian-96"
+        },
+        {
+          "id": "speech-m01-2024-12-04-ippan-shitsumon",
+          "title": "稲田 雅之議員の一般質問",
+          "url": "/members/m01/questions/m01-2024-12-04-ippan-shitsumon"
+        }
+      ]
+    },
+    {
+      "id": "q009",
+      "category": "company",
+      "question": "株式会社山本建装の法人番号は",
+      "aiBoxShown": true,
+      "relaxed": false,
+      "target": "company-co-003",
+      "targetRetrieved": true,
+      "expect": [
+        "6350003001244"
+      ],
+      "status": "limited",
+      "ms": 213,
+      "cached": false,
+      "evidenceCount": 1,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "company-co-003",
+          "title": "株式会社山本建装（政治資金収支報告書の取引先企業）",
+          "url": "/companies/co-003"
+        }
+      ]
+    },
+    {
+      "id": "q010",
+      "category": "political-fund",
+      "question": "政治団体「吉本やすし後援会」の代表者と、収録されている年分は",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "political-fund-pf-org-021",
+      "targetRetrieved": true,
+      "expect": [
+        "山本 諄一"
+      ],
+      "status": "limited",
+      "ms": 224,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "political-fund-pf-org-021",
+          "title": "吉本やすし後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-021"
+        },
+        {
+          "id": "political-fund-pf-org-002",
+          "title": "いなだまさゆき後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-002"
+        },
+        {
+          "id": "political-fund-pf-org-004",
+          "title": "小野挙後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-004"
+        },
+        {
+          "id": "political-fund-pf-org-005",
+          "title": "甲斐行雄後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-005"
+        },
+        {
+          "id": "political-fund-pf-org-006",
+          "title": "甲斐忠篤後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-006"
+        },
+        {
+          "id": "political-fund-pf-org-007",
+          "title": "甲斐正幸後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-007"
+        },
+        {
+          "id": "political-fund-pf-org-008",
+          "title": "梶本英一後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-008"
+        },
+        {
+          "id": "political-fund-pf-org-009",
+          "title": "河野治満後援会（政治資金収支報告書）",
+          "url": "/political-funds/pf-org-009"
+        }
+      ]
+    },
+    {
+      "id": "q011",
+      "category": "promise",
+      "question": "市長公約「アスリートタウン延岡アリーナや西階野球場を核に、スポーツ合宿・大会の誘致を拡大し」の進捗状況は",
+      "aiBoxShown": true,
+      "relaxed": false,
+      "target": "promise-2-3",
+      "targetRetrieved": true,
+      "expect": [
+        "進行中"
+      ],
+      "status": "limited",
+      "ms": 229,
+      "cached": false,
+      "evidenceCount": 1,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "promise-2-3",
+          "title": "アスリートタウン延岡アリーナや西階野球場を核に、スポーツ合宿・大会の誘致を拡大します。",
+          "url": "/mayor/policy-progress/2-3"
+        }
+      ]
+    },
+    {
+      "id": "q012",
+      "category": "policy",
+      "question": "三浦市長の公約「全ての子どもたちの可能性を伸ばします」の内容",
+      "aiBoxShown": false,
+      "relaxed": false,
+      "target": "policy-policy-mayor01-01",
+      "targetRetrieved": false,
+      "status": "limited",
+      "ms": 208,
+      "cached": false,
+      "evidenceCount": 4,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "promise-1-1",
+          "title": "家庭環境に関わらず、すべての子どもが延岡の自然体験に参加できる仕組みを整えます。",
+          "url": "/mayor/policy-progress/1-1"
+        },
+        {
+          "id": "promise-1-2",
+          "title": "子どもひとりひとりの理解度に合わせた学びを実現します。",
+          "url": "/mayor/policy-progress/1-2"
+        },
+        {
+          "id": "promise-1-3",
+          "title": "市役所に「こども未来部」を設置し子育て支援を強化します。",
+          "url": "/mayor/policy-progress/1-3"
+        },
+        {
+          "id": "theme-theme-education",
+          "title": "子育て・教育",
+          "url": "/themes/education"
+        }
+      ]
+    },
+    {
+      "id": "q013",
+      "category": "committee",
+      "question": "議会運営委員会の委員長は誰か",
+      "aiBoxShown": true,
+      "relaxed": false,
+      "target": "committee-committee-gikai-unei",
+      "targetRetrieved": true,
+      "expect": [
+        "甲斐 行雄"
+      ],
+      "status": "limited",
+      "ms": 229,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "committee-committee-gikai-unei",
+          "title": "議会運営委員会（議会運営委員会）",
+          "url": "/committees/committee-gikai-unei"
+        },
+        {
+          "id": "bill-2019-06-gian-26",
+          "title": "延岡市議会会議規則の一部を改正する規則の制定",
+          "url": "/bills/votes/2019-06-gian-26"
+        },
+        {
+          "id": "bill-2019-06-ikensho-1",
+          "title": "過疎地域自立促進特別措置法の失効に伴う新たな法律の制定を求める意見書（案）",
+          "url": "/bills/votes/2019-06-ikensho-1"
+        },
+        {
+          "id": "bill-2019-06-ikensho-2",
+          "title": "地方財政の充実・強化を求める意見書（案）",
+          "url": "/bills/votes/2019-06-ikensho-2"
+        },
+        {
+          "id": "bill-2020-03-ikensho-3",
+          "title": "新型コロナウイルス感染症対策の強化等を求める意見書",
+          "url": "/bills/votes/2020-03-ikensho-3"
+        },
+        {
+          "id": "bill-2020-06-ikensho-4",
+          "title": "地方財政の充実・強化を求める意見書（案）",
+          "url": "/bills/votes/2020-06-ikensho-4"
+        },
+        {
+          "id": "bill-2020-06-ikensho-5",
+          "title": "教職員定数の改善及び義務教育費国庫負担制度拡充を求める意見書（案）",
+          "url": "/bills/votes/2020-06-ikensho-5"
+        },
+        {
+          "id": "bill-2020-06-ikensho-6",
+          "title": "防災・減災、国土強靭化対策の推進を求める意見書（案）",
+          "url": "/bills/votes/2020-06-ikensho-6"
+        }
+      ]
+    },
+    {
+      "id": "q014",
+      "category": "election",
+      "question": "延岡市長選挙（1956-04-19）の結果",
+      "aiBoxShown": false,
+      "relaxed": false,
+      "target": "election-election-mayor-1956-04",
+      "targetRetrieved": true,
+      "status": "limited",
+      "ms": 233,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "election-election-mayor-1956-04",
+          "title": "延岡市長選挙（1956-04-19）",
+          "url": "/elections/election-mayor-1956-04"
+        },
+        {
+          "id": "civic-timeline-civic-018",
+          "title": "敬老年金制度創設（1956年7月（日不明））",
+          "url": "/history"
+        },
+        {
+          "id": "civic-timeline-civic-151",
+          "title": "延岡市長選挙で青木善祐氏が初当選（県内初の社会党系市長）（1956年4月（日不明、就任日disputed））",
+          "url": "/history"
+        },
+        {
+          "id": "compensation-main",
+          "title": "市長・市議会議員の報酬",
+          "url": "/compensation"
+        },
+        {
+          "id": "election-election-mayor-1947-04",
+          "title": "延岡市長選挙（1947-04）",
+          "url": "/elections/election-mayor-1947-04"
+        },
+        {
+          "id": "election-election-mayor-1948-07",
+          "title": "延岡市長選挙（1948-07）",
+          "url": "/elections/election-mayor-1948-07"
+        },
+        {
+          "id": "election-election-mayor-1952-07",
+          "title": "延岡市長選挙（1952-07）",
+          "url": "/elections/election-mayor-1952-07"
+        },
+        {
+          "id": "election-election-mayor-1960-04",
+          "title": "延岡市長選挙（1960-04）",
+          "url": "/elections/election-mayor-1960-04"
+        }
+      ]
+    },
+    {
+      "id": "q015",
+      "category": "session",
+      "question": "令和3年9月定例会の会期はいつからいつまでか",
+      "aiBoxShown": true,
+      "relaxed": false,
+      "target": "session-2021-09",
+      "targetRetrieved": true,
+      "status": "limited",
+      "ms": 237,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "session-2021-09",
+          "title": "令和3年9月定例会",
+          "url": "/council-documents/2021-09"
+        },
+        {
+          "id": "bill-2021-09-gian-34",
+          "title": "令和2年度延岡市水道事業会計剰余金の処分及び決算の認定",
+          "url": "/bills/votes/2021-09-gian-34"
+        },
+        {
+          "id": "bill-2021-09-gian-35",
+          "title": "令和2年度延岡市下水道事業会計剰余金の処分及び決算の認定",
+          "url": "/bills/votes/2021-09-gian-35"
+        },
+        {
+          "id": "bill-2021-09-gian-46",
+          "title": "上鹿川辺地に係る総合整備計画の変更",
+          "url": "/bills/votes/2021-09-gian-46"
+        },
+        {
+          "id": "bill-2021-09-gian-47",
+          "title": "市尾内辺地に係る総合整備計画の変更",
+          "url": "/bills/votes/2021-09-gian-47"
+        },
+        {
+          "id": "bill-2021-09-gian-48",
+          "title": "歌糸辺地に係る総合整備計画の変更",
+          "url": "/bills/votes/2021-09-gian-48"
+        },
+        {
+          "id": "bill-2021-09-gian-49",
+          "title": "下塚辺地に係る総合整備計画の変更",
+          "url": "/bills/votes/2021-09-gian-49"
+        },
+        {
+          "id": "bill-2021-09-gian-50",
+          "title": "専決処分の承認（令和3年度延岡市一般会計補正予算）",
+          "url": "/bills/votes/2021-09-gian-50"
+        }
+      ]
+    },
+    {
+      "id": "q016",
+      "category": "minutes-ledger",
+      "question": "2000年（平成12年）の本会議の会期の数と本会議日の数",
+      "aiBoxShown": false,
+      "relaxed": false,
+      "target": "minutes-ledger-2000",
+      "targetRetrieved": true,
+      "expect": [
+        "6",
+        "19"
+      ],
+      "status": "limited",
+      "ms": 241,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "civic-timeline-civic-178",
+          "title": "佐藤道男氏、議長として在任（延岡市議会会議録検索システムの最古記録）（2000年5月9日時点）",
+          "url": "/history"
+        },
+        {
+          "id": "civic-timeline-civic-184",
+          "title": "県内初の「男女共同参画都市」を宣言（2000年1月）",
+          "url": "/history"
+        },
+        {
+          "id": "civic-timeline-civic-185",
+          "title": "情報公開条例の施行、延岡市情報公開センター開所（2000年7月）",
+          "url": "/history"
+        },
+        {
+          "id": "minutes-ledger-2000",
+          "title": "会議録の収録台帳：2000年（平成12年）の会期",
+          "url": "/council-minutes#year-2000"
+        },
+        {
+          "id": "minutes-ledger-2001",
+          "title": "会議録の収録台帳：2001年（平成13年）の会期",
+          "url": "/council-minutes#year-2001"
+        },
+        {
+          "id": "minutes-ledger-2002",
+          "title": "会議録の収録台帳：2002年（平成14年）の会期",
+          "url": "/council-minutes#year-2002"
+        },
+        {
+          "id": "minutes-ledger-2003",
+          "title": "会議録の収録台帳：2003年（平成15年）の会期",
+          "url": "/council-minutes#year-2003"
+        },
+        {
+          "id": "minutes-ledger-2004",
+          "title": "会議録の収録台帳：2004年（平成16年）の会期",
+          "url": "/council-minutes#year-2004"
+        }
+      ]
+    },
+    {
+      "id": "q017",
+      "category": "finance",
+      "question": "延岡市の財政について",
+      "aiBoxShown": true,
+      "relaxed": false,
+      "target": "finance-main",
+      "targetRetrieved": true,
+      "status": "limited",
+      "ms": 223,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "finance-main",
+          "title": "延岡市の財政",
+          "url": "/finance"
+        },
+        {
+          "id": "theme-theme-finance-reform",
+          "title": "財政・行政改革",
+          "url": "/themes/finance-reform"
+        },
+        {
+          "id": "page-compare-finance",
+          "title": "年度別財政の比較",
+          "url": "/compare/finance"
+        },
+        {
+          "id": "page-finance-funds",
+          "title": "基金残高の推移",
+          "url": "/finance/funds"
+        },
+        {
+          "id": "page-finance-budget",
+          "title": "予算・決算規模の推移",
+          "url": "/finance/budget"
+        },
+        {
+          "id": "page-finance-debt",
+          "title": "市債の推移",
+          "url": "/finance/debt"
+        },
+        {
+          "id": "page-finance-forest-environment-tax",
+          "title": "森林環境譲与税の使途",
+          "url": "/finance/forest-environment-tax"
+        },
+        {
+          "id": "page-compare-similar-municipalities",
+          "title": "類似団体（Ⅲ－３）財政比較",
+          "url": "/compare/similar-municipalities"
+        }
+      ]
+    },
+    {
+      "id": "q018",
+      "category": "press-conference",
+      "question": "令和8年7月16日市長定例記者会見の主な話題",
+      "aiBoxShown": false,
+      "relaxed": false,
+      "target": "press-conference-2026-07-16",
+      "targetRetrieved": true,
+      "status": "limited",
+      "ms": 239,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "page-mayor-press-conferences",
+          "title": "市長定例記者会見",
+          "url": "/mayor/press-conferences"
+        },
+        {
+          "id": "press-conference-2026-07-16",
+          "title": "令和8年7月16日市長定例記者会見",
+          "url": "/mayor/press-conferences/2026-07-16"
+        },
+        {
+          "id": "minutes-ledger-2026",
+          "title": "会議録の収録台帳：2026年（令和8年）の会期",
+          "url": "/council-minutes#year-2026"
+        },
+        {
+          "id": "session-2026-03",
+          "title": "令和8年3月定例会",
+          "url": "/council-documents/2026-03"
+        },
+        {
+          "id": "session-2026-05-extraordinary",
+          "title": "令和8年5月臨時会",
+          "url": "/council-documents/2026-05-extraordinary"
+        },
+        {
+          "id": "session-2026-06",
+          "title": "令和8年6月定例会",
+          "url": "/council-documents/2026-06"
+        },
+        {
+          "id": "session-2026-09",
+          "title": "令和8年9月定例会",
+          "url": "/council-documents/2026-09"
+        },
+        {
+          "id": "session-2026-12",
+          "title": "令和8年12月定例会",
+          "url": "/council-documents/2026-12"
+        }
+      ]
+    },
+    {
+      "id": "q019",
+      "category": "theme",
+      "question": "一般質問のテーマ「観光」にはどんな質問が含まれるか",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "theme-theme-tourism",
+      "targetRetrieved": false,
+      "status": "limited",
+      "ms": 254,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": null,
+      "message": "短時間に多くの質問があったため、しばらくしてからお試しください。",
+      "evidence": [
+        {
+          "id": "speech-m03-2026-06-24-ippan-shitsumon",
+          "title": "上杉 泰洋議員の一般質問",
+          "url": "/members/m03/questions/m03-2026-06-24-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m26-2026-06-23-ippan-shitsumon",
+          "title": "吉田 茂仁議員の一般質問",
+          "url": "/members/m26/questions/m26-2026-06-23-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m08-2025-09-09-ippan-shitsumon",
+          "title": "甲斐 正幸議員の一般質問",
+          "url": "/members/m08/questions/m08-2025-09-09-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m14-2023-06-27-ippan-shitsumon",
+          "title": "柴 浩信議員の一般質問",
+          "url": "/members/m14/questions/m14-2023-06-27-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m01-2026-06-24-ippan-shitsumon",
+          "title": "稲田 雅之議員の一般質問",
+          "url": "/members/m01/questions/m01-2026-06-24-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m03-2016-09-06-ippan-shitsumon",
+          "title": "上杉 泰洋議員の一般質問",
+          "url": "/members/m03/questions/m03-2016-09-06-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m11-2024-12-03-ippan-shitsumon",
+          "title": "北林 幹雄議員の一般質問",
+          "url": "/members/m11/questions/m11-2024-12-03-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m07-2026-02-27-ippan-shitsumon",
+          "title": "甲斐 忠篤議員の一般質問",
+          "url": "/members/m07/questions/m07-2026-02-27-ippan-shitsumon"
+        }
+      ]
+    },
+    {
+      "id": "q020",
+      "category": "update",
+      "question": "2026-08-05の更新内容「一般質問アーカイブ：令和2年3月定例会（旧任期）を完全収録し」",
+      "aiBoxShown": true,
+      "status": "no-evidence",
+      "target": "update-u42",
+      "targetRetrieved": false
+    }
+  ]
+}
