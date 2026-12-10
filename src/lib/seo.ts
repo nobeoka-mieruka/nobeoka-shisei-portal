@@ -673,6 +673,18 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/designated-managers":
+      return makeResult(
+        {
+          path: "/designated-managers",
+          pageTitle: "指定管理者の指定（施設ごと）",
+          description:
+            "延岡市議会で議決された指定管理者の指定の議案を施設ごとに整理しています。団体名は会議録の市長の提案理由説明で確認できたものだけを掲載し、監査報告書での記載も併記しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "指定管理者の指定" }],
+        },
+        options,
+      );
+
     case "/audits":
       return makeResult(
         {

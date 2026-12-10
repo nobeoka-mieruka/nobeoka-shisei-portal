@@ -3,8 +3,8 @@
  "note": "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
  "totals": {
   "sources": 27,
-  "searchableSources": 23,
-  "searchIndexEntries": 3314
+  "searchableSources": 24,
+  "searchIndexEntries": 3381
  },
  "sources": [
   {
@@ -128,6 +128,14 @@
    "level": "サイト内検索・監査結果の一覧で検索可（決算審査意見書は書誌情報のみ）"
   },
   {
+   "id": "designated",
+   "label": "指定管理者（指定の議案・施設ごと）",
+   "records": 95,
+   "indexed": 66,
+   "search": "/designated-managers",
+   "level": "サイト内検索・施設ごとの一覧で検索可（団体名は会議録で確認できたものだけ）"
+  },
+  {
    "id": "companies",
    "label": "企業",
    "records": 18,
@@ -182,14 +190,6 @@
    "indexed": 39,
    "search": "/search",
    "level": "検索可"
-  },
-  {
-   "id": "designated",
-   "label": "指定管理",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
   },
   {
    "id": "subsidies",

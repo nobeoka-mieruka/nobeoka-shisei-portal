@@ -2783,6 +2783,7 @@ export type SearchEntryType =
   | "session"
   | "bid"
   | "audit"
+  | "designated"
   | "page";
 
 /**

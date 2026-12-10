@@ -407,6 +407,7 @@ export const SEARCH_TYPE_LABELS: Record<SearchEntryType, string> = {
   session: "会期・会議録",
   bid: "入札結果",
   audit: "監査結果",
+  designated: "指定管理者",
   page: "ページ",
 };
 
