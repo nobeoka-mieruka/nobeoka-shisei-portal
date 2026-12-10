@@ -475,4 +475,30 @@ export default defineConfig({
     memberSpeechDetailPlugin(),
     billDetailPlugin(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        /**
+         * 2026-12-10：React・React Router（全ページ共通のライブラリ）を独立したチャンクへ分ける。
+         *
+         * vite 8.4（rolldown 1.4）からは、エントリが静的importする共通チャンクをエントリへ統合する
+         * 最適化（experimental.chunkOptimization.mergeCommonChunks）が以前より広く効くようになり、
+         * 従来は index・usePageTitle・react-router・jsx-runtime の4つに分かれていた初期ロードのJSが
+         * 1つ（gzip 143KB）にまとまった。合計量は変わらないが、1ファイルが大きいと
+         * scripts/check-bundle-size.mjs の「最大チャンク」基準を超え、アプリのコードを1行直すだけで
+         * ライブラリ部分を含む全体を再ダウンロードさせることになる。
+         * ライブラリはアプリのコードより更新頻度が低いため、明示的に分けてキャッシュを効かせる。
+         * SSRビルド（scripts/prerender.mjs）ではnode_modulesが外部扱いのため、このグループは何も捕まえない。
+         */
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
 })
