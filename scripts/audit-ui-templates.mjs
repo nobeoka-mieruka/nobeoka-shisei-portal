@@ -50,7 +50,8 @@ mkdirSync("reports/ui-audit", { recursive: true });
 const results = existsSync(CHECKPOINT) ? JSON.parse(readFileSync(CHECKPOINT, "utf8")) : [];
 const doneTemplates = new Set(results.map((r) => r.template));
 if (doneTemplates.size) console.log(`途中から再開：${doneTemplates.size}テンプレート済み`);
-const browser = await chromium.launch({ channel: "chrome", headless: true });
+// --browser=chromium：GitHub Actions など、Chrome が入っていない環境では Playwright の Chromium を使う
+const browser = await chromium.launch(opt.browser === "chromium" ? { headless: true } : { channel: "chrome", headless: true });
 let stoppedForMemory = null;
 for (const [key, path] of templates) {
   if (doneTemplates.has(key)) continue;
