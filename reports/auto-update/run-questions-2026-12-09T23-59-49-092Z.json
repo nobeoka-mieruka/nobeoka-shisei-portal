@@ -1,0 +1,398 @@
+{
+  "target": "questions",
+  "startedAt": "2026-12-09T23:59:49.092Z",
+  "finishedAt": "2026-12-09T23:59:52.478Z",
+  "dryRun": true,
+  "watchedSource": "https://www.city.nobeoka.miyazaki.jp/site/gikai/1416.html",
+  "baseScriptExitCode": 0,
+  "overallLevel": "GREEN",
+  "summary": {
+    "detected": 43,
+    "green": 16,
+    "yellow": 0,
+    "red": 0,
+    "error": 0
+  },
+  "entries": [
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29982.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "20c62263e5da81ae068c25eaad9f251cbc44917f393ac7a2c1db20cde25a6dd7",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29983.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "acc7b06c9960e77487540775241e119a5b29c67f1fde41cc33bb011a06938ed7",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29984.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "d72917387b07d8cf30e64af4fb1c4d0afdf18f7e734b2f27c3f41cc79012306e",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29985.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "e6c4398339fc41ddd0bed3ba37c5d08108ad4e3c6d199349c41fbe93a1a5225c",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29986.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "10ef418dc65269f253ecfd437f644145b97a1a15d64fedb7e92a405e288709a4",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29987.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "5a0d10b8d4c2e5da5de4fb83f266960142e039c8626e835f6d6396ac3253282e",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29988.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "9aa7eabd91284139a3d6af389fafc75c3770d5a4a3402578e5c2cd8285536754",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29989.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "988d21247a6e88354a41e05456180b85e19c37016d8723f769869ddc28159d08",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29990.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "0dd899194fc21dd159a0cf50d56e4d8820dcda253ff4ec64965d0bc3f92d4f49",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29991.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "76d21758ccd22bc5281a4c05b5db2d3dfc30741275282dcd5a011cfebc9f0d67",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29992.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "a32846a31fc306e05b2519311a5957894505dd4baf0df0315cf09551829cddee",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29993.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "de72edadc7b69e7556e58fbaf0d072ab42ff0313d4ff5db50dae79f68d86c3bc",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29994.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "613256f5f58d99d9099d1316bf501e58b0163beff712709bd6ca792268b9c9e5",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29995.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "554618b9252f4e2a7684d336c2cb24c3eb29ac3cd6f20e7f3dcf5c8d3b95dc37",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29996.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "fef96b6202038e7f6d67c651ac2d2d86685686593d9a514bec67b2904fc956ad",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29997.pdf",
+      "sourceType": "一般質問（総括質疑及び一般質問）通告書PDF（延岡市議会公式）",
+      "sessionId": "2026-12",
+      "outcome": "unchanged",
+      "lastCheckedAt": "2026-12-09T23:59:49.092Z",
+      "httpStatus": null,
+      "contentHash": "c1186fca5615db9615fb8ac688206659ddd7c066055fa1617e7d8df93ee7d39e",
+      "parserVersion": "sync-council-data.mjs(question-notice)@2026-08+update-questions.mjs@2026-08-cross-check-v1",
+      "extractionStatus": "not_reextracted（既存fileHashによる差分照合のみ。公式サーバー負荷対策のため再取得していない）",
+      "validationStatus": "schema_valid",
+      "validationErrors": [],
+      "level": "GREEN",
+      "reason": "既知資料・変更なし（機械的に確定）"
+    }
+  ],
+  "excludedResolvedEntries": [
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27613.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27614.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27615.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27617.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27618.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27619.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27620.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27621.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27622.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27623.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27624.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27625.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27626.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/27627.pdf",
+      "sessionId": "2026-06",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28849.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28850.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28851.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28852.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28853.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28854.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28855.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28856.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28857.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28858.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28859.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28860.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    },
+    {
+      "sourceUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/28861.pdf",
+      "sessionId": "2026-09",
+      "status": "removed-confirmed"
+    }
+  ],
+  "circuitBreakerTripped": false,
+  "circuitBreakerReason": null,
+  "note": "dryRun=trueのため、本番データ（src/data/generalQuestions.json・src/data/councilSpeechSummaries.json・src/data/councilWatchedDocuments.json等）への書き込みは一切行っていない。GREEN判定であっても、このレポート自体が自動で本番反映を行うことはない（別途、明示的な本番実行コマンドと人間の承認、およびAUTO_APPLY_GREENフラグの有効化が必要）。 新規に検出した質問通告書は、常に「予定質問（generalQuestions.json）」の追加候補としてのみ扱っており、会議録確認済み（councilSpeechSummaries.json）への昇格は本Updaterでは一切行わない。会議録本文の解釈・質問項目の抽出・答弁の紐付けはAI推定であり、対象外（GREENにはしない）。 取得不能として確定済み（removed-confirmed）の質問通告書27件は判定対象外とした（excludedResolvedEntriesに記録。台帳上の記録は削除していない）。"
+}
