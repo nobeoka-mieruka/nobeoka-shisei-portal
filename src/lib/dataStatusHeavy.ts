@@ -21,6 +21,12 @@ import { getPeopleDataStatus } from "./people";
 import archiveFiscalYearsData from "../data/archiveFiscalYears.json";
 import politicalFundReportsData from "../data/politicalFundReports.json";
 import { kohoOcrSearchIndex } from "./kohoSearch";
+import politicalFundTransactionsData from "../data/politicalFundTransactions.json";
+import type { PoliticalFundTransactionsFile } from "../types/politicalFundTransactions";
+import { buildPoliticalFundMatrix } from "./politicalFundMatrix";
+import { politicalFundDataset } from "./politicalFundProfile";
+import { politicalFundPoliticians, POLITICIAN_ROLE_LABELS } from "./politicalFundPoliticians";
+import { isKnownBrokenSourceLink } from "./brokenSourceLinks";
 import type { ArchiveFiscalYear } from "../types/historicalArchive";
 import {
   hasBudgetData,
@@ -66,6 +72,13 @@ export function computeDataStatusHeavy() {
   const countWithCompleteMetric = (key: string) =>
     activityEntries.filter((e) => metricByKey(e.metrics, key)?.dataStatus === "complete").length;
   return {
+    // TASK-263：人物×政治団体×年分の収録マトリクス（12区分）
+    politicalFundMatrix: buildPoliticalFundMatrix({
+      persons: politicalFundPoliticians.map((p) => ({ id: p.id, name: p.name, role: POLITICIAN_ROLE_LABELS[p.role], profileHref: p.profileHref })),
+      ds: politicalFundDataset,
+      file: politicalFundTransactionsData as unknown as PoliticalFundTransactionsFile,
+      isBrokenUrl: (url) => isKnownBrokenSourceLink(url),
+    }),
     // 政治資金の収録状況の表（src/lib/politicalFundCoverage.ts）が使う項目だけ
     politicalFundReportsSlim: (politicalFundReportsData as unknown as Record<string, unknown>[]).map((r) => ({
       id: r.id,
