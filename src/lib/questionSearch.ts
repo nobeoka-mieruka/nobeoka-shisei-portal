@@ -51,11 +51,15 @@ export function searchUnderstoodQuery(
     results = list.map((h) => h.result);
     relaxed = results.length > 0;
   }
-  if (u.fromYear !== null || u.toYear !== null)
-    results = results.filter((r) => {
+  if (u.fromYear !== null || u.toYear !== null) {
+    const inYear = results.filter((r) => {
       const years = [r.entry.fiscalYear, r.entry.date ? Number(r.entry.date.slice(0, 4)) : null].filter((y): y is number => typeof y === "number" && !Number.isNaN(y));
       if (years.length === 0) return true;
       return years.some((y) => (u.fromYear === null || y >= u.fromYear) && (u.toYear === null || y <= u.toYear));
     });
+    // 年が件名の一部だった場合（例：「令和7年度〇〇工事」を令和8年度に入札）に0件にしない。年で絞らずに表示し、その旨を示す
+    if (inYear.length === 0 && results.length > 0) relaxed = true;
+    else results = inYear;
+  }
   return { results, relaxed };
 }
