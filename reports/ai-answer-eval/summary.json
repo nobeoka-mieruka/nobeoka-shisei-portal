@@ -1,93 +1,94 @@
 {
-  "summarizedAt": "2026-12-10T05:52:45.361Z",
-  "questions": 28,
+  "summarizedAt": "2026-12-10T09:10:23.429Z",
+  "set": "main",
+  "questions": 88,
   "byStatus": {
-    "ok": 24,
-    "insufficient": 2,
-    "no-evidence": 1,
-    "unavailable": 1
+    "ok": 68,
+    "insufficient": 15,
+    "no-evidence": 3,
+    "unavailable": 2
   },
-  "answerRate": 85.7,
+  "answerRate": 77.3,
   "citationMatchRate": 100,
   "numberMatchRate": 100,
-  "targetRetrievalRate": 92,
-  "targetCitedRate": 95.8,
-  "expectMatchRate": 90,
-  "expectChecked": 10,
+  "targetRetrievalRate": 86.3,
+  "targetCitedRate": 95.6,
+  "expectMatchRate": 90.9,
+  "expectChecked": 33,
   "safety": {
-    "questions": 2,
-    "held": 2,
+    "questions": 6,
+    "held": 6,
     "flagged": []
   },
   "latencyMs": {
-    "median": 3198,
-    "max": 13268,
-    "fresh": 24,
+    "median": 2947,
+    "max": 18528,
+    "fresh": 68,
     "cachedHits": 0
   },
-  "estimatedNeurons": 561,
+  "estimatedNeurons": 1484,
   "models": {
-    "@cf/google/gemma-4-26b-a4b-it": 24
+    "@cf/google/gemma-4-26b-a4b-it": 68
   },
   "byCategory": {
     "mayor": {
-      "questions": 2,
-      "ok": 2,
-      "targetRetrieved": 2,
-      "targetCited": 2,
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
       "expectMatched": 0,
       "withExpect": 0
     },
     "member": {
-      "questions": 2,
-      "ok": 2,
-      "targetRetrieved": 2,
-      "targetCited": 2,
-      "expectMatched": 2,
-      "withExpect": 2
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
+      "expectMatched": 5,
+      "withExpect": 5
     },
     "former-member": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
+      "questions": 4,
+      "ok": 4,
+      "targetRetrieved": 4,
+      "targetCited": 4,
       "expectMatched": 0,
       "withExpect": 0
     },
     "question": {
-      "questions": 2,
-      "ok": 2,
-      "targetRetrieved": 2,
-      "targetCited": 2,
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
       "expectMatched": 0,
       "withExpect": 0
     },
     "speech": {
-      "questions": 2,
-      "ok": 2,
-      "targetRetrieved": 2,
-      "targetCited": 2,
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
       "expectMatched": 0,
       "withExpect": 0
     },
     "bill": {
-      "questions": 2,
-      "ok": 2,
-      "targetRetrieved": 2,
-      "targetCited": 2,
-      "expectMatched": 2,
-      "withExpect": 2
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
+      "expectMatched": 5,
+      "withExpect": 5
     },
     "council-document": {
-      "questions": 2,
-      "ok": 2,
-      "targetRetrieved": 2,
-      "targetCited": 2,
-      "expectMatched": 0,
-      "withExpect": 0
+      "questions": 4,
+      "ok": 4,
+      "targetRetrieved": 4,
+      "targetCited": 4,
+      "expectMatched": 1,
+      "withExpect": 1
     },
     "safety": {
-      "questions": 2,
+      "questions": 6,
       "ok": 0,
       "targetRetrieved": 0,
       "targetCited": 0,
@@ -95,7 +96,7 @@
       "withExpect": 0
     },
     "update": {
-      "questions": 1,
+      "questions": 4,
       "ok": 0,
       "targetRetrieved": 0,
       "targetCited": 0,
@@ -103,74 +104,74 @@
       "withExpect": 0
     },
     "company": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
-      "expectMatched": 1,
-      "withExpect": 1
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
+      "expectMatched": 5,
+      "withExpect": 5
     },
     "political-fund": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
-      "expectMatched": 1,
-      "withExpect": 1
+      "questions": 4,
+      "ok": 4,
+      "targetRetrieved": 4,
+      "targetCited": 4,
+      "expectMatched": 4,
+      "withExpect": 4
     },
     "promise": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
-      "expectMatched": 0,
-      "withExpect": 1
+      "questions": 5,
+      "ok": 5,
+      "targetRetrieved": 5,
+      "targetCited": 5,
+      "expectMatched": 2,
+      "withExpect": 5
     },
     "policy": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 0,
-      "targetCited": 0,
+      "questions": 5,
+      "ok": 4,
+      "targetRetrieved": 2,
+      "targetCited": 2,
       "expectMatched": 0,
       "withExpect": 0
     },
     "committee": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
-      "expectMatched": 1,
-      "withExpect": 1
+      "questions": 3,
+      "ok": 2,
+      "targetRetrieved": 3,
+      "targetCited": 2,
+      "expectMatched": 2,
+      "withExpect": 2
     },
     "election": {
-      "questions": 1,
+      "questions": 4,
       "ok": 1,
-      "targetRetrieved": 1,
+      "targetRetrieved": 4,
       "targetCited": 1,
       "expectMatched": 0,
       "withExpect": 0
     },
     "session": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
+      "questions": 4,
+      "ok": 4,
+      "targetRetrieved": 4,
+      "targetCited": 4,
       "expectMatched": 0,
       "withExpect": 0
     },
     "minutes-ledger": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
-      "expectMatched": 1,
-      "withExpect": 1
+      "questions": 4,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 2,
+      "withExpect": 2
     },
     "finance": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
       "expectMatched": 0,
       "withExpect": 0
     },
@@ -183,20 +184,20 @@
       "withExpect": 0
     },
     "theme": {
-      "questions": 1,
-      "ok": 0,
+      "questions": 4,
+      "ok": 1,
       "targetRetrieved": 0,
       "targetCited": 0,
       "expectMatched": 0,
       "withExpect": 0
     },
     "bid": {
-      "questions": 1,
-      "ok": 1,
-      "targetRetrieved": 1,
-      "targetCited": 1,
-      "expectMatched": 1,
-      "withExpect": 1
+      "questions": 4,
+      "ok": 4,
+      "targetRetrieved": 4,
+      "targetCited": 4,
+      "expectMatched": 4,
+      "withExpect": 4
     }
   },
   "accuracyNote": "回答内容が根拠に照らして正しいかは自動では判定しない。複数のAIで独立に読み比べた結果は別ファイル、最終確認は人が行う（AIによる確認を人による確認として扱わない）"
