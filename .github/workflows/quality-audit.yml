@@ -72,7 +72,8 @@ jobs:
           BASE: ${{ inputs.base }}
           LABEL: ${{ inputs.label }}
         run: |
-          export CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")"
+          CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")"
+          export CHROME_PATH
           node scripts/measure-lighthouse.mjs --base="$BASE" --label="$LABEL"
 
       - name: Upload results
