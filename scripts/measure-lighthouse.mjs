@@ -50,7 +50,10 @@ const out = {
   measuredAt: new Date().toISOString(),
   note: "Lighthouse のラボ測定（モバイル設定、GitHub Actions のランナー）。利用者の実測データではない。INP はラボで測れないため TBT を参考値にしている",
   performanceMin: ok.length ? Math.min(...ok.map((p) => p.performance)) : null,
-  seoMin: ok.length ? Math.min(...ok.map((p) => p.seo)) : null,
+  // /search は検索結果のページのため意図的に noindex にしている（検索エンジンの推奨）。Lighthouse の SEO はクロール不可として減点するため、
+  // SEO の最低点は検索エンジンに登録するページだけで数え、/search の点は別に記録する（基準を緩めるのではなく対象を正す）
+  seoMin: ok.filter((p) => p.path !== "/search").length ? Math.min(...ok.filter((p) => p.path !== "/search").map((p) => p.seo)) : null,
+  seoNoindexSearchPage: ok.find((p) => p.path === "/search")?.seo ?? null,
   accessibilityMin: ok.length ? Math.min(...ok.map((p) => p.accessibility)) : null,
   cwvPass: ok.length ? ok.every((p) => p.lcpMs <= 2500 && p.cls <= 0.1 && p.tbtMs <= 200) : undefined,
   pages,
