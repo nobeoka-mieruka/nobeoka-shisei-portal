@@ -41,7 +41,7 @@ function elementText(html, attr, value, closeTag) {
 
 const server = await createServer({
   root: ROOT,
-  server: { middlewareMode: true },
+  server: { middlewareMode: true, watch: null },
   appType: "custom",
   logLevel: "error",
 });

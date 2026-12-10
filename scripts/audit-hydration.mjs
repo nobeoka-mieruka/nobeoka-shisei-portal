@@ -72,6 +72,13 @@ const timelinePersonId =
     ?.relatedPersonIds[0] ?? mayorIds[0];
 const billFiscalYear = billVotes[0]?.fiscalYear ?? "";
 const peopleFactionId = members[0]?.factionId ?? "";
+const speechSummaries = readJson("src/data/councilSpeechSummaries.json").members;
+const speechDetailPaths = [members[0]?.id, "fm01"]
+  .map((id) => {
+    const sp = speechSummaries.find((r) => r.memberId === id)?.speeches.find((x) => x.isPublished);
+    return sp ? `/members/${id}/questions/${sp.id}/` : null;
+  })
+  .filter(Boolean);
 
 /** 議会文書アーカイブ（条例・請願・陳情）の絞り込みクエリを、実データから組み立てる。 */
 function archiveDocQueries(documentType) {
@@ -146,6 +153,8 @@ const TARGETS = [
   { path: "/finance/funds/", queries: [""] },
   { path: "/finance/debt/", queries: [""] },
   { path: "/data-status/", queries: [""] },
+  // TASK-272：一般質問・質疑の詳細は議員別の仮想モジュールを use() で読み込む（現職・元職の各1件）。
+  ...speechDetailPaths.map((path) => ({ path, queries: [""] })),
 ];
 
 /**

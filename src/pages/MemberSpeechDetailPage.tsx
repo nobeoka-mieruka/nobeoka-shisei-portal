@@ -1,40 +1,33 @@
+import { use } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import membersData from "../data/members.json";
-import formerMembersData from "../data/formerMembers.json";
-import archiveMemberProfilesData from "../data/archiveMemberProfiles.json";
-import councilSessionsData from "../data/councilSessions.json";
-import councilSpeechSummariesData from "../data/councilSpeechSummaries.json";
-import type { CouncilMember, CouncilSession, CouncilSpeechSummaryData, FormerMember } from "../types";
-import type { ArchiveMemberProfile } from "../types/historicalArchive";
+import memberSpeechDetailLoaders from "virtual:member-speech-detail-loaders";
+import type { MemberSpeechDetailData } from "../lib/memberSpeechDetailData";
 import { BackLink } from "../components/BackLink";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { SpeechSummaryStatusBadge } from "../components/council/SpeechSummaryStatusBadge";
-import {
-  archiveCoverageRangeLabel,
-  councilSpeechCoverage,
-  findMemberOrFormerLink,
-  findPublishedSpeech,
-  isArchiveSpeech,
-} from "../lib/councilSpeeches";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { formatJapaneseDate } from "../config/site";
 import { getSeoForPath } from "../lib/seoDetail";
 import { RelatedRecords } from "../components/RelatedRecords";
 import { relatedLinksForSpeech } from "../lib/relatedRecords";
 
-const members = membersData as CouncilMember[];
-const formerMembers = formerMembersData as FormerMember[];
-const archiveMemberProfiles = archiveMemberProfilesData as ArchiveMemberProfile[];
-const councilSessions = councilSessionsData as CouncilSession[];
-const speechSummaryData = councilSpeechSummariesData as CouncilSpeechSummaryData;
-
-// Phase219：収録範囲の説明を固定文字列で持たず、実データ（councilSpeechSummaries.json／
-// councilSessions.json）から組み立てる。旧任期以前のアーカイブ質問ページに、現任期専用の
-// 「収録対象は令和5年5月15日以降」という説明が出て、表示している記録と矛盾していたため。
-const archiveRangeLabel = archiveCoverageRangeLabel(councilSpeechCoverage(speechSummaryData.members, councilSessions));
+// TASK-272：議員ごとの公開済み質問・質疑はビルド時に抽出済み（councilSpeechSummaries.json をこのページで読み込まない）。
+// use() に同じ Promise を渡し続けるため、議員IDごとに保持する。プリレンダリングでは読み込み完了まで待つ。
+// Phase219：収録範囲の説明（archiveRangeLabel）は、従来どおり実データから組み立てた値をビルド時に埋め込む。
+const detailCache = new Map<string, Promise<MemberSpeechDetailData | null>>();
+const NO_DETAIL: Promise<MemberSpeechDetailData | null> = Promise.resolve(null);
+function loadMemberSpeechDetail(memberId: string | undefined): Promise<MemberSpeechDetailData | null> {
+  if (!memberId || !Object.prototype.hasOwnProperty.call(memberSpeechDetailLoaders, memberId)) return NO_DETAIL;
+  let p = detailCache.get(memberId);
+  if (!p) {
+    p = memberSpeechDetailLoaders[memberId]().then((m) => m.default);
+    detailCache.set(memberId, p);
+  }
+  return p;
+}
 
 const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -61,13 +54,16 @@ function exchangeSpeakerLabel(
 export function MemberSpeechDetailPage() {
   const { memberId, speechId } = useParams<{ memberId: string; speechId: string }>();
   const location = useLocation();
-  const member = findMemberOrFormerLink(memberId, members, formerMembers, archiveMemberProfiles);
-  const speech = member && speechId ? findPublishedSpeech(speechSummaryData, member.id, speechId) : undefined;
+  const detail = use(loadMemberSpeechDetail(memberId));
+  const member = detail?.member;
+  const entry = detail && speechId && Object.prototype.hasOwnProperty.call(detail.speeches, speechId) ? detail.speeches[speechId] : undefined;
+  const speech = entry?.speech;
+  const archiveRangeLabel = detail?.archiveRangeLabel ?? null;
   const seo = getSeoForPath(location.pathname);
 
   usePageTitle(seo);
 
-  if (!member || !speech) {
+  if (!member || !speech || !entry) {
     return (
       <div className="space-y-4 px-4 py-4 sm:px-6">
         <BackLink to={member ? member.href : "/"} label={member ? `${member.name}議員のページに戻る` : "トップに戻る"} />
@@ -78,7 +74,6 @@ export function MemberSpeechDetailPage() {
     );
   }
 
-  const session = councilSessions.find((s) => s.id === speech.sessionId);
 
   return (
     <div className="space-y-4 px-4 py-4 sm:px-6">
@@ -104,7 +99,7 @@ export function MemberSpeechDetailPage() {
           {member.name}議員の{speech.speechType}
         </h1>
         <p className="mt-2 text-sm text-on-primary-container/80">
-          {session?.title ?? speech.sessionId}
+          {entry.sessionTitle ?? speech.sessionId}
           {speech.date && `／${formatJapaneseDate(speech.date)}`}
           {speech.meetingNumber && `／${speech.meetingNumber}`}
         </p>
@@ -112,7 +107,7 @@ export function MemberSpeechDetailPage() {
 
       <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
         掲載している質問・答弁の要約は、延岡市議会が公開する公式会議録を基にAIで作成し、確認状況を表示しています。原文のすべての文脈や表現を再現するものではありません。正式な発言内容は公式会議録をご確認ください。
-        {isArchiveSpeech(speech)
+        {entry.isArchive
           ? `この記録は、現在の議員任期（最初の本会議は令和5年5月15日、令和5年第1回臨時会）より前に開催された本会議のものです。旧任期以前の一般質問・質疑は、公式会議録で内容を確認できた分をアーカイブとして収録しています${archiveRangeLabel ? `（現在の収録範囲：${archiveRangeLabel}）` : ""}。`
           : "収録対象は、令和5年5月15日（令和5年第1回臨時会、現在の議員任期における最初の本会議）以降に開催された本会議です。"}
       </p>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, lazy, Suspense } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useInitialSearchParams } from "../hooks/useHydratedSearchParams";
 import type { SearchEntryType, SearchIndexEntry } from "../types";
@@ -24,6 +24,10 @@ import {
   type SearchSortKey,
 } from "../lib/search";
 import { trackEvent } from "../lib/analytics";
+import type { PersonRef, UnderstoodQuery } from "../lib/queryUnderstanding";
+// 質問の読み取りと集計の欄は、質問文が入力されたときだけ読み込む（初回表示の共通チャンクを増やさない）
+const QuestionReadingPanel = lazy(() => import("../components/search/QuestionReadingPanel").then((m) => ({ default: m.QuestionReadingPanel })));
+import { SearchCoverageNote } from "../components/search/SearchCoverageNote";
 
 const typeLabels = SEARCH_TYPE_LABELS;
 
@@ -173,10 +177,52 @@ export function SearchPage() {
   // 索引は /search を開いたときだけ読み込む（トップページ等のJSには含めない）。
   const { entries: searchIndex, status: indexStatus, bodiesLoaded } = useSearchIndex();
 
-  const allResults: SearchResult[] = useMemo(
-    () => searchEntries(searchIndex, query, { includeAi }),
-    [searchIndex, query, includeAi],
+  // 自然な日本語の質問を、検索の条件に読み替える（規則による読み取り。?literal=1 のときは読み替えない）
+  const literal = searchParams.get("literal") === "1";
+  const persons: PersonRef[] = useMemo(
+    () =>
+      searchIndex
+        .filter((e) => e.type === "member" || e.type === "former-member" || e.type === "mayor")
+        .map((e) => ({ id: (e.sourceId ?? e.id).replace(/^archive-/, ""), name: e.title, url: e.url, kind: e.type as PersonRef["kind"] })),
+    [searchIndex],
   );
+  const [understood, setUnderstood] = useState<UnderstoodQuery | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    // 空白を含む短い入力は質問文として扱わないため、読み取りの処理を読み込まない
+    if (literal || query.trim().length < 8 || /s/.test(query.trim())) {
+      setUnderstood(null);
+      return;
+    }
+    import("../lib/queryUnderstanding").then((m) => {
+      if (!cancelled) setUnderstood(m.understandQuery(query, persons, new Date().getFullYear()));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [literal, query, persons]);
+  const effectiveQuery = useMemo(() => {
+    if (!understood?.isQuestion) return query;
+    const parts = [understood.keywords, ...understood.persons.map((p) => p.name)].filter(Boolean);
+    if (understood.billNumber && !understood.keywords) parts.push(understood.billNumber);
+    return parts.join(" ") || query;
+  }, [understood, query]);
+  const personName = useMemo(() => {
+    const m = new Map(persons.map((p) => [p.id, { name: p.name.replace(/（[^）]*）/g, ""), url: p.url }]));
+    return (id: string) => m.get(id) ?? null;
+  }, [persons]);
+
+  const allResults: SearchResult[] = useMemo(() => {
+    const rs = searchEntries(searchIndex, effectiveQuery, { includeAi });
+    const u = understood;
+    if (!u?.isQuestion || (u.fromYear === null && u.toYear === null)) return rs;
+    // 読み取った年・期間で絞る（年の分からない記録は残す）
+    return rs.filter((r) => {
+      const y = r.entry.fiscalYear ?? (r.entry.date ? Number(r.entry.date.slice(0, 4)) : null);
+      if (y === null || y === undefined) return true;
+      return (u.fromYear === null || y >= u.fromYear) && (u.toYear === null || y <= u.toYear);
+    });
+  }, [searchIndex, effectiveQuery, includeAi, understood]);
 
   const countsByType = useMemo(() => {
     const counts = new Map<SearchEntryType, number>();
@@ -424,6 +470,23 @@ export function SearchPage() {
           <p className="text-sm text-on-surface-variant">
             キーワードを入力してください。議員名（漢字・ふりがな）、議案名、テーマなどで検索できます。
           </p>
+        </div>
+      )}
+
+      {!hasQuery && <SearchCoverageNote />}
+
+      {hasQuery && understood?.isQuestion && (
+        <div className="mt-4">
+          <Suspense fallback={null}>
+          <QuestionReadingPanel
+            understood={understood}
+            results={allResults}
+            personName={personName}
+            formatJapaneseDate={formatJapaneseDate}
+            bodiesLoaded={bodiesLoaded}
+            literalHref={`/search?q=${encodeURIComponent(query)}&literal=1`}
+          />
+          </Suspense>
         </div>
       )}
 

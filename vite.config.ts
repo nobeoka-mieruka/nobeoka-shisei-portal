@@ -134,6 +134,72 @@ export function questionsArchivePlugin(): Plugin {
  * 議員ごとに表示に必要なデータだけを算出して `virtual:member-detail:<id>` に分け、
  * `virtual:member-detail-loaders` が id → 動的import の対応表を持つ（ページは開いた議員の分だけ読み込む）。
  */
+/**
+ * TASK-272：プロフィールページの政治資金セクション用の、政治家ID → 本人分の政治資金データ（src/lib/politicalFundProfileData.ts）。
+ * 収支報告書の全件（約600KB）をプロフィールページへ送らない。
+ */
+export function politicalFundProfilePlugin(): Plugin {
+  type M = { politicalFundProfileIds(): string[]; buildPoliticalFundProfileDataset(id: string): unknown }
+  const prefix = 'virtual:political-fund-profile:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-political-fund-profile',
+    sourceFile: 'src/lib/politicalFundProfileData.ts',
+    match: (id) =>
+      id === 'virtual:political-fund-profile-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .politicalFundProfileIds()
+          .map((pid) => `  ${JSON.stringify(pid)}: () => import(${JSON.stringify(prefix + pid)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildPoliticalFundProfileDataset(key))}`
+    },
+  })
+}
+
+/**
+ * TASK-272：議会活動の一覧（/council-activity）の表示データ（src/lib/councilActivityPageData.ts）。
+ * 会議録の要約・議案の賛否の全件（合わせて約8MB）を一覧ページへ送らない。比較用の活動記録は議員ごとに分ける。
+ */
+export function councilActivityPagePlugin(): Plugin {
+  type M = { buildCouncilActivityPageData(): unknown; councilActivityRecordIds(): string[]; buildCouncilActivityRecord(id: string): unknown }
+  const recordPrefix = 'virtual:council-activity-record:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-council-activity-page',
+    sourceFile: 'src/lib/councilActivityPageData.ts',
+    match: (id) =>
+      id === 'virtual:council-activity-page'
+        ? 'page'
+        : id === 'virtual:council-activity-record-loaders'
+          ? 'loaders'
+          : id.startsWith(recordPrefix)
+            ? 'record:' + id.slice(recordPrefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === 'page') return `export default ${JSON.stringify(m.buildCouncilActivityPageData())}`
+      if (key === 'loaders') {
+        const entries = m
+          .councilActivityRecordIds()
+          .map((id) => `  ${JSON.stringify(id)}: () => import(${JSON.stringify(recordPrefix + id)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildCouncilActivityRecord(key.slice('record:'.length)))}`
+    },
+  })
+}
+
+/** TASK-272：市長のページの「市長提出議案」欄（src/lib/mayorSubmittedBillsSummary.ts）。議案の賛否の全件を送らない。 */
+export function mayorSubmittedBillsPlugin(): Plugin {
+  type M = { buildMayorSubmittedBillsSummary(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-mayor-submitted-bills',
+    sourceFile: 'src/lib/mayorSubmittedBillsSummary.ts',
+    match: (id) => (id === 'virtual:mayor-submitted-bills' ? 'summary' : undefined),
+    render: (m) => 'export default ' + JSON.stringify(m.buildMayorSubmittedBillsSummary()),
+  })
+}
+
 export function memberDetailPlugin(): Plugin {
   type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
   const prefix = 'virtual:member-detail:'
@@ -228,6 +294,53 @@ export function themeSpeechesPlugin(): Plugin {
 }
 
 /**
+ * TASK-272：一般質問・質疑の詳細（/members/:memberId/questions/:speechId）の議員別データ（src/lib/memberSpeechDetailData.ts）。
+ * 議員ごとに公開済みの質問・質疑だけを `virtual:member-speech-detail:<id>` に分け、
+ * `virtual:member-speech-detail-loaders` が id → 動的import の対応表を持つ。
+ */
+export function memberSpeechDetailPlugin(): Plugin {
+  type M = { memberSpeechDetailIds(): string[]; buildMemberSpeechDetail(id: string): unknown }
+  const prefix = 'virtual:member-speech-detail:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-member-speech-detail',
+    sourceFile: 'src/lib/memberSpeechDetailData.ts',
+    match: (id) =>
+      id === 'virtual:member-speech-detail-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .memberSpeechDetailIds()
+          .map((memberId) => `  ${JSON.stringify(memberId)}: () => import(${JSON.stringify(prefix + memberId)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildMemberSpeechDetail(key))}`
+    },
+  })
+}
+
+/**
+ * TASK-272：議案詳細（/bills/votes/:id）の会期別データ（src/lib/billDetailData.ts）。
+ * 会期ごとに、その会期の議案と関連情報だけを `virtual:bill-detail:<sessionId>` に分け、
+ * `virtual:bill-detail-loaders` が会期ID → 動的import の対応表を持つ。議案データ全体をブラウザへ送らない。
+ */
+export function billDetailPlugin(): Plugin {
+  type M = { billDetailSessionIds(): string[]; buildBillDetailSession(id: string): unknown }
+  const prefix = 'virtual:bill-detail:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-bill-detail',
+    sourceFile: 'src/lib/billDetailData.ts',
+    match: (id) => (id === 'virtual:bill-detail-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined),
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m.billDetailSessionIds().map((sid) => `  ${JSON.stringify(sid)}: () => import(${JSON.stringify(prefix + sid)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildBillDetailSession(key))}`
+    },
+  })
+}
+
+/**
  * TASK-265・266：企業プロフィール（src/lib/companyProfileData.ts）。
  * 企業ごとの集計結果だけを `virtual:company-profile:<id>` に分け、`virtual:company-profile-loaders` が
  * id → 動的import の対応表を持つ。一覧（/companies）は `virtual:company-list`。明細JSON全体をブラウザへ送らない。
@@ -292,11 +405,16 @@ export default defineConfig({
     homeSummaryPlugin(),
     questionsArchivePlugin(),
     memberDetailPlugin(),
+    politicalFundProfilePlugin(),
+    councilActivityPagePlugin(),
+    mayorSubmittedBillsPlugin(),
     companyProfilePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
     executiveAnswersPlugin(),
     formerMemberSpeechCountsPlugin(),
+    memberSpeechDetailPlugin(),
+    billDetailPlugin(),
   ],
 })

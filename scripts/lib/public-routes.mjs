@@ -106,6 +106,7 @@ export const STATIC_INDEXABLE_PAGES = [
   "/political-funds/search",
   "/companies",
   "/council-minutes",
+  "/council-minutes/search",
   "/committees",
   "/committees/leadership-history",
   "/history",
@@ -473,6 +474,8 @@ function staticPageLastmod(path, data) {
       return resolveLastmod(path, [], ["src/data/politicalFundTransactions.json", "src/pages/PoliticalFundSearchPage.tsx"]);
     case "/council-minutes":
       return resolveLastmod(path, [], ["src/data/minutesLedger.json", "src/pages/CouncilMinutesLedgerPage.tsx"]);
+    case "/council-minutes/search":
+      return resolveLastmod(path, [], ["public/data/minutes-index/manifest.json", "src/pages/CouncilMinutesSearchPage.tsx"]);
     case "/companies":
       return resolveLastmod(path, [data.companies.verifiedAt], ["src/data/companies.json", "src/data/politicalFundTransactions.json", "src/pages/CompaniesPage.tsx"]);
     case "/committees":
@@ -544,6 +547,9 @@ export function getIndexableRoutes() {
   }
   for (const b of billVotes) {
     urls.push({ path: `/bills/votes/${b.id}`, lastmod: resolveLastmod(`/bills/votes/${b.id}`, [b.lastVerified], ["src/data/billVotes.json"]) });
+  }
+  for (const s of readJson("src/data/minutesSessionDecisions.json").sessions) {
+    urls.push({ path: `/council-minutes/sessions/${s.id}`, lastmod: resolveLastmod(`/council-minutes/sessions/${s.id}`, [], ["src/data/minutesSessionDecisions.json"]) });
   }
   for (const s of councilSessions) {
     urls.push({

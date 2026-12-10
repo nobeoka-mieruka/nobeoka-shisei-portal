@@ -12,20 +12,11 @@ import { FilterSelect } from "../components/FilterSelect";
 import { getFaction, allFactions } from "../lib/factions";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
-import {
-  activityTargetPeriodLabel,
-  getAllCurrentMemberActivity,
-  getIndicatorCoverage,
-  getIndicatorCoverageDetail,
-  getEvidenceAvailabilitySummary,
-  get156CellMatrix,
-  metricByKey,
-  decisionSubmitterCountFor,
-  informationChannelCount,
-  getMemberActivityRecord,
-  type MemberActivityEntry,
-} from "../lib/councilActivityBarometer";
-import { sortedCommittees, committeesForMember } from "../lib/committees";
+import type { MemberActivityEntry } from "../lib/councilActivityBarometer";
+import type { CouncilActivityRecordData } from "../lib/councilActivityPageData";
+// TASK-272：一覧の表示データはビルド時に計算済み（会議録の要約・議案の賛否の全件をページへ送らない）。
+import councilActivityPage from "virtual:council-activity-page";
+import councilActivityRecordLoaders from "virtual:council-activity-record-loaders";
 import { ACTIVITY_AVAILABILITY_LABELS_JA, type ActivityRecordAvailability } from "../lib/councilActivityRecord";
 
 const linkClass =
@@ -152,38 +143,34 @@ export function CouncilActivityPage() {
 
   // 対象議員は members.json の件数をそのまま使う（人数を固定値へ書き換えない。任期交代等で
   // 人数が変わってもコード変更は不要）。
-  const allEntries = useMemo(() => getAllCurrentMemberActivity(), []);
-  const targetPeriod = useMemo(() => activityTargetPeriodLabel(), []);
-  const coverage = useMemo(() => getIndicatorCoverage(), []);
-  const coverageDetail = useMemo(() => getIndicatorCoverageDetail(), []);
-  const evidenceSummary = useMemo(() => getEvidenceAvailabilitySummary(), []);
-  const matrix = useMemo(() => get156CellMatrix(), []);
+  const { targetPeriod, coverage, coverageDetail, evidenceSummary, matrix } = councilActivityPage;
+  const allEntries: MemberActivityEntry[] = useMemo(() => councilActivityPage.rows.map((r) => r.entry), []);
   const [matrixExpanded, setMatrixExpanded] = useState(false);
 
+  // 発言数等はビルド時に計算済み（rawValue が無いのは「会議録を取得できた会期が無い」状態で、0件ではない。null のまま）。
   const allRows: BarometerRow[] = useMemo(
     () =>
-      allEntries.map((entry) => ({
-        entry,
-        // rawValue が無いのは「会議録を取得できた会期が無い」状態で、0件ではない。
-        // ?? 0 にすると、会議録の取得が途切れた瞬間に全議員が0件表示になる。
-        speechCount: metricByKey(entry.metrics, "speech")?.rawValue ?? null,
-        questionRate: metricByKey(entry.metrics, "question")?.value ?? null,
-        questionNotApplicable: metricByKey(entry.metrics, "question")?.dataStatus === "not-applicable",
-        submitterCount: decisionSubmitterCountFor(entry.member.id),
-        channelCount: informationChannelCount(entry.member),
+      councilActivityPage.rows.map((r) => ({
+        entry: r.entry,
+        speechCount: r.speechCount,
+        questionRate: r.questionRate,
+        questionNotApplicable: r.questionNotApplicable,
+        submitterCount: r.submitterCount,
+        channelCount: r.channelCount,
       })),
-    [allEntries],
+    [],
   );
+  const committeeIdsByMember = useMemo(() => new Map(councilActivityPage.rows.map((r) => [r.entry.member.id, r.committeeIds])), []);
 
   const filteredRows = useMemo(() => {
     return allRows.filter((row) => {
       const m = row.entry.member;
       if (factionFilter !== "all" && m.factionId !== factionFilter) return false;
-      if (committeeFilter !== "all" && !committeesForMember(m.id).some((c) => c.id === committeeFilter)) return false;
+      if (committeeFilter !== "all" && !(committeeIdsByMember.get(m.id) ?? []).includes(committeeFilter)) return false;
       if (nameQuery.trim() && !m.name.includes(nameQuery.trim()) && !m.nameKana.includes(nameQuery.trim())) return false;
       return true;
     });
-  }, [allRows, factionFilter, committeeFilter, nameQuery]);
+  }, [allRows, factionFilter, committeeFilter, nameQuery, committeeIdsByMember]);
 
   const sortedRows = useMemo(() => sortRows(filteredRows, sortKey, sortDir), [filteredRows, sortKey, sortDir]);
 
@@ -217,10 +204,24 @@ export function CouncilActivityPage() {
     }
   }
 
-  const compareEntries = allEntries.filter((e) => compareIds.includes(e.member.id));
+  // 比較に使う活動記録は、比較に追加した議員の分だけ読み込む（比較はブラウザでだけ表示し、プリレンダリングには含まれない）。
+  const [recordsById, setRecordsById] = useState<Record<string, CouncilActivityRecordData>>({});
+  useEffect(() => {
+    const missing = compareIds.filter((id) => !recordsById[id] && Object.prototype.hasOwnProperty.call(councilActivityRecordLoaders, id));
+    if (missing.length === 0) return;
+    let alive = true;
+    Promise.all(missing.map((id) => councilActivityRecordLoaders[id]().then((m) => [id, m.default] as const))).then((loaded) => {
+      if (alive) setRecordsById((prev) => ({ ...prev, ...Object.fromEntries(loaded) }));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [compareIds, recordsById]);
+  // 記録を読み込み終えた議員だけを並べる（読み込み中の議員を空の記録として表示しない）
+  const compareEntries = allEntries.filter((e) => compareIds.includes(e.member.id) && recordsById[e.member.id]);
   // 比較は「同じ定義の記録を横に並べる」だけにする。行＝項目、列＝議員。
   // 値そのものは各議員の記録から取るため、誰を並べても表示値は変わらない。
-  const compareRecords = compareEntries.map((e) => ({ member: e.member, record: getMemberActivityRecord(e.member) }));
+  const compareRecords = compareEntries.map((e) => ({ member: e.member, record: recordsById[e.member.id] }));
   // 件数だけを並べると在任期間の長さの影響を受けるため、算定対象の会期数を必ず併記する。
   const compareEligibleCounts = compareRecords.map(
     (c) => c.record.sessions.filter((x) => x.countedInDenominator).length,
@@ -264,7 +265,7 @@ export function CouncilActivityPage() {
           })),
         ]
       : [];
-  const committeeOptions = sortedCommittees().map((c) => ({ value: c.id, label: c.name }));
+  const committeeOptions = councilActivityPage.committeeOptions;
   const factionOptions = allFactions.map((f) => ({ value: f.id, label: f.name }));
 
   return (

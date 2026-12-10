@@ -42,11 +42,8 @@ export function getCommittee(id: string): Committee | undefined {
 }
 
 /** 委員会名（表示名）から委員会レコードを探す。会期ごとの臨時委員会など、名簿に無い場合はundefined。 */
-export function getCommitteeByName(name: string): Committee | undefined {
-  // 議員の所属欄は「厚生教育委員会（委員長）」のように役職を括弧書きで添えているため、括弧書きを除いて照合する。
-  const bare = name.replace(/（[^）]*）$/, "").trim();
-  return committees.find((c) => c.name === name || c.name === bare);
-}
+// 名前の照合は軽いモジュールに一本化（議案詳細などが議案データ全体を読み込まないようにするため）。
+export { getCommitteeByName } from "./committeeLookup";
 
 /**
  * 委員会が自ら提出した議案（意見書案・決議案など）か。

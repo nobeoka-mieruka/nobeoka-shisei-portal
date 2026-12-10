@@ -15,6 +15,10 @@ import { BackLink } from "../components/BackLink";
 import { LastUpdated } from "../components/LastUpdated";
 import { CorrectionRequestButton } from "../components/CorrectionRequestButton";
 import { SectionCard } from "../components/SectionCard";
+import { MemberRollCallSection } from "../components/bills/MemberRollCallSection";
+import { AiDebateSection, DebateSection } from "../components/council/DebateRecordList";
+import { MinutesSearchLink } from "../components/council/MinutesSearchLink";
+import { aiDebatesForPerson, debatesForPerson } from "../lib/debateRecords";
 import { EmptyState } from "../components/EmptyState";
 import { SourceRefList } from "../components/SourceRefList";
 import { ClockIcon } from "../components/icons";
@@ -367,6 +371,14 @@ export function MemberFormerDetailPage() {
           </ul>
         )}
       </SectionCard>
+
+      {legacyId && <MemberRollCallSection memberId={legacyId} memberName={profile.name} />}
+
+      {legacyId && <DebateSection records={debatesForPerson(legacyId)} showSpeaker={false} title="本会議での討論" />}
+
+      {legacyId && <AiDebateSection records={aiDebatesForPerson(legacyId)} />}
+
+      {legacyId && <MinutesSearchLink personId={legacyId} name={profile.name} roleLabel="議員" />}
 
       <PoliticalFundProfileSection politicianId={legacyId ?? profile.id} politicianName={profile.name} />
 

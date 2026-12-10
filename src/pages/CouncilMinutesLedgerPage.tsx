@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import ledger from "../data/minutesLedger.json";
 import bodyStatus from "../data/minutesBodyStatus.json";
+import sessionDecisions from "../data/minutesSessionDecisions.json";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { JsonLd } from "../components/JsonLd";
 import { SectionCard } from "../components/SectionCard";
@@ -28,6 +29,9 @@ interface LedgerSession {
 }
 
 /** 会議録検索システムの本会議日のページ（本会議日のファイル名から組み立てる）。 */
+/** 会期ページのない臨時会のうち、会議録から議決事項を整理した会期（/council-minutes/sessions/:id） */
+const decisionSessionIds = new Set((sessionDecisions as { sessions: { id: string }[] }).sessions.map((s) => s.id));
+
 function minutesUrlOf(fileName: string): string {
   return `https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=${encodeURIComponent(fileName)}&startPos=0`;
 }
@@ -48,7 +52,7 @@ export function CouncilMinutesLedgerPage() {
   const totalDays = sessions.reduce((a, s) => a + s.meetingDays.length, 0);
   const linked = sessions.filter((s) => s.siteSessionId).length;
   // 2026-12-08：会議録本文の取得状況（件数だけの公開データ。本文・発言者名は含めない）
-  const bodyDays = bodyStatus.days as Record<string, { speechCount: number; debateCount: number; voteStatementCount: number }>;
+  const bodyDays = bodyStatus.days as Record<string, { speechCount: number; debateCount: number; voteEventCount: number }>;
   const agendaOnly = new Set(bodyStatus.agendaOnlyDays);
   const fetchedDaysOf = (list: LedgerSession[]) => list.reduce((a, s) => a + s.meetingDays.filter((d) => bodyDays[d.fileName]).length, 0);
   const speechesOf = (list: LedgerSession[]) =>
@@ -67,6 +71,11 @@ export function CouncilMinutesLedgerPage() {
         延岡市議会の本会議の会議録が、公式の会議録検索システムでどの会期・どの日の分まで公開されているかを、年ごとに一覧にしたものです。
         各日の「公式会議録」から、会議録検索システムの該当ページを開けます。
       </p>
+      <p className="text-sm">
+        <Link to="/council-minutes/search" className="inline-flex min-h-11 items-center font-medium text-primary underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          会議録検索（発言者・会議日・会期・議案番号で探す）
+        </Link>
+      </p>
       <p className="rounded-xl bg-surface-container-low p-3 text-xs leading-relaxed text-on-surface-variant">
         <strong>会議録の本文は、当サイトでは公開しておらず、本文のキーワード検索はまだできません。</strong>
         管理者の判断（2026年12月8日）により、本文を当サイト内部で取得して発言単位に分割する作業を進めています（下の表の「本文を取得した日」「発言」。いずれも機械的な処理で、人による原本照合はしていません）。
@@ -81,6 +90,14 @@ export function CouncilMinutesLedgerPage() {
       <SectionCard title="年ごとの収録状況">
         <p className="mb-2 text-xs text-on-surface-variant">
           合計：会期 {sessions.length}件・本会議日 {totalDays}日（うち当サイトに会期のページがある会期 {linked}件）。本文を取得した本会議日 {bodyStatus.totals.fetchedDays}日・発言 {bodyStatus.totals.speeches.toLocaleString("ja-JP")}件（機械抽出。全文検索は未公開）。{bodyStatus.totals.agendaOnlyDays > 0 && `公式の会議録システム上、議事日程だけで本文が無い日が${bodyStatus.totals.agendaOnlyDays}日あります。`}「当サイトの会期ページ」がある会期では、議案・審議結果・一般質問などを当サイトで確認できます。
+        </p>
+        <p className="mb-2 text-xs text-on-surface-variant">
+          本文の機械的な解析の状況（人による確認前・件数のみ）：発言の区切りは、公式の会議録システムの発言一覧と{" "}
+          {bodyStatus.analysis.speakerListMatch.matched.toLocaleString("ja-JP")}／{bodyStatus.analysis.speakerListMatch.speeches.toLocaleString("ja-JP")}件で一致しました。本会議の討論{" "}
+          {bodyStatus.analysis.debates.detected}件を検出し、そのうち人が原文で確認したもの{bodyStatus.analysis.debates.humanVerified}件はすべて検出できています。議長の宣告による採決の単位は
+          {bodyStatus.analysis.voteEvents.substantive.toLocaleString("ja-JP")}件（会期の決定・休会などの議事手続を除く。一括採決は1件と数えるため、議案の数とは一致しません）で、当サイトの議案{" "}
+          {bodyStatus.analysis.billLinks.billsWithVotingDate.toLocaleString("ja-JP")}件のうち{bodyStatus.analysis.billLinks.linked.toLocaleString("ja-JP")}件を会議録の採決と対応付けました。
+          議員ごとの賛否は、記名投票で会議録に氏名が記載された採決（{bodyStatus.analysis.rollCalls.count}回）だけが対象です。起立採決や「異議なし」の採決からは、議員ごとの賛否を判断していません。
         </p>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[18rem] text-sm">
@@ -151,6 +168,10 @@ export function CouncilMinutesLedgerPage() {
                   {s.siteSessionId ? (
                     <Link to={`/council-documents/${s.siteSessionId}`} className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
                       当サイトの会期ページ（議案・審議結果・一般質問など）
+                    </Link>
+                  ) : decisionSessionIds.has(s.id) ? (
+                    <Link to={`/council-minutes/sessions/${s.id}`} className={`inline-flex min-h-11 items-center text-xs ${linkClass}`}>
+                      会議録で確認できる議決事項（会期ページ）
                     </Link>
                   ) : (
                     <p className="mt-1 text-xs text-on-surface-variant">当サイトには、この会期のページはまだありません。</p>

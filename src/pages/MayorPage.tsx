@@ -1,18 +1,18 @@
 import mayorData from "../data/mayor.json";
 import mayorPromisesData from "../data/mayorPromises.json";
 import mayorAssetDisclosuresData from "../data/mayorAssetDisclosures.json";
-import billVotesData from "../data/billVotes.json";
 import archiveMayorsData from "../data/archiveMayors.json";
 import type { ArchiveMayor } from "../types/historicalArchive";
 import { PoliticalFundProfileSection } from "../components/politicalFunds/PoliticalFundProfileSection";
 import { getSortedMayorPressConferences } from "../data/mayorPressConferences";
-import type { BillVoteItem, Mayor, MayorAssetDisclosuresData, MayorPromisesData } from "../types";
+import type { Mayor, MayorAssetDisclosuresData, MayorPromisesData } from "../types";
 import { Avatar } from "../components/Avatar";
 import { SnsLinks } from "../components/SnsLinks";
 import { SectionCard } from "../components/SectionCard";
 import { StatCard } from "../components/StatCard";
 import { SourceList } from "../components/SourceList";
-import { publicBills } from "../lib/billVotes";
+// TASK-272：市長提出議案の件数と新しい順の5件はビルド時に計算済み（議案の賛否の全件をページへ送らない）
+import mayorSubmittedBills from "virtual:mayor-submitted-bills";
 import { LastUpdatedInfo } from "../components/LastUpdatedInfo";
 import { LastUpdated } from "../components/LastUpdated";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -41,10 +41,6 @@ const promisesData = mayorPromisesData as MayorPromisesData;
 const assetDisclosures = mayorAssetDisclosuresData as MayorAssetDisclosuresData;
 const assetDisclosureCount = assetDisclosures.groups.reduce((sum, g) => sum + g.documents.length, 0);
 const pressConferences = getSortedMayorPressConferences();
-const billVotes = publicBills(billVotesData as BillVoteItem[]);
-const mayorSubmittedBills = billVotes
-  .filter((b) => b.proposerType === "mayor")
-  .sort((a, b) => (b.votingDate ?? b.submittedDate ?? "").localeCompare(a.votingDate ?? a.submittedDate ?? ""));
 
 const linkClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -200,13 +196,13 @@ export function MayorPage() {
       </SectionCard>
 
       <SectionCard title="市長提出議案">
-        {mayorSubmittedBills.length > 0 ? (
+        {mayorSubmittedBills.count > 0 ? (
           <>
             <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
               市長が提出した議案のうち、公開資料で確認できたものを新しい順に表示しています。
             </p>
             <ul className="space-y-2">
-              {mayorSubmittedBills.slice(0, 5).map((bill) => (
+              {mayorSubmittedBills.latest.map((bill) => (
                 <li key={bill.id}>
                   <Link
                     to={`/bills/votes/${bill.id}`}
@@ -222,7 +218,7 @@ export function MayorPage() {
                 </li>
               ))}
             </ul>
-            {mayorSubmittedBills.length > 5 && (
+            {mayorSubmittedBills.count > 5 && (
               <Link to="/bills/votes" className={`mt-3 inline-flex min-h-11 items-center text-sm font-medium text-primary underline ${linkClass}`}>
                 市長提出議案をすべて見る
               </Link>

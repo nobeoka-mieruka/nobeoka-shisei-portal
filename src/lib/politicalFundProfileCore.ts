@@ -84,6 +84,11 @@ export interface PoliticalFundDataset {
   organizations: PoliticalFundOrganization[];
   reports: PoliticalFundReport[];
   survey: PoliticalFundSurveyData;
+  /**
+   * 全件のデータで収録している年分（西暦）。本人分だけを切り出したデータ（TASK-272）でも、
+   * 「全ての年分を収録しているか」の判定が全件のときと同じになるように持たせる。無ければ reports から数える。
+   */
+  allRecordedYears?: number[];
 }
 
 /** 団体と政治家の紐付け1件。sourceで、どのIDデータに基づくかを区別する。 */
@@ -162,6 +167,7 @@ export function reportsOf(ds: PoliticalFundDataset, organizationId: string): Pol
 
 /** 当サイトに収録されている報告書の対象年（西暦、昇順）。全団体共通の「収録対象の年分」として使う。 */
 export function recordedYears(ds: PoliticalFundDataset): number[] {
+  if (ds.allRecordedYears) return [...ds.allRecordedYears];
   const years = new Set<number>();
   for (const r of ds.reports) {
     const y = fiscalYearToWesternYear(r.fiscalYear);

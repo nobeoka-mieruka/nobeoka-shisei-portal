@@ -400,7 +400,7 @@ test("ソース：県のPDFは複製せず、サイト内に埋め込まない�
 });
 
 test("ソース：文書検索のページが無い間は「報告書全文検索」へのリンクを出さない", () => {
-  const profile = readText("src/lib/politicalFundProfile.ts");
+  const profile = readText("src/lib/politicalFundProfileLight.ts");
   const enabled = /POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED\s*=\s*true/.test(profile);
   const app = readText("src/App.tsx");
   if (enabled) assert.ok(app.includes('path="/documents/search"'), "文書検索のルートが必要");
@@ -414,6 +414,37 @@ test("ソース：サイト共通メニューに政治資金がある", () => {
 // ---- プリレンダリング済みHTML（ビルド後のみ） ----
 const dist = join(root, "dist");
 const counts = { currentMember: 0, formerMember: 0, formerFallback: 0, mayor: 0, currentMayorPage: 0 };
+// TASK-272：プロフィールページは本人分だけを切り出したデータ（ビルド時に分割）を読み込む。切り出しても判定・表示内容が全件のときと同じであること
+{
+  const full = (await import("../src/lib/politicalFundProfile.ts")).politicalFundDataset;
+  const { politicalFundProfileIds, buildPoliticalFundProfileDataset } = await import("../src/lib/politicalFundProfileData.ts");
+  const coverageData = (await import("../src/lib/politicalFundProfileLight.ts")).politicalFundSurveyCoverage;
+  test("本人分のデータ：全政治家で、状態・関連団体・調査状況・報告書が全件のときと一致し、他人の報告書を含まない", () => {
+    const ids = politicalFundProfileIds();
+    assert.ok(ids.length > 0);
+    const extra = ["m01", "fm01", "no-such-person"];
+    for (const id of [...ids, ...extra]) {
+      const sub = buildPoliticalFundProfileDataset(id);
+      const a = derivePoliticalFundProfileStatus(full, id);
+      const b = derivePoliticalFundProfileStatus(sub, id);
+      assert.equal(b.status, a.status, id);
+      assert.deepEqual(b.linked.map((l) => [l.organization.id, l.source, l.relation]), a.linked.map((l) => [l.organization.id, l.source, l.relation]), id);
+      assert.deepEqual(b.survey ?? null, a.survey ?? null, id);
+      assert.equal(core.derivePoliticalFundCoverageCategory(sub, coverageData, id, null), core.derivePoliticalFundCoverageCategory(full, coverageData, id, null), id);
+      const orgIds = new Set(a.linked.map((l) => l.organization.id));
+      assert.deepEqual(sub.reports.map((r) => r.id).sort(), full.reports.filter((r) => orgIds.has(r.organizationId)).map((r) => r.id).sort(), id);
+      for (const o of orgIds) assert.equal(core.isOrganizationDissolved(sub, o), core.isOrganizationDissolved(full, o), id + o);
+    }
+  });
+  test("プロフィールの政治資金セクションは収支報告書の全件を読み込まない（politicalFundProfile.ts を import しない）", () => {
+    for (const f of ["src/components/politicalFunds/PoliticalFundProfileSection.tsx", "src/components/politicalFunds/PoliticalFundReportSource.tsx"]) {
+      assert.ok(!/from "\.\.\/\.\.\/lib\/politicalFundProfile"/.test(readText(f)), f);
+      assert.ok(!/politicalFunds"|politicalFundReports\.json/.test(readText(f)), f);
+    }
+  });
+}
+
+
 if (existsSync(join(dist, "members"))) {
   const htmlOf = (route) => {
     const file = join(dist, route.replace(/^\//, ""), "index.html");

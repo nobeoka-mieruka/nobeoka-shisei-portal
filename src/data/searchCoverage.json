@@ -1,0 +1,227 @@
+{
+ "generatedAt": "2026-12-09",
+ "note": "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
+ "totals": {
+  "sources": 27,
+  "searchableSources": 21,
+  "searchIndexEntries": 2585
+ },
+ "sources": [
+  {
+   "id": "minutes",
+   "label": "市議会会議録（本会議の発言）",
+   "records": 58666,
+   "indexed": 58666,
+   "search": "/council-minutes/search",
+   "level": "書誌情報で検索可（本文は非公開）"
+  },
+  {
+   "id": "questions",
+   "label": "一般質問（通告書）",
+   "records": 43,
+   "indexed": 43,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "answers",
+   "label": "一般質問と行政答弁（要約）",
+   "records": 436,
+   "indexed": 436,
+   "search": "/search",
+   "level": "検索可（要約は試験的）"
+  },
+  {
+   "id": "bills",
+   "label": "議案・議決結果",
+   "records": 1216,
+   "indexed": 1216,
+   "search": "/bills/votes",
+   "level": "検索可"
+  },
+  {
+   "id": "debates",
+   "label": "討論（確認済み・複数AI照合）",
+   "records": 172,
+   "indexed": null,
+   "search": "/council-minutes/search",
+   "level": "会議録検索・質問の読み取りで検索可"
+  },
+  {
+   "id": "rollcalls",
+   "label": "記名投票（議員ごとの賛否）",
+   "records": 4,
+   "indexed": null,
+   "search": "/search",
+   "level": "質問の読み取りで検索可"
+  },
+  {
+   "id": "members",
+   "label": "現職議員",
+   "records": 25,
+   "indexed": 25,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "former",
+   "label": "元議員",
+   "records": 59,
+   "indexed": 59,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "mayors",
+   "label": "現職・歴代市長",
+   "records": 14,
+   "indexed": 15,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "promises",
+   "label": "市長公約",
+   "records": 14,
+   "indexed": 14,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "pf-report-files",
+   "label": "政治資金収支報告書（報告書）",
+   "records": 361,
+   "indexed": null,
+   "search": "/political-funds",
+   "level": "団体ページから参照可"
+  },
+  {
+   "id": "pf-reports",
+   "label": "政治資金収支報告書（政治団体）",
+   "records": 34,
+   "indexed": 52,
+   "search": "/political-funds/search",
+   "level": "検索可"
+  },
+  {
+   "id": "pf-transactions",
+   "label": "政治資金の明細",
+   "records": 181,
+   "indexed": null,
+   "search": "/political-funds/search",
+   "level": "明細検索で検索可"
+  },
+  {
+   "id": "companies",
+   "label": "企業",
+   "records": 18,
+   "indexed": null,
+   "search": "/companies",
+   "level": "一覧・明細検索で検索可"
+  },
+  {
+   "id": "finance",
+   "label": "財政・予算・決算",
+   "records": 2,
+   "indexed": 2,
+   "search": "/search",
+   "level": "ページ単位で検索可（数値の横断集計は未対応）"
+  },
+  {
+   "id": "committees",
+   "label": "委員会",
+   "records": 6,
+   "indexed": 6,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "sessions",
+   "label": "会期（定例会・臨時会）",
+   "records": 173,
+   "indexed": 63,
+   "search": "/council-minutes",
+   "level": "会期ページのある会期だけ検索可"
+  },
+  {
+   "id": "council-docs",
+   "label": "議会の公式資料（PDF本文）",
+   "records": 68,
+   "indexed": null,
+   "search": "/documents/search",
+   "level": "公開資料検索（試験版）で本文検索可"
+  },
+  {
+   "id": "koho",
+   "label": "広報のべおか",
+   "records": 201,
+   "indexed": null,
+   "search": "/koho-search",
+   "level": "広報検索で検索可"
+  },
+  {
+   "id": "elections",
+   "label": "選挙結果",
+   "records": 39,
+   "indexed": 39,
+   "search": "/search",
+   "level": "検索可"
+  },
+  {
+   "id": "contracts",
+   "label": "公共工事・入札・業務委託",
+   "records": 0,
+   "indexed": null,
+   "search": null,
+   "level": "未収録（2027年2月の計画）"
+  },
+  {
+   "id": "designated",
+   "label": "指定管理",
+   "records": 0,
+   "indexed": null,
+   "search": null,
+   "level": "未収録（2027年2月の計画）"
+  },
+  {
+   "id": "subsidies",
+   "label": "補助金・交付金",
+   "records": 0,
+   "indexed": null,
+   "search": null,
+   "level": "未収録（2027年2月の計画）"
+  },
+  {
+   "id": "audits",
+   "label": "監査結果",
+   "records": 0,
+   "indexed": null,
+   "search": null,
+   "level": "未収録（2027年2月の計画）"
+  },
+  {
+   "id": "evaluations",
+   "label": "行政評価",
+   "records": 0,
+   "indexed": null,
+   "search": null,
+   "level": "未収録（2027年2月の計画）"
+  },
+  {
+   "id": "plans",
+   "label": "行政計画",
+   "records": 0,
+   "indexed": null,
+   "search": null,
+   "level": "未収録（2027年2月の計画）"
+  },
+  {
+   "id": "petitions",
+   "label": "請願・陳情（議案データ内で収録）",
+   "records": 34,
+   "indexed": null,
+   "search": "/bills/votes",
+   "level": "検索可"
+  }
+ ]
+}

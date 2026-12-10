@@ -6,6 +6,8 @@ import { loadPoliticalFundTransactionsFile } from "../../lib/politicalFundTransa
 import { isKnownBrokenSourceLink } from "../../lib/brokenSourceLinks";
 import {
   COVERAGE_CELL_LABELS,
+  buildPersonCoverage,
+  personYearsLabel,
   COVERAGE_CELL_SHORT_LABELS,
   NOT_EXTRACTED_SEARCH_NOTE,
   PDF_AVAILABLE_LABEL,
@@ -34,6 +36,8 @@ const STATE_ICON: Record<CoverageCellState, string> = {
   "no-itemized-entries": "○",
   "no-activity": "◇",
   "summary-income-only": "△",
+  "summary-totals-only": "□",
+  "inter-year-mismatch": "！",
   "not-extracted": "…",
   unavailable: "×",
   checking: "？",
@@ -45,6 +49,8 @@ const STATE_CELL_CLASS: Record<CoverageCellState, string> = {
   "no-itemized-entries": "text-on-surface",
   "no-activity": "text-on-surface",
   "summary-income-only": "bg-surface-container-high text-on-surface",
+  "summary-totals-only": "bg-surface-container-high text-on-surface",
+  "inter-year-mismatch": "bg-error-container text-on-error-container",
   "not-extracted": "bg-surface-container-highest text-on-surface",
   unavailable: "bg-surface-container-highest text-on-surface",
   checking: "bg-surface-container-highest text-on-surface",
@@ -57,6 +63,8 @@ const LEGEND_ORDER: CoverageCellState[] = [
   "no-itemized-entries",
   "no-activity",
   "summary-income-only",
+  "summary-totals-only",
+  "inter-year-mismatch",
   "not-extracted",
   "unavailable",
   "checking",
@@ -124,7 +132,7 @@ export function PoliticalFundCoveragePanel({
     if (!file) return null;
     const input = { file, reports, organizations, isBrokenUrl: (url: string) => isKnownBrokenSourceLink(url) };
     const summary = summarizeTransactionCoverage(input);
-    return { summary, matrix: buildCoverageMatrix(input), scopeNote: companySearchScopeNote(summary) };
+    return { summary, matrix: buildCoverageMatrix(input), scopeNote: companySearchScopeNote(summary), persons: buildPersonCoverage(input) };
   }, [file, reports, organizations]);
 
   if (!computed) {
@@ -142,6 +150,9 @@ export function PoliticalFundCoveragePanel({
     { label: "原本に個別明細の記載がない報告書", value: `${summary.processedWithoutItems}件`, note: "基準額以上の寄附・支出がなく、明細欄に記載がないもの" },
     { label: "収入・支出ともに0円の報告書", value: `${summary.noActivity}件` },
     { label: "要旨から寄附のみ抽出した報告書（支出先は未抽出）", value: `${summary.summaryIncomeOnly}件` },
+    { label: "報告書本体（原本）から収録した報告書", value: `${summary.originalReportCount}件` },
+    { label: "県の要旨から総額のみ収録した報告書（報告書本体は未取得）", value: `${summary.summaryTotalsOnly}件` },
+    { label: "前後の年分で繰越額が資料間で一致しない報告書", value: `${summary.interYearMismatch}件` },
     { label: "明細未抽出の報告書", value: `${summary.notProcessed}件`, note: NOT_EXTRACTED_SEARCH_NOTE },
     { label: "公式資料取得不可の報告書", value: `${summary.unavailable}件` },
     ...(summary.checking > 0 ? [{ label: "状態を確認中の報告書", value: `${summary.checking}件` }] : []),
@@ -243,6 +254,36 @@ export function PoliticalFundCoveragePanel({
           </li>
         ))}
       </ul>
+
+      <details className="rounded-lg border border-outline-variant p-2.5">
+        <summary className={`flex min-h-11 cursor-pointer items-center text-sm font-semibold text-on-surface ${focusRing}`}>
+          人物別の収録状況（{computed.persons.length}人）
+        </summary>
+        <p className="mt-1 text-xs leading-relaxed text-on-surface-variant">
+          公式資料で関連が確認できた政治団体を、人物ごとにまとめています。「要旨」は県が公表した収支報告書の要旨から総額だけを収録したもの、「本体」は報告書本体から収録したものです。収録していない年分は、報告がなかった・0円だったという意味ではありません。
+        </p>
+        <ul className="mt-2 space-y-1.5">
+          {computed.persons.map((p) => (
+            <li key={p.personId ?? p.personName} className="rounded-lg bg-surface-container-low p-2 text-xs leading-relaxed">
+              <p className="font-semibold text-on-surface">{p.personName}</p>
+              <p className="text-on-surface-variant">
+                {p.organizations.map((o, i) => (
+                  <span key={o.id}>
+                    {i > 0 && "・"}
+                    <Link to={`/political-funds/${o.id}`} className={`text-primary underline ${focusRing}`}>
+                      {o.name}
+                    </Link>
+                  </span>
+                ))}
+              </p>
+              <p className="text-on-surface">
+                {personYearsLabel(p.years)}／本体{p.originalCount}件・要旨{p.summaryCount}件
+                {p.mismatchCount > 0 && `／年度間不一致${p.mismatchCount}件`}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   );
 }

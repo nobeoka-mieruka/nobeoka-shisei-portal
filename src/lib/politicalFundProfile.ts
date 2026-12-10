@@ -1,38 +1,23 @@
 /**
  * Phase309（TASK-231）：politicalFundProfileCore.ts の判定ロジックへ実データを結び付ける。
- * 収支報告書のJSONを読み込むため、このモジュールは政治資金のページと、
- * プロフィールページの政治資金セクションからだけ参照する（いずれもルート単位で遅延読み込みされ、初期ロードに含めない）。
+ * 収支報告書のJSONを全件読み込むため、このモジュールは政治資金のページとビルド時の処理からだけ参照する。
+ * プロフィールページの政治資金セクションは、本人分だけを切り出したデータ（politicalFundProfileData.ts、ビルド時に分割）と
+ * 軽い定数・関数（politicalFundProfileLight.ts）を使い、このモジュールを読み込まない（TASK-272）。
  */
-import surveyData from "../data/politicalFundSurveyStatus.json";
-import surveyCoverageData from "../data/politicalFundSurveyCoverage.json";
-import { toEraYearLabel } from "../config/site";
-import { politicalFundOrganizations, politicalFundReports } from "./politicalFunds";
-import type { PoliticalFundDataset, PoliticalFundSurveyCoverage, PoliticalFundSurveyData } from "./politicalFundProfileCore";
+import surveyData from "../data/politicalFundSurveyStatus.json" with { type: "json" };
+import { politicalFundOrganizations, politicalFundReports } from "./politicalFunds.ts";
+import type { PoliticalFundDataset, PoliticalFundSurveyData } from "./politicalFundProfileCore.ts";
+
+export {
+  POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED,
+  POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS,
+  politicalFundDocumentSearchHref,
+  politicalFundSurveyCoverage,
+  politicalFundYearLabel,
+} from "./politicalFundProfileLight.ts";
 
 export const politicalFundDataset: PoliticalFundDataset = {
   organizations: politicalFundOrganizations,
   reports: politicalFundReports,
   survey: surveyData as unknown as PoliticalFundSurveyData,
 };
-
-/** 網羅調査の対象者（「公開資料が見つからない」と「調査未実施」の区別に使う）。 */
-export const politicalFundSurveyCoverage = surveyCoverageData as unknown as PoliticalFundSurveyCoverage;
-
-/**
- * 報告書の全文検索（文書検索）への導線。
- * 文書検索のページ（/documents/search）を統合済み（2026-12-07）。政治資金の報告書は、PDF本文を公開用索引に入れず（個人情報を含むため）、
- * 原本と照合した構造化データ（団体名・対象年・総額・費目と金額）だけを検索できる。そのためボタンの文言は「全文」ではなく「項目」とする。
- */
-export const POLITICAL_FUND_DOCUMENT_SEARCH_ENABLED = true;
-
-/** 全文検索に対応済みの団体ID。台帳が未統合の間は null（画面では「確認中」と表示し、0件とは断定しない）。 */
-export const POLITICAL_FUND_FULL_TEXT_ORGANIZATION_IDS: ReadonlySet<string> | null = null;
-
-export function politicalFundDocumentSearchHref(organizationId: string): string {
-  return `/documents/search?category=political-fund&org=${encodeURIComponent(organizationId)}`;
-}
-
-/** 西暦→「令和6年分」（元号換算は config/site.ts の toEraYearLabel に一本化）。 */
-export function politicalFundYearLabel(year: number): string {
-  return `${toEraYearLabel(year)}分`;
-}

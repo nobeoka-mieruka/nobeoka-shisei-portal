@@ -239,6 +239,8 @@ if (apply) {
       excerpt: f.excerpt,
       sourceUrl: r.sourceUrl,
       verifiedAt: report.auditedAt,
+      // 議題が1件の議案だけの討論の対応付け（再抽出の対象外。既存の値を残す）。
+      ...(r.agendaBillId !== undefined ? { agendaBillId: r.agendaBillId, agendaIsGroup: r.agendaIsGroup } : {}),
     };
   });
   data.stanceTargetNote = STANCE_TARGET_NOTE;

@@ -1,0 +1,969 @@
+{
+  "description": "再議を含む議案について、採決ごとに別の記録として整理したもの。取得済みの会議録原文（公式の会議録検索システム）を2つのAIが互いの結論を見ずに照合し、結果が一致した段階（複数AI独立照合済み）で、人による確認はまだです。起立採決・異議の有無による採決からは、議員ごとの賛否を作っていません。",
+  "generatedAt": "2026-12-09",
+  "outcomes": {
+    "2019-09-gian-47": {
+      "finalResult": "修正可決",
+      "finalDate": "2019-09-30",
+      "note": "9月13日に修正可決。市長の再議を経て、9月30日の記名投票でさきの議決（修正可決）のとおり決定しました。"
+    },
+    "2021-03-gian-146": {
+      "finalResult": "修正可決",
+      "finalDate": "2021-03-29",
+      "note": "3月24日に修正可決。市長の再議を経て、3月29日の臨時会の記名投票でさきの議決（修正可決）のとおり決定しました。"
+    },
+    "2023-03-gian-108": {
+      "finalResult": "否決",
+      "finalDate": "2023-03-28",
+      "note": "3月24日に修正可決（公式の議案等審議結果は3月24日現在の表記）。市長の再議を経て、3月28日の臨時会で、さきの議決のとおり決することは3分の2に達せず否決され、続く原案の採決も可否同数・議長裁決で否決されました。議長は、修正部分以外の予算について市長に専決処分を要望すると報告しています（会議録）。"
+    },
+    "2023-06-gian-9": {
+      "finalResult": "否決",
+      "finalDate": "2023-07-11",
+      "note": "7月7日に修正可決。市長の再議を経て、7月11日の臨時会で、さきの議決のとおり決することは3分の2に達せず否決され、続く原案の採決も起立少数で否決されました（再議は別の記録として掲載しています）。"
+    },
+    "2023-07-extraordinary-01-gian-9": {
+      "finalResult": "否決",
+      "finalDate": "2023-07-11",
+      "note": "6月定例会の議案第9号（7月7日に修正可決）に対する市長の再議です。さきの議決のとおり決することは3分の2に達せず否決され、続く原案の採決も起立少数で否決されました。"
+    }
+  },
+  "events": [
+    {
+      "id": "2019-09-gian-47-v1",
+      "billId": "2019-09-gian-47",
+      "order": 1,
+      "date": "2019-09-13",
+      "meetingId": "R010913A",
+      "meetingLabel": "令和元年第3回定例会（9月13日）",
+      "kind": "amendment",
+      "subject": "委員会の修正案",
+      "method": "起立",
+      "result": "可決",
+      "resultDetail": "起立多数",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R010913A-0032",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010913A/47286/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第47号",
+      "billTitle": "延岡市水道事業給水条例の一部を改正する条例の制定",
+      "session": "令和元年9月定例会"
+    },
+    {
+      "id": "2019-09-gian-47-v2",
+      "billId": "2019-09-gian-47",
+      "order": 2,
+      "date": "2019-09-13",
+      "meetingId": "R010913A",
+      "meetingLabel": "令和元年第3回定例会（9月13日）",
+      "kind": "remainder",
+      "subject": "修正部分を除く原案",
+      "method": "起立",
+      "result": "可決",
+      "resultDetail": "起立多数",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R010913A-0033",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010913A/47554/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第47号",
+      "billTitle": "延岡市水道事業給水条例の一部を改正する条例の制定",
+      "session": "令和元年9月定例会"
+    },
+    {
+      "id": "2019-09-gian-47-v3",
+      "billId": "2019-09-gian-47",
+      "order": 3,
+      "date": "2019-09-30",
+      "meetingId": "R010930A",
+      "meetingLabel": "令和元年第3回定例会（9月30日）",
+      "kind": "reconsideration",
+      "subject": "市長の再議（地方自治法第176条第1項）について、さきの議決のとおり決すること",
+      "method": "記名投票",
+      "result": "さきの議決のとおり決定",
+      "resultDetail": "賛成20票・反対7票（3分の2は18名）",
+      "requirement": "出席議員の3分の2以上の同意が必要（地方自治法第176条第3項）",
+      "voteMeaning": "賛成＝さきの議決（議会の修正議決）のとおり決することに賛成。反対＝これに反対。原案（市長提出案）そのものへの賛否ではありません。",
+      "tally": {
+        "present": 27,
+        "totalVotes": 27,
+        "yes": 20,
+        "no": 7,
+        "required": 18
+      },
+      "individualVotes": [
+        {
+          "memberId": "fm03",
+          "memberName": "松田 和己",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm09",
+          "memberName": "松田 勝則",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m19",
+          "memberName": "比江島 久美子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m14",
+          "memberName": "柴 浩信",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m07",
+          "memberName": "甲斐 忠篤",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m11",
+          "memberName": "北林 幹雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm06",
+          "memberName": "田村 吉宏",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m06",
+          "memberName": "甲斐 行雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m17",
+          "memberName": "長友 幸子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm07",
+          "memberName": "松本 哲也",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm04",
+          "memberName": "三上 毅",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m04",
+          "memberName": "小野 正二",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm05",
+          "memberName": "白石 良盛",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm08",
+          "memberName": "下田 英樹",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm10",
+          "memberName": "本部 仁俊",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m18",
+          "memberName": "早瀬 賢一",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm02",
+          "memberName": "佐藤 誠",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m22",
+          "memberName": "松田 満男",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m16",
+          "memberName": "中城 あかね",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m01",
+          "memberName": "稲田 雅之",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm01",
+          "memberName": "吉本 靖",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m23",
+          "memberName": "峯田 克明",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m02",
+          "memberName": "猪之鼻 哲",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m08",
+          "memberName": "甲斐 正幸",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m20",
+          "memberName": "平田 信広",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m03",
+          "memberName": "上杉 泰洋",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m10",
+          "memberName": "河野 治満",
+          "vote": "oppose"
+        }
+      ],
+      "individualVotesInBillRecord": false,
+      "sourceSpeechId": "R010930A-0036",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R010930A/44764/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第47号",
+      "billTitle": "延岡市水道事業給水条例の一部を改正する条例の制定",
+      "session": "令和元年9月定例会"
+    },
+    {
+      "id": "2021-03-gian-146-v1",
+      "billId": "2021-03-gian-146",
+      "order": 1,
+      "date": "2021-03-24",
+      "meetingId": "R030324A",
+      "meetingLabel": "令和3年第12回定例会（3月24日）",
+      "kind": "amendment",
+      "subject": "委員会の修正案",
+      "method": "起立",
+      "result": "可決",
+      "resultDetail": "起立多数",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R030324A-0017",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030324A/32992/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第146号",
+      "billTitle": "令和3年度延岡市一般会計補正予算（第1号）",
+      "session": "令和3年3月定例会"
+    },
+    {
+      "id": "2021-03-gian-146-v2",
+      "billId": "2021-03-gian-146",
+      "order": 2,
+      "date": "2021-03-24",
+      "meetingId": "R030324A",
+      "meetingLabel": "令和3年第12回定例会（3月24日）",
+      "kind": "remainder",
+      "subject": "修正部分を除く原案",
+      "method": "異議の有無",
+      "result": "可決",
+      "resultDetail": "異議なし",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R030324A-0018",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030324A/33266/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第146号",
+      "billTitle": "令和3年度延岡市一般会計補正予算（第1号）",
+      "session": "令和3年3月定例会"
+    },
+    {
+      "id": "2021-03-gian-146-v3",
+      "billId": "2021-03-gian-146",
+      "order": 3,
+      "date": "2021-03-29",
+      "meetingId": "R030329A",
+      "meetingLabel": "令和3年第13回臨時会（3月29日）",
+      "kind": "reconsideration",
+      "subject": "市長の再議（地方自治法第176条第1項）について、さきの議決のとおり決すること",
+      "method": "記名投票",
+      "result": "さきの議決のとおり決定",
+      "resultDetail": "賛成21票・反対6票（3分の2は18名）",
+      "requirement": "出席議員の3分の2以上の同意が必要（地方自治法第176条第3項）",
+      "voteMeaning": "賛成＝さきの議決（議会の修正議決）のとおり決することに賛成。反対＝これに反対。原案（市長提出案）そのものへの賛否ではありません。",
+      "tally": {
+        "present": 27,
+        "totalVotes": 27,
+        "yes": 21,
+        "no": 6,
+        "required": 18
+      },
+      "individualVotes": [
+        {
+          "memberId": "fm03",
+          "memberName": "松田 和己",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm09",
+          "memberName": "松田 勝則",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m02",
+          "memberName": "猪之鼻 哲",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m19",
+          "memberName": "比江島 久美子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m14",
+          "memberName": "柴 浩信",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m07",
+          "memberName": "甲斐 忠篤",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m11",
+          "memberName": "北林 幹雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm06",
+          "memberName": "田村 吉宏",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m06",
+          "memberName": "甲斐 行雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m17",
+          "memberName": "長友 幸子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm07",
+          "memberName": "松本 哲也",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm04",
+          "memberName": "三上 毅",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m04",
+          "memberName": "小野 正二",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm05",
+          "memberName": "白石 良盛",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm08",
+          "memberName": "下田 英樹",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm10",
+          "memberName": "本部 仁俊",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m18",
+          "memberName": "早瀬 賢一",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm02",
+          "memberName": "佐藤 誠",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m22",
+          "memberName": "松田 満男",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m16",
+          "memberName": "中城 あかね",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m01",
+          "memberName": "稲田 雅之",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm01",
+          "memberName": "吉本 靖",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m23",
+          "memberName": "峯田 克明",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m08",
+          "memberName": "甲斐 正幸",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m20",
+          "memberName": "平田 信広",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m03",
+          "memberName": "上杉 泰洋",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m10",
+          "memberName": "河野 治満",
+          "vote": "oppose"
+        }
+      ],
+      "individualVotesInBillRecord": false,
+      "sourceSpeechId": "R030329A-0033",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R030329A/40290/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第146号",
+      "billTitle": "令和3年度延岡市一般会計補正予算（第1号）",
+      "session": "令和3年3月定例会"
+    },
+    {
+      "id": "2023-03-gian-108-v1",
+      "billId": "2023-03-gian-108",
+      "order": 1,
+      "date": "2023-03-24",
+      "meetingId": "R050324A",
+      "meetingLabel": "令和5年第29回定例会（3月24日）",
+      "kind": "amendment",
+      "subject": "委員会の修正案",
+      "method": "起立",
+      "result": "可決",
+      "resultDetail": "起立多数",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R050324A-0025",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050324A/35988/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第108号",
+      "billTitle": "令和5年度延岡市一般会計予算",
+      "session": "令和5年3月定例会"
+    },
+    {
+      "id": "2023-03-gian-108-v2",
+      "billId": "2023-03-gian-108",
+      "order": 2,
+      "date": "2023-03-24",
+      "meetingId": "R050324A",
+      "meetingLabel": "令和5年第29回定例会（3月24日）",
+      "kind": "remainder",
+      "subject": "修正部分を除く原案",
+      "method": "異議の有無",
+      "result": "可決",
+      "resultDetail": "異議なし",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R050324A-0026",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050324A/36262/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第108号",
+      "billTitle": "令和5年度延岡市一般会計予算",
+      "session": "令和5年3月定例会"
+    },
+    {
+      "id": "2023-03-gian-108-v3",
+      "billId": "2023-03-gian-108",
+      "order": 3,
+      "date": "2023-03-28",
+      "meetingId": "R050328A",
+      "meetingLabel": "令和5年第30回臨時会（3月28日）",
+      "kind": "reconsideration",
+      "subject": "市長の再議（地方自治法第176条第1項）について、さきの議決のとおり決すること",
+      "method": "記名投票",
+      "result": "さきの議決のとおり決することは否決",
+      "resultDetail": "賛成13票・反対12票（3分の2は17名に達せず）",
+      "requirement": "出席議員の3分の2以上の同意が必要（地方自治法第176条第3項）",
+      "voteMeaning": "賛成＝さきの議決（議会の修正議決）のとおり決することに賛成。反対＝これに反対。原案（市長提出案）そのものへの賛否ではありません。",
+      "tally": {
+        "present": 25,
+        "totalVotes": 25,
+        "yes": 13,
+        "no": 12,
+        "required": 17
+      },
+      "individualVotes": [
+        {
+          "memberId": "fm10",
+          "memberName": "本部 仁俊",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m14",
+          "memberName": "柴 浩信",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m07",
+          "memberName": "甲斐 忠篤",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m02",
+          "memberName": "猪之鼻 哲",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm06",
+          "memberName": "田村 吉宏",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m06",
+          "memberName": "甲斐 行雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m17",
+          "memberName": "長友 幸子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm05",
+          "memberName": "白石 良盛",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m11",
+          "memberName": "北林 幹雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm02",
+          "memberName": "佐藤 誠",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m22",
+          "memberName": "松田 満男",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m16",
+          "memberName": "中城 あかね",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m01",
+          "memberName": "稲田 雅之",
+          "vote": "approve"
+        },
+        {
+          "memberId": "fm01",
+          "memberName": "吉本 靖",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "fm09",
+          "memberName": "松田 勝則",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m23",
+          "memberName": "峯田 克明",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m19",
+          "memberName": "比江島 久美子",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m08",
+          "memberName": "甲斐 正幸",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "fm04",
+          "memberName": "三上 毅",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m04",
+          "memberName": "小野 正二",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "fm03",
+          "memberName": "松田 和己",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m18",
+          "memberName": "早瀬 賢一",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m20",
+          "memberName": "平田 信広",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m03",
+          "memberName": "上杉 泰洋",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m10",
+          "memberName": "河野 治満",
+          "vote": "oppose"
+        }
+      ],
+      "individualVotesInBillRecord": false,
+      "sourceSpeechId": "R050328A-0020",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050328A/20868/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第108号",
+      "billTitle": "令和5年度延岡市一般会計予算",
+      "session": "令和5年3月定例会"
+    },
+    {
+      "id": "2023-03-gian-108-v4",
+      "billId": "2023-03-gian-108",
+      "order": 4,
+      "date": "2023-03-28",
+      "meetingId": "R050328A",
+      "meetingLabel": "令和5年第30回臨時会（3月28日）",
+      "kind": "original",
+      "subject": "原案（市長提出案）",
+      "method": "起立",
+      "result": "否決",
+      "resultDetail": "可否同数のため、地方自治法第116条第1項により議長が否決と裁決",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決のため、会議録に議員ごとの賛否は記録されていません（議長の裁決は会議録に記録されています）。",
+      "sourceSpeechId": "R050328A-0021",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050328A/22478/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第108号",
+      "billTitle": "令和5年度延岡市一般会計予算",
+      "session": "令和5年3月定例会"
+    },
+    {
+      "id": "2023-06-gian-9-v1",
+      "billId": "2023-06-gian-9",
+      "order": 1,
+      "date": "2023-07-07",
+      "meetingId": "R050707A",
+      "meetingLabel": "令和5年第3回定例会（7月7日）",
+      "kind": "amendment",
+      "subject": "委員会の修正案",
+      "method": "起立",
+      "result": "可決",
+      "resultDetail": "起立多数",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R050707A-0040",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050707A/73376/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第9号",
+      "billTitle": "令和5年度延岡市一般会計補正予算",
+      "session": "令和5年6月定例会"
+    },
+    {
+      "id": "2023-06-gian-9-v2",
+      "billId": "2023-06-gian-9",
+      "order": 2,
+      "date": "2023-07-07",
+      "meetingId": "R050707A",
+      "meetingLabel": "令和5年第3回定例会（7月7日）",
+      "kind": "remainder",
+      "subject": "修正部分を除く原案",
+      "method": "異議の有無",
+      "result": "可決",
+      "resultDetail": "異議なし",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R050707A-0041",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050707A/73650/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第9号",
+      "billTitle": "令和5年度延岡市一般会計補正予算",
+      "session": "令和5年6月定例会"
+    },
+    {
+      "id": "2023-07-extraordinary-01-gian-9-v1",
+      "billId": "2023-07-extraordinary-01-gian-9",
+      "relatedBillId": "2023-06-gian-9",
+      "order": 3,
+      "date": "2023-07-11",
+      "meetingId": "R050711A",
+      "meetingLabel": "令和5年第4回臨時会（7月11日）",
+      "kind": "reconsideration",
+      "subject": "市長の再議（地方自治法第176条第1項）について、さきの議決のとおり決すること",
+      "method": "記名投票",
+      "result": "さきの議決のとおり決することは否決",
+      "resultDetail": "賛成16票・反対11票（3分の2は18名に達せず）",
+      "requirement": "出席議員の3分の2以上の同意が必要（地方自治法第176条第3項）",
+      "voteMeaning": "賛成＝さきの議決（議会の修正議決）のとおり決することに賛成。反対＝これに反対。原案（市長提出案）そのものへの賛否ではありません。",
+      "tally": {
+        "present": 27,
+        "totalVotes": 27,
+        "yes": 16,
+        "no": 11,
+        "required": 18
+      },
+      "individualVotes": [
+        {
+          "memberId": "m22",
+          "memberName": "松田 満男",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m14",
+          "memberName": "柴 浩信",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m15",
+          "memberName": "中島 誠治",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m25",
+          "memberName": "山本 珠美",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m24",
+          "memberName": "宮田 博徳",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m09",
+          "memberName": "梶本 英一",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m05",
+          "memberName": "小野 挙",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m07",
+          "memberName": "甲斐 忠篤",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m02",
+          "memberName": "猪之鼻 哲",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m19",
+          "memberName": "比江島 久美子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m06",
+          "memberName": "甲斐 行雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m01",
+          "memberName": "稲田 雅之",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m16",
+          "memberName": "中城 あかね",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m11",
+          "memberName": "北林 幹雄",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m17",
+          "memberName": "長友 幸子",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m04",
+          "memberName": "小野 正二",
+          "vote": "approve"
+        },
+        {
+          "memberId": "m12",
+          "memberName": "後藤 司光",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m26",
+          "memberName": "吉田 茂仁",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m13",
+          "memberName": "小御門 綾",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m21",
+          "memberName": "前田 遼",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m23",
+          "memberName": "峯田 克明",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "fm01",
+          "memberName": "吉本 靖",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m20",
+          "memberName": "平田 信広",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m08",
+          "memberName": "甲斐 正幸",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m03",
+          "memberName": "上杉 泰洋",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m10",
+          "memberName": "河野 治満",
+          "vote": "oppose"
+        },
+        {
+          "memberId": "m18",
+          "memberName": "早瀬 賢一",
+          "vote": "oppose"
+        }
+      ],
+      "individualVotesInBillRecord": true,
+      "sourceSpeechId": "R050711A-0069",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050711A/67856/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第9号",
+      "billTitle": "令和5年度延岡市一般会計補正予算に対する再議",
+      "session": "令和5年7月臨時会（1）"
+    },
+    {
+      "id": "2023-07-extraordinary-01-gian-9-v2",
+      "billId": "2023-07-extraordinary-01-gian-9",
+      "relatedBillId": "2023-06-gian-9",
+      "order": 4,
+      "date": "2023-07-11",
+      "meetingId": "R050711A",
+      "meetingLabel": "令和5年第4回臨時会（7月11日）",
+      "kind": "original",
+      "subject": "原案（市長提出案）",
+      "method": "起立",
+      "result": "否決",
+      "resultDetail": "起立少数",
+      "individualVotes": null,
+      "individualVotesNote": "起立採決・異議の有無による採決のため、会議録に議員ごとの賛否は記録されていません。",
+      "sourceSpeechId": "R050711A-0070",
+      "sourceUrl": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/GetText3.exe?48o046ot0cia1xvtw7/R050711A/69494/10/1//0/0",
+      "verificationStage": "multi-ai-collated",
+      "collatedBy": "ai",
+      "collatedAt": "2026-12-09",
+      "humanVerifiedAt": null,
+      "verificationMethod": "AI-A（会議録原文から抽出・票数と名簿の人数の機械照合）と AI-B（AI-A の結論を見ずに同じ原文から独立に判定）の結果を機械的に比較し、採決の順序・対象・方法・結果・票数・議員ごとの賛否がすべて一致",
+      "independentCheckFile": "verify-b-rollcalls.json（内部）",
+      "billNumber": "議案第9号",
+      "billTitle": "令和5年度延岡市一般会計補正予算に対する再議",
+      "session": "令和5年7月臨時会（1）"
+    }
+  ]
+}
