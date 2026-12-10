@@ -41,7 +41,7 @@ let manifestMemo: { hashes: Record<string, string> } | null = null;
 
 type Payload =
   | { ok: true; answer: string; citations: number[]; model: string; cached: boolean; generatedAt: string }
-  | { ok: false; status: "unavailable" | "invalid" | "limited" | "insufficient" | "rejected"; message: string };
+  | { ok: false; status: "unavailable" | "invalid" | "limited" | "insufficient" | "rejected"; message: string; errorCode?: string };
 
 const json = (p: Payload) =>
   new Response(JSON.stringify(p), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
@@ -134,8 +134,12 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), TIMEOUT_MS));
     const out = (await Promise.race([run, timeout])) as { response?: unknown; choices?: { message?: { content?: string } }[] };
     text = typeof out.response === "string" ? out.response : out.choices?.[0]?.message?.content ?? "";
-  } catch {
-    return json({ ok: false, status: "unavailable", message: "AIによる回答を作れませんでした（混雑または無料枠の上限）。通常の検索結果をご覧ください。" });
+  } catch (e) {
+    // 原因の切り分け用に、Workers AI のエラー番号（例：3036＝無料枠の上限、5007＝モデルなし）だけを返す。メッセージ本文は返さない
+    const raw = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+    const errorCode = /timeout/.test(raw) ? "timeout" : (raw.match(/\b(\d{4})\b/)?.[1] ?? "unknown");
+    console.error("answer: AI.run failed", errorCode);
+    return json({ ok: false, status: "unavailable", errorCode, message: "AIによる回答を作れませんでした（混雑または無料枠の上限）。通常の検索結果をご覧ください。" });
   }
   // 思考過程のタグなどを除く
   text = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
