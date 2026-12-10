@@ -305,6 +305,24 @@ export function HomePage() {
             </button>
           </label>
         </form>
+        {/* 質問文での検索と、生成AIによる出典付きの要約（試験運用）への導線。特定の人物を例にしない */}
+        <div className="mt-3 text-sm leading-relaxed text-on-primary-container/80">
+          <p>
+            質問文でも探せます。検索結果の画面で「根拠から要約する」を押すと、生成AIが当サイトの公開データだけを根拠に、出典つきで要約します（試験運用）。
+          </p>
+          <ul className="mt-1.5 flex flex-wrap gap-2" aria-label="質問文での検索の例">
+            {["令和8年3月定例会の会期はいつからいつまでか", "子育て支援について質問した議員は誰か", "道路改良工事の入札で落札した業者は"].map((q) => (
+              <li key={q}>
+                <Link
+                  to={`/search?q=${encodeURIComponent(q)}`}
+                  className={`inline-flex min-h-11 items-center rounded-full bg-surface px-3 text-sm text-primary shadow-e1 ${focusRing}`}
+                >
+                  {q}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {/* よく使われる主要導線（ヒーロー直下・最上部） */}
