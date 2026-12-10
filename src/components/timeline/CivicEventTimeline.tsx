@@ -35,7 +35,7 @@ function SourceAnchor({ url, label }: { url: string; label: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${label}（外部サイトが新しいタブで開きます）`}
+      aria-label={`一次資料（外部サイト）（${label}（外部サイトが新しいタブで開きます））`}
       className={`inline-flex min-h-11 items-center text-xs text-primary underline ${focusRing}`}
     >
       一次資料

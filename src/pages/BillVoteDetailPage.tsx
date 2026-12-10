@@ -606,7 +606,7 @@ export function BillVoteDetailPage() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="会議録で議長が採決の結果を宣告した箇所を新しいタブで開く"
+                aria-label="採決の箇所を会議録で見る（会議録で議長が採決の結果を宣告した箇所を新しいタブで開く）"
                 className={`text-primary underline ${linkClass}`}
               >
                 採決の箇所を会議録で見る
@@ -742,7 +742,7 @@ export function BillVoteDetailPage() {
               href={councilDocumentLink.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="この議案が掲載されているPDFを新しいタブで開く"
+              aria-label="この議案が掲載されているPDFを開く（この議案が掲載されているPDFを新しいタブで開く）"
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary-container px-4 py-2.5 text-sm font-medium text-on-primary-container transition hover:opacity-90 ${linkClass}`}
             >
               この議案が掲載されているPDFを開く
@@ -752,7 +752,7 @@ export function BillVoteDetailPage() {
                 href={councilDocumentLink.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="延岡市議会公式サイトでこの資料を確認する（新しいタブで開く）"
+                aria-label="公式サイトで確認する（延岡市議会公式サイトでこの資料を確認する（新しいタブで開く））"
                 className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-4 py-2.5 text-sm font-medium text-on-surface-variant transition hover:bg-surface-container-high ${linkClass}`}
               >
                 公式サイトで確認する

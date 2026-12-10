@@ -84,7 +84,7 @@ export function VerifiedSpeechCard({
             href={speech.firstSourceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="公式会議録を新しいタブで開く"
+            aria-label="公式会議録を見る（公式会議録を新しいタブで開く）"
             className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-2 text-xs font-medium text-on-surface transition hover:bg-surface-container-high ${linkClass}`}
           >
             <GlobeIcon className="h-3.5 w-3.5" />
