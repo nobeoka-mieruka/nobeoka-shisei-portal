@@ -129,3 +129,9 @@ declare module "virtual:audit-reports" {
   const data: ReturnType<typeof import("../lib/auditReportsData").buildAuditReports>;
   export default data;
 }
+
+/** TASK-272：財政ページの年度データ（健全化判断比率の表示に使う項目だけ）。 */
+declare module "virtual:finance-page-years" {
+  const data: ReturnType<typeof import("../lib/financePageData").buildFinancePageYears>;
+  export default data;
+}
