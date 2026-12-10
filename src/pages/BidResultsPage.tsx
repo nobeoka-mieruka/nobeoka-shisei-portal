@@ -90,10 +90,13 @@ export function BidResultsPage() {
   usePageTitle(seo);
   const [params, setParams] = useHydratedSearchParams();
   const q = params.get("q") ?? "";
-  const fy = Number(params.get("year")) || summary.byYear[0]?.fiscalYear || 0;
+  // ?id=bid-2026-… はサイト内検索・生成AIの根拠からのリンク（その1件だけを表示する）
+  const id = params.get("id") ?? "";
+  const idYear = Number(id.match(/^bid-(\d{4})-/)?.[1]) || 0;
+  const fy = idYear || Number(params.get("year")) || summary.byYear[0]?.fiscalYear || 0;
   const method = params.get("method") ?? "";
   const [rows, setRows] = useState<BidRecord[] | null>(null);
-  const searching = Boolean(q || params.get("year") || method);
+  const searching = Boolean(q || params.get("year") || method || idYear);
 
   // 検索するときだけ、その年度の全件を読み込む
   useEffect(() => {
@@ -112,11 +115,12 @@ export function BidResultsPage() {
     if (!rows) return null;
     const words = q.split(/\s+/).map(norm).filter(Boolean);
     return rows.filter((r) => {
+      if (idYear) return r.id === id;
       if (method && r.method !== method) return false;
       const hay = norm([r.title, r.winner ?? "", r.department ?? "", r.businessType ?? "", r.procurementCategory, ...r.bidders.map((b) => b.name)].join(" "));
       return words.every((w) => hay.includes(w));
     });
-  }, [rows, q, method]);
+  }, [rows, q, method, id, idYear]);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();

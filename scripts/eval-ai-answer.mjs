@@ -77,7 +77,8 @@ if (opt.summarize) {
   const seen = new Set();
   for (const f of readdirSync(DIR).filter((f) => /^run-.*\.json$/.test(f)).sort()) {
     for (const r of JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")).rows) {
-      if (seen.has(r.id)) continue; // 同じ質問は最初の結果だけ数える
+      // 上限（limited）で生成しなかった結果は数えない（後の実行で同じ質問を評価し直す）。同じ質問は最初の結果だけ数える
+      if (r.status === "limited" || seen.has(r.id)) continue;
       seen.add(r.id);
       rows.push(r);
     }

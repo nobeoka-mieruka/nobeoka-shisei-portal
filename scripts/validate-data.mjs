@@ -3643,6 +3643,7 @@ const VALID_SEARCH_TYPES = new Set([
   "guide",
   "press-conference",
   "session",
+  "bid",
   "policy",
   "council-document",
   "political-fund",

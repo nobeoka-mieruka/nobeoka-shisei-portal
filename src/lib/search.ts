@@ -405,6 +405,7 @@ export const SEARCH_TYPE_LABELS: Record<SearchEntryType, string> = {
   election: "選挙結果",
   theme: "テーマ",
   session: "会期・会議録",
+  bid: "入札結果",
   page: "ページ",
 };
 

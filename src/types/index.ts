@@ -2781,6 +2781,7 @@ export type SearchEntryType =
   | "election"
   | "theme"
   | "session"
+  | "bid"
   | "page";
 
 /**

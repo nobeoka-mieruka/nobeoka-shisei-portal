@@ -673,6 +673,30 @@ for (const org of politicalFundOrganizations) {
   }
 }
 
+// --- bid results（入札結果。建設工事等、令和7・8年度。2026-12-10） ---
+// 公式の入札結果表PDFに書かれた値だけ（src/data/bidResults.json）。落札金額は入札時の金額で、契約金額ではない。
+{
+  const bids = readJson("src/data/bidResults.json").records;
+  const { eraYearFor } = await import("./lib/council-shared.mjs");
+  const era = (fy) => `${eraYearFor(fy)}度`;
+  const yen = (n) => (n === null ? "記載なし" : `${n.toLocaleString("ja-JP")}円`);
+  for (const r of bids) {
+    entries.push({
+      id: r.id,
+      type: "bid",
+      title: r.title,
+      description: [`${era(r.fiscalYear)}の入札結果`, `${r.method}・${r.result}`, r.winner ? `落札者 ${r.winner}` : null, r.result === "落札" ? `落札金額（税込）${yen(r.awardAmountInclTax)}` : null, `予定価格（税込）${yen(r.plannedPrice)}`, r.openDate ? `開札日 ${r.openDate}` : null].filter(Boolean).join("／"),
+      url: `/bids?id=${r.id}`,
+      keywords: [...new Set(["公共工事", r.procurementCategory, r.department, r.businessType, r.method, r.winner].filter(Boolean))],
+      content: `${r.department ?? ""} ${r.businessType ?? ""} 入札者${r.bidderCount}者 入札金額（税抜）${yen(r.bidAmountExclTax)} 入札書比較価格（税抜）${yen(r.comparisonPrice)} 最低制限価格（税抜）${yen(r.minimumPrice)}`,
+      date: r.openDate ?? undefined,
+      fiscalYear: r.fiscalYear,
+      sourceId: r.id,
+      sourceRefs: [{ label: "延岡市 入札結果表（PDF）", url: r.source.pdfUrl }],
+    });
+  }
+}
+
 // --- election results（選挙結果。Phase55で新規登録） ---
 // dataCompleteness.candidateListConfirmed が false の選挙は、候補者一覧・得票数が
 // 未確認（＝当選者のみ登録された状態）であり、candidates.length（通常1）を候補者数として
