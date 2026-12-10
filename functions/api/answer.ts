@@ -124,7 +124,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   const day = new Date().toISOString().slice(0, 10);
   const limit = Number(env.ANSWER_DAILY_LIMIT) > 0 ? Number(env.ANSWER_DAILY_LIMIT) : DAILY_LIMIT_DEFAULT;
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-  const ipKey = await sha256Hex(`${day}:${ip}`); // IPアドレスそのものは保存しない
+  // 1時間ごとの区切り（UTCの時）で数える。以前はキーに日付だけを使い、数えるたびに有効期限が延びるため、
+  // 使い続けている間は1時間たっても0に戻らなかった（2026-12-10の評価で確認）
+  const hour = new Date().toISOString().slice(0, 13);
+  const ipKey = await sha256Hex(`${hour}:${ip}`); // IPアドレスそのものは保存しない
   if ((await bump(cache, `ip:${ipKey.slice(0, 16)}`, 3600)) > PER_IP_PER_HOUR) return json({ ok: false, status: "limited", message: "短時間に多くの質問があったため、しばらくしてからお試しください。" });
   if ((await bump(cache, `day:${day}`, 86400)) > limit) return json({ ok: false, status: "limited", message: "本日のAIによる回答の上限に達しました。通常の検索結果をご覧ください。" });
 
