@@ -735,9 +735,9 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
       return makeResult(
         {
           path: "/bids",
-          pageTitle: "入札結果（建設工事・測量・建設コンサルタント等）",
+          pageTitle: "入札結果（建設工事等・清掃等業務）",
           description:
-            "延岡市が公表した入札結果表（令和7年度・令和8年度、建設工事・測量・建設コンサルタント等）から、案件名・入札方法・落札者・入札金額・予定価格などを公式PDFの記載どおりに整理しています。",
+            "延岡市が公表した入札結果表（令和7年度・令和8年度、建設工事・測量・建設コンサルタント等と清掃等業務）から、案件名・入札方法・落札者・入札金額・予定価格などを公式PDFの記載どおりに整理しています。",
           breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "入札結果" }],
           extraJsonLd: [
             datasetJsonLd({

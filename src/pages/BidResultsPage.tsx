@@ -95,8 +95,9 @@ export function BidResultsPage() {
   const idYear = Number(id.match(/^bid-(\d{4})-/)?.[1]) || 0;
   const fy = idYear || Number(params.get("year")) || summary.byYear[0]?.fiscalYear || 0;
   const method = params.get("method") ?? "";
+  const category = params.get("category") ?? "";
   const [rows, setRows] = useState<BidRecord[] | null>(null);
-  const searching = Boolean(q || params.get("year") || method || idYear);
+  const searching = Boolean(q || params.get("year") || method || category || idYear);
 
   // 検索するときだけ、その年度の全件を読み込む
   useEffect(() => {
@@ -117,16 +118,17 @@ export function BidResultsPage() {
     return rows.filter((r) => {
       if (idYear) return r.id === id;
       if (method && r.method !== method) return false;
+      if (category && r.procurementCategory !== category) return false;
       const hay = norm([r.title, r.winner ?? "", r.department ?? "", r.businessType ?? "", r.procurementCategory, ...r.bidders.map((b) => b.name)].join(" "));
       return words.every((w) => hay.includes(w));
     });
-  }, [rows, q, method, id, idYear]);
+  }, [rows, q, method, category, id, idYear]);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const next = new URLSearchParams();
-    for (const k of ["q", "year", "method"]) {
+    for (const k of ["q", "year", "method", "category"]) {
       const v = String(fd.get(k) ?? "").trim();
       if (v) next.set(k, v);
     }
@@ -139,7 +141,7 @@ export function BidResultsPage() {
         <JsonLd key={entry.id} id={entry.id} data={entry.data} />
       ))}
       <Breadcrumbs items={seo.breadcrumbs} />
-      <h1 className="text-xl font-semibold text-on-surface sm:text-2xl">入札結果（建設工事・測量・建設コンサルタント等）</h1>
+      <h1 className="text-xl font-semibold text-on-surface sm:text-2xl">入札結果（建設工事等・清掃等業務）</h1>
       <p className="text-sm leading-relaxed text-on-surface-variant">
         延岡市（総合政策部 契約管理課）が公表している
         <a href={summary.sourceIndexUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
@@ -156,7 +158,7 @@ export function BidResultsPage() {
               {fyLabel(y.fiscalYear)} {y.cases}件
             </span>
           ))}
-          ）。市の公表は令和7年度・令和8年度分のみです（それ以前の年度は市のサイトに掲載がありません）。物品・役務（清掃等）の入札結果はまだ収録していません。
+          ）。市の公表は令和7年度・令和8年度分のみです（それ以前の年度は市のサイトに掲載がありません）。物品の入札結果は、単価契約が多く様式も異なるため、まだ収録していません。
         </p>
         <p className="mt-1">
           「落札金額」は入札時の金額（入札金額に消費税を加えた額）で、実際の契約金額（変更契約を含む）とは異なる場合があります。「落札率」は入札金額÷入札書比較価格（いずれも税抜）で当サイトが計算した値です。
@@ -180,8 +182,8 @@ export function BidResultsPage() {
       </SectionCard>
 
       <SectionCard title="入札結果を探す">
-        <form onSubmit={onSubmit} key={params.toString()} className="grid grid-cols-1 gap-2 sm:grid-cols-3" role="search" aria-label="入札結果の検索">
-          <label className="text-sm sm:col-span-3">
+        <form onSubmit={onSubmit} key={params.toString()} className="grid grid-cols-1 gap-2 sm:grid-cols-4" role="search" aria-label="入札結果の検索">
+          <label className="text-sm sm:col-span-4">
             <span className="mb-1 block text-xs text-on-surface-variant">案件名・落札者・入札者・担当課・業種（空白区切りで複数語）</span>
             <input name="q" type="search" defaultValue={q} className={inputClass} />
           </label>
@@ -191,6 +193,17 @@ export function BidResultsPage() {
               {summary.byYear.map((y) => (
                 <option key={y.fiscalYear} value={y.fiscalYear}>
                   {fyLabel(y.fiscalYear)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="text-sm">
+            <span className="mb-1 block text-xs text-on-surface-variant">調達区分</span>
+            <select name="category" defaultValue={category} className={inputClass}>
+              <option value="">すべて</option>
+              {summary.categories.map((c) => (
+                <option key={c.label} value={c.label}>
+                  {c.label}（{c.count}件）
                 </option>
               ))}
             </select>
