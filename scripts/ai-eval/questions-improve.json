@@ -1,0 +1,678 @@
+{
+ "note": "検索改善用（独立評価には使わない）。scripts/build-ai-eval-improve.mjs で生成。",
+ "count": 112,
+ "questions": [
+  {
+   "id": "i001",
+   "category": "session",
+   "question": "平成12年9月定例会の日程を知りたい",
+   "target": "session-2000-09"
+  },
+  {
+   "id": "i002",
+   "category": "session",
+   "question": "平成16年6月定例会の日程を知りたい",
+   "target": "session-2004-06"
+  },
+  {
+   "id": "i003",
+   "category": "session",
+   "question": "平成17年9月定例会の日程を知りたい",
+   "target": "session-2005-09"
+  },
+  {
+   "id": "i004",
+   "category": "session",
+   "question": "2006年6月の定例会の会期",
+   "target": "session-2006-06"
+  },
+  {
+   "id": "i005",
+   "category": "session",
+   "question": "平成19年6月定例会はいつからいつまで",
+   "target": "session-2007-06"
+  },
+  {
+   "id": "i006",
+   "category": "session",
+   "question": "2008年9月の定例会の会期",
+   "target": "session-2008-09"
+  },
+  {
+   "id": "i007",
+   "category": "session",
+   "question": "平成21年9月定例会の日程を知りたい",
+   "target": "session-2009-09"
+  },
+  {
+   "id": "i008",
+   "category": "session",
+   "question": "2010年6月の定例会の会期",
+   "target": "session-2010-06"
+  },
+  {
+   "id": "i009",
+   "category": "session",
+   "question": "平成23年3月定例会で何が審議されたか",
+   "target": "session-2011-03"
+  },
+  {
+   "id": "i010",
+   "category": "session",
+   "question": "平成24年9月定例会で何が審議されたか",
+   "target": "session-2012-09"
+  },
+  {
+   "id": "i011",
+   "category": "session",
+   "question": "2013年6月の定例会の会期",
+   "target": "session-2013-06"
+  },
+  {
+   "id": "i012",
+   "category": "session",
+   "question": "2013年9月の定例会の会期",
+   "target": "session-2013-09"
+  },
+  {
+   "id": "i013",
+   "category": "session",
+   "question": "平成26年3月定例会の日程を知りたい",
+   "target": "session-2014-03"
+  },
+  {
+   "id": "i014",
+   "category": "session",
+   "question": "2014年9月の定例会の会期",
+   "target": "session-2014-09"
+  },
+  {
+   "id": "i015",
+   "category": "session",
+   "question": "平成27年9月定例会の日程を知りたい",
+   "target": "session-2015-09"
+  },
+  {
+   "id": "i016",
+   "category": "session",
+   "question": "平成28年9月定例会の日程を知りたい",
+   "target": "session-2016-09"
+  },
+  {
+   "id": "i017",
+   "category": "session",
+   "question": "平成29年6月定例会はいつからいつまで",
+   "target": "session-2017-06"
+  },
+  {
+   "id": "i018",
+   "category": "session",
+   "question": "2018年12月の定例会の会期",
+   "target": "session-2018-12"
+  },
+  {
+   "id": "i019",
+   "category": "session",
+   "question": "平成31年3月定例会はいつからいつまで",
+   "target": "session-2019-03"
+  },
+  {
+   "id": "i020",
+   "category": "session",
+   "question": "2019年6月の定例会の会期",
+   "target": "session-2019-06"
+  },
+  {
+   "id": "i021",
+   "category": "session",
+   "question": "令和元年9月定例会の日程を知りたい",
+   "target": "session-2019-09"
+  },
+  {
+   "id": "i022",
+   "category": "session",
+   "question": "令和元年12月定例会で何が審議されたか",
+   "target": "session-2019-12"
+  },
+  {
+   "id": "i023",
+   "category": "session",
+   "question": "令和2年3月定例会の日程を知りたい",
+   "target": "session-2020-03"
+  },
+  {
+   "id": "i024",
+   "category": "session",
+   "question": "令和2年6月定例会はいつからいつまで",
+   "target": "session-2020-06"
+  },
+  {
+   "id": "i025",
+   "category": "session",
+   "question": "令和2年9月定例会はいつからいつまで",
+   "target": "session-2020-09"
+  },
+  {
+   "id": "i026",
+   "category": "session",
+   "question": "令和2年12月定例会はいつからいつまで",
+   "target": "session-2020-12"
+  },
+  {
+   "id": "i027",
+   "category": "session",
+   "question": "令和3年3月定例会はいつからいつまで",
+   "target": "session-2021-03"
+  },
+  {
+   "id": "i028",
+   "category": "session",
+   "question": "令和3年6月定例会の日程を知りたい",
+   "target": "session-2021-06"
+  },
+  {
+   "id": "i029",
+   "category": "session",
+   "question": "令和3年9月定例会はいつからいつまで",
+   "target": "session-2021-09"
+  },
+  {
+   "id": "i030",
+   "category": "session",
+   "question": "2021年12月の定例会の会期",
+   "target": "session-2021-12"
+  },
+  {
+   "id": "i031",
+   "category": "session",
+   "question": "令和4年3月定例会はいつからいつまで",
+   "target": "session-2022-03"
+  },
+  {
+   "id": "i032",
+   "category": "session",
+   "question": "令和4年6月定例会で何が審議されたか",
+   "target": "session-2022-06"
+  },
+  {
+   "id": "i033",
+   "category": "session",
+   "question": "2022年9月の定例会の会期",
+   "target": "session-2022-09"
+  },
+  {
+   "id": "i034",
+   "category": "session",
+   "question": "令和4年12月定例会の日程を知りたい",
+   "target": "session-2022-12"
+  },
+  {
+   "id": "i035",
+   "category": "session",
+   "question": "令和5年3月定例会はいつからいつまで",
+   "target": "session-2023-03"
+  },
+  {
+   "id": "i036",
+   "category": "session",
+   "question": "令和5年5月臨時会（2）はいつからいつまで",
+   "target": "session-2023-05"
+  },
+  {
+   "id": "i037",
+   "category": "session",
+   "question": "令和5年5月臨時会（1）はいつからいつまで",
+   "target": "session-2023-05-extraordinary"
+  },
+  {
+   "id": "i038",
+   "category": "session",
+   "question": "令和5年6月定例会の日程を知りたい",
+   "target": "session-2023-06"
+  },
+  {
+   "id": "i039",
+   "category": "session",
+   "question": "令和5年7月臨時会（1）の日程を知りたい",
+   "target": "session-2023-07-extraordinary-01"
+  },
+  {
+   "id": "i040",
+   "category": "session",
+   "question": "令和5年7月臨時会（2）で何が審議されたか",
+   "target": "session-2023-07-extraordinary-02"
+  },
+  {
+   "id": "i041",
+   "category": "session",
+   "question": "令和5年7月臨時会（3）で何が審議されたか",
+   "target": "session-2023-07-extraordinary-03"
+  },
+  {
+   "id": "i042",
+   "category": "session",
+   "question": "2023年9月の定例会の会期",
+   "target": "session-2023-09"
+  },
+  {
+   "id": "i043",
+   "category": "session",
+   "question": "令和5年12月定例会の日程を知りたい",
+   "target": "session-2023-12"
+  },
+  {
+   "id": "i044",
+   "category": "session",
+   "question": "令和6年3月定例会の日程を知りたい",
+   "target": "session-2024-03"
+  },
+  {
+   "id": "i045",
+   "category": "session",
+   "question": "2024年5月の臨時会の会期",
+   "target": "session-2024-05-extraordinary-01"
+  },
+  {
+   "id": "i046",
+   "category": "session",
+   "question": "令和6年5月臨時会（1）で何が審議されたか",
+   "target": "session-2024-05-extraordinary-02"
+  },
+  {
+   "id": "i047",
+   "category": "session",
+   "question": "令和6年6月定例会はいつからいつまで",
+   "target": "session-2024-06"
+  },
+  {
+   "id": "i048",
+   "category": "session",
+   "question": "令和6年9月定例会の日程を知りたい",
+   "target": "session-2024-09"
+  },
+  {
+   "id": "i049",
+   "category": "session",
+   "question": "令和6年12月定例会で何が審議されたか",
+   "target": "session-2024-12"
+  },
+  {
+   "id": "i050",
+   "category": "session",
+   "question": "2025年1月の臨時会の会期",
+   "target": "session-2025-01-extraordinary"
+  },
+  {
+   "id": "i051",
+   "category": "session",
+   "question": "令和7年3月定例会で何が審議されたか",
+   "target": "session-2025-03"
+  },
+  {
+   "id": "i052",
+   "category": "session",
+   "question": "令和7年5月臨時会はいつからいつまで",
+   "target": "session-2025-05-extraordinary"
+  },
+  {
+   "id": "i053",
+   "category": "session",
+   "question": "令和7年6月定例会はいつからいつまで",
+   "target": "session-2025-06"
+  },
+  {
+   "id": "i054",
+   "category": "session",
+   "question": "令和7年7月臨時会で何が審議されたか",
+   "target": "session-2025-07-extraordinary"
+  },
+  {
+   "id": "i055",
+   "category": "session",
+   "question": "令和7年8月臨時会で何が審議されたか",
+   "target": "session-2025-08-extraordinary"
+  },
+  {
+   "id": "i056",
+   "category": "session",
+   "question": "令和7年9月定例会で何が審議されたか",
+   "target": "session-2025-09"
+  },
+  {
+   "id": "i057",
+   "category": "session",
+   "question": "令和7年12月定例会はいつからいつまで",
+   "target": "session-2025-12"
+  },
+  {
+   "id": "i058",
+   "category": "session",
+   "question": "令和7年12月臨時会で何が審議されたか",
+   "target": "session-2025-12-extraordinary"
+  },
+  {
+   "id": "i059",
+   "category": "session",
+   "question": "2026年3月の定例会の会期",
+   "target": "session-2026-03"
+  },
+  {
+   "id": "i060",
+   "category": "session",
+   "question": "令和8年5月臨時会で何が審議されたか",
+   "target": "session-2026-05-extraordinary"
+  },
+  {
+   "id": "i061",
+   "category": "session",
+   "question": "令和8年6月定例会で何が審議されたか",
+   "target": "session-2026-06"
+  },
+  {
+   "id": "i062",
+   "category": "session",
+   "question": "2026年9月の定例会の会期",
+   "target": "session-2026-09"
+  },
+  {
+   "id": "i063",
+   "category": "session",
+   "question": "2026年12月の定例会の会期",
+   "target": "session-2026-12"
+  },
+  {
+   "id": "i064",
+   "category": "mayor",
+   "question": "三浦 久知元市長の経歴",
+   "target": "mayor-mayor-01"
+  },
+  {
+   "id": "i065",
+   "category": "mayor",
+   "question": "延岡市長だった首藤正治について",
+   "target": "mayor-mayor-02"
+  },
+  {
+   "id": "i066",
+   "category": "mayor",
+   "question": "読谷山 洋司市長の在任期間を教えて",
+   "target": "mayor-mayor-03"
+  },
+  {
+   "id": "i067",
+   "category": "mayor",
+   "question": "延岡市長だった仲田又次郎について",
+   "target": "mayor-mayor-04"
+  },
+  {
+   "id": "i068",
+   "category": "mayor",
+   "question": "鈴木憲太郎はいつ市長だったか",
+   "target": "mayor-mayor-05"
+  },
+  {
+   "id": "i069",
+   "category": "mayor",
+   "question": "大島文彦はいつ市長だったか",
+   "target": "mayor-mayor-06"
+  },
+  {
+   "id": "i070",
+   "category": "mayor",
+   "question": "三浦 虎雄元市長の経歴",
+   "target": "mayor-mayor-07"
+  },
+  {
+   "id": "i071",
+   "category": "mayor",
+   "question": "佐藤 千吉郎市長の在任期間を教えて",
+   "target": "mayor-mayor-08"
+  },
+  {
+   "id": "i072",
+   "category": "mayor",
+   "question": "青木 善祐市長の在任期間を教えて",
+   "target": "mayor-mayor-09"
+  },
+  {
+   "id": "i073",
+   "category": "mayor",
+   "question": "折小野良一はいつ市長だったか",
+   "target": "mayor-mayor-10"
+  },
+  {
+   "id": "i074",
+   "category": "mayor",
+   "question": "房野博はいつ市長だったか",
+   "target": "mayor-mayor-11"
+  },
+  {
+   "id": "i075",
+   "category": "mayor",
+   "question": "延岡市長だった早生隆彦について",
+   "target": "mayor-mayor-12"
+  },
+  {
+   "id": "i076",
+   "category": "mayor",
+   "question": "延岡市長だった櫻井哲雄について",
+   "target": "mayor-mayor-13"
+  },
+  {
+   "id": "i077",
+   "category": "mayor",
+   "question": "山本 一丸元市長の経歴",
+   "target": "mayor-mayor-14"
+  },
+  {
+   "id": "i078",
+   "category": "mayor",
+   "question": "延岡市長だった延岡市長三浦久知について",
+   "target": "mayor-main"
+  },
+  {
+   "id": "i079",
+   "category": "political-fund",
+   "question": "みうら久知後援会の政治資金",
+   "target": "political-fund-pf-org-001"
+  },
+  {
+   "id": "i080",
+   "category": "political-fund",
+   "question": "稲田雅之の後援会の収支報告書",
+   "target": "political-fund-pf-org-002"
+  },
+  {
+   "id": "i081",
+   "category": "political-fund",
+   "question": "小野正二の後援会の収支報告書",
+   "target": "political-fund-pf-org-003"
+  },
+  {
+   "id": "i082",
+   "category": "political-fund",
+   "question": "小野挙後援会の政治資金",
+   "target": "political-fund-pf-org-004"
+  },
+  {
+   "id": "i083",
+   "category": "political-fund",
+   "question": "甲斐行雄後援会の政治資金",
+   "target": "political-fund-pf-org-005"
+  },
+  {
+   "id": "i084",
+   "category": "political-fund",
+   "question": "甲斐忠篤の後援会の収支報告書",
+   "target": "political-fund-pf-org-006"
+  },
+  {
+   "id": "i085",
+   "category": "political-fund",
+   "question": "甲斐 正幸議員の政治団体はどこ",
+   "target": "political-fund-pf-org-007"
+  },
+  {
+   "id": "i086",
+   "category": "political-fund",
+   "question": "梶本英一後援会の政治資金",
+   "target": "political-fund-pf-org-008"
+  },
+  {
+   "id": "i087",
+   "category": "political-fund",
+   "question": "河野治満後援会の収入と支出を知りたい",
+   "target": "political-fund-pf-org-009"
+  },
+  {
+   "id": "i088",
+   "category": "political-fund",
+   "question": "北林 幹雄議員の政治団体はどこ",
+   "target": "political-fund-pf-org-010"
+  },
+  {
+   "id": "i089",
+   "category": "political-fund",
+   "question": "こみかど綾後援会の収入と支出を知りたい",
+   "target": "political-fund-pf-org-011"
+  },
+  {
+   "id": "i090",
+   "category": "political-fund",
+   "question": "柴浩信の後援会の収支報告書",
+   "target": "political-fund-pf-org-012"
+  },
+  {
+   "id": "i091",
+   "category": "political-fund",
+   "question": "中城あかね後援会の政治資金",
+   "target": "political-fund-pf-org-013"
+  },
+  {
+   "id": "i092",
+   "category": "political-fund",
+   "question": "長友幸子後援会の政治資金",
+   "target": "political-fund-pf-org-014"
+  },
+  {
+   "id": "i093",
+   "category": "political-fund",
+   "question": "はやせけんいち後援会の政治資金",
+   "target": "political-fund-pf-org-015"
+  },
+  {
+   "id": "i094",
+   "category": "political-fund",
+   "question": "比江島 久美子議員の政治団体はどこ",
+   "target": "political-fund-pf-org-016"
+  },
+  {
+   "id": "i095",
+   "category": "political-fund",
+   "question": "平田信広後援会の収入と支出を知りたい",
+   "target": "political-fund-pf-org-017"
+  },
+  {
+   "id": "i096",
+   "category": "political-fund",
+   "question": "まえだりょう後援会の収入と支出を知りたい",
+   "target": "political-fund-pf-org-018"
+  },
+  {
+   "id": "i097",
+   "category": "political-fund",
+   "question": "松田みつお後援会の政治資金",
+   "target": "political-fund-pf-org-019"
+  },
+  {
+   "id": "i098",
+   "category": "political-fund",
+   "question": "みやた博徳後援会の収入と支出を知りたい",
+   "target": "political-fund-pf-org-020"
+  },
+  {
+   "id": "i099",
+   "category": "political-fund",
+   "question": "吉本やすし後援会の政治資金",
+   "target": "political-fund-pf-org-021"
+  },
+  {
+   "id": "i100",
+   "category": "political-fund",
+   "question": "うちだりさ後援会の政治資金",
+   "target": "political-fund-pf-org-022"
+  },
+  {
+   "id": "i101",
+   "category": "political-fund",
+   "question": "山本 珠美議員の政治団体はどこ",
+   "target": "political-fund-pf-org-023"
+  },
+  {
+   "id": "i102",
+   "category": "political-fund",
+   "question": "みねだ克明後援会の政治資金",
+   "target": "political-fund-pf-org-024"
+  },
+  {
+   "id": "i103",
+   "category": "political-fund",
+   "question": "吉田 茂仁議員の政治団体はどこ",
+   "target": "political-fund-pf-org-026"
+  },
+  {
+   "id": "i104",
+   "category": "political-fund",
+   "question": "松本 哲也議員の政治団体はどこ",
+   "target": "political-fund-pf-org-027"
+  },
+  {
+   "id": "i105",
+   "category": "political-fund",
+   "question": "三上毅の後援会の収支報告書",
+   "target": "political-fund-pf-org-028"
+  },
+  {
+   "id": "i106",
+   "category": "political-fund",
+   "question": "後藤 司光議員の政治団体はどこ",
+   "target": "political-fund-pf-org-029"
+  },
+  {
+   "id": "i107",
+   "category": "political-fund",
+   "question": "中島よしはる後援会の収入と支出を知りたい",
+   "target": "political-fund-pf-org-030"
+  },
+  {
+   "id": "i108",
+   "category": "political-fund",
+   "question": "延岡じっとしちょ連の政治資金",
+   "target": "political-fund-pf-org-031"
+  },
+  {
+   "id": "i109",
+   "category": "political-fund",
+   "question": "上杉 泰洋議員の政治団体はどこ",
+   "target": "political-fund-pf-org-032"
+  },
+  {
+   "id": "i110",
+   "category": "political-fund",
+   "question": "本部やすとし後援会の政治資金",
+   "target": "political-fund-pf-org-033"
+  },
+  {
+   "id": "i111",
+   "category": "political-fund",
+   "question": "内田理佐の後援会の収支報告書",
+   "target": "political-fund-pf-org-034"
+  },
+  {
+   "id": "i112",
+   "category": "political-fund",
+   "question": "内田理佐の後援会の収支報告書",
+   "target": "political-fund-pf-org-035"
+  }
+ ]
+}

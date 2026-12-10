@@ -1,0 +1,332 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T06:33:29.287Z",
+    "set": "holdout2",
+    "questions": 300,
+    "withTarget": 288,
+    "foundRate": 92,
+    "top1Rate": 78.1,
+    "top8Rate": 87.8,
+    "aiBoxShownRate": 43.8,
+    "byCategory": {
+      "member": {
+        "questions": 23,
+        "top1": 20,
+        "top8": 23,
+        "found": 23,
+        "aiBoxShown": 23
+      },
+      "mayor": {
+        "questions": 15,
+        "top1": 14,
+        "top8": 15,
+        "found": 15,
+        "aiBoxShown": 15
+      },
+      "bill": {
+        "questions": 23,
+        "top1": 10,
+        "top8": 12,
+        "found": 13,
+        "aiBoxShown": 2
+      },
+      "committee": {
+        "questions": 5,
+        "top1": 4,
+        "top8": 5,
+        "found": 5,
+        "aiBoxShown": 5
+      },
+      "political-fund": {
+        "questions": 24,
+        "top1": 16,
+        "top8": 17,
+        "found": 24,
+        "aiBoxShown": 5
+      },
+      "company": {
+        "questions": 17,
+        "top1": 17,
+        "top8": 17,
+        "found": 17,
+        "aiBoxShown": 0
+      },
+      "bid": {
+        "questions": 24,
+        "top1": 24,
+        "top8": 24,
+        "found": 24,
+        "aiBoxShown": 0
+      },
+      "audit": {
+        "questions": 22,
+        "top1": 19,
+        "top8": 19,
+        "found": 19,
+        "aiBoxShown": 0
+      },
+      "designated": {
+        "questions": 22,
+        "top1": 22,
+        "top8": 22,
+        "found": 22,
+        "aiBoxShown": 22
+      },
+      "subsidy": {
+        "questions": 21,
+        "top1": 19,
+        "top8": 21,
+        "found": 21,
+        "aiBoxShown": 0
+      },
+      "plan": {
+        "questions": 14,
+        "top1": 13,
+        "top8": 13,
+        "found": 13,
+        "aiBoxShown": 12
+      },
+      "session": {
+        "questions": 22,
+        "top1": 14,
+        "top8": 19,
+        "found": 22,
+        "aiBoxShown": 22
+      },
+      "election": {
+        "questions": 22,
+        "top1": 22,
+        "top8": 22,
+        "found": 22,
+        "aiBoxShown": 0
+      },
+      "promise": {
+        "questions": 14,
+        "top1": 5,
+        "top8": 5,
+        "found": 5,
+        "aiBoxShown": 0
+      },
+      "question": {
+        "questions": 20,
+        "top1": 6,
+        "top8": 19,
+        "found": 20,
+        "aiBoxShown": 20
+      }
+    },
+    "note": "検索だけの評価。正解の資料（質問の元にした公開データ）が検索結果に入ったかを数える。回答の正確さは別に評価する"
+  },
+  "misses": [
+    {
+      "id": "k029",
+      "category": "question",
+      "rank": 19,
+      "shown": true
+    },
+    {
+      "id": "k030",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k033",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k035",
+      "category": "political-fund",
+      "rank": 25,
+      "shown": false
+    },
+    {
+      "id": "k045",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k060",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k063",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k072",
+      "category": "session",
+      "rank": 40,
+      "shown": true
+    },
+    {
+      "id": "k075",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k078",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k080",
+      "category": "political-fund",
+      "rank": 21,
+      "shown": false
+    },
+    {
+      "id": "k086",
+      "category": "plan",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k092",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k093",
+      "category": "political-fund",
+      "rank": 24,
+      "shown": false
+    },
+    {
+      "id": "k103",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k107",
+      "category": "political-fund",
+      "rank": 24,
+      "shown": false
+    },
+    {
+      "id": "k117",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k120",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k159",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k166",
+      "category": "audit",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k173",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k189",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k190",
+      "category": "political-fund",
+      "rank": 22,
+      "shown": false
+    },
+    {
+      "id": "k200",
+      "category": "promise",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k203",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k207",
+      "category": "audit",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k219",
+      "category": "audit",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k222",
+      "category": "session",
+      "rank": 25,
+      "shown": true
+    },
+    {
+      "id": "k227",
+      "category": "political-fund",
+      "rank": 19,
+      "shown": false
+    },
+    {
+      "id": "k237",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k249",
+      "category": "political-fund",
+      "rank": 16,
+      "shown": false
+    },
+    {
+      "id": "k258",
+      "category": "bill",
+      "rank": 11,
+      "shown": false
+    },
+    {
+      "id": "k268",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "k274",
+      "category": "session",
+      "rank": 69,
+      "shown": true
+    },
+    {
+      "id": "k297",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    }
+  ]
+}

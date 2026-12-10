@@ -90,8 +90,8 @@ if (opt.summarize) {
 
 const base = String(opt.base ?? "").replace(/\/$/, "");
 // --set=holdout：検索の改善に使っていない独立した評価用の質問（scripts/ai-eval/questions-holdout.json）
-const SET = opt.set === "holdout" ? "holdout" : "main";
-const QFILE = SET === "holdout" ? "scripts/ai-eval/questions-holdout.json" : "scripts/ai-eval/questions.json";
+const SET = ["holdout", "improve", "holdout2"].includes(opt.set) ? opt.set : "main";
+const QFILE = SET === "main" ? "scripts/ai-eval/questions.json" : `scripts/ai-eval/questions-${SET}.json`;
 // --search-only：生成AIを呼ばず、全問について検索だけを評価する（正解の資料が検索結果の何位に入るか）
 const SEARCH_ONLY = Boolean(opt["search-only"]);
 if (!SEARCH_ONLY && !/^https:\/\//.test(base)) { console.error("--base=https://... を指定してください"); process.exit(2); }
