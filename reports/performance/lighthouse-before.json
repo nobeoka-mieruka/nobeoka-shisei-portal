@@ -1,0 +1,155 @@
+{
+  "label": "before",
+  "base": "https://nobeoka-shisei-portal.pages.dev",
+  "measuredAt": "2026-12-10T08:36:35.688Z",
+  "note": "Lighthouse のラボ測定（モバイル設定、GitHub Actions のランナー）。利用者の実測データではない。INP はラボで測れないため TBT を参考値にしている",
+  "performanceMin": 69,
+  "seoMin": 69,
+  "accessibilityMin": 93,
+  "cwvPass": false,
+  "pages": [
+    {
+      "path": "/",
+      "performance": 93,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 2674,
+      "cls": 0,
+      "tbtMs": 40,
+      "transferKB": 371
+    },
+    {
+      "path": "/search",
+      "performance": 77,
+      "accessibility": 100,
+      "seo": 69,
+      "bestPractices": 100,
+      "lcpMs": 5216,
+      "cls": 0,
+      "tbtMs": 16,
+      "transferKB": 1373
+    },
+    {
+      "path": "/members",
+      "performance": 77,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 2887,
+      "cls": 0,
+      "tbtMs": 698,
+      "transferKB": 1902
+    },
+    {
+      "path": "/members/m01",
+      "performance": 72,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 5150,
+      "cls": 0,
+      "tbtMs": 243,
+      "transferKB": 626
+    },
+    {
+      "path": "/mayor",
+      "performance": 79,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 4760,
+      "cls": 0,
+      "tbtMs": 83,
+      "transferKB": 480
+    },
+    {
+      "path": "/political-funds",
+      "performance": 79,
+      "accessibility": 94,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 4710,
+      "cls": 0,
+      "tbtMs": 135,
+      "transferKB": 505
+    },
+    {
+      "path": "/finance",
+      "performance": 76,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 4875,
+      "cls": 0,
+      "tbtMs": 165,
+      "transferKB": 449
+    },
+    {
+      "path": "/data-status",
+      "performance": 69,
+      "accessibility": 93,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 5097,
+      "cls": 0,
+      "tbtMs": 328,
+      "transferKB": 765
+    },
+    {
+      "path": "/bids",
+      "performance": 80,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 4607,
+      "cls": 0,
+      "tbtMs": 69,
+      "transferKB": 373
+    },
+    {
+      "path": "/audits",
+      "performance": 79,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 4807,
+      "cls": 0,
+      "tbtMs": 29,
+      "transferKB": 380
+    },
+    {
+      "path": "/subsidies",
+      "performance": 94,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 2594,
+      "cls": 0,
+      "tbtMs": 15,
+      "transferKB": 387
+    },
+    {
+      "path": "/council-minutes",
+      "performance": 81,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 4594,
+      "cls": 0,
+      "tbtMs": 14,
+      "transferKB": 389
+    },
+    {
+      "path": "/bills/votes",
+      "performance": 76,
+      "accessibility": 100,
+      "seo": 100,
+      "bestPractices": 100,
+      "lcpMs": 5074,
+      "cls": 0,
+      "tbtMs": 173,
+      "transferKB": 731
+    }
+  ]
+}

@@ -62,6 +62,13 @@ jobs:
           npx -y playwright@1.62.1 install --with-deps chromium
           npm i --no-save axe-core@4
 
+      - name: Build and static audit of all prerendered pages
+        env:
+          LABEL: ${{ inputs.label }}
+        run: |
+          npm run build
+          node scripts/audit-ui-static.mjs --label="$LABEL"
+
       - name: UI and accessibility audit (templates x 8 widths)
         env:
           BASE: ${{ inputs.base }}
