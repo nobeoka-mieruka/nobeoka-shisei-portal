@@ -92,3 +92,11 @@ reports/phase197-screenshots/
 # 会議録本文の内部データ（未処理の本文。公開リポジトリに含めない：reports/minutes-storage-design-2026-12-09.md）
 .claude/minutes-raw/
 .claude/minutes-backup/
+
+# Claude Code の作業フォルダ（調査資料・PDF・OCR・作業記録。個人情報を含みうるため公開リポジトリに含めない）
+# 共有する設定（settings.json・agents・commands・skills）だけ例外。settings.local.json は既に追跡中のため影響なし
+.claude/*
+!.claude/settings.json
+!.claude/agents/
+!.claude/commands/
+!.claude/skills/
