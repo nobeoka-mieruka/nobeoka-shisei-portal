@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T08:32:28.061Z",
+  "generatedAt": "2026-12-10T08:45:17.906Z",
   "rubric": "docs/master-roadmap-2027-04.md「総合評価100点の採点基準」",
   "note": "実測データとリポジトリの状態だけから集計。未測定の基準は0点。AIによる判定は人による確認ではない。",
-  "totalScore": 33.1,
+  "totalScore": 40.1,
   "answerQuestionsEvaluated": 48,
   "workstreams": [
     {
@@ -24,31 +24,31 @@
           "id": "w1-templates",
           "label": "全テンプレートの実ブラウザ検査（8画面幅）",
           "points": 3,
-          "status": "unmeasured",
-          "ratio": 0,
-          "value": null,
+          "status": "met",
+          "ratio": 1,
+          "value": "66テンプレート×8幅",
           "target": "全テンプレート",
-          "evidence": null
+          "evidence": "templates-before.json"
         },
         {
           "id": "w1-overflow",
           "label": "意図しない横スクロール0件",
           "points": 4,
-          "status": "unmeasured",
-          "ratio": 0,
-          "value": null,
+          "status": "met",
+          "ratio": 1,
+          "value": 0,
           "target": "0件",
-          "evidence": null
+          "evidence": "templates-before.json"
         },
         {
           "id": "w1-targets",
           "label": "44px未満の操作要素（文中リンクを除く）がテンプレート平均5個以下",
           "points": 3,
-          "status": "unmeasured",
+          "status": "unmet",
           "ratio": 0,
-          "value": null,
+          "value": 62.8,
           "target": "5以下",
-          "evidence": null
+          "evidence": "templates-before.json"
         },
         {
           "id": "w1-design-system",
@@ -71,15 +71,12 @@
           "evidence": null
         }
       ],
-      "score": 0,
-      "achievedCriteria": 0,
+      "score": 7,
+      "achievedCriteria": 2,
       "totalCriteria": 6,
-      "progressRate": 0,
+      "progressRate": 33.3,
       "unmeasured": [
         "全公開URLの静的監査で title・h1・main・lang・alt の欠落0件",
-        "全テンプレートの実ブラウザ検査（8画面幅）",
-        "意図しない横スクロール0件",
-        "44px未満の操作要素（文中リンクを除く）がテンプレート平均5個以下",
         "デザイントークン・共通部品の統一",
         "改善前後の比較資料"
       ]
@@ -257,42 +254,38 @@
           "id": "w4-lh-perf",
           "label": "Lighthouse Performance 90以上（ラボ値）",
           "points": 4,
-          "status": "unmeasured",
+          "status": "unmet",
           "ratio": 0,
-          "value": null,
+          "value": 69,
           "target": "90以上",
-          "evidence": null
+          "evidence": "lighthouse-before.json"
         },
         {
           "id": "w4-lh-seo",
           "label": "Lighthouse SEO 95以上（ラボ値）",
           "points": 2,
-          "status": "unmeasured",
+          "status": "unmet",
           "ratio": 0,
-          "value": null,
+          "value": 69,
           "target": "95以上",
-          "evidence": null
+          "evidence": "lighthouse-before.json"
         },
         {
           "id": "w4-cwv",
           "label": "LCP 2.5秒・CLS 0.1・INP 200ms 以内（ラボ値）",
           "points": 4,
-          "status": "unmeasured",
+          "status": "unmet",
           "ratio": 0,
-          "value": null,
+          "value": "目標外あり",
           "target": "目標内",
-          "evidence": null
+          "evidence": "lighthouse-before.json"
         }
       ],
       "score": 3.3,
       "achievedCriteria": 0,
       "totalCriteria": 4,
       "progressRate": 0,
-      "unmeasured": [
-        "Lighthouse Performance 90以上（ラボ値）",
-        "Lighthouse SEO 95以上（ラボ値）",
-        "LCP 2.5秒・CLS 0.1・INP 200ms 以内（ラボ値）"
-      ]
+      "unmeasured": []
     },
     {
       "id": "W5",
@@ -303,21 +296,21 @@
           "id": "w5-axe",
           "label": "axe-core の重大（critical・serious）違反0件",
           "points": 6,
-          "status": "unmeasured",
+          "status": "unmet",
           "ratio": 0,
-          "value": null,
+          "value": 7217,
           "target": "0件",
-          "evidence": null
+          "evidence": "templates-before.json"
         },
         {
           "id": "w5-text",
           "label": "16px未満の文字の割合が10%以下（テンプレート平均）",
           "points": 3,
-          "status": "unmeasured",
+          "status": "unmet",
           "ratio": 0,
-          "value": null,
+          "value": "96.8%",
           "target": "10%以下",
-          "evidence": null
+          "evidence": "templates-before.json"
         },
         {
           "id": "w5-keyboard",
@@ -345,8 +338,6 @@
       "totalCriteria": 4,
       "progressRate": 0,
       "unmeasured": [
-        "axe-core の重大（critical・serious）違反0件",
-        "16px未満の文字の割合が10%以下（テンプレート平均）",
         "キーボード操作・フォーカスの検査",
         "200%拡大・reduced-motion の検査"
       ]
