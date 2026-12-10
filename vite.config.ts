@@ -134,6 +134,72 @@ export function questionsArchivePlugin(): Plugin {
  * 議員ごとに表示に必要なデータだけを算出して `virtual:member-detail:<id>` に分け、
  * `virtual:member-detail-loaders` が id → 動的import の対応表を持つ（ページは開いた議員の分だけ読み込む）。
  */
+/**
+ * TASK-272：プロフィールページの政治資金セクション用の、政治家ID → 本人分の政治資金データ（src/lib/politicalFundProfileData.ts）。
+ * 収支報告書の全件（約600KB）をプロフィールページへ送らない。
+ */
+export function politicalFundProfilePlugin(): Plugin {
+  type M = { politicalFundProfileIds(): string[]; buildPoliticalFundProfileDataset(id: string): unknown }
+  const prefix = 'virtual:political-fund-profile:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-political-fund-profile',
+    sourceFile: 'src/lib/politicalFundProfileData.ts',
+    match: (id) =>
+      id === 'virtual:political-fund-profile-loaders' ? '' : id.startsWith(prefix) ? id.slice(prefix.length) : undefined,
+    render: (m, key) => {
+      if (key === '') {
+        const entries = m
+          .politicalFundProfileIds()
+          .map((pid) => `  ${JSON.stringify(pid)}: () => import(${JSON.stringify(prefix + pid)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildPoliticalFundProfileDataset(key))}`
+    },
+  })
+}
+
+/**
+ * TASK-272：議会活動の一覧（/council-activity）の表示データ（src/lib/councilActivityPageData.ts）。
+ * 会議録の要約・議案の賛否の全件（合わせて約8MB）を一覧ページへ送らない。比較用の活動記録は議員ごとに分ける。
+ */
+export function councilActivityPagePlugin(): Plugin {
+  type M = { buildCouncilActivityPageData(): unknown; councilActivityRecordIds(): string[]; buildCouncilActivityRecord(id: string): unknown }
+  const recordPrefix = 'virtual:council-activity-record:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-council-activity-page',
+    sourceFile: 'src/lib/councilActivityPageData.ts',
+    match: (id) =>
+      id === 'virtual:council-activity-page'
+        ? 'page'
+        : id === 'virtual:council-activity-record-loaders'
+          ? 'loaders'
+          : id.startsWith(recordPrefix)
+            ? 'record:' + id.slice(recordPrefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === 'page') return `export default ${JSON.stringify(m.buildCouncilActivityPageData())}`
+      if (key === 'loaders') {
+        const entries = m
+          .councilActivityRecordIds()
+          .map((id) => `  ${JSON.stringify(id)}: () => import(${JSON.stringify(recordPrefix + id)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildCouncilActivityRecord(key.slice('record:'.length)))}`
+    },
+  })
+}
+
+/** TASK-272：市長のページの「市長提出議案」欄（src/lib/mayorSubmittedBillsSummary.ts）。議案の賛否の全件を送らない。 */
+export function mayorSubmittedBillsPlugin(): Plugin {
+  type M = { buildMayorSubmittedBillsSummary(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-mayor-submitted-bills',
+    sourceFile: 'src/lib/mayorSubmittedBillsSummary.ts',
+    match: (id) => (id === 'virtual:mayor-submitted-bills' ? 'summary' : undefined),
+    render: (m) => 'export default ' + JSON.stringify(m.buildMayorSubmittedBillsSummary()),
+  })
+}
+
 export function memberDetailPlugin(): Plugin {
   type M = { memberDetailIds(): string[]; buildMemberDetailData(id: string): unknown }
   const prefix = 'virtual:member-detail:'
@@ -311,6 +377,61 @@ export function companyProfilePlugin(): Plugin {
 }
 
 /**
+ * 入札結果（src/lib/bidResultsData.ts）。一覧の初回表示用の集計は `virtual:bid-results-summary`、
+ * 年度ごとの全件は `virtual:bid-results-year:<年度>`（`virtual:bid-results-loaders` が年度 → 動的import の対応表）。
+ */
+export function bidResultsPlugin(): Plugin {
+  type M = {
+    bidResultYears(): number[]
+    buildBidResultYear(fy: number): unknown
+    buildBidResultsSummary(): unknown
+  }
+  const prefix = 'virtual:bid-results-year:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-bid-results',
+    sourceFile: 'src/lib/bidResultsData.ts',
+    match: (id) =>
+      id === 'virtual:bid-results-loaders'
+        ? ''
+        : id === 'virtual:bid-results-summary'
+          ? '#summary'
+          : id.startsWith(prefix)
+            ? id.slice(prefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === '#summary') return `export default ${JSON.stringify(m.buildBidResultsSummary())}`
+      if (key === '') {
+        const entries = m.bidResultYears().map((fy) => `  ${JSON.stringify(String(fy))}: () => import(${JSON.stringify(prefix + fy)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildBidResultYear(Number(key)))}`
+    },
+  })
+}
+
+/** TASK-272：財政ページ（src/lib/financePageData.ts）。年度データのうち健全化判断比率の表示に使う項目だけ。 */
+export function financePagePlugin(): Plugin {
+  type M = { buildFinancePageYears(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-finance-page',
+    sourceFile: 'src/lib/financePageData.ts',
+    match: (id) => (id === 'virtual:finance-page-years' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.buildFinancePageYears())}`,
+  })
+}
+
+/** 監査結果（src/lib/auditReportsData.ts）。一覧ページ用に整理した結果を `virtual:audit-reports` に入れる。 */
+export function auditReportsPlugin(): Plugin {
+  type M = { buildAuditReports(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-audit-reports',
+    sourceFile: 'src/lib/auditReportsData.ts',
+    match: (id) => (id === 'virtual:audit-reports' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.buildAuditReports())}`,
+  })
+}
+
+/**
  * Phase108〜110：公開するJavaScriptに、src/data の内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK、
  * 監査用の generatedFrom・reviewedBy・_comment）を含めない。
  * リポジトリの src/data は変更しない（調査記録として残す）。ビルド時に import された JSON にだけ
@@ -339,7 +460,13 @@ export default defineConfig({
     homeSummaryPlugin(),
     questionsArchivePlugin(),
     memberDetailPlugin(),
+    politicalFundProfilePlugin(),
+    councilActivityPagePlugin(),
+    mayorSubmittedBillsPlugin(),
     companyProfilePlugin(),
+    bidResultsPlugin(),
+    auditReportsPlugin(),
+    financePagePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),

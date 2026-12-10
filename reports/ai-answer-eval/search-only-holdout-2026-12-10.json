@@ -1,0 +1,228 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T06:32:47.221Z",
+    "set": "holdout",
+    "questions": 300,
+    "withTarget": 288,
+    "foundRate": 97.9,
+    "top1Rate": 71.2,
+    "top8Rate": 93.1,
+    "aiBoxShownRate": 100,
+    "byCategory": {
+      "member": {
+        "questions": 25,
+        "top1": 21,
+        "top8": 21,
+        "found": 22,
+        "aiBoxShown": 25
+      },
+      "mayor": {
+        "questions": 13,
+        "top1": 12,
+        "top8": 13,
+        "found": 13,
+        "aiBoxShown": 13
+      },
+      "bill": {
+        "questions": 29,
+        "top1": 22,
+        "top8": 29,
+        "found": 29,
+        "aiBoxShown": 29
+      },
+      "committee": {
+        "questions": 6,
+        "top1": 6,
+        "top8": 6,
+        "found": 6,
+        "aiBoxShown": 6
+      },
+      "political-fund": {
+        "questions": 29,
+        "top1": 13,
+        "top8": 17,
+        "found": 27,
+        "aiBoxShown": 29
+      },
+      "company": {
+        "questions": 16,
+        "top1": 9,
+        "top8": 15,
+        "found": 16,
+        "aiBoxShown": 16
+      },
+      "bid": {
+        "questions": 27,
+        "top1": 26,
+        "top8": 27,
+        "found": 27,
+        "aiBoxShown": 27
+      },
+      "audit": {
+        "questions": 22,
+        "top1": 9,
+        "top8": 21,
+        "found": 21,
+        "aiBoxShown": 22
+      },
+      "designated": {
+        "questions": 28,
+        "top1": 12,
+        "top8": 28,
+        "found": 28,
+        "aiBoxShown": 28
+      },
+      "subsidy": {
+        "questions": 28,
+        "top1": 25,
+        "top8": 26,
+        "found": 28,
+        "aiBoxShown": 28
+      },
+      "plan": {
+        "questions": 12,
+        "top1": 12,
+        "top8": 12,
+        "found": 12,
+        "aiBoxShown": 12
+      },
+      "election": {
+        "questions": 26,
+        "top1": 11,
+        "top8": 26,
+        "found": 26,
+        "aiBoxShown": 26
+      },
+      "session": {
+        "questions": 27,
+        "top1": 27,
+        "top8": 27,
+        "found": 27,
+        "aiBoxShown": 27
+      }
+    },
+    "note": "検索だけの評価。正解の資料（質問の元にした公開データ）が検索結果に入ったかを数える。回答の正確さは別に評価する"
+  },
+  "misses": [
+    {
+      "id": "h005",
+      "category": "political-fund",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h014",
+      "category": "member",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h018",
+      "category": "political-fund",
+      "rank": 17,
+      "shown": true
+    },
+    {
+      "id": "h044",
+      "category": "political-fund",
+      "rank": 23,
+      "shown": true
+    },
+    {
+      "id": "h057",
+      "category": "political-fund",
+      "rank": 20,
+      "shown": true
+    },
+    {
+      "id": "h079",
+      "category": "member",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h094",
+      "category": "political-fund",
+      "rank": 15,
+      "shown": true
+    },
+    {
+      "id": "h106",
+      "category": "political-fund",
+      "rank": 9,
+      "shown": true
+    },
+    {
+      "id": "h123",
+      "category": "subsidy",
+      "rank": 41,
+      "shown": true
+    },
+    {
+      "id": "h127",
+      "category": "member",
+      "rank": 12,
+      "shown": true
+    },
+    {
+      "id": "h130",
+      "category": "political-fund",
+      "rank": 24,
+      "shown": true
+    },
+    {
+      "id": "h166",
+      "category": "political-fund",
+      "rank": 14,
+      "shown": true
+    },
+    {
+      "id": "h171",
+      "category": "subsidy",
+      "rank": 134,
+      "shown": true
+    },
+    {
+      "id": "h189",
+      "category": "company",
+      "rank": 9,
+      "shown": true
+    },
+    {
+      "id": "h198",
+      "category": "political-fund",
+      "rank": 19,
+      "shown": true
+    },
+    {
+      "id": "h201",
+      "category": "audit",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h217",
+      "category": "political-fund",
+      "rank": 22,
+      "shown": true
+    },
+    {
+      "id": "h224",
+      "category": "member",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h253",
+      "category": "political-fund",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h283",
+      "category": "political-fund",
+      "rank": 24,
+      "shown": true
+    }
+  ]
+}

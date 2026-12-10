@@ -1,5 +1,5 @@
-import organizationsData from "../data/politicalFundOrganizations.json";
-import reportsData from "../data/politicalFundReports.json";
+import organizationsData from "../data/politicalFundOrganizations.json" with { type: "json" };
+import reportsData from "../data/politicalFundReports.json" with { type: "json" };
 import type { PoliticalFundOrganization, PoliticalFundReport } from "../types";
 
 /**

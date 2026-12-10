@@ -21,6 +21,8 @@ export type CoverageCellState =
   | "no-itemized-entries"
   | "no-activity"
   | "summary-income-only"
+  | "summary-totals-only"
+  | "inter-year-mismatch"
   | "not-extracted"
   | "unavailable"
   | "checking"
@@ -32,6 +34,8 @@ export const COVERAGE_CELL_LABELS: Record<CoverageCellState, string> = {
   "no-itemized-entries": "原本に個別明細の記載なし",
   "no-activity": "収支0円（収入・支出ともに0円）",
   "summary-income-only": "県公表の要旨から寄附のみ抽出（支出先は未抽出）",
+  "summary-totals-only": "県公表の要旨から総額のみ収録（報告書本体は未取得・明細は未収録）",
+  "inter-year-mismatch": "前後の年分の繰越額が資料間で一致しない（両方の記載値を保持）",
   "not-extracted": "明細未抽出（企業名検索の対象外）",
   unavailable: "公式資料取得不可",
   checking: "確認中",
@@ -44,6 +48,8 @@ export const COVERAGE_CELL_SHORT_LABELS: Record<CoverageCellState, string> = {
   "no-itemized-entries": "記載なし",
   "no-activity": "収支0円",
   "summary-income-only": "寄附のみ",
+  "summary-totals-only": "要旨",
+  "inter-year-mismatch": "不一致",
   "not-extracted": "未抽出",
   unavailable: "取得不可",
   checking: "確認中",
@@ -67,6 +73,12 @@ export interface CoverageSummary {
   noActivity: number;
   /** 県公表の要旨から寄附の明細だけを抽出した報告書（支出先の明細は未抽出）。 */
   summaryIncomeOnly: number;
+  /** 県公表の要旨から総額のみ収録した報告書（報告書本体は未取得）。 */
+  summaryTotalsOnly: number;
+  /** 前後の年分の繰越額が資料間で一致しない報告書。 */
+  interYearMismatch: number;
+  /** 報告書本体（原本）から収録した報告書の数（要旨からの収録を除く）。 */
+  originalReportCount: number;
   /** 明細未抽出。 */
   notProcessed: number;
   /** 公式資料取得不可（coverage の status が unavailable）。 */
@@ -198,6 +210,8 @@ function emptyCounts(): Record<CoverageCellState, number> {
     "no-itemized-entries": 0,
     "no-activity": 0,
     "summary-income-only": 0,
+    "summary-totals-only": 0,
+    "inter-year-mismatch": 0,
     "not-extracted": 0,
     unavailable: 0,
     checking: 0,
@@ -216,7 +230,12 @@ function reportStates(input: CoverageInput) {
     return {
       report: r,
       year: coverageByReport.get(r.id)?.fiscalYear ?? reportYear(r),
-      state: reportCoverageState(status, items),
+      // 要旨から総額だけを収録した報告書は、明細の有無ではなく出典の種類で区別する（年度間不一致はさらに優先）
+      state: (r as { interYearDiscrepancy?: unknown }).interYearDiscrepancy
+        ? ("inter-year-mismatch" as CoverageCellState)
+        : (r as { sourceDocumentKind?: string }).sourceDocumentKind === "要旨"
+          ? ("summary-totals-only" as CoverageCellState)
+          : reportCoverageState(status, items),
       verifiedItemCount: countBy(active, isConfirmed),
       unverifiedItemCount: countBy(active, (t) => t.verificationStatus !== "verified"),
       pdfAvailable: isPdfAvailable(input, r),
@@ -237,6 +256,9 @@ export function summarizeTransactionCoverage(input: CoverageInput): CoverageSumm
     processedWithoutItems: countBy(states, (s) => s.state === "no-itemized-entries"),
     noActivity: countBy(states, (s) => s.state === "no-activity"),
     summaryIncomeOnly: countBy(states, (s) => s.state === "summary-income-only"),
+    summaryTotalsOnly: countBy(states, (s) => s.state === "summary-totals-only"),
+    interYearMismatch: countBy(states, (s) => s.state === "inter-year-mismatch"),
+    originalReportCount: countBy(states, (s) => (s.report as { sourceDocumentKind?: string }).sourceDocumentKind !== "要旨"),
     notProcessed: countBy(states, (s) => s.state === "not-extracted"),
     unavailable: countBy(states, (s) => s.state === "unavailable"),
     checking: countBy(states, (s) => s.state === "checking"),
@@ -310,3 +332,57 @@ export function companySearchScopeNote(summary: CoverageSummary): string {
 }
 
 export { yearLabel as coverageYearLabel };
+
+/** 人物別の収録状況（関連する人物が公式資料で確認できた政治団体を、人物ごとにまとめる）。 */
+export interface PersonCoverage {
+  /** 議員IDまたは市長ID（未登録なら null）。 */
+  personId: string | null;
+  personName: string;
+  organizations: { id: string; name: string }[];
+  /** 報告書本体（原本）から収録した報告書の数。 */
+  originalCount: number;
+  /** 県の要旨から収録した報告書の数。 */
+  summaryCount: number;
+  /** 年度間不一致の報告書の数。 */
+  mismatchCount: number;
+  /** 収録した年分（西暦、昇順）。 */
+  years: number[];
+}
+
+export function buildPersonCoverage(input: Pick<CoverageInput, "reports" | "organizations">): PersonCoverage[] {
+  const byKey = new Map<string, PersonCoverage>();
+  for (const o of input.organizations) {
+    const org = o as { id: string; name: string; relatedMemberId?: string | null; relatedPersonName?: string | null };
+    const name = org.relatedPersonName?.trim();
+    if (!name) continue;
+    const key = org.relatedMemberId ?? `name:${name}`;
+    const p = byKey.get(key) ?? { personId: org.relatedMemberId ?? null, personName: name, organizations: [], originalCount: 0, summaryCount: 0, mismatchCount: 0, years: [] };
+    p.organizations.push({ id: org.id, name: org.name });
+    byKey.set(key, p);
+  }
+  const orgToKey = new Map<string, string>();
+  for (const [key, p] of byKey) for (const o of p.organizations) orgToKey.set(o.id, key);
+  for (const r of input.reports) {
+    const key = orgToKey.get(r.organizationId);
+    if (!key) continue;
+    const p = byKey.get(key)!;
+    const ext = r as { sourceDocumentKind?: string; interYearDiscrepancy?: unknown };
+    if (ext.sourceDocumentKind === "要旨") p.summaryCount++;
+    else p.originalCount++;
+    if (ext.interYearDiscrepancy) p.mismatchCount++;
+    const y = reportYear(r);
+    if (y != null && !p.years.includes(y)) p.years.push(y);
+  }
+  for (const p of byKey.values()) p.years.sort((a, b) => a - b);
+  return [...byKey.values()].sort((a, b) => a.personName.localeCompare(b.personName, "ja"));
+}
+
+/** 収録した年分を「平成26年分〜令和7年分（12年分）」のように短く表す。連続しない場合は欠けを注記する。 */
+export function personYearsLabel(years: number[]): string {
+  if (years.length === 0) return "収録なし";
+  const first = years[0];
+  const last = years[years.length - 1];
+  const span = last - first + 1;
+  const range = first === last ? yearLabel(first) : `${yearLabel(first)}〜${yearLabel(last)}`;
+  return span === years.length ? `${range}（${years.length}年分）` : `${range}のうち${years.length}年分（途中に未収録の年分あり）`;
+}

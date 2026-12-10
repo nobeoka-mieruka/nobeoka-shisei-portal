@@ -673,6 +673,86 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/designated-managers":
+      return makeResult(
+        {
+          path: "/designated-managers",
+          pageTitle: "指定管理者の指定（施設ごと）",
+          description:
+            "延岡市議会で議決された指定管理者の指定の議案を施設ごとに整理しています。団体名は会議録の市長の提案理由説明で確認できたものだけを掲載し、監査報告書での記載も併記しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "指定管理者の指定" }],
+        },
+        options,
+      );
+
+    case "/subsidies":
+      return makeResult(
+        {
+          path: "/subsidies",
+          pageTitle: "負担金・補助金・交付金（令和8年度当初予算）",
+          description:
+            "延岡市の令和8年度予算編成概要に掲載された負担金・補助金・交付金の明細（事項名と当初予算額）を、会計ごとの合計と照合して整理しています。交付の実績ではなく予算額です。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "負担金・補助金・交付金" }],
+        },
+        options,
+      );
+
+    case "/plans":
+      return makeResult(
+        {
+          path: "/plans",
+          pageTitle: "行政計画と行政評価",
+          description:
+            "延岡市の公式ホームページに掲載された主な行政計画（計画名・計画期間・担当課）と、公表されている行政評価（行財政改革の進捗評価・総合戦略KPIの効果検証）の結果を整理しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "行政計画と行政評価" }],
+        },
+        options,
+      );
+
+    case "/audits":
+      return makeResult(
+        {
+          path: "/audits",
+          pageTitle: "監査結果（延岡市監査委員）",
+          description:
+            "延岡市監査委員が公表した定期監査報告書・財政援助団体等監査報告書・健全化判断比率等審査意見書について、部局・課ごとの監査結果と指摘事項の見出し・件数・措置日を公式PDFの記載どおりに整理しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "監査結果" }],
+          extraJsonLd: [
+            datasetJsonLd({
+              id: "dataset-audits-jsonld",
+              name: "延岡市の監査結果の一覧データ",
+              description:
+                "延岡市監査委員が公表した監査報告書から、監査の対象（部局・課・団体）ごとの結果、指摘事項の見出し・件数、措置日を構造化したデータです。指摘事項は事務処理の改善を求めたもので、違法行為の認定ではありません。",
+              url: `${SITE_URL}/audits`,
+              dateModified: lastmod,
+            }),
+          ],
+        },
+        options,
+      );
+
+    case "/bids":
+      return makeResult(
+        {
+          path: "/bids",
+          pageTitle: "入札結果（建設工事等・清掃等業務）",
+          description:
+            "延岡市が公表した入札結果表（令和7年度・令和8年度、建設工事・測量・建設コンサルタント等と清掃等業務）から、案件名・入札方法・落札者・入札金額・予定価格などを公式PDFの記載どおりに整理しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "入札結果" }],
+          extraJsonLd: [
+            datasetJsonLd({
+              id: "dataset-bids-jsonld",
+              name: "延岡市の入札結果（建設工事等）の一覧データ",
+              description:
+                "延岡市（契約管理課）が公表した入札結果表のPDFから、案件名・担当課・入札方法・結果・落札者・入札金額・落札金額・入札書比較価格・最低制限価格・予定価格・入札者の一覧を、PDFの記載どおりに構造化したデータです。落札率は当サイトで計算しています。",
+              url: `${SITE_URL}/bids`,
+              dateModified: lastmod,
+            }),
+          ],
+        },
+        options,
+      );
+
     case "/committees":
       return makeResult(
         {

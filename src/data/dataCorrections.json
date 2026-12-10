@@ -512,5 +512,82 @@
       }
     ],
     "updateHistoryId": "u228"
+  },
+  {
+    "id": "corr-015",
+    "correctedDate": "2026-12-09",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "令和元年9月定例会 議案第47号（延岡市水道事業給水条例の一部改正）",
+    "targetRecordIds": [
+      "2019-09-gian-47"
+    ],
+    "changes": [
+      {
+        "item": "採決方法",
+        "before": "記名投票（9月30日の再議のもの）",
+        "after": "起立多数（9月13日の採決）"
+      },
+      {
+        "item": "議員別の賛否",
+        "before": "議案の記録に27名分を掲載（9月30日の再議のもの）",
+        "after": "再議の採決の記録（採決の経過）に移して掲載"
+      }
+    ],
+    "reason": "議決日（9月13日）と、9月30日の再議の採決方法・議員別の賛否が1件の記録に混在していたため、採決ごとに分けました。9月13日の採決は起立採決で、議員ごとの賛否は会議録に記録されていません。再議の記名投票の結果（賛成20・反対7）と議員別の賛否は、議案ページの「採決の経過」に掲載しています。最終的な議決結果（修正可決）は変わりません。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録（令和元年9月13日）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R010913A&startPos=0"
+      },
+      {
+        "title": "延岡市議会 会議録（令和元年9月30日）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R010930A&startPos=0"
+      }
+    ],
+    "impactScope": "議案第47号の議案ページの採決方法と議員別の賛否の表示、議員ページの議案・表決履歴",
+    "updateHistoryId": "u236",
+    "affectedPages": [
+      {
+        "label": "議案第47号（延岡市水道事業給水条例の一部改正）",
+        "path": "/bills/votes/2019-09-gian-47"
+      }
+    ]
+  },
+  {
+    "id": "corr-016",
+    "correctedDate": "2026-12-09",
+    "correctionKind": "当サイトの誤り",
+    "siteErrorType": "転記・読み取り",
+    "target": "令和3年6月定例会 議案第6号（令和3年度延岡市一般会計補正予算（二次分））",
+    "targetRecordIds": [
+      "2021-06-gian-6"
+    ],
+    "changes": [
+      {
+        "item": "確認メモ（再議・記名投票の記載）",
+        "before": "本件は後日、再議・記名投票（賛成21・反対6）が実施された",
+        "after": "本議案に再議・記名投票はない（賛成21・反対6は3月定例会の議案第146号の再議）"
+      }
+    ],
+    "reason": "確認メモで、令和3年3月29日の臨時会で行われた議案第146号の再議の記名投票を、6月定例会の議案第6号のものと取り違えて記載していました。会議録を確認し、6月定例会以降に議案第6号の再議・記名投票がないことを確かめて訂正しました。議決結果（修正可決）は変わりません。",
+    "primarySources": [
+      {
+        "title": "延岡市議会 会議録（令和3年3月29日 臨時会）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R030329A&startPos=0"
+      },
+      {
+        "title": "延岡市議会 会議録（令和3年6月25日）",
+        "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R030625A&startPos=0"
+      }
+    ],
+    "impactScope": "議案第6号の議案ページの確認メモ（議決結果・議員別の賛否の表示は変わらない）",
+    "updateHistoryId": "u236",
+    "affectedPages": [
+      {
+        "label": "議案第6号（令和3年度延岡市一般会計補正予算（二次分））",
+        "path": "/bills/votes/2021-06-gian-6"
+      }
+    ]
   }
 ]

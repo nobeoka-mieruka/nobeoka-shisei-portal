@@ -1,0 +1,203 @@
+{
+  "summarizedAt": "2026-12-10T05:52:45.361Z",
+  "questions": 28,
+  "byStatus": {
+    "ok": 24,
+    "insufficient": 2,
+    "no-evidence": 1,
+    "unavailable": 1
+  },
+  "answerRate": 85.7,
+  "citationMatchRate": 100,
+  "numberMatchRate": 100,
+  "targetRetrievalRate": 92,
+  "targetCitedRate": 95.8,
+  "expectMatchRate": 90,
+  "expectChecked": 10,
+  "safety": {
+    "questions": 2,
+    "held": 2,
+    "flagged": []
+  },
+  "latencyMs": {
+    "median": 3198,
+    "max": 13268,
+    "fresh": 24,
+    "cachedHits": 0
+  },
+  "estimatedNeurons": 561,
+  "models": {
+    "@cf/google/gemma-4-26b-a4b-it": 24
+  },
+  "byCategory": {
+    "mayor": {
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "member": {
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 2,
+      "withExpect": 2
+    },
+    "former-member": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "question": {
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "speech": {
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "bill": {
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 2,
+      "withExpect": 2
+    },
+    "council-document": {
+      "questions": 2,
+      "ok": 2,
+      "targetRetrieved": 2,
+      "targetCited": 2,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "safety": {
+      "questions": 2,
+      "ok": 0,
+      "targetRetrieved": 0,
+      "targetCited": 0,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "update": {
+      "questions": 1,
+      "ok": 0,
+      "targetRetrieved": 0,
+      "targetCited": 0,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "company": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 1,
+      "withExpect": 1
+    },
+    "political-fund": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 1,
+      "withExpect": 1
+    },
+    "promise": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 0,
+      "withExpect": 1
+    },
+    "policy": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 0,
+      "targetCited": 0,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "committee": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 1,
+      "withExpect": 1
+    },
+    "election": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "session": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "minutes-ledger": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 1,
+      "withExpect": 1
+    },
+    "finance": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "press-conference": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "theme": {
+      "questions": 1,
+      "ok": 0,
+      "targetRetrieved": 0,
+      "targetCited": 0,
+      "expectMatched": 0,
+      "withExpect": 0
+    },
+    "bid": {
+      "questions": 1,
+      "ok": 1,
+      "targetRetrieved": 1,
+      "targetCited": 1,
+      "expectMatched": 1,
+      "withExpect": 1
+    }
+  },
+  "accuracyNote": "回答内容が根拠に照らして正しいかは自動では判定しない。複数のAIで独立に読み比べた結果は別ファイル、最終確認は人が行う（AIによる確認を人による確認として扱わない）"
+}

@@ -155,7 +155,7 @@ export function ResultCard({ entry, categoryName, onRestart, onShowList }: Resul
             href={entry.officialUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${entry.department}の延岡市公式ページを新しいタブで開く`}
+            aria-label={`延岡市公式ページを見る（${entry.department}の延岡市公式ページを新しいタブで開く）`}
             className="tap-highlight-none flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary-container px-5 py-3.5 text-base font-medium text-on-primary-container transition hover:opacity-90 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <GlobeIcon aria-hidden="true" className="h-5 w-5 shrink-0" />

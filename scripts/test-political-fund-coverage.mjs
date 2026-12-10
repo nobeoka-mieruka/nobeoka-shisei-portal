@@ -44,6 +44,9 @@ const confirmed = (t) => t.verificationStatus === "verified" && t.correctionStat
 const covByReport = new Map(file.coverage.map((c) => [c.reportId, c]));
 const itemsOf = (reportId) => file.transactions.filter((t) => t.reportId === reportId && t.correctionStatus !== "superseded");
 function expectedState(report) {
+  // 年度間不一致・要旨による収録は、出典の種類で区別する（明細の状態より優先）
+  if (report.interYearDiscrepancy) return "inter-year-mismatch";
+  if (report.sourceDocumentKind === "要旨") return "summary-totals-only";
   const status = covByReport.get(report.id)?.status;
   if (status === "processed") {
     const items = itemsOf(report.id);
@@ -65,8 +68,8 @@ const legalFold = (name) =>
     .replace(/\(有\)|㈲|^有\)/g, "有限会社");
 const distinctNames = (kind) => new Set(file.transactions.filter((t) => confirmed(t) && t.counterpartyKind === kind).map((t) => t.corporateNumber ?? legalFold(t.counterpartyNameOriginal))).size;
 const toWestern = (label) => {
-  const m = /^令和(元|\d+)年/.exec(label.normalize("NFKC"));
-  return m ? 2018 + (m[1] === "元" ? 1 : Number(m[1])) : null;
+  const m = /^(令和|平成)(元|\d+)年/.exec(label.normalize("NFKC"));
+  return m ? (m[1] === "令和" ? 2018 : 1988) + (m[2] === "元" ? 1 : Number(m[2])) : null;
 };
 
 const summary = lib.summarizeTransactionCoverage(input);
@@ -74,7 +77,7 @@ const summary = lib.summarizeTransactionCoverage(input);
 test("登録報告書数＝報告書データの件数、各状態の件数の合計と一致", () => {
   assert.equal(summary.reportCount, reports.length);
   assert.equal(
-    summary.processedWithItems + summary.processedWithoutItems + summary.noActivity + summary.summaryIncomeOnly + summary.notProcessed + summary.unavailable + summary.checking,
+    summary.processedWithItems + summary.processedWithoutItems + summary.noActivity + summary.summaryIncomeOnly + summary.summaryTotalsOnly + summary.interYearMismatch + summary.notProcessed + summary.unavailable + summary.checking,
     reports.length,
     "状態の内訳の合計が登録報告書数と一致しない（どこにも数えられていない報告書がある）",
   );
@@ -87,9 +90,13 @@ test("状態ごとの件数が数え直しと一致", () => {
   assert.equal(summary.notProcessed, stateCount("not-extracted"));
   assert.equal(summary.unavailable, stateCount("unavailable"));
   assert.equal(summary.checking, stateCount("checking"));
+  assert.equal(summary.summaryTotalsOnly, stateCount("summary-totals-only"));
+  assert.equal(summary.interYearMismatch, stateCount("inter-year-mismatch"));
 });
 test("coverage の status 別件数とも一致（processed＝明細あり＋記載なし＋照合待ちのみ）", () => {
-  const byStatus = (s) => file.coverage.filter((c) => c.status === s).length;
+  // 年度間不一致・要旨による収録として区別した報告書は、coverage の status ではなく出典の種類で数えるため除く
+  const overridden = new Set(reports.filter((r) => r.interYearDiscrepancy || r.sourceDocumentKind === "要旨").map((r) => r.id));
+  const byStatus = (s) => file.coverage.filter((c) => c.status === s && !overridden.has(c.reportId)).length;
   assert.equal(summary.noActivity, byStatus("no-activity"));
   assert.equal(summary.summaryIncomeOnly, byStatus("summary-income-only"));
   assert.equal(summary.notProcessed, byStatus("not-processed"));
@@ -215,6 +222,24 @@ test("収録状況パネルは件数をライブラリから表示し、数字�
   assert.ok(panel.includes("overflow-x-auto"), "表は自分の枠内で横スクロールする（ページ全体を横スクロールさせない）");
   for (const page of ["src/pages/PoliticalFundsPage.tsx", "src/pages/DataStatusPage.tsx"])
     assert.ok(readText(page).includes("PoliticalFundCoveragePanel"), `${page} に収録状況パネルがない`);
+});
+
+test("人物別の収録状況：件数（本体・要旨・不一致）と年分が報告書データの数え直しと一致", () => {
+  const persons = lib.buildPersonCoverage({ reports, organizations });
+  assert.ok(persons.length > 0);
+  for (const p of persons) {
+    const ids = new Set(p.organizations.map((o) => o.id));
+    const rs = reports.filter((r) => ids.has(r.organizationId));
+    assert.equal(p.summaryCount, rs.filter((r) => r.sourceDocumentKind === "要旨").length, p.personName);
+    assert.equal(p.originalCount, rs.filter((r) => r.sourceDocumentKind !== "要旨").length, p.personName);
+    assert.equal(p.mismatchCount, rs.filter((r) => r.interYearDiscrepancy).length, p.personName);
+    assert.deepEqual(p.years, [...p.years].sort((a, b) => a - b));
+    assert.ok(!/0円/.test(lib.personYearsLabel(p.years)));
+  }
+  // 1つの政治団体は1人にだけまとめる
+  const orgIds = persons.flatMap((p) => p.organizations.map((o) => o.id));
+  assert.equal(new Set(orgIds).size, orgIds.length);
+  assert.equal(lib.personYearsLabel([2013, 2014, 2016]), "平成25年分〜平成28年分のうち3年分（途中に未収録の年分あり）");
 });
 
 console.log(`[test-political-fund-coverage] ${passed} tests passed (reports=${summary.reportCount}, withItems=${summary.processedWithItems}, noItems=${summary.processedWithoutItems}, noActivity=${summary.noActivity}, notProcessed=${summary.notProcessed}, unavailable=${summary.unavailable}, verifiedItems=${summary.verifiedItemCount}, corporations=${summary.searchableCorporationCount}, groups=${summary.searchablePoliticalGroupCount})`);

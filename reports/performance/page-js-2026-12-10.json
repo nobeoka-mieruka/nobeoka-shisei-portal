@@ -1,0 +1,50 @@
+{
+  "measuredAt": "2026-12-10",
+  "method": "Playwright（Chrome、390×844）で本番のページを開き、読み込まれた .js の合計（非圧縮）を数えた。同じ条件で前後を比較",
+  "pages": [
+    {
+      "path": "/council-activity",
+      "beforeKB": 10380,
+      "afterKB": 787,
+      "beforeDate": "2026-12-09",
+      "pr": "#85"
+    },
+    {
+      "path": "/members/m01",
+      "beforeKB": 1555,
+      "afterKB": 1024,
+      "beforeDate": "2026-12-09",
+      "pr": "#85"
+    },
+    {
+      "path": "/mayor",
+      "beforeKB": 3727,
+      "afterKB": 843,
+      "beforeDate": "2026-12-09",
+      "pr": "#87"
+    },
+    {
+      "path": "/data-status",
+      "beforeKB": 4897,
+      "afterKB": 3505,
+      "beforeDate": "2026-12-10",
+      "pr": "#96"
+    },
+    {
+      "path": "/political-funds",
+      "beforeKB": 1823,
+      "afterKB": 1823,
+      "beforeDate": "2026-12-10",
+      "pr": null,
+      "note": "未対応"
+    },
+    {
+      "path": "/finance",
+      "beforeKB": 1392,
+      "afterKB": 1392,
+      "beforeDate": "2026-12-10",
+      "pr": null,
+      "note": "未対応"
+    }
+  ]
+}

@@ -107,6 +107,7 @@ export function citizenDataFileLabel(fileName: string): string {
  * 「実際に公開ページへ表示されている語」だけを登録する（未表示の語を推測で増やさない）。
  */
 const INTERNAL_TERM_LABELS: Record<string, string> = {
+  resultDocumentUrl: "議案等審議結果の資料",
   // ---- 財政・基金・市債（金額フィールド） ----
   bondRedemptionFundYen: "減債基金",
   enterpriseAccountBudgetYen: "企業会計の予算額",

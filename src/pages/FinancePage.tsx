@@ -1,10 +1,9 @@
 import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import financeData from "../data/financeDashboard.json";
-import archiveFiscalYearsData from "../data/archiveFiscalYears.json";
+import financePageYears from "virtual:finance-page-years";
 import type { FinanceDashboardData, FinanceSourceMeta } from "../types";
 import type { ArchiveFiscalYear } from "../types/historicalArchive";
-import { sortedFiscalYears } from "../lib/archiveFinance";
 import { SectionCard } from "../components/SectionCard";
 import { StatCard } from "../components/StatCard";
 import { FinanceBarList } from "../components/finance/FinanceBarList";
@@ -30,8 +29,9 @@ const data = financeData as FinanceDashboardData;
  * データ側（financeDashboard.json）で管理し、補正のたびに画面文言を書き換えなくて済むようにする。
  */
 const stageLabel = data.supplementaryStageLabel ?? "補正";
-const archiveFiscalYears = sortedFiscalYears(archiveFiscalYearsData as ArchiveFiscalYear[]);
-const latestArchiveFiscalYear = archiveFiscalYears.at(-1)?.fiscalYear;
+// TASK-272：年度データ全体（約656KB）を読み込まず、健全化判断比率の表示に使う項目だけをビルド時に取り出す（src/lib/financePageData.ts）
+const archiveFiscalYears = financePageYears.soundnessYears as ArchiveFiscalYear[];
+const latestArchiveFiscalYear = financePageYears.latestFiscalYear;
 /** 当初予算（千円）。段階別データ（budgetRevisions.json）の当初予算の段階から取る（無ければnull＝表示しない）。 */
 const initialBudgetThousandYen =
   budgetRevisionsForYear(Number(data.fiscalYear))

@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-09",
+ "generatedAt": "2026-12-10",
  "note": "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
  "totals": {
   "sources": 27,
-  "searchableSources": 21,
-  "searchIndexEntries": 2570
+  "searchableSources": 27,
+  "searchIndexEntries": 4321
  },
  "sources": [
   {
@@ -90,7 +90,7 @@
   {
    "id": "pf-report-files",
    "label": "政治資金収支報告書（報告書）",
-   "records": 147,
+   "records": 361,
    "indexed": null,
    "search": "/political-funds",
    "level": "団体ページから参照可"
@@ -110,6 +110,54 @@
    "indexed": null,
    "search": "/political-funds/search",
    "level": "明細検索で検索可"
+  },
+  {
+   "id": "contracts",
+   "label": "公共工事・入札（建設工事等・清掃等業務の入札結果）",
+   "records": 995,
+   "indexed": 995,
+   "search": "/bids",
+   "level": "サイト内検索・入札結果の一覧で検索可（物品は未収録）"
+  },
+  {
+   "id": "audits",
+   "label": "監査結果（定期監査・財政援助団体等監査・健全化判断比率審査）",
+   "records": 36,
+   "indexed": 22,
+   "search": "/audits",
+   "level": "サイト内検索・監査結果の一覧で検索可（決算審査意見書は書誌情報のみ）"
+  },
+  {
+   "id": "designated",
+   "label": "指定管理者（指定の議案・施設ごと）",
+   "records": 95,
+   "indexed": 66,
+   "search": "/designated-managers",
+   "level": "サイト内検索・施設ごとの一覧で検索可（団体名は会議録で確認できたものだけ）"
+  },
+  {
+   "id": "subsidies",
+   "label": "負担金・補助金・交付金（令和8年度当初予算の明細）",
+   "records": 634,
+   "indexed": 634,
+   "search": "/subsidies",
+   "level": "サイト内検索・明細の一覧で検索可（予算額。交付実績・交付先一覧は市の公表なし）"
+  },
+  {
+   "id": "evaluations",
+   "label": "行政評価（行財政改革の進捗評価・総合戦略KPIの効果検証）",
+   "records": 2,
+   "indexed": 14,
+   "search": "/plans",
+   "level": "公表された評価の件数を掲載（事務事業評価の個票は市の公表なし）"
+  },
+  {
+   "id": "plans",
+   "label": "行政計画（書誌情報）",
+   "records": 12,
+   "indexed": 14,
+   "search": "/plans",
+   "level": "計画名・計画期間・担当課で検索可（本文は公式PDF）"
   },
   {
    "id": "companies",
@@ -166,54 +214,6 @@
    "indexed": 39,
    "search": "/search",
    "level": "検索可"
-  },
-  {
-   "id": "contracts",
-   "label": "公共工事・入札・業務委託",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "designated",
-   "label": "指定管理",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "subsidies",
-   "label": "補助金・交付金",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "audits",
-   "label": "監査結果",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "evaluations",
-   "label": "行政評価",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
-  },
-  {
-   "id": "plans",
-   "label": "行政計画",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
   },
   {
    "id": "petitions",

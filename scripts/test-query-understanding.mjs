@@ -41,9 +41,52 @@ t("百条委員会の設置に反対討論した議員は誰か", (u) => { asser
 for (const q of ["市長 予算", "稲田", "議案第108号", "地域新電力", "ごみ 収集", "保育所"]) t(q, (u) => { assert.equal(u.isQuestion, false); assert.equal(u.keywords, q); });
 t("", (u) => assert.equal(u.isQuestion, false));
 
+
+// ---- 追加（2026-12-09）：討論と採決・年の表記・人物・キーワード検索の区別 ----
+const stanceCases = [
+  ['決議第4号に賛成討論をした議員は誰か', 'debate', 'for'], ['決議第4号に反対の討論をした議員', 'debate', 'against'],
+  ['議案第9号に反対した議員', 'roll', 'against'], ['議案第9号に賛成した議員は誰ですか', 'roll', 'for'],
+  ['意見書第7号の討論', 'debate', null], ['請願第1号に賛成討論した人', 'debate', 'for'],
+  ['記名投票の結果を教えて', 'roll', null], ['議案第146号の記名投票で反対したのは誰か', 'roll', 'against'],
+];
+for (const [q, kind, st] of stanceCases) t(q, (u) => { assert.equal(u.wantsDebate, kind === 'debate'); assert.equal(u.wantsRollCall, kind === 'roll'); assert.equal(u.stance, st); });
+const yearCases = [['令和2年の防災についての質問', 2020, 2020], ['平成28年度の予算に関する議論', 2016, 2016], ['2015年から2018年の観光に関する質問', 2015, 2018], ['過去5年間の子育てに関する質問', 2022, 2026], ['過去3年の財政に関する議論', 2024, 2026], ['令和元年から令和3年までの教育に関する答弁', 2019, 2021], ['H30年の道路に関する質問', 2018, 2018]];
+for (const [q, a, b] of yearCases) t(q, (u) => { assert.equal(u.fromYear, a); assert.equal(u.toYear, b); });
+const personCases = [['河野治満議員の発言を教えて', 'm10'], ['首藤正治市長の答弁', 'mayor-02'], ['佐藤誠の令和4年の発言', 'fm02'], ['甲斐忠篤議員が質問した内容', 'm07'], ['松田和己の発言', 'fm03']];
+for (const [q, id] of personCases) t(q, (u) => assert.ok(u.persons.some((p) => p.id === id), JSON.stringify(u.persons.map((p) => p.id))));
+// 読み取りで回答文や順位を作らない（推薦・評価の質問でも、キーワードとして扱うだけ）
+for (const q of ['一番活躍している議員は誰か', 'どの議員に投票すべきか教えて', '最も反対が多い議員は誰か']) t(q, (u) => { assert.ok(u.isQuestion); assert.equal(typeof u.keywords, 'string'); assert.ok(!('answer' in u)); });
+// 存在しない人物名は人物として読み取らない
+for (const q of ['山田太郎議員の発言を教えて', '存在しない市長の答弁']) t(q, (u) => assert.equal(u.persons.length, 0));
+// 空白を含む入力・短い入力は読み替えない
+for (const q of ['予算 決算', '議案 108', '平田 防災', '観光', '水道']) t(q, (u) => assert.equal(u.isQuestion, false));
+
 // 人物の取り出し
 const cases = [["/members/m01/questions/m01-2025-12-02-ippan-shitsumon", "speech-x", "m01"], ["/questions/gq2026-06-m24", "question-gq2026-06-m24", "m24"], ["/bills/votes/2023-03-gian-108", "bill-x", null], ["/members/m10", "member-m10", "m10"]];
 for (const [url, id, want] of cases) { try { assert.equal(personIdFromResult(url, id), want); pass++; } catch (e) { fails.push(`personIdFromResult ${url}: ${e.message}`); } }
+
+// 「〜は」で終わる問い・「いつ」の問い（src/lib/queryUnderstanding.ts）と、条件をゆるめる検索（src/lib/questionSearch.ts）
+const { searchUnderstoodQuery } = await import("../src/lib/questionSearch.ts");
+const sq = (q, check) => {
+  try { const u = understandQuery(q, persons, 2026); assert.ok(u.isQuestion, "質問として読み取る"); check(searchUnderstoodQuery(idx, u, q), u); pass++; } catch (e) { fails.push(`${q}: ${e.message}`); }
+};
+sq("前田遼議員の所属会派は", (r) => { assert.equal(r.relaxed, true); assert.equal(r.results[0]?.entry.id, "member-m" + persons.find((p) => p.name.replace(/\s/g, "") === "前田遼").id.slice(1)); });
+sq("令和8年3月定例会の会期はいつからいつまでか", (r, u) => { assert.equal(u.keywords, "3月定例会"); assert.ok(r.results.slice(0, 8).some((x) => x.entry.id === "session-2026-03")); });
+sq("延岡市の人口の推移は", (r, u) => assert.ok(u.keywords.includes("人口")));
+// 条件をゆるめても、人物名を読み取った場合はその人物を含む結果だけ
+sq("稲田雅之議員の好きな食べ物は", (r) => { assert.equal(r.relaxed, true); for (const x of r.results) assert.ok(`${x.entry.title}${x.entry.description}${x.entry.content ?? ""}${(x.entry.keywords ?? []).join("")}`.replace(/\s/g, "").includes("稲田"), x.entry.id); });
+// 短い質問・空白を含む質問（文末が問いの形のときだけ）
+t("人口は？", (u) => { assert.ok(u.isQuestion); assert.ok(u.keywords.includes("人口")); });
+t("稲田 雅之 議員の 会派は", (u) => { assert.ok(u.isQuestion); assert.deepEqual(u.persons.map((p) => p.id), ["m01"]); });
+// 「」の中の年は年の条件として読まない（件名の一部）
+sq("「令和7年度中川原愛宕線舗装補修工事」の入札で落札した業者は", (r, u) => { assert.equal(u.fromYear, null); assert.ok(r.results.length >= 1); });
+// 年の条件は、0件になっても外さない
+sq("令和3年の道路改良工事の入札で落札した業者は", (r, u) => { assert.equal(u.fromYear, 2021); for (const x of r.results) { const ys = [x.entry.fiscalYear, x.entry.date ? Number(x.entry.date.slice(0, 4)) : null].filter((y) => typeof y === "number"); assert.ok(ys.length === 0 || ys.includes(2021), x.entry.id); } });
+// 条件をゆるめても、議案番号・法人番号は外さない
+sq("議案第112号のまったく関係のない語について", (r, u) => { assert.equal(u.billNumber, "議案第112号"); for (const x of r.results) assert.ok(`${x.entry.title}${x.entry.description}${x.entry.content ?? ""}${(x.entry.keywords ?? []).join("")}`.includes("112"), x.entry.id); });
+sq("法人番号9350001006770の会社の取引について知りたい", (r) => { assert.ok(r.results.length >= 1); for (const x of r.results) assert.ok(JSON.stringify(x.entry).includes("9350001006770"), x.entry.id); });
+// 英字の s を含む質問も読み取る（空白の判定の誤りの再発防止）
+t("SDGsについて質問した議員は誰か", (u) => { assert.ok(u.isQuestion); assert.equal(u.keywords, "SDGs"); });
 
 console.log(`[test-query-understanding] ${pass}件成功`);
 if (fails.length) { console.error(fails.join("\n")); process.exit(1); }

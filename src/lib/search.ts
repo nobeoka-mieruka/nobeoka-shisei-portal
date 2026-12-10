@@ -405,6 +405,11 @@ export const SEARCH_TYPE_LABELS: Record<SearchEntryType, string> = {
   election: "選挙結果",
   theme: "テーマ",
   session: "会期・会議録",
+  bid: "入札結果",
+  audit: "監査結果",
+  designated: "指定管理者",
+  subsidy: "補助金・交付金",
+  plan: "行政計画・評価",
   page: "ページ",
 };
 

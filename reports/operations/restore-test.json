@@ -1,0 +1,24 @@
+{
+  "testedAt": "2026-12-10",
+  "environment": "隔離した git worktree（本番データ・本番環境は上書きしていない）",
+  "pass": true,
+  "tests": [
+    {
+      "name": "データの復元",
+      "method": "2026-12-10 0時より前の main（2510167）を別の worktree に復元し、validate-data を実行",
+      "result": "errors=0（warnings 38）。政治資金の報告書361件・議案1216件・現職議員25人・検索索引2585件を復元できた",
+      "pass": true,
+      "seconds": 1
+    },
+    {
+      "name": "ロールバック（取り消し）",
+      "method": "最新のマージ（db2e9fa7、#115）を git revert --no-commit で取り消し、validate-data と関数の型検査を実行し、取り消しを中止",
+      "result": "errors=0。取り消しの手順で検証に失敗しないことを確認",
+      "pass": true
+    }
+  ],
+  "notes": [
+    "本番の Cloudflare Pages のロールバック（ダッシュボードの操作）は管理者の操作のため実施していない。手順は docs/incident-runbook.md",
+    "バックアップは git の履歴（GitHub）と Cloudflare Pages のデプロイ履歴。外部の別保管は未実施"
+  ]
+}

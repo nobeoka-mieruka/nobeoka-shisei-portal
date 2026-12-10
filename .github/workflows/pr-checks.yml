@@ -79,6 +79,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Derived search data is fresh
+        run: npm run check:derived-fresh
+
       - name: Test
         run: npm test
 

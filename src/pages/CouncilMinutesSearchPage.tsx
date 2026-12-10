@@ -380,7 +380,7 @@ export function CouncilMinutesSearchPage() {
                       href={(manifest?.urlTemplate ?? "").replace("{fileName}", r.fileName).replace("{pos}", String(r.pos))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${formatJapaneseDate(r.date)}の${r.name}の発言を公式の会議録で開く（新しいタブ）`}
+                      aria-label={`公式の会議録で発言を見る（${formatJapaneseDate(r.date)}の${r.name}の発言を公式の会議録で開く（新しいタブ））`}
                       className={`mt-1 inline-flex min-h-11 items-center text-sm text-primary underline ${linkClass}`}
                     >
                       公式の会議録で発言を見る

@@ -43,7 +43,7 @@ import { VoteScopeNote } from "../components/bills/VoteScopeNote";
 import { BillVoteEventsSection } from "../components/bills/BillVoteEventsSection";
 import { DebateSection } from "../components/council/DebateRecordList";
 import { debatesForBill } from "../lib/debateRecords";
-import { voteOutcomeForBill } from "../lib/billVoteEvents";
+import { voteEventsForBill, voteOutcomeForBill } from "../lib/billVoteEvents";
 import { minutesVoteLinkForBill } from "../lib/billMinutesVoteLinks";
 
 /** 議案IDから会期IDを求める（src/lib/billDetailData.ts の sessionKeyOfBill と同じ式。データを読み込まないため複製）。 */
@@ -606,7 +606,7 @@ export function BillVoteDetailPage() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="会議録で議長が採決の結果を宣告した箇所を新しいタブで開く"
+                aria-label="採決の箇所を会議録で見る（会議録で議長が採決の結果を宣告した箇所を新しいタブで開く）"
                 className={`text-primary underline ${linkClass}`}
               >
                 採決の箇所を会議録で見る
@@ -659,6 +659,15 @@ export function BillVoteDetailPage() {
       {/* 議員別賛否 */}
       <SectionCard title="議員別の賛否">
         <VoteScopeNote className="mb-3" />
+        {bill.memberVotes.length === 0 && voteEventsForBill(bill.id).some((e) => e.individualVotes) && (
+          <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
+            この議案の再議で行われた記名投票の議員別の賛否は、
+            <a href="#vote-events" className={`text-primary underline ${linkClass}`}>
+              採決の経過
+            </a>
+            に、その採決の記録として掲載しています。
+          </p>
+        )}
         {bill.memberVoteRecordedDate && bill.memberVoteRecordedDate !== bill.votingDate && (
           <p className="mb-3 text-xs leading-relaxed text-on-surface-variant">
             ※上記の議決日（{bill.votingDate && formatJapaneseDate(bill.votingDate)}）は議案の主たる議決日です。以下の議員別の賛否は、
@@ -733,7 +742,7 @@ export function BillVoteDetailPage() {
               href={councilDocumentLink.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="この議案が掲載されているPDFを新しいタブで開く"
+              aria-label="この議案が掲載されているPDFを開く（この議案が掲載されているPDFを新しいタブで開く）"
               className={`inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary-container px-4 py-2.5 text-sm font-medium text-on-primary-container transition hover:opacity-90 ${linkClass}`}
             >
               この議案が掲載されているPDFを開く
@@ -743,7 +752,7 @@ export function BillVoteDetailPage() {
                 href={councilDocumentLink.officialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="延岡市議会公式サイトでこの資料を確認する（新しいタブで開く）"
+                aria-label="公式サイトで確認する（延岡市議会公式サイトでこの資料を確認する（新しいタブで開く））"
                 className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-4 py-2.5 text-sm font-medium text-on-surface-variant transition hover:bg-surface-container-high ${linkClass}`}
               >
                 公式サイトで確認する

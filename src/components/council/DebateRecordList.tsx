@@ -67,7 +67,7 @@ export function DebateRecordList({ records, showSpeaker }: { records: DebateReco
               href={d.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${d.speakerName}議員の討論の会議録を新しいタブで開く`}
+              aria-label={`会議録（討論の全文）（${d.speakerName}議員の討論の会議録を新しいタブで開く）`}
               className={`mt-1 inline-flex min-h-11 items-center text-xs text-primary underline ${linkClass}`}
             >
               会議録（討論の全文）
@@ -109,7 +109,7 @@ export function AiDebateSection({ records }: { records: AiVerifiedDebate[] }) {
               href={d.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${formatJapaneseDate(d.meetingDate)}の${d.speakerName}議員の討論を公式の会議録で開く（新しいタブ）`}
+              aria-label={`会議録（討論の全文）（${formatJapaneseDate(d.meetingDate)}の${d.speakerName}議員の討論を公式の会議録で開く（新しいタブ））`}
               className={`mt-1 inline-flex min-h-11 items-center text-xs text-primary underline ${linkClass}`}
             >
               会議録（討論の全文）

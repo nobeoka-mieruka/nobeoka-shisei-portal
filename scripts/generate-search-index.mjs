@@ -673,6 +673,101 @@ for (const org of politicalFundOrganizations) {
   }
 }
 
+// --- bid results（入札結果。建設工事等、令和7・8年度。2026-12-10） ---
+// 公式の入札結果表PDFに書かれた値だけ（src/data/bidResults.json）。落札金額は入札時の金額で、契約金額ではない。
+{
+  const bids = readJson("src/data/bidResults.json").records;
+  const { eraYearFor } = await import("./lib/council-shared.mjs");
+  const era = (fy) => `${eraYearFor(fy)}度`;
+  const yen = (n) => (n === null ? "記載なし" : `${n.toLocaleString("ja-JP")}円`);
+  for (const r of bids) {
+    entries.push({
+      id: r.id,
+      type: "bid",
+      title: r.title,
+      description: [`${era(r.fiscalYear)}の入札結果`, `${r.method}・${r.result}`, r.winner ? `落札者 ${r.winner}` : null, r.result === "落札" ? `落札金額（税込）${yen(r.awardAmountInclTax)}` : null, `予定価格（税込）${yen(r.plannedPrice)}`, r.openDate ? `開札日 ${r.openDate}` : null].filter(Boolean).join("／"),
+      url: `/bids?id=${r.id}`,
+      keywords: [...new Set(["公共工事", r.procurementCategory, r.department, r.businessType, r.method, r.winner].filter(Boolean))],
+      content: `${r.department ?? ""} ${r.businessType ?? ""} 入札者${r.bidderCount}者 入札金額（税抜）${yen(r.bidAmountExclTax)} 入札書比較価格（税抜）${yen(r.comparisonPrice)} 最低制限価格（税抜）${yen(r.minimumPrice)}`,
+      date: r.openDate ?? undefined,
+      fiscalYear: r.fiscalYear,
+      sourceId: r.id,
+      sourceRefs: [{ label: "延岡市 入札結果表（PDF）", url: r.source.pdfUrl }],
+    });
+  }
+}
+
+// --- audit reports（監査結果。延岡市監査委員、2026-12-10） ---
+// 報告書ごとに1件。指摘の本文は含めない（見出し・対象課・件数だけ）。指摘は違法行為の認定ではない。
+{
+  const docs = readJson("src/data/auditReports.json").documents.filter((d) => d.structured && d.kind !== "措置状況");
+  for (const d of docs) {
+    const flagged = (d.targets ?? []).filter((t) => t.result === "指摘あり");
+    entries.push({
+      id: d.id,
+      type: "audit",
+      title: d.title,
+      description: [d.kind, d.issuedDate ? `公表 ${d.issuedDate}` : null, `対象${(d.targets ?? []).length}件`, `指摘事項あり${flagged.length}件`, ...(d.ratios ?? []).map((r) => `${r.name} ${r.value}`)].filter(Boolean).join("／"),
+      url: `/audits#${d.id}`,
+      // 対象の部局・課はキーワード（完全一致の段階）に入れず本文に入れる（課名だけの検索で監査報告書が先頭に並ばないように）
+      keywords: ["監査", "監査結果", d.kind],
+      content: [`対象：${(d.targets ?? []).map((t) => `${t.department}${t.unit ? " " + t.unit : ""}`).join("、")}`, ...flagged.map((t) => `指摘 ${t.department}${t.unit ? " " + t.unit : ""}：${t.findings.map((f) => f.heading).filter(Boolean).join("、")}`)].join(" "),
+      date: d.issuedDate ?? undefined,
+      fiscalYear: d.fiscalYear ?? undefined,
+      sourceId: d.id,
+      sourceRefs: [{ label: "延岡市監査委員（公式PDF）", url: d.pdfUrl }],
+    });
+  }
+}
+
+// --- designated managers（指定管理者の指定。施設ごと、2026-12-10） ---
+// 団体名は会議録の市長の提案理由説明で確認できたものだけ（src/data/designatedManagers.json）。
+{
+  const { facilities } = readJson("src/data/designatedManagers.json");
+  for (const f of facilities) {
+    const latest = f.designations[0];
+    const names = [...new Set(f.designations.map((d) => d.designee).filter(Boolean))];
+    entries.push({
+      id: f.id,
+      type: "designated",
+      title: `${f.facility}の指定管理者`,
+      description: [`指定管理者の指定の議案 ${f.designations.length}件`, `最新の議決 ${latest.votingDate}（${latest.session} ${latest.billNumber}・${latest.result}）`, latest.designee ? `指定管理者 ${latest.designee}（会議録で確認）` : "指定管理者の団体名は未確認"].join("／"),
+      url: `/designated-managers#${f.id}`,
+      keywords: [...new Set(["指定管理者", "指定管理", f.facility, ...names, ...f.auditMentions.map((a) => a.organization)])],
+      content: f.designations.map((d) => `${d.votingDate} ${d.billNumber} ${d.designee ?? "団体名未確認"}`).join(" "),
+      date: latest.votingDate,
+      sourceId: f.id,
+    });
+  }
+}
+
+// --- subsidies（負担金・補助金・交付金。令和8年度当初予算の明細、2026-12-10） ---
+{
+  const sub = readJson("src/data/subsidies.json");
+  for (const i of sub.items) {
+    entries.push({
+      id: i.id,
+      type: "subsidy",
+      title: i.name,
+      description: `令和8年度当初予算／${i.account}・${i.kan ?? ""}${i.moku ? "・" + i.moku : ""}／${i.kind}／${i.amountThousandYen.toLocaleString("ja-JP")}千円（予算額）`,
+      url: `/subsidies?q=${i.id}`,
+      keywords: [i.kind, i.account, i.kan, i.moku, "予算"].filter(Boolean),
+      fiscalYear: 2026,
+      sourceId: i.id,
+      sourceRefs: [{ label: "延岡市 令和8年度予算編成概要（PDF）", url: sub.source.pdfUrl }],
+    });
+  }
+}
+
+// --- administrative plans / evaluations（行政計画・行政評価。2026-12-10） ---
+{
+  const ap = readJson("src/data/administrativePlans.json");
+  for (const p of ap.plans)
+    entries.push({ id: p.id, type: "plan", title: p.name, description: `行政計画／${p.category}／計画期間 ${p.period ?? "ページに記載なし"}／担当 ${p.department ?? "ページに記載なし"}`, url: `/plans#${p.id}`, keywords: ["行政計画", "計画", p.category, p.department].filter(Boolean), date: p.pageUpdated, sourceId: p.id, sourceRefs: [{ label: "延岡市公式ホームページ", url: p.url }] });
+  for (const e of ap.evaluations)
+    entries.push({ id: e.id, type: "plan", title: e.name, description: `行政評価／${e.summary}`, url: `/plans#${e.id}`, keywords: ["行政評価", "評価", "KPI", "行財政改革"], date: e.pageUpdated, sourceId: e.id, sourceRefs: [{ label: "延岡市公式ホームページ", url: e.url }] });
+}
+
 // --- election results（選挙結果。Phase55で新規登録） ---
 // dataCompleteness.candidateListConfirmed が false の選挙は、候補者一覧・得票数が
 // 未確認（＝当選者のみ登録された状態）であり、candidates.length（通常1）を候補者数として

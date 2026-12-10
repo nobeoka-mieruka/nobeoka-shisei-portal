@@ -1,0 +1,37 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T06:32:26.133Z",
+    "set": "improve",
+    "questions": 112,
+    "withTarget": 112,
+    "foundRate": 100,
+    "top1Rate": 97.3,
+    "top8Rate": 100,
+    "aiBoxShownRate": 100,
+    "byCategory": {
+      "session": {
+        "questions": 63,
+        "top1": 63,
+        "top8": 63,
+        "found": 63,
+        "aiBoxShown": 63
+      },
+      "mayor": {
+        "questions": 15,
+        "top1": 14,
+        "top8": 15,
+        "found": 15,
+        "aiBoxShown": 15
+      },
+      "political-fund": {
+        "questions": 34,
+        "top1": 32,
+        "top8": 34,
+        "found": 34,
+        "aiBoxShown": 34
+      }
+    },
+    "note": "検索だけの評価。正解の資料（質問の元にした公開データ）が検索結果に入ったかを数える。回答の正確さは別に評価する"
+  },
+  "misses": []
+}

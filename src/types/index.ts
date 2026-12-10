@@ -2748,6 +2748,12 @@ export interface PoliticalFundReport {
   notes: string | null;
   /** 公表の種類（任意）。 */
   publicationType?: PoliticalFundPublicationType;
+  /** 出典の種類。「要旨」は県の「収支報告書の要旨」（全団体の総括表）から総額だけを収録したもの（報告書本体＝原本は未取得）。未設定は報告書本体。 */
+  sourceDocumentKind?: "要旨";
+  /** 前後の年分の資料で同じ金額（繰越額など）の記載が一致しないこと（両方の記載値をそのまま保持する）。 */
+  interYearDiscrepancy?: { field: string; value: number; otherReportId: string; otherField: string; otherValue: number; difference: number; note: string };
+  /** 出典PDFのページ（要旨など、複数団体をまとめたPDFの該当ページ）。 */
+  pdfPage?: number;
   /** 訂正報告書（任意）。公式に訂正が確認できた場合のみ設定する。 */
   correctionReport?: PoliticalFundCorrectionReport | null;
   /** 内訳（incomeBreakdown・expenditureBreakdown）を読み取った原本PDFのページ（任意）。 */
@@ -2775,6 +2781,11 @@ export type SearchEntryType =
   | "election"
   | "theme"
   | "session"
+  | "bid"
+  | "audit"
+  | "designated"
+  | "subsidy"
+  | "plan"
   | "page";
 
 /**

@@ -73,7 +73,7 @@ const SEARCH_TEST_CASES = [
   { query: "子育て", expectTypes: ["theme", "question", "promise", "bill"], expectUrl: "/themes/education", minResults: 20 },
   { query: "子ども", expectTypes: ["promise", "question", "bill", "policy", "theme"], minResults: 20 },
   { query: "保育", expectTypes: ["bill", "page", "speech", "question"], minResults: 10 },
-  { query: "学校", expectTypes: ["page", "bill", "question", "speech", "committee"], minResults: 20 },
+  { query: "学校", expectTypes: ["page", "bill", "question", "speech", "committee", "bid"], minResults: 20 },
   { query: "教育", expectTypes: ["theme", "page", "committee", "bill"], minResults: 20 },
   { query: "防災", expectTypes: ["theme", "question", "page", "bill"], expectUrl: "/themes/disaster", minResults: 20 },
   { query: "津波", expectTypes: ["council-document", "bill", "promise", "speech"], minResults: 5 },
