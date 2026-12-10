@@ -65,5 +65,16 @@ await t("長すぎる質問は受け付けない", async () => { const r = await
 await t("サイト外のURLの根拠は使わない", async () => { const r = await call({ ASSETS: assets, AI: goodAi }, { question: "外部", evidence: [{ ...ev(sample), url: "https://evil.example/" }] }); assert.equal(r.status, "insufficient"); });
 await t("IPごとの上限", async () => { let last; for (let i = 0; i < 22; i++) last = await call({ ASSETS: assets, AI: goodAi }, { question: `上限の質問${i}`, evidence: [ev(sample)] }, "198.51.100.9"); assert.equal(last.status, "limited"); });
 
+// 文ごとの検査：別の資料の数字の流用・単位の取り違えを不採用にする（数字が根拠のどこかにあるだけでは採用しない）
+{
+  const { checkAnswer: ca } = await import("../src/lib/answerCore.ts");
+  const e1 = { title: "A工事", description: "落札金額（税込）8,585,500円", date: "2026-12-09", body: "入札者7者" };
+  const e2 = { title: "B工事", description: "落札金額（税込）2,486,000円", date: "2026-12-09", body: "入札者3者" };
+  await t("引用した根拠の数字なら採用", async () => assert.equal(ca("A工事の落札金額は8,585,500円です[1]。", [e1, e2]).ok, true));
+  await t("別の根拠の数字を流用した文は不採用", async () => { const r = ca("A工事の落札金額は2,486,000円です[1]。", [e1, e2]); assert.equal(r.ok, false); assert.match(r.reason, /引用した根拠にない数字/); });
+  await t("単位の取り違え（7者→7人）は不採用", async () => { const r = ca("A工事の入札者は7人です[1]。", [e1, e2]); assert.equal(r.ok, false); assert.match(r.reason, /単位/); });
+  await t("句点の後に番号を書いた文も検査する", async () => assert.equal(ca("A工事の落札金額は2,486,000円です。[1]", [e1, e2]).ok, false));
+}
+
 console.log(`[test-answer-core] ${pass}件成功`);
 if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
