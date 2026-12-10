@@ -65,5 +65,18 @@ for (const q of ['予算 決算', '議案 108', '平田 防災', '観光', '水�
 const cases = [["/members/m01/questions/m01-2025-12-02-ippan-shitsumon", "speech-x", "m01"], ["/questions/gq2026-06-m24", "question-gq2026-06-m24", "m24"], ["/bills/votes/2023-03-gian-108", "bill-x", null], ["/members/m10", "member-m10", "m10"]];
 for (const [url, id, want] of cases) { try { assert.equal(personIdFromResult(url, id), want); pass++; } catch (e) { fails.push(`personIdFromResult ${url}: ${e.message}`); } }
 
+// 「〜は」で終わる問い・「いつ」の問い（src/lib/queryUnderstanding.ts）と、条件をゆるめる検索（src/lib/questionSearch.ts）
+const { searchUnderstoodQuery } = await import("../src/lib/questionSearch.ts");
+const sq = (q, check) => {
+  try { const u = understandQuery(q, persons, 2026); assert.ok(u.isQuestion, "質問として読み取る"); check(searchUnderstoodQuery(idx, u, q), u); pass++; } catch (e) { fails.push(`${q}: ${e.message}`); }
+};
+sq("前田遼議員の所属会派は", (r) => { assert.equal(r.relaxed, true); assert.equal(r.results[0]?.entry.id, "member-m" + persons.find((p) => p.name.replace(/\s/g, "") === "前田遼").id.slice(1)); });
+sq("令和8年3月定例会の会期はいつからいつまでか", (r, u) => { assert.equal(u.keywords, "3月定例会"); assert.ok(r.results.slice(0, 8).some((x) => x.entry.id === "session-2026-03")); });
+sq("延岡市の人口の推移は", (r, u) => assert.ok(u.keywords.includes("人口")));
+// 条件をゆるめても、人物名を読み取った場合はその人物を含む結果だけ
+sq("稲田雅之議員の好きな食べ物は", (r) => { assert.equal(r.relaxed, true); for (const x of r.results) assert.ok(`${x.entry.title}${x.entry.description}${x.entry.content ?? ""}${(x.entry.keywords ?? []).join("")}`.replace(/\s/g, "").includes("稲田"), x.entry.id); });
+// 英字の s を含む質問も読み取る（空白の判定の誤りの再発防止）
+t("SDGsについて質問した議員は誰か", (u) => { assert.ok(u.isQuestion); assert.equal(u.keywords, "SDGs"); });
+
 console.log(`[test-query-understanding] ${pass}件成功`);
 if (fails.length) { console.error(fails.join("\n")); process.exit(1); }
