@@ -68,6 +68,7 @@ const TYPE_WORDS: [RegExp, SearchEntryType[], string][] = [
   [/委員会/, ["committee"], "委員会"],
   [/入札|落札|予定価格/, ["bid"], "入札結果"],
   [/監査|指摘事項|措置状況/, ["audit"], "監査結果"],
+  [/指定管理/, ["designated", "bill"], "指定管理者"],
   [/歴代市長|市長/, ["mayor", "press-conference"], "市長"],
   [/元議員|元市議/, ["former-member"], "元議員"],
 ];

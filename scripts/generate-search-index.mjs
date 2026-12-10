@@ -719,6 +719,27 @@ for (const org of politicalFundOrganizations) {
   }
 }
 
+// --- designated managers（指定管理者の指定。施設ごと、2026-12-10） ---
+// 団体名は会議録の市長の提案理由説明で確認できたものだけ（src/data/designatedManagers.json）。
+{
+  const { facilities } = readJson("src/data/designatedManagers.json");
+  for (const f of facilities) {
+    const latest = f.designations[0];
+    const names = [...new Set(f.designations.map((d) => d.designee).filter(Boolean))];
+    entries.push({
+      id: f.id,
+      type: "designated",
+      title: `${f.facility}の指定管理者`,
+      description: [`指定管理者の指定の議案 ${f.designations.length}件`, `最新の議決 ${latest.votingDate}（${latest.session} ${latest.billNumber}・${latest.result}）`, latest.designee ? `指定管理者 ${latest.designee}（会議録で確認）` : "指定管理者の団体名は未確認"].join("／"),
+      url: `/designated-managers#${f.id}`,
+      keywords: [...new Set(["指定管理者", "指定管理", f.facility, ...names, ...f.auditMentions.map((a) => a.organization)])],
+      content: f.designations.map((d) => `${d.votingDate} ${d.billNumber} ${d.designee ?? "団体名未確認"}`).join(" "),
+      date: latest.votingDate,
+      sourceId: f.id,
+    });
+  }
+}
+
 // --- election results（選挙結果。Phase55で新規登録） ---
 // dataCompleteness.candidateListConfirmed が false の選挙は、候補者一覧・得票数が
 // 未確認（＝当選者のみ登録された状態）であり、candidates.length（通常1）を候補者数として
