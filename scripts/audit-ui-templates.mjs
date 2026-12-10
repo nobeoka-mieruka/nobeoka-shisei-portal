@@ -36,9 +36,26 @@ for (const p of routes) {
 }
 const SHOT_PAGES = new Set(["/", "/search", "/members", "/members/*", "/mayor", "/bills/*", "/political-funds", "/finance", "/bids", "/audits", "/council-minutes", "/data-status"]);
 
+// 途中保存と再開：テンプレートごとに結果を checkpoint に書き、再実行時は済んだテンプレートを飛ばす。
+// 各テンプレートの前に利用可能メモリ（Windows の「利用可能」＝Available MBytes）を測り、下限未満なら保存して安全に止める（終了コード3）
+const { execFileSync } = await import("node:child_process");
+const CHECKPOINT = `reports/ui-audit/.checkpoint-templates-${label}.json`;
+const MIN_FREE_GB = Number(opt["min-free-gb"] ?? 5);
+const availableGB = () => {
+  try {
+    return Number(execFileSync("powershell", ["-NoProfile", "-c", "(Get-Counter '\\Memory\\Available MBytes').CounterSamples[0].CookedValue"], { encoding: "utf8" }).trim()) / 1024;
+  } catch { return Infinity; }
+};
+mkdirSync("reports/ui-audit", { recursive: true });
+const results = existsSync(CHECKPOINT) ? JSON.parse(readFileSync(CHECKPOINT, "utf8")) : [];
+const doneTemplates = new Set(results.map((r) => r.template));
+if (doneTemplates.size) console.log(`途中から再開：${doneTemplates.size}テンプレート済み`);
 const browser = await chromium.launch({ channel: "chrome", headless: true });
-const results = [];
+let stoppedForMemory = null;
 for (const [key, path] of templates) {
+  if (doneTemplates.has(key)) continue;
+  const free = availableGB();
+  if (free < MIN_FREE_GB) { stoppedForMemory = Math.round(free * 100) / 100; break; }
   for (const w of widths) {
     const page = await browser.newPage({ viewport: { width: w, height: w < 768 ? 844 : 900 } });
     let jsBytes = 0;
@@ -106,9 +123,14 @@ for (const [key, path] of templates) {
     results.push({ template: key, path, width: w, status, loadMs, jsKB: Math.round(jsBytes / 1024), ...m, axe });
     await page.close();
   }
-  process.stdout.write(".");
+  writeFileSync(CHECKPOINT, JSON.stringify(results) + "\n");
+  console.log(`${key} 完了（${results.length}件）`);
 }
 await browser.close();
+if (stoppedForMemory !== null) {
+  console.log(`利用可能メモリが ${stoppedForMemory}GB（下限 ${MIN_FREE_GB}GB）のため安全に停止しました。結果は ${CHECKPOINT} に保存済みで、再実行すると続きから検査します。`);
+  process.exit(3);
+}
 
 // 集計
 const ok = results.filter((r) => !r.error);

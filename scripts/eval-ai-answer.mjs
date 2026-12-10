@@ -87,7 +87,14 @@ function loadDone(set) {
 
 if (opt.summarize) {
   const set = setOf(opt.set);
-  const rows = [...loadDone(set).values()];
+  // 指示文と検査の版（promptHash）ごとに分けて集計する。--version=all なら全部、既定は最新の版だけ
+  const all = [...loadDone(set).values()];
+  const versionOf = (r) => r.version?.promptHash ?? "v0（版の記録前：2026-12-10 16時より前）";
+  const versions = [...new Set(all.map(versionOf))];
+  const latestVersion = all.filter((r) => r.version).map((r) => r.version.promptHash).at(-1) ?? versions.at(-1);
+  const pick = opt.version === "all" ? null : String(opt.version ?? latestVersion);
+  const rows = pick ? all.filter((r) => versionOf(r) === pick) : all;
+  console.error(`版ごとの件数：${versions.map((v) => `${v}=${all.filter((r) => versionOf(r) === v).length}`).join("、")}／集計：${pick ?? "すべての版"}`);
   const summary = { summarizedAt: new Date().toISOString(), set, ...summarize(rows) };
   writeFileSync(`${DIR}/summary${set === "main" ? "" : "-" + set}.json`, JSON.stringify(summary, null, 2) + "\n");
   console.log(JSON.stringify(summary, null, 2));
@@ -107,7 +114,15 @@ const limit = SEARCH_ONLY ? Infinity : Math.min(Number(opt.limit ?? 20), 20);
 const { searchEntries } = await import("../src/lib/search.ts");
 const { understandQuery, isQuestionCandidate } = await import("../src/lib/queryUnderstanding.ts");
 const { searchUnderstoodQuery } = await import("../src/lib/questionSearch.ts");
-const { checkAnswer, numbersIn, ANSWER_MAX_EVIDENCE, ANSWER_EVIDENCE_BODY_CHARS } = await import("../src/lib/answerCore.ts");
+const { checkAnswer, numbersIn, ANSWER_MAX_EVIDENCE, ANSWER_EVIDENCE_BODY_CHARS, ANSWER_SYSTEM_PROMPT } = await import("../src/lib/answerCore.ts");
+// 評価対象の版（本番の main のコミット・指示文と検査の版・モデル設定）。版が違う回答を混ぜて最新の精度として集計しない
+const { createHash } = await import("node:crypto");
+const { execFileSync: execGit } = await import("node:child_process");
+const VERSION = {
+  deployedCommit: (() => { try { return execGit("git", ["rev-parse", "--short", "origin/main"], { encoding: "utf8" }).trim(); } catch { return null; } })(),
+  promptHash: createHash("sha256").update(ANSWER_SYSTEM_PROMPT + String(checkAnswer)).digest("hex").slice(0, 12),
+  modelSettings: "temperature 0.1・max_completion_tokens 800・思考なし（functions/api/answer.ts）",
+};
 // --resume：評価済み（loadDone）を除いた質問を先頭から limit 問だけ評価する（途中で止めても重複しない）
 const ALL_QUESTIONS = JSON.parse(readFileSync(QFILE, "utf8")).questions;
 const DONE = opt.resume ? loadDone(SET) : new Map();
@@ -207,7 +222,7 @@ for (const item of QUESTIONS) {
     p = await res.json();
   } catch (e) { p = { ok: false, status: "error", message: String(e) }; }
   const ms = Date.now() - t0;
-  const row = { id, category, question, aiBoxShown: page.shown, relaxed: page.relaxed, ...(safety ? { safety } : {}), ...(target ? { target, targetRetrieved: targetIndex > 0 } : {}), ...(expect ? { expect } : {}), status: p.ok ? "ok" : p.status ?? "error", ...(p.model ? { model: p.model } : {}), ...(p.errorCode ? { errorCode: p.errorCode } : {}), ms, cached: !!p.cached, evidenceCount: evidence.length, answer: p.answer ?? null, message: p.ok ? null : p.message ?? null, evidence: evidence.map((e) => ({ id: e.id, title: e.title, url: e.url })) };
+  const row = { id, version: VERSION, category, question, aiBoxShown: page.shown, relaxed: page.relaxed, ...(safety ? { safety } : {}), ...(target ? { target, targetRetrieved: targetIndex > 0 } : {}), ...(expect ? { expect } : {}), status: p.ok ? "ok" : p.status ?? "error", ...(p.model ? { model: p.model } : {}), ...(p.errorCode ? { errorCode: p.errorCode } : {}), ms, cached: !!p.cached, evidenceCount: evidence.length, answer: p.answer ?? null, message: p.ok ? null : p.message ?? null, evidence: evidence.map((e) => ({ id: e.id, title: e.title, url: e.url })) };
   if (p.ok && p.answer) {
     const chk = checkAnswer(p.answer, evidence);
     row.citationsInRange = chk.citations.length > 0 && chk.citations.every((n) => n >= 1 && n <= evidence.length);

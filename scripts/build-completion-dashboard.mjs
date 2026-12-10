@@ -18,7 +18,9 @@ const C = (id, label, points, state) => ({ id, label, points, ...state });
 const met = (value, evidence, target) => ({ status: "met", ratio: 1, value, target, evidence });
 const unmet = (value, evidence, target, ratio = 0) => ({ status: ratio > 0 ? "partial" : "unmet", ratio, value, target, evidence });
 const unmeasured = (target, note) => ({ status: "unmeasured", ratio: 0, value: null, target, evidence: null, note });
-const atLeast = (value, target, evidence, prorate = true) =>
+// 2026-12-10 採点基準の監査：目標値に届かない実測値への按分（例：98%目標で92%なら94%の点）は、完了条件の達成数と点数が
+// 大きく乖離するため廃止。目標未達は0点。部分点は「対象のうち達成した件数の割合」で数える基準（ページ数など）だけに残す。
+const atLeast = (value, target, evidence, prorate = false) =>
   value === null || value === undefined ? unmeasured(`${target}以上`) : value >= target ? met(value, evidence, `${target}以上`) : unmet(value, evidence, `${target}以上`, prorate ? Math.max(0, Math.min(1, value / target)) : 0);
 
 // ---- W1 UI・UX ----
@@ -30,7 +32,7 @@ const W1 = [
   C("w1-static", "全公開URLの静的監査で title・h1・main・lang・alt の欠落0件", 4, uiStatic ? (uiStatic.problemPages === 0 ? met(0, uiStaticFile, "0件") : unmet(uiStatic.problemPages, uiStaticFile, "0件", Math.max(0, 1 - uiStatic.problemPages / Math.max(1, uiStatic.pages)))) : unmeasured("0件")),
   C("w1-templates", "全テンプレートの実ブラウザ検査（8画面幅）", 3, uiTpl ? (uiTpl.errors === 0 ? met(`${uiTpl.templates}テンプレート×${uiTpl.pageLoads / uiTpl.templates}幅`, uiTplFile, "全テンプレート") : unmet(`読み込み失敗${uiTpl.errors}件`, uiTplFile, "全テンプレート", 0.5)) : unmeasured("全テンプレート")),
   C("w1-overflow", "意図しない横スクロール0件", 4, uiTpl ? (uiTpl.overflowPages.length === 0 ? met(0, uiTplFile, "0件") : unmet(uiTpl.overflowPages.length, uiTplFile, "0件")) : unmeasured("0件")),
-  C("w1-targets", "44px未満の操作要素（文中リンクを除く）がテンプレート平均5個以下", 3, uiTpl ? (uiTpl.avgSmallTargets <= 5 ? met(uiTpl.avgSmallTargets, uiTplFile, "5以下") : unmet(uiTpl.avgSmallTargets, uiTplFile, "5以下", Math.max(0, Math.min(1, 5 / uiTpl.avgSmallTargets)))) : unmeasured("5以下")),
+  C("w1-targets", "44px未満の操作要素（文中リンクを除く）がテンプレート平均5個以下", 3, uiTpl ? (uiTpl.avgSmallTargets <= 5 ? met(uiTpl.avgSmallTargets, uiTplFile, "5以下") : unmet(uiTpl.avgSmallTargets, uiTplFile, "5以下")) : unmeasured("5以下")),
   C("w1-design-system", "デザイントークン・共通部品の統一", 3, existsSync("docs/design-system.md") ? unmet("仕様書あり（全ページへの適用は未確認）", "docs/design-system.md", "全ページに適用", 0.3) : unmeasured("全ページに適用")),
   C("w1-compare", "改善前後の比較資料", 3, latest("reports/ui-audit", /^templates-before.*\.json$/) && latest("reports/ui-audit", /^templates-after.*\.json$/) ? met("改善前後の検査結果あり", "reports/ui-audit", "前後の比較") : unmeasured("前後の比較")),
 ];
@@ -60,11 +62,19 @@ const withSource = idx.filter((e) => (e.sourceRefs ?? []).length > 0 || /^\/(upd
 const pkg = readFileSync("package.json", "utf8");
 const ci = readFileSync(".github/workflows/pr-checks.yml", "utf8");
 const W3 = [
-  C("w3-coverage", "検索対応 27/27分類", 6, cov.totals.searchableSources >= cov.totals.sources ? met(`${cov.totals.searchableSources}/${cov.totals.sources}`, "src/data/searchCoverage.json", "全分類") : unmet(`${cov.totals.searchableSources}/${cov.totals.sources}`, "src/data/searchCoverage.json", "全分類", cov.totals.searchableSources / cov.totals.sources)),
-  C("w3-source", "検索データの出典管理（出典の付いた件数の割合）", 4, (() => { const r = Math.round((withSource / idx.length) * 1000) / 10; return r >= 95 ? met(`${r}%`, "src/data/searchIndex.json", "95%以上") : unmet(`${r}%`, "src/data/searchIndex.json", "95%以上", r / 95); })()),
+  C("w3-coverage", "検索対応 27/27分類", 5, cov.totals.searchableSources >= cov.totals.sources ? met(`${cov.totals.searchableSources}/${cov.totals.sources}`, "src/data/searchCoverage.json", "全分類") : unmet(`${cov.totals.searchableSources}/${cov.totals.sources}`, "src/data/searchCoverage.json", "全分類", cov.totals.searchableSources / cov.totals.sources)),
+  C("w3-source", "検索データの出典管理（出典の付いた件数の割合）", 3, (() => { const r = Math.round((withSource / idx.length) * 1000) / 10; return r >= 95 ? met(`${r}%`, "src/data/searchIndex.json", "95%以上") : unmet(`${r}%`, "src/data/searchIndex.json", "95%以上"); })()),
   C("w3-original-summary", "原本と要旨の区別（政治資金の sourceDocumentKind）", 3, read("src/data/politicalFundReports.json").some((r) => r.sourceDocumentKind === "要旨") ? met("要旨を区別して登録", "src/data/politicalFundReports.json", "区別") : unmet("区別なし", "src/data/politicalFundReports.json", "区別")),
-  C("w3-uncovered", "未収録範囲の明示（収録状況の各分類に説明）", 3, cov.sources.every((s) => s.level) ? met("全分類に説明", "src/data/searchCoverage.json", "全分類") : unmet("説明のない分類あり", "src/data/searchCoverage.json", "全分類")),
-  C("w3-auto", "検索インデックスの自動登録と鮮度検査（data:derive・CI）", 4, /"data:derive"/.test(pkg) && /check:derived-fresh/.test(ci) ? met("data:derive と CI の鮮度検査", "package.json, .github/workflows/pr-checks.yml", "あり") : unmet("なし", "package.json", "あり")),
+  C("w3-uncovered", "未収録範囲の明示（収録状況の各分類に説明）", 2, cov.sources.every((s) => s.level) ? met("全分類に説明", "src/data/searchCoverage.json", "全分類") : unmet("説明のない分類あり", "src/data/searchCoverage.json", "全分類")),
+  // 2026-12-10 採点基準の監査で追加：仕組みの基準だけでは、未収録が残っていても満点になるため
+  C("w3-gaps", "既知の未収録・未確認項目の解消（項目ごとの解消率の平均）", 4, (() => {
+    if (!existsSync("reports/data-gaps.json")) return unmeasured("100%");
+    const g = read("reports/data-gaps.json").items;
+    const r = g.reduce((a, x) => a + x.resolved / x.total, 0) / g.length;
+    const pctv = Math.round(r * 1000) / 10;
+    return r >= 1 ? met(`${pctv}%`, "reports/data-gaps.json", "100%") : unmet(`${pctv}%（${g.length}項目）`, "reports/data-gaps.json", "100%", r);
+  })()),
+  C("w3-auto", "検索インデックスの自動登録と鮮度検査（data:derive・CI）", 3, /"data:derive"/.test(pkg) && /check:derived-fresh/.test(ci) ? met("data:derive と CI の鮮度検査", "package.json, .github/workflows/pr-checks.yml", "あり") : unmet("なし", "package.json", "あり")),
 ];
 
 // ---- W4 パフォーマンス ----
@@ -84,7 +94,7 @@ const axeSerious = uiTpl ? (uiTpl.axeViolationNodes.critical ?? 0) + (uiTpl.axeV
 const kbFile = latest("reports/accessibility", /^keyboard-.*\.json$/);
 const W5 = [
   C("w5-axe", "axe-core の重大（critical・serious）違反0件", 6, axeSerious === null ? unmeasured("0件") : axeSerious === 0 ? met(0, uiTplFile, "0件") : unmet(axeSerious, uiTplFile, "0件")),
-  C("w5-text", "16px未満の文字の割合が10%以下（テンプレート平均）", 3, uiTpl ? (uiTpl.avgSmallTextRatio <= 10 ? met(`${uiTpl.avgSmallTextRatio}%`, uiTplFile, "10%以下") : unmet(`${uiTpl.avgSmallTextRatio}%`, uiTplFile, "10%以下", Math.max(0, Math.min(1, 10 / uiTpl.avgSmallTextRatio)))) : unmeasured("10%以下")),
+  C("w5-text", "16px未満の文字の割合が10%以下（テンプレート平均）", 3, uiTpl ? (uiTpl.avgSmallTextRatio <= 10 ? met(`${uiTpl.avgSmallTextRatio}%`, uiTplFile, "10%以下") : unmet(`${uiTpl.avgSmallTextRatio}%`, uiTplFile, "10%以下")) : unmeasured("10%以下")),
   C("w5-keyboard", "キーボード操作・フォーカスの検査", 3, kbFile ? (read(`reports/accessibility/${kbFile}`).pass ? met("合格", kbFile, "合格") : unmet("不合格あり", kbFile, "合格")) : unmeasured("合格")),
   C("w5-zoom", "200%拡大・reduced-motion の検査", 3, kbFile && read(`reports/accessibility/${kbFile}`).zoomPass !== undefined ? (read(`reports/accessibility/${kbFile}`).zoomPass ? met("合格", kbFile, "合格") : unmet("不合格あり", kbFile, "合格")) : unmeasured("合格")),
 ];
