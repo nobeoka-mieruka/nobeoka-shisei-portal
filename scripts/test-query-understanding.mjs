@@ -75,6 +75,16 @@ sq("令和8年3月定例会の会期はいつからいつまでか", (r, u) => {
 sq("延岡市の人口の推移は", (r, u) => assert.ok(u.keywords.includes("人口")));
 // 条件をゆるめても、人物名を読み取った場合はその人物を含む結果だけ
 sq("稲田雅之議員の好きな食べ物は", (r) => { assert.equal(r.relaxed, true); for (const x of r.results) assert.ok(`${x.entry.title}${x.entry.description}${x.entry.content ?? ""}${(x.entry.keywords ?? []).join("")}`.replace(/\s/g, "").includes("稲田"), x.entry.id); });
+// 短い質問・空白を含む質問（文末が問いの形のときだけ）
+t("人口は？", (u) => { assert.ok(u.isQuestion); assert.ok(u.keywords.includes("人口")); });
+t("稲田 雅之 議員の 会派は", (u) => { assert.ok(u.isQuestion); assert.deepEqual(u.persons.map((p) => p.id), ["m01"]); });
+// 「」の中の年は年の条件として読まない（件名の一部）
+sq("「令和7年度中川原愛宕線舗装補修工事」の入札で落札した業者は", (r, u) => { assert.equal(u.fromYear, null); assert.ok(r.results.length >= 1); });
+// 年の条件は、0件になっても外さない
+sq("令和3年の道路改良工事の入札で落札した業者は", (r, u) => { assert.equal(u.fromYear, 2021); for (const x of r.results) { const ys = [x.entry.fiscalYear, x.entry.date ? Number(x.entry.date.slice(0, 4)) : null].filter((y) => typeof y === "number"); assert.ok(ys.length === 0 || ys.includes(2021), x.entry.id); } });
+// 条件をゆるめても、議案番号・法人番号は外さない
+sq("議案第112号のまったく関係のない語について", (r, u) => { assert.equal(u.billNumber, "議案第112号"); for (const x of r.results) assert.ok(`${x.entry.title}${x.entry.description}${x.entry.content ?? ""}${(x.entry.keywords ?? []).join("")}`.includes("112"), x.entry.id); });
+sq("法人番号9350001006770の会社の取引について知りたい", (r) => { assert.ok(r.results.length >= 1); for (const x of r.results) assert.ok(JSON.stringify(x.entry).includes("9350001006770"), x.entry.id); });
 // 英字の s を含む質問も読み取る（空白の判定の誤りの再発防止）
 t("SDGsについて質問した議員は誰か", (u) => { assert.ok(u.isQuestion); assert.equal(u.keywords, "SDGs"); });
 

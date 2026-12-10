@@ -1,0 +1,432 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T06:02:59.168Z",
+    "set": "holdout",
+    "questions": 300,
+    "withTarget": 288,
+    "foundRate": 95.5,
+    "top1Rate": 59.4,
+    "top8Rate": 81.3,
+    "aiBoxShownRate": 88.2,
+    "byCategory": {
+      "member": {
+        "questions": 25,
+        "top1": 21,
+        "top8": 21,
+        "found": 22,
+        "aiBoxShown": 25
+      },
+      "mayor": {
+        "questions": 13,
+        "top1": 7,
+        "top8": 7,
+        "found": 7,
+        "aiBoxShown": 7
+      },
+      "bill": {
+        "questions": 29,
+        "top1": 20,
+        "top8": 28,
+        "found": 28,
+        "aiBoxShown": 17
+      },
+      "committee": {
+        "questions": 6,
+        "top1": 6,
+        "top8": 6,
+        "found": 6,
+        "aiBoxShown": 6
+      },
+      "political-fund": {
+        "questions": 29,
+        "top1": 13,
+        "top8": 17,
+        "found": 27,
+        "aiBoxShown": 29
+      },
+      "company": {
+        "questions": 16,
+        "top1": 9,
+        "top8": 15,
+        "found": 16,
+        "aiBoxShown": 0
+      },
+      "bid": {
+        "questions": 27,
+        "top1": 26,
+        "top8": 27,
+        "found": 27,
+        "aiBoxShown": 27
+      },
+      "audit": {
+        "questions": 22,
+        "top1": 9,
+        "top8": 21,
+        "found": 21,
+        "aiBoxShown": 22
+      },
+      "designated": {
+        "questions": 28,
+        "top1": 12,
+        "top8": 28,
+        "found": 28,
+        "aiBoxShown": 28
+      },
+      "subsidy": {
+        "questions": 28,
+        "top1": 25,
+        "top8": 26,
+        "found": 28,
+        "aiBoxShown": 28
+      },
+      "plan": {
+        "questions": 12,
+        "top1": 12,
+        "top8": 12,
+        "found": 12,
+        "aiBoxShown": 12
+      },
+      "election": {
+        "questions": 26,
+        "top1": 11,
+        "top8": 26,
+        "found": 26,
+        "aiBoxShown": 26
+      },
+      "session": {
+        "questions": 27,
+        "top1": 0,
+        "top8": 0,
+        "found": 27,
+        "aiBoxShown": 27
+      }
+    },
+    "note": "検索だけの評価。正解の資料（質問の元にした公開データ）が検索結果に入ったかを数える。回答の正確さは別に評価する"
+  },
+  "misses": [
+    {
+      "id": "h005",
+      "category": "political-fund",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h014",
+      "category": "member",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h015",
+      "category": "mayor",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h018",
+      "category": "political-fund",
+      "rank": 17,
+      "shown": true
+    },
+    {
+      "id": "h025",
+      "category": "session",
+      "rank": 31,
+      "shown": true
+    },
+    {
+      "id": "h028",
+      "category": "mayor",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h038",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h044",
+      "category": "political-fund",
+      "rank": 23,
+      "shown": true
+    },
+    {
+      "id": "h051",
+      "category": "session",
+      "rank": 37,
+      "shown": true
+    },
+    {
+      "id": "h057",
+      "category": "political-fund",
+      "rank": 20,
+      "shown": true
+    },
+    {
+      "id": "h064",
+      "category": "session",
+      "rank": 30,
+      "shown": true
+    },
+    {
+      "id": "h077",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h079",
+      "category": "member",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h080",
+      "category": "mayor",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h089",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h094",
+      "category": "political-fund",
+      "rank": 15,
+      "shown": true
+    },
+    {
+      "id": "h101",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h106",
+      "category": "political-fund",
+      "rank": 9,
+      "shown": true
+    },
+    {
+      "id": "h113",
+      "category": "session",
+      "rank": 31,
+      "shown": true
+    },
+    {
+      "id": "h116",
+      "category": "mayor",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h123",
+      "category": "subsidy",
+      "rank": 41,
+      "shown": true
+    },
+    {
+      "id": "h125",
+      "category": "session",
+      "rank": 36,
+      "shown": true
+    },
+    {
+      "id": "h127",
+      "category": "member",
+      "rank": 12,
+      "shown": true
+    },
+    {
+      "id": "h128",
+      "category": "mayor",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h130",
+      "category": "political-fund",
+      "rank": 24,
+      "shown": true
+    },
+    {
+      "id": "h137",
+      "category": "session",
+      "rank": 33,
+      "shown": true
+    },
+    {
+      "id": "h149",
+      "category": "session",
+      "rank": 32,
+      "shown": true
+    },
+    {
+      "id": "h161",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h164",
+      "category": "mayor",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h166",
+      "category": "political-fund",
+      "rank": 14,
+      "shown": true
+    },
+    {
+      "id": "h171",
+      "category": "subsidy",
+      "rank": 134,
+      "shown": true
+    },
+    {
+      "id": "h173",
+      "category": "session",
+      "rank": 30,
+      "shown": true
+    },
+    {
+      "id": "h184",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h189",
+      "category": "company",
+      "rank": 9,
+      "shown": false
+    },
+    {
+      "id": "h194",
+      "category": "session",
+      "rank": 30,
+      "shown": true
+    },
+    {
+      "id": "h198",
+      "category": "political-fund",
+      "rank": 19,
+      "shown": true
+    },
+    {
+      "id": "h201",
+      "category": "audit",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h204",
+      "category": "session",
+      "rank": 32,
+      "shown": true
+    },
+    {
+      "id": "h213",
+      "category": "session",
+      "rank": 32,
+      "shown": true
+    },
+    {
+      "id": "h217",
+      "category": "political-fund",
+      "rank": 22,
+      "shown": true
+    },
+    {
+      "id": "h222",
+      "category": "session",
+      "rank": 35,
+      "shown": true
+    },
+    {
+      "id": "h224",
+      "category": "member",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h231",
+      "category": "session",
+      "rank": 32,
+      "shown": true
+    },
+    {
+      "id": "h240",
+      "category": "session",
+      "rank": 30,
+      "shown": true
+    },
+    {
+      "id": "h243",
+      "category": "bill",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "h249",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h253",
+      "category": "political-fund",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "h257",
+      "category": "session",
+      "rank": 34,
+      "shown": true
+    },
+    {
+      "id": "h265",
+      "category": "session",
+      "rank": 33,
+      "shown": true
+    },
+    {
+      "id": "h273",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h280",
+      "category": "session",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "h283",
+      "category": "political-fund",
+      "rank": 24,
+      "shown": true
+    },
+    {
+      "id": "h287",
+      "category": "session",
+      "rank": 32,
+      "shown": true
+    },
+    {
+      "id": "h294",
+      "category": "session",
+      "rank": 36,
+      "shown": true
+    }
+  ]
+}

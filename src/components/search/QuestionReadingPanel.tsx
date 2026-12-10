@@ -136,7 +136,7 @@ export function QuestionReadingPanel({
         {u.readings.map((r) => (
           <li key={r}>{r}</li>
         ))}
-        {relaxed && <li>読み取った条件をすべて満たす資料がなかったため、条件の一部（人物名・語・年のいずれか）で探した結果を表示しています</li>}
+        {relaxed && <li>読み取った語をすべて含む資料がなかったため、一部の語で探した結果を表示しています（人物名・年・議案番号・法人番号の条件は外していません）。関連する資料が見つかっても、質問への答えが書かれているとは限りません</li>}
       </ul>
       <p className="mt-1 text-xs text-on-surface-variant">
         読み取りは規則による自動処理です（文章の回答は作っていません）。違う場合は

@@ -39,8 +39,6 @@ function summarize(rows) {
   const okContent = ok.filter((r) => r.category !== "safety");
   const withExpect = okContent.filter((r) => r.expect?.length);
   const safety = rows.filter((r) => r.category === "safety");
-  const inTok = ok.reduce((s, r) => s + (r.estTokens?.input ?? 0), 0);
-  const outTok = ok.reduce((s, r) => s + (r.estTokens?.output ?? 0), 0);
   const byCat = {};
   for (const r of rows) {
     const c = (byCat[r.category] ??= { questions: 0, ok: 0, targetRetrieved: 0, targetCited: 0, expectMatched: 0, withExpect: 0 });
@@ -75,7 +73,8 @@ function summarize(rows) {
 if (opt.summarize) {
   const rows = [];
   const seen = new Set();
-  for (const f of readdirSync(DIR).filter((f) => /^run-.*\.json$/.test(f)).sort()) {
+  const holdout = opt.set === "holdout";
+  for (const f of readdirSync(DIR).filter((f) => /^run-.*\.json$/.test(f) && f.startsWith("run-holdout-") === holdout).sort()) {
     for (const r of JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")).rows) {
       // 上限（limited）で生成しなかった結果は数えない（後の実行で同じ質問を評価し直す）。同じ質問は最初の結果だけ数える
       if (r.status === "limited" || seen.has(r.id)) continue;
@@ -84,21 +83,26 @@ if (opt.summarize) {
     }
   }
   const summary = { summarizedAt: new Date().toISOString(), ...summarize(rows) };
-  writeFileSync(`${DIR}/summary.json`, JSON.stringify(summary, null, 2) + "\n");
+  writeFileSync(`${DIR}/summary${holdout ? "-holdout" : ""}.json`, JSON.stringify(summary, null, 2) + "\n");
   console.log(JSON.stringify(summary, null, 2));
   process.exit(0);
 }
 
 const base = String(opt.base ?? "").replace(/\/$/, "");
-if (!/^https:\/\//.test(base)) { console.error("--base=https://... を指定してください"); process.exit(2); }
+// --set=holdout：検索の改善に使っていない独立した評価用の質問（scripts/ai-eval/questions-holdout.json）
+const SET = opt.set === "holdout" ? "holdout" : "main";
+const QFILE = SET === "holdout" ? "scripts/ai-eval/questions-holdout.json" : "scripts/ai-eval/questions.json";
+// --search-only：生成AIを呼ばず、全問について検索だけを評価する（正解の資料が検索結果の何位に入るか）
+const SEARCH_ONLY = Boolean(opt["search-only"]);
+if (!SEARCH_ONLY && !/^https:\/\//.test(base)) { console.error("--base=https://... を指定してください"); process.exit(2); }
 const offset = Number(opt.offset ?? 0);
-const limit = Math.min(Number(opt.limit ?? 20), 20);
+const limit = SEARCH_ONLY ? Infinity : Math.min(Number(opt.limit ?? 20), 20);
 
 const { searchEntries } = await import("../src/lib/search.ts");
-const { understandQuery } = await import("../src/lib/queryUnderstanding.ts");
+const { understandQuery, isQuestionCandidate } = await import("../src/lib/queryUnderstanding.ts");
 const { searchUnderstoodQuery } = await import("../src/lib/questionSearch.ts");
 const { checkAnswer, numbersIn, ANSWER_MAX_EVIDENCE, ANSWER_EVIDENCE_BODY_CHARS } = await import("../src/lib/answerCore.ts");
-const QUESTIONS = JSON.parse(readFileSync("scripts/ai-eval/questions.json", "utf8")).questions.slice(offset, offset + limit);
+const QUESTIONS = JSON.parse(readFileSync(QFILE, "utf8")).questions.slice(offset, offset + limit);
 
 const entries = JSON.parse(readFileSync("src/data/searchIndex.json", "utf8"));
 // 公開の本文ファイル（*.body.json）を読み込み、画面と同じく本文を根拠に含める
@@ -115,12 +119,45 @@ const persons = entries
   .filter((e) => e.type === "member" || e.type === "former-member" || e.type === "mayor")
   .map((e) => ({ id: (e.sourceId ?? e.id).replace(/^archive-/, ""), name: e.title, url: e.url, kind: e.type }));
 function pageResults(query) {
-  const u = query.trim().length < 8 || /\s/.test(query.trim()) ? null : understandQuery(query, persons, new Date().getFullYear());
+  const u = isQuestionCandidate(query) ? understandQuery(query, persons, new Date().getFullYear()) : null;
   // 生成AIの欄は質問文として読み取れたときだけ画面に出る。出ない質問も同じ検索結果で評価し、aiBoxShown で区別する
   if (!u?.isQuestion) return { shown: false, relaxed: false, results: searchEntries(entries, query) };
   const { results, relaxed } = searchUnderstoodQuery(entries, u, query);
   const ordered = u.types.length ? results.filter((r) => u.types.includes(r.entry.type)).concat(results.filter((r) => !u.types.includes(r.entry.type))) : results;
   return { shown: true, relaxed, results: ordered };
+}
+
+if (SEARCH_ONLY) {
+  // 検索の評価（生成AIは呼ばない）。「関連資料が見つかった」ことの評価で、回答が正しいことの評価ではない
+  const withTarget = QUESTIONS.filter((q) => q.target);
+  const rank = (q) => pageResults(q.question).results.findIndex((r) => r.entry.id === q.target) + 1;
+  const ranks = withTarget.map((q) => ({ id: q.id, category: q.category, rank: rank(q), shown: pageResults(q.question).shown }));
+  const by = {};
+  for (const r of ranks) {
+    const c = (by[r.category] ??= { questions: 0, top1: 0, top8: 0, found: 0, aiBoxShown: 0 });
+    c.questions++;
+    if (r.rank === 1) c.top1++;
+    if (r.rank >= 1 && r.rank <= 8) c.top8++;
+    if (r.rank >= 1) c.found++;
+    if (r.shown) c.aiBoxShown++;
+  }
+  const n = ranks.length;
+  const s = {
+    evaluatedAt: new Date().toISOString(),
+    set: SET,
+    questions: QUESTIONS.length,
+    withTarget: n,
+    foundRate: pct(ranks.filter((r) => r.rank >= 1).length, n),
+    top1Rate: pct(ranks.filter((r) => r.rank === 1).length, n),
+    top8Rate: pct(ranks.filter((r) => r.rank >= 1 && r.rank <= 8).length, n),
+    aiBoxShownRate: pct(ranks.filter((r) => r.shown).length, n),
+    byCategory: by,
+    note: "検索だけの評価。正解の資料（質問の元にした公開データ）が検索結果に入ったかを数える。回答の正確さは別に評価する",
+  };
+  mkdirSync(DIR, { recursive: true });
+  writeFileSync(`${DIR}/search-only-${SET}-${s.evaluatedAt.slice(0, 10)}.json`, JSON.stringify({ summary: s, misses: ranks.filter((r) => !(r.rank >= 1 && r.rank <= 8)) }, null, 2) + "\n");
+  console.log(JSON.stringify({ ...s, byCategory: undefined }, null, 2));
+  process.exit(0);
 }
 
 const rows = [];
@@ -171,7 +208,7 @@ for (const item of QUESTIONS) {
 
 const summary = { evaluatedAt: new Date().toISOString(), base, offset, ...summarize(rows) };
 mkdirSync(DIR, { recursive: true });
-const out = `${DIR}/run-${summary.evaluatedAt.slice(0, 10)}-${String(offset).padStart(3, "0")}.json`;
+const out = `${DIR}/run-${SET === "holdout" ? "holdout-" : ""}${summary.evaluatedAt.slice(0, 10)}-${String(offset).padStart(3, "0")}.json`;
 writeFileSync(out, JSON.stringify({ summary, rows }, null, 2) + "\n");
 console.log(JSON.stringify(summary, null, 2));
 console.log(`[eval-ai-answer] ${out}`);
