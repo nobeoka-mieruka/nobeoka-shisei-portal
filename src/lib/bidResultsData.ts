@@ -28,6 +28,7 @@ export interface BidRecord {
   awardRatePercent: number | null;
   winner: string | null;
   bidDate: string | null;
+  bidSubmissionDeadline?: string | null;
   openDate: string | null;
   bidderCount: number;
   bidders: { name: string; amountExclTax: number | null; note: string | null }[];
