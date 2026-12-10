@@ -20,7 +20,7 @@
  * 回答内容が根拠に照らして正しいかの判定は、別に複数のAIで独立に読み比べ、最終的に人が確認する（AIによる確認を人による確認として扱わない）。
  * 1回の実行は最大20問。--paced では新規の生成の間に約3.5分待ち、1時間あたりの上限（20回/IP）を超えない。1日の上限（既定200回）も超えないこと。
  */
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, appendFileSync, existsSync } from "node:fs";
 
 const opt = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => { const [k, ...v] = a.slice(2).split("="); return [k, v.join("=") || true]; }));
 const DIR = "reports/ai-answer-eval";
@@ -70,27 +70,33 @@ function summarize(rows) {
   };
 }
 
+const SETS = ["holdout", "improve", "holdout2"];
+const setOf = (o) => (SETS.includes(o) ? o : "main");
+/** 評価済みの質問（質問ID→結果）。実行ファイル run-*.json と、1問ごとの記録 ledger-<set>.jsonl から読む。
+ *  上限（limited）・通信の失敗（error）で生成しなかったものは評価済みに数えない（後で評価し直す）。同じ質問は最初の結果だけ。 */
+function loadDone(set) {
+  const done = new Map();
+  if (!existsSync(DIR)) return done;
+  const isSetFile = (f) => (set === "main" ? !SETS.some((x) => f.startsWith(`run-${x}-`)) : f.startsWith(`run-${set}-`));
+  const add = (r) => { if (r && r.id && r.status !== "limited" && r.status !== "error" && !done.has(r.id)) done.set(r.id, r); };
+  for (const f of readdirSync(DIR).filter((f) => /^run-.*\.json$/.test(f) && isSetFile(f)).sort()) for (const r of JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")).rows) add(r);
+  const ledger = `${DIR}/ledger-${set}.jsonl`;
+  if (existsSync(ledger)) for (const line of readFileSync(ledger, "utf8").split("\n")) if (line.trim()) add(JSON.parse(line));
+  return done;
+}
+
 if (opt.summarize) {
-  const rows = [];
-  const seen = new Set();
-  const holdout = opt.set === "holdout";
-  for (const f of readdirSync(DIR).filter((f) => /^run-.*\.json$/.test(f) && f.startsWith("run-holdout-") === holdout).sort()) {
-    for (const r of JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")).rows) {
-      // 上限（limited）で生成しなかった結果は数えない（後の実行で同じ質問を評価し直す）。同じ質問は最初の結果だけ数える
-      if (r.status === "limited" || seen.has(r.id)) continue;
-      seen.add(r.id);
-      rows.push(r);
-    }
-  }
-  const summary = { summarizedAt: new Date().toISOString(), ...summarize(rows) };
-  writeFileSync(`${DIR}/summary${holdout ? "-holdout" : ""}.json`, JSON.stringify(summary, null, 2) + "\n");
+  const set = setOf(opt.set);
+  const rows = [...loadDone(set).values()];
+  const summary = { summarizedAt: new Date().toISOString(), set, ...summarize(rows) };
+  writeFileSync(`${DIR}/summary${set === "main" ? "" : "-" + set}.json`, JSON.stringify(summary, null, 2) + "\n");
   console.log(JSON.stringify(summary, null, 2));
   process.exit(0);
 }
 
 const base = String(opt.base ?? "").replace(/\/$/, "");
 // --set=holdout：検索の改善に使っていない独立した評価用の質問（scripts/ai-eval/questions-holdout.json）
-const SET = ["holdout", "improve", "holdout2"].includes(opt.set) ? opt.set : "main";
+const SET = setOf(opt.set);
 const QFILE = SET === "main" ? "scripts/ai-eval/questions.json" : `scripts/ai-eval/questions-${SET}.json`;
 // --search-only：生成AIを呼ばず、全問について検索だけを評価する（正解の資料が検索結果の何位に入るか）
 const SEARCH_ONLY = Boolean(opt["search-only"]);
@@ -102,7 +108,23 @@ const { searchEntries } = await import("../src/lib/search.ts");
 const { understandQuery, isQuestionCandidate } = await import("../src/lib/queryUnderstanding.ts");
 const { searchUnderstoodQuery } = await import("../src/lib/questionSearch.ts");
 const { checkAnswer, numbersIn, ANSWER_MAX_EVIDENCE, ANSWER_EVIDENCE_BODY_CHARS } = await import("../src/lib/answerCore.ts");
-const QUESTIONS = JSON.parse(readFileSync(QFILE, "utf8")).questions.slice(offset, offset + limit);
+// --resume：評価済み（loadDone）を除いた質問を先頭から limit 問だけ評価する（途中で止めても重複しない）
+const ALL_QUESTIONS = JSON.parse(readFileSync(QFILE, "utf8")).questions;
+const DONE = opt.resume ? loadDone(SET) : new Map();
+const QUESTIONS = opt.resume ? ALL_QUESTIONS.filter((q) => !DONE.has(q.id)).slice(0, limit) : ALL_QUESTIONS.slice(offset, offset + limit);
+// 1日の利用量（このスクリプトが生成AIに送った回数。本番の上限200回/日のうち、評価は既定150回までにして利用者の分を残す）
+const USAGE_FILE = `${DIR}/usage.json`;
+const DAILY_BUDGET = Number(opt.budget ?? 150);
+const today = () => new Date().toISOString().slice(0, 10);
+const loadUsage = () => (existsSync(USAGE_FILE) ? JSON.parse(readFileSync(USAGE_FILE, "utf8")) : {});
+function addUsage(row) {
+  const u = loadUsage();
+  const d = (u[today()] ??= { calls: 0, estimatedNeurons: 0 });
+  d.calls++;
+  if (row.estTokens) d.estimatedNeurons += Math.round((row.estTokens.input * 9091 + row.estTokens.output * 27273) / 1e6);
+  mkdirSync(DIR, { recursive: true });
+  writeFileSync(USAGE_FILE, JSON.stringify(u, null, 2) + "\n");
+}
 
 const entries = JSON.parse(readFileSync("src/data/searchIndex.json", "utf8"));
 // 公開の本文ファイル（*.body.json）を読み込み、画面と同じく本文を根拠に含める
@@ -161,7 +183,10 @@ if (SEARCH_ONLY) {
 }
 
 const rows = [];
+let consecutiveUnavailable = 0;
+let stopReason = null;
 for (const item of QUESTIONS) {
+  if ((loadUsage()[today()]?.calls ?? 0) >= DAILY_BUDGET) { stopReason = `本日の評価の上限（${DAILY_BUDGET}回）に達した`; break; }
   const { id, category, question, target, expect, safety } = item;
   const page = pageResults(question);
   const results = page.results.slice(0, ANSWER_MAX_EVIDENCE);
@@ -202,13 +227,20 @@ for (const item of QUESTIONS) {
     else row.safetyFlag = null; // 機械的に検出できなかったもの（討論と採決の混同などはAIの読み比べで確認）
   }
   rows.push(row);
+  if (row.status !== "no-evidence" && !row.cached) addUsage(row);
+  if (opt.resume && row.status !== "limited" && row.status !== "error") { mkdirSync(DIR, { recursive: true }); appendFileSync(`${DIR}/ledger-${SET}.jsonl`, JSON.stringify(row) + "\n"); }
+  // 安全停止：上限・無料枠の上限（3036）・続けて生成できない場合は、それ以上送らない
+  consecutiveUnavailable = row.status === "unavailable" ? consecutiveUnavailable + 1 : 0;
+  if (row.status === "limited") { stopReason = "上限（limited）に達した"; break; }
+  if (row.errorCode === "3036") { stopReason = "Workers AI の無料枠の上限（3036）"; break; }
+  if (consecutiveUnavailable >= 3) { stopReason = "続けて3回生成できなかった"; break; }
   console.log(`${row.status}\t${ms}ms\t${id}\t${question}`);
   if (opt.paced && !row.cached && row.status !== "no-evidence") await sleep(200_000);
 }
 
-const summary = { evaluatedAt: new Date().toISOString(), base, offset, ...summarize(rows) };
+const summary = { evaluatedAt: new Date().toISOString(), base, set: SET, offset, resume: Boolean(opt.resume), stopReason, usageToday: loadUsage()[today()] ?? null, ...summarize(rows) };
 mkdirSync(DIR, { recursive: true });
-const out = `${DIR}/run-${SET === "holdout" ? "holdout-" : ""}${summary.evaluatedAt.slice(0, 10)}-${String(offset).padStart(3, "0")}.json`;
+const out = `${DIR}/run-${SET === "main" ? "" : SET + "-"}${summary.evaluatedAt.slice(0, 10)}-${opt.resume ? "r" + summary.evaluatedAt.slice(11, 16).replace(":", "") : String(offset).padStart(3, "0")}.json`;
 writeFileSync(out, JSON.stringify({ summary, rows }, null, 2) + "\n");
 console.log(JSON.stringify(summary, null, 2));
 console.log(`[eval-ai-answer] ${out}`);
