@@ -1,10 +1,10 @@
 {
- "generatedAt": "2026-12-09",
+ "generatedAt": "2026-12-10",
  "note": "公開データから自動集計した件数。取得可能な資料の総数が分からないものは網羅率を出していない。",
  "totals": {
   "sources": 27,
-  "searchableSources": 21,
-  "searchIndexEntries": 2585
+  "searchableSources": 22,
+  "searchIndexEntries": 2586
  },
  "sources": [
   {
@@ -112,6 +112,14 @@
    "level": "明細検索で検索可"
   },
   {
+   "id": "contracts",
+   "label": "公共工事・入札（建設工事等の入札結果）",
+   "records": 705,
+   "indexed": null,
+   "search": "/bids",
+   "level": "入札結果の一覧で検索可（物品・役務は未収録）"
+  },
+  {
    "id": "companies",
    "label": "企業",
    "records": 18,
@@ -166,14 +174,6 @@
    "indexed": 39,
    "search": "/search",
    "level": "検索可"
-  },
-  {
-   "id": "contracts",
-   "label": "公共工事・入札・業務委託",
-   "records": 0,
-   "indexed": null,
-   "search": null,
-   "level": "未収録（2027年2月の計画）"
   },
   {
    "id": "designated",

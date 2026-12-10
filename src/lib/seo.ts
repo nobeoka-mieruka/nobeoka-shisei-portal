@@ -673,6 +673,28 @@ export function staticPageSeo(pathname: string, options?: SeoOptions): SeoResult
         options,
       );
 
+    case "/bids":
+      return makeResult(
+        {
+          path: "/bids",
+          pageTitle: "入札結果（建設工事・測量・建設コンサルタント等）",
+          description:
+            "延岡市が公表した入札結果表（令和7年度・令和8年度、建設工事・測量・建設コンサルタント等）から、案件名・入札方法・落札者・入札金額・予定価格などを公式PDFの記載どおりに整理しています。",
+          breadcrumbs: [{ label: "ホーム", to: "/" }, { label: "入札結果" }],
+          extraJsonLd: [
+            datasetJsonLd({
+              id: "dataset-bids-jsonld",
+              name: "延岡市の入札結果（建設工事等）の一覧データ",
+              description:
+                "延岡市（契約管理課）が公表した入札結果表のPDFから、案件名・担当課・入札方法・結果・落札者・入札金額・落札金額・入札書比較価格・最低制限価格・予定価格・入札者の一覧を、PDFの記載どおりに構造化したデータです。落札率は当サイトで計算しています。",
+              url: `${SITE_URL}/bids`,
+              dateModified: lastmod,
+            }),
+          ],
+        },
+        options,
+      );
+
     case "/committees":
       return makeResult(
         {

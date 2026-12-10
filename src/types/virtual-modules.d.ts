@@ -111,3 +111,15 @@ declare module "virtual:bill-detail-loaders" {
   const loaders: Record<string, () => Promise<{ default: BillDetailSession }>>;
   export default loaders;
 }
+
+/** 入札結果（/bids）の初回表示用の集計。 */
+declare module "virtual:bid-results-summary" {
+  const data: ReturnType<typeof import("../lib/bidResultsData").buildBidResultsSummary>;
+  export default data;
+}
+
+/** 入札結果の年度 → 年度ごとの全件の動的import。 */
+declare module "virtual:bid-results-loaders" {
+  const loaders: Record<string, () => Promise<{ default: import("../lib/bidResultsData").BidRecord[] }>>;
+  export default loaders;
+}
