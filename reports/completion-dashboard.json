@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-10T08:45:17.906Z",
+  "generatedAt": "2026-12-10T09:10:25.774Z",
   "rubric": "docs/master-roadmap-2027-04.md「総合評価100点の採点基準」",
   "note": "実測データとリポジトリの状態だけから集計。未測定の基準は0点。AIによる判定は人による確認ではない。",
   "totalScore": 40.1,
-  "answerQuestionsEvaluated": 48,
+  "answerQuestionsEvaluated": 88,
   "workstreams": [
     {
       "id": "W1",
@@ -352,8 +352,8 @@
           "label": "定期実行が直近7日間で失敗なし",
           "points": 3,
           "status": "partial",
-          "ratio": 0.9285714285714286,
-          "value": "28回中 失敗2回",
+          "ratio": 0.9310344827586207,
+          "value": "29回中 失敗2回",
           "target": "失敗0件",
           "evidence": "gh run list"
         },
