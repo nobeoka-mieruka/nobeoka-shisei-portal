@@ -42,6 +42,10 @@ const makers = {
     const m = e.description.match(/議決結果は「([^」]+)」/);
     return { q: `「${e.title}」はいつの定例会で議決され、結果はどうだったか`, target: e.id, expect: m ? [m[1]] : undefined };
   }),
+  bid: () => byType("bid").filter((e) => /落札者 /.test(e.description)).map((e) => {
+    const winner = e.description.match(/落札者 ([^／]+)/)?.[1];
+    return { q: `「${e.title}」の入札で落札した業者は`, target: e.id, expect: winner ? [winner] : undefined };
+  }),
   company: () => byType("political-fund").filter((e) => /^company-/.test(e.id)).map((e) => {
     const name = e.title.replace(/（政治資金収支報告書の取引先企業）$/, "");
     const no = e.description.match(/法人番号 (\d{13})/);

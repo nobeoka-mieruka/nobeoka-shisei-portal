@@ -4,7 +4,7 @@
  "totals": {
   "sources": 27,
   "searchableSources": 22,
-  "searchIndexEntries": 2586
+  "searchIndexEntries": 3291
  },
  "sources": [
   {
@@ -115,9 +115,9 @@
    "id": "contracts",
    "label": "公共工事・入札（建設工事等の入札結果）",
    "records": 705,
-   "indexed": null,
+   "indexed": 705,
    "search": "/bids",
-   "level": "入札結果の一覧で検索可（物品・役務は未収録）"
+   "level": "サイト内検索・入札結果の一覧で検索可（物品・役務は未収録）"
   },
   {
    "id": "companies",

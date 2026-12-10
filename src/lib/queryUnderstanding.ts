@@ -66,6 +66,7 @@ const TYPE_WORDS: [RegExp, SearchEntryType[], string][] = [
   [/公約/, ["promise", "policy"], "市長公約"],
   [/財政|決算|予算|人口(の)?(推移|統計|動態)/, ["finance", "theme", "page"], "財政・統計"],
   [/委員会/, ["committee"], "委員会"],
+  [/入札|落札|予定価格/, ["bid"], "入札結果"],
   [/歴代市長|市長/, ["mayor", "press-conference"], "市長"],
   [/元議員|元市議/, ["former-member"], "元議員"],
 ];

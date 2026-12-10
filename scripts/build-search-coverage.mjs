@@ -27,7 +27,7 @@ add({ id: "promises", label: "市長公約", records: arr(read("src/data/mayorPr
 add({ id: "pf-report-files", label: "政治資金収支報告書（報告書）", records: arr(read("src/data/politicalFundReports.json"), "reports").length, indexed: null, search: "/political-funds", level: "団体ページから参照可" });
 add({ id: "pf-reports", label: "政治資金収支報告書（政治団体）", records: arr(read("src/data/politicalFundOrganizations.json")).length, indexed: inIndex("political-fund"), search: "/political-funds/search", level: "検索可" });
 add({ id: "pf-transactions", label: "政治資金の明細", records: arr(read("src/data/politicalFundTransactions.json"), "transactions").length, indexed: null, search: "/political-funds/search", level: "明細検索で検索可" });
-add({ id: "contracts", label: "公共工事・入札（建設工事等の入札結果）", records: arr(read("src/data/bidResults.json"), "records").length, indexed: null, search: "/bids", level: "入札結果の一覧で検索可（物品・役務は未収録）" });
+add({ id: "contracts", label: "公共工事・入札（建設工事等の入札結果）", records: arr(read("src/data/bidResults.json"), "records").length, indexed: inIndex("bid"), search: "/bids", level: "サイト内検索・入札結果の一覧で検索可（物品・役務は未収録）" });
 add({ id: "companies", label: "企業", records: arr(read("src/data/companies.json"), "companies").length, indexed: null, search: "/companies", level: "一覧・明細検索で検索可" });
 add({ id: "finance", label: "財政・予算・決算", records: inIndex("finance"), indexed: inIndex("finance"), search: "/search", level: "ページ単位で検索可（数値の横断集計は未対応）" });
 add({ id: "committees", label: "委員会", records: read("src/data/committees.json").length, indexed: inIndex("committee"), search: "/search", level: "検索可" });
