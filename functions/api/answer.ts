@@ -30,7 +30,14 @@ interface Env {
   ANSWER_DAILY_LIMIT?: string;
 }
 
-const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
+/**
+ * 使うモデル（無料プランで使えるもの）。先頭から順に試し、廃止（5028）・存在しない（5007・3042）・有料プラン限定（5035）の
+ * ときだけ次のモデルへ切り替える。上限（3036）・混雑（3040）・タイムアウトでは切り替えない（通常の検索結果に戻す）。
+ * 2026-12-10：@cf/qwen/qwen3-30b-a3b-fp8 が 2026-11-20 に廃止（5028）されたため変更。
+ */
+const MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"] as const;
+const MODEL = MODELS[0];
+const SWITCH_CODES = new Set(["5028", "5007", "3042", "5035"]);
 const DAILY_LIMIT_DEFAULT = 200;
 const PER_IP_PER_HOUR = 20;
 const TIMEOUT_MS = 20000;
@@ -105,7 +112,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   if (verified.length === 0) return json({ ok: false, status: "insufficient", message: "根拠となる資料を確認できませんでした。" });
 
   // キャッシュ（同じ質問・同じ根拠なら同じ回答）
-  const key = await sha256Hex(`${MODEL}\n${question}\n${verified.map((e) => e.id).join(",")}`);
+  const key = await sha256Hex(`${MODELS.join(",")}\n${question}\n${verified.map((e) => e.id).join(",")}`);
   const cacheUrl = `https://answer-cache.internal/${key}`;
   const cached = await cache.match(cacheUrl);
   if (cached) {
@@ -122,35 +129,44 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
   if ((await bump(cache, `day:${day}`, 86400)) > limit) return json({ ok: false, status: "limited", message: "本日のAIによる回答の上限に達しました。通常の検索結果をご覧ください。" });
 
   let text = "";
-  try {
-    const run = env.AI.run(MODEL, {
-      messages: [
-        { role: "system", content: ANSWER_SYSTEM_PROMPT },
-        { role: "user", content: buildAnswerPrompt(question, verified) },
-      ],
-      max_tokens: 600,
-      temperature: 0.1,
-    });
-    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), TIMEOUT_MS));
-    const out = (await Promise.race([run, timeout])) as { response?: unknown; choices?: { message?: { content?: string } }[] };
-    text = typeof out.response === "string" ? out.response : out.choices?.[0]?.message?.content ?? "";
-  } catch (e) {
-    // 原因の切り分け用に、Workers AI のエラー番号（例：3036＝無料枠の上限、5007＝モデルなし）だけを返す。メッセージ本文は返さない
-    const raw = e instanceof Error ? `${e.name} ${e.message}` : String(e);
-    const errorCode = /timeout/.test(raw) ? "timeout" : (raw.match(/\b(\d{4})\b/)?.[1] ?? "unknown");
-    console.error("answer: AI.run failed", errorCode);
-    return json({ ok: false, status: "unavailable", errorCode, message: "AIによる回答を作れませんでした（混雑または無料枠の上限）。通常の検索結果をご覧ください。" });
+  let usedModel: string = MODEL;
+  let errorCode = "";
+  for (const model of MODELS) {
+    try {
+      const run = env.AI.run(model, {
+        messages: [
+          { role: "system", content: ANSWER_SYSTEM_PROMPT },
+          { role: "user", content: buildAnswerPrompt(question, verified) },
+        ],
+        max_tokens: 800,
+        temperature: 0.1,
+      });
+      const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), TIMEOUT_MS));
+      const out = (await Promise.race([run, timeout])) as { response?: unknown; choices?: { message?: { content?: unknown } }[] };
+      const content = out.choices?.[0]?.message?.content;
+      text = typeof out.response === "string" ? out.response : typeof content === "string" ? content : "";
+      usedModel = model;
+      errorCode = "";
+      break;
+    } catch (e) {
+      // 原因の切り分け用に、Workers AI のエラー番号（例：3036＝無料枠の上限、5028＝モデル廃止）だけを返す。メッセージ本文は返さない
+      const raw = e instanceof Error ? `${e.name} ${e.message}` : String(e);
+      errorCode = /timeout/.test(raw) ? "timeout" : (raw.match(/\b(\d{4})\b/)?.[1] ?? "unknown");
+      console.error("answer: AI.run failed", model, errorCode);
+      if (!SWITCH_CODES.has(errorCode)) break;
+    }
   }
+  if (errorCode) return json({ ok: false, status: "unavailable", errorCode, message: "AIによる回答を作れませんでした（混雑または無料枠の上限）。通常の検索結果をご覧ください。" });
   // 思考過程のタグなどを除く
   text = text.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
   if (!text || /根拠となる資料が見つかりませんでした/.test(text)) return json({ ok: false, status: "insufficient", message: "根拠となる資料から答えられませんでした。通常の検索結果をご覧ください。" });
   const check = checkAnswer(text, verified);
   if (!check.ok) return json({ ok: false, status: "rejected", message: `AIの回答が確認の条件を満たさなかったため表示していません（${check.reason}）。通常の検索結果をご覧ください。` });
 
-  const payload = { ok: true as const, answer: text, citations: check.citations, model: MODEL, cached: false, generatedAt: new Date().toISOString() };
+  const payload = { ok: true as const, answer: text, citations: check.citations, model: usedModel, cached: false, generatedAt: new Date().toISOString() };
   waitUntil(cache.put(cacheUrl, new Response(JSON.stringify(payload), { headers: { "cache-control": `max-age=${CACHE_TTL_SECONDS}` } })));
   return json(payload);
 };
 
 export const onRequestGet: PagesFunction<Env> = async ({ env }) =>
-  new Response(JSON.stringify({ available: !!env.AI, model: MODEL }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+  new Response(JSON.stringify({ available: !!env.AI, model: MODEL, fallbackModels: MODELS.slice(1) }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
