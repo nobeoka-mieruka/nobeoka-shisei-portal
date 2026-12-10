@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T08:01:49.231Z",
+  "generatedAt": "2026-12-10T08:32:28.061Z",
   "rubric": "docs/master-roadmap-2027-04.md「総合評価100点の採点基準」",
   "note": "実測データとリポジトリの状態だけから集計。未測定の基準は0点。AIによる判定は人による確認ではない。",
-  "totalScore": 31.1,
+  "totalScore": 33.1,
   "answerQuestionsEvaluated": 48,
   "workstreams": [
     {
@@ -361,8 +361,8 @@
           "label": "定期実行が直近7日間で失敗なし",
           "points": 3,
           "status": "partial",
-          "ratio": 0.9259259259259259,
-          "value": "27回中 失敗2回",
+          "ratio": 0.9285714285714286,
+          "value": "28回中 失敗2回",
           "target": "失敗0件",
           "evidence": "gh run list"
         },
@@ -390,11 +390,11 @@
           "id": "w6-restore",
           "label": "バックアップ復元試験",
           "points": 2,
-          "status": "unmeasured",
-          "ratio": 0,
-          "value": null,
+          "status": "met",
+          "ratio": 1,
+          "value": "実施",
           "target": "合格",
-          "evidence": null
+          "evidence": "reports/operations/restore-test.json"
         },
         {
           "id": "w6-runbook",
@@ -407,13 +407,12 @@
           "evidence": "docs/incident-runbook.md"
         }
       ],
-      "score": 5.8,
-      "achievedCriteria": 2,
+      "score": 7.8,
+      "achievedCriteria": 3,
       "totalCriteria": 5,
-      "progressRate": 40,
+      "progressRate": 60,
       "unmeasured": [
-        "遅延・失敗の検知（定期実行の健全性チェック）",
-        "バックアップ復元試験"
+        "遅延・失敗の検知（定期実行の健全性チェック）"
       ]
     }
   ]
