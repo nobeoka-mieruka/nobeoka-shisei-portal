@@ -3,6 +3,7 @@
  * 明細JSONは動的importで読み込み、初期バンドルにも政治資金一覧ページのチャンクにも含めない。
  */
 import type { PoliticalFundTransactionsFile } from "../types/politicalFundTransactions";
+import { politicalFundDataset } from "./politicalFundProfile";
 import { politicalFundPoliticians } from "./politicalFundPoliticians";
 import type { PersonEntry, UnifiedDataset } from "./politicalFundUnifiedSearch";
 
@@ -16,9 +17,7 @@ export function loadPoliticalFundTransactionsFile(): Promise<PoliticalFundTransa
 }
 
 export function loadPoliticalFundUnifiedDataset(): Promise<UnifiedDataset> {
-  // 報告書・団体のデータ（politicalFundProfile）は、人物つきの検索データが必要になったときだけ読み込む
-  // （収録状況の表だけを使う /data-status などに報告書JSON全体を含めないため。TASK-272）
-  cache ??= Promise.all([loadPoliticalFundTransactionsFile(), import("./politicalFundProfile")]).then(([file, { politicalFundDataset }]) => {
+  cache ??= loadPoliticalFundTransactionsFile().then((file) => {
     const people: PersonEntry[] = politicalFundPoliticians.map((p) => ({
       id: p.id,
       name: p.name,
