@@ -38,6 +38,8 @@ export interface UnderstoodQuery {
   wantsDebate: boolean;
   wantsRollCall: boolean;
   wantsPoliticalFunds: boolean;
+  /** 読み取った会期（年は西暦） */
+  sessionRef?: { year: number; month: number; kind: "定例会" | "臨時会"; number: number | null } | null;
   /** 読み取った内容の説明（画面に表示する） */
   readings: string[];
 }
@@ -50,6 +52,10 @@ const QUESTION_PHRASES: RegExp[] = [
   /(を)?(教えて|知りたい|調べたい|見たい)(ください|下さい)?(。)?$/,
   // 「〜はいつからいつまでか」「〜はいくらか」「〜は何件か」などの問いの形（問いの語は検索に使わない）
   /(は|が)?(いつからいつまで|いつ|いくら|何件|何人|何年|何回|どこ|どうなった|どうだった)(です|でした)?(か)?[？?]?$/,
+  // 「〇〇で何が審議されたか」「〇〇の日程を知りたい」
+  /(で|に|では)?(何|なに)が(審議|議論|議決|可決|提出)(され)?(た|ました)?(か)?[？?]?$/,
+  /の(日程|会期|開催日)(を|が)?(知りたい|教えて)?(ください)?$/,
+  /の(収入と支出|収入や支出|収支|お金の流れ)(を|が)?$/,
   // 「令和8年3月定例会の会期は」「〇〇の結果は」：対象を指す語だけを残す
   /の(会期|日程|開催期間|結果|内容|概要|進捗状況|進捗)(は|を)?$/,
   /[？?。]$/,
@@ -119,8 +125,20 @@ export function understandQuery(raw: string, persons: PersonRef[], currentYear: 
   // ただし文末が問いの形（「〜は」「〜か」「？」「教えて」「誰」「いつ」「いくら」など）なら、短くても・空白があっても質問として読む
   // （例：「人口は？」「稲田 雅之 議員の 会派は」）。「予算 決算」「観光」のような語の並びは読み替えない。
   const compactQ = q.replace(/\s/g, "");
-  const strongQuestion = compactQ.length >= 4 && /(誰|だれ|どなた|教えて|いつ|いくら|何件|何人|[？?]$|[^いう]か$|は$)/.test(compactQ);
+  const strongQuestion =
+    (compactQ.length >= 4 && /(誰|だれ|どなた|教えて|知りたい|いつ|いくら|何件|何人|どこ|[？?]$|[^いう]か$|は$)/.test(compactQ)) ||
+    // 「〇〇後援会の政治資金」「〇〇元市長の経歴」のような、調べたい事柄を後ろに付けた語句
+    (compactQ.length >= 6 && /.+の(政治資金|収支報告書|収支|政治団体|後援会|経歴|在任期間|プロフィール)$/.test(compactQ)) ||
+    // 人物名を含む問い（空白を含んでもよい。例：「三浦 久知 元市長の経歴」）
+    (mentioned.length > 0 && compactQ.length >= 5 && /(令和|平成|\d{4}年|の|発言|質問|答弁|討論)/.test(compactQ));
+  // 会期の指定（「令和4年12月定例会」「2023年7月の臨時会（3）」）は、問いの形でなくても読み取る
+  const sessionMatch = compactQ.match(/(令和|平成|R|H)(元|\d{1,2})年|(\d{4})年/i) && compactQ.match(/(?:(令和|平成|R|H)(元|\d{1,2})|(\d{4}))年(?:度)?(\d{1,2})月(?:の)?(定例会|臨時会)(?:[（(](\d)[）)])?/i);
+  if (sessionMatch) {
+    const y = parseYear(sessionMatch[3] ?? `${sessionMatch[1]}${sessionMatch[2]}`);
+    if (y) out.sessionRef = { year: y, month: Number(sessionMatch[4]), kind: sessionMatch[5] as "定例会" | "臨時会", number: sessionMatch[6] ? Number(sessionMatch[6]) : null };
+  }
   const looksLikeQuestion =
+    Boolean(out.sessionRef) ||
     strongQuestion ||
     (!/\s/.test(q) &&
       ((q.length >= 8 &&
@@ -129,6 +147,7 @@ export function understandQuery(raw: string, persons: PersonRef[], currentYear: 
         (mentioned.length > 0 && q.length >= 5 && /(令和|平成|\d{4}年|の|発言|質問|答弁|討論)/.test(q))));
   if (!looksLikeQuestion) return out;
   out.isQuestion = true;
+  if (out.sessionRef) readings.push(`会期：${out.sessionRef.year}年${out.sessionRef.month}月の${out.sessionRef.kind}${out.sessionRef.number ? `（${out.sessionRef.number}）` : ""}`);
 
   // 「」で囲まれた語（件名など）は1つの語として扱い、中の年（例：「令和7年度〇〇工事」）を年の条件として読まない
   const quoted: string[] = [];
@@ -218,7 +237,8 @@ export function understandQuery(raw: string, persons: PersonRef[], currentYear: 
     .replace(/(誰|だれ|どなた)(が|は)?|したか|か$/g, " ")
     .replace(/[、。，．！!？?「」]/g, " ")
     .split(/\s+/)
-    .map((w) => w.replace(/^(の|を|に|は|が|で|と|や)+/, "").replace(/(の|を|に|は|が|で|と|や|した|して|する|された)+$/, ""))
+    .map((w) => w.replace(/^(の|を|に|は|が|で|と|や)+/, "").replace(/(の|を|に|は|が|で|と|や|した|して|する|された|だった|でした)+$/, ""))
+    .filter((w) => !/^(だった|でした|について|など)$/.test(w))
     .filter((w) => w.length > 0)
     .map((w) => w.replace(/〔Q(\d+)〕/g, (_m, i: string) => quoted[Number(i)] ?? ""))
     .filter((w) => w.length > 0)

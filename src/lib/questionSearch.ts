@@ -16,7 +16,15 @@ import type { SearchIndexEntry } from "../types";
  */
 export function searchUnderstoodQuery(
   entries: SearchIndexEntry[],
-  u: { keywords: string; persons: { name: string }[]; billNumber: string | null; fromYear: number | null; toYear: number | null },
+  u: {
+    keywords: string;
+    persons: { name: string; url?: string }[];
+    types?: string[];
+    billNumber: string | null;
+    fromYear: number | null;
+    toYear: number | null;
+    sessionRef?: { year: number; month: number; kind: string; number: number | null } | null;
+  },
   rawQuery: string,
   options: SearchEntriesOptions = {},
 ): { results: SearchResult[]; relaxed: boolean } {
@@ -66,6 +74,40 @@ export function searchUnderstoodQuery(
     });
     // 読み取った年・期間は外さない（0件ならそのまま0件。件名の中の年は「」で囲めば年の条件として読まない）
     results = inYear;
+  }
+  // 人物を読み取った場合：政治資金の問いなら、その人物に関係が登録された政治団体（説明文の「関連する政治家：氏名」）を先頭に置き、
+  // 人物そのものについての問い（種類が議員・市長、または語が残らない）なら、その人物のページを先頭に置く。
+  // どちらもデータに登録された関係だけを使う（名前が似ているだけのものは足さない）
+  if (u.persons.length) {
+    const head: SearchIndexEntry[] = [];
+    const types = u.types ?? [];
+    if (types.includes("political-fund"))
+      for (const p of u.persons) head.push(...entries.filter((e) => e.type === "political-fund" && !/^company-/.test(e.id) && e.description.includes(`関連する政治家：${p.name}（`)));
+    if (types.some((t) => t === "mayor" || t === "member" || t === "former-member") || words.length === 0)
+      for (const p of u.persons) head.push(...entries.filter((e) => p.url && e.url === p.url));
+    if (head.length) {
+      const ids = new Set(head.map((e) => e.id));
+      const first = [...new Map(head.map((e) => [e.id, e])).values()].map((entry) => results.find((r) => r.entry.id === entry.id) ?? ({ entry, tier: 1, score: 0, titleCoverage: 1, reasons: ["読み取った人物と一致"], matchedKeywords: [], matchedAiCandidateKeywords: [] } as SearchResult));
+      results = [...first, ...results.filter((r) => !ids.has(r.entry.id))];
+    }
+  }
+  // 会期の指定を読み取った場合は、その会期のページ（会期の題名の年・月・種類・番号が一致するもの）を先頭に置く。
+  // 一致する会期のページがなければ何も足さない（推測で別の会期を出さない）
+  if (u.sessionRef) {
+    const ref = u.sessionRef;
+    const matched = entries
+      .filter((e) => e.type === "session")
+      .filter((e) => {
+        const m = e.title.normalize("NFKC").match(/(令和|平成)(元|\d+)年(\d+)月(定例会|臨時会)(?:\((\d)\))?/);
+        if (!m) return false;
+        const y = (m[1] === "令和" ? 2018 : 1988) + (m[2] === "元" ? 1 : Number(m[2]));
+        return y === ref.year && Number(m[3]) === ref.month && m[4] === ref.kind && (ref.number === null || Number(m[5] ?? 1) === ref.number);
+      });
+    if (matched.length) {
+      const ids = new Set(matched.map((e) => e.id));
+      const head = matched.map((entry) => results.find((r) => r.entry.id === entry.id) ?? ({ entry, tier: 1, score: 0, titleCoverage: 1, reasons: ["読み取った会期と一致"], matchedKeywords: [], matchedAiCandidateKeywords: [] } as SearchResult));
+      results = [...head, ...results.filter((r) => !ids.has(r.entry.id))];
+    }
   }
   return { results, relaxed };
 }
