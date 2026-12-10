@@ -58,7 +58,8 @@ for (const [key, path] of templates) {
   const free = availableGB();
   if (free < MIN_FREE_GB) { stoppedForMemory = Math.round(free * 100) / 100; break; }
   for (const w of widths) {
-    const page = await browser.newPage({ viewport: { width: w, height: w < 768 ? 844 : 900 } });
+    // bypassCSP：検査用の axe-core を読み込むため、検査するブラウザの中だけでサイトの CSP を無視する（サイトの設定は変えない）
+    const page = await browser.newPage({ viewport: { width: w, height: w < 768 ? 844 : 900 }, bypassCSP: true });
     let jsBytes = 0;
     page.on("response", async (res) => { if (/\.js(\?|$)/.test(res.url())) { try { jsBytes += (await res.body()).length; } catch {} } });
     const t0 = Date.now();
