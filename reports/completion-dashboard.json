@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T07:54:03.158Z",
+  "generatedAt": "2026-12-10T08:01:49.231Z",
   "rubric": "docs/master-roadmap-2027-04.md「総合評価100点の採点基準」",
   "note": "実測データとリポジトリの状態だけから集計。未測定の基準は0点。AIによる判定は人による確認ではない。",
   "totalScore": 31.1,
@@ -95,7 +95,7 @@
           "points": 3,
           "status": "unmet",
           "ratio": 0,
-          "value": 92,
+          "value": 95.1,
           "target": "98以上",
           "evidence": "search-only-holdout2-2026-12-10.json"
         },
@@ -105,7 +105,7 @@
           "points": 4,
           "status": "unmet",
           "ratio": 0,
-          "value": 87.8,
+          "value": 91,
           "target": "95以上",
           "evidence": "search-only-holdout2-2026-12-10.json"
         },
@@ -115,7 +115,7 @@
           "points": 3,
           "status": "unmet",
           "ratio": 0,
-          "value": 78.1,
+          "value": 81.3,
           "target": "85以上",
           "evidence": "search-only-holdout2-2026-12-10.json"
         },

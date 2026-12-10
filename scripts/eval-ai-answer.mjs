@@ -70,7 +70,7 @@ function summarize(rows) {
   };
 }
 
-const SETS = ["holdout", "improve", "holdout2"];
+const SETS = ["holdout", "improve", "holdout2", "improve2"];
 const setOf = (o) => (SETS.includes(o) ? o : "main");
 /** 評価済みの質問（質問ID→結果）。実行ファイル run-*.json と、1問ごとの記録 ledger-<set>.jsonl から読む。
  *  上限（limited）・通信の失敗（error）で生成しなかったものは評価済みに数えない（後で評価し直す）。同じ質問は最初の結果だけ。 */
