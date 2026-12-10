@@ -409,6 +409,17 @@ export function bidResultsPlugin(): Plugin {
   })
 }
 
+/** TASK-272：財政ページ（src/lib/financePageData.ts）。年度データのうち健全化判断比率の表示に使う項目だけ。 */
+export function financePagePlugin(): Plugin {
+  type M = { buildFinancePageYears(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-finance-page',
+    sourceFile: 'src/lib/financePageData.ts',
+    match: (id) => (id === 'virtual:finance-page-years' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.buildFinancePageYears())}`,
+  })
+}
+
 /** 監査結果（src/lib/auditReportsData.ts）。一覧ページ用に整理した結果を `virtual:audit-reports` に入れる。 */
 export function auditReportsPlugin(): Plugin {
   type M = { buildAuditReports(): unknown }
@@ -455,6 +466,7 @@ export default defineConfig({
     companyProfilePlugin(),
     bidResultsPlugin(),
     auditReportsPlugin(),
+    financePagePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
