@@ -280,11 +280,12 @@ export function HomePage() {
 
       {/* ① ヒーロー */}
       <div className="mb-5 rounded-2xl bg-gradient-to-br from-primary-container to-surface-container-low p-5 shadow-e1 sm:p-7">
-        <h1 className="text-2xl font-bold leading-snug text-on-primary-container sm:text-3xl">
-          延岡市政を、調べる・探す・比較する
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-on-primary-container/80">
-          宮崎県延岡市の議会・市長・財政などの公開情報を、スマートフォンで確認しやすく整理した非公式サイトです。
+        <p className="inline-flex items-center rounded-full border border-on-primary-container/30 bg-surface px-3 py-1 text-xs font-semibold text-on-primary-container">
+          非公式サイト（市・市議会の公式サイトではありません）
+        </p>
+        <h1 className="mt-3 text-2xl font-bold leading-snug text-on-primary-container sm:text-3xl">延岡の市政を、知ろう。</h1>
+        <p className="mt-2 text-base leading-relaxed text-on-primary-container/80">
+          議会・政治資金・財政・行政情報をひとつの場所で。公開資料を出典つきで整理しています。
         </p>
         <form onSubmit={handleHeroSearchSubmit} className="mt-4" role="search">
           <label className="flex min-h-11 items-stretch gap-3 rounded-full bg-surface px-4 py-3.5 shadow-e2 transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary sm:py-4">
@@ -293,8 +294,8 @@ export function HomePage() {
               type="search"
               value={heroQuery}
               onChange={(e) => setHeroQuery(e.target.value)}
-              placeholder="人物名、議案、テーマなどでサイト内を検索"
-              aria-label="サイト内検索"
+              placeholder="質問や言葉を入力（例：令和8年3月定例会の会期は）"
+              aria-label="質問またはキーワードでサイト内を検索"
               className="w-full min-w-0 bg-transparent text-base text-on-surface placeholder:text-on-surface-variant focus:outline-none"
             />
             <button
