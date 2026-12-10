@@ -1,0 +1,570 @@
+{
+ "note": "検索改善用・第2版（独立評価には使わない）。scripts/build-ai-eval-improve2.mjs で生成。",
+ "count": 94,
+ "questions": [
+  {
+   "id": "j001",
+   "category": "bill",
+   "question": "議案第138号（2025年）令和6年度延岡市介護保険特別会計補正予算",
+   "target": "bill-2025-03-gian-138"
+  },
+  {
+   "id": "j002",
+   "category": "bill",
+   "question": "議案第22号（2026年）令和7年度延岡市一般会計歳入歳出決算の認定",
+   "target": "bill-2026-09-gian-22"
+  },
+  {
+   "id": "j003",
+   "category": "bill",
+   "question": "市道の路線認定（4路線）の議決結果",
+   "target": "bill-2023-06-gian-23"
+  },
+  {
+   "id": "j004",
+   "category": "bill",
+   "question": "議案第112号（2025年）令和7年度延岡市国民健康保険特別会計予算",
+   "target": "bill-2025-03-gian-112"
+  },
+  {
+   "id": "j005",
+   "category": "bill",
+   "question": "2024年の議案第26号",
+   "target": "bill-2024-06-gian-26"
+  },
+  {
+   "id": "j006",
+   "category": "bill",
+   "question": "2022年の議案第39号",
+   "target": "bill-2022-09-gian-39"
+  },
+  {
+   "id": "j007",
+   "category": "bill",
+   "question": "議案第22号（2019年）財産の取得（小型動力ポンプ付積載車）",
+   "target": "bill-2019-06-gian-22"
+  },
+  {
+   "id": "j008",
+   "category": "bill",
+   "question": "延岡市北方南部地区体育館条例の一部を改正する条例の制定の議決結果",
+   "target": "bill-2024-03-gian-129"
+  },
+  {
+   "id": "j009",
+   "category": "bill",
+   "question": "デジタル田園都市国家構想交付金関連事業予算の早期可決についての陳情の議決結果",
+   "target": "bill-2023-07-extraordinary-03-chinjo-2"
+  },
+  {
+   "id": "j010",
+   "category": "bill",
+   "question": "農業委員会委員の選任（甲斐亜季氏）の議決結果",
+   "target": "bill-2026-03-gian-176"
+  },
+  {
+   "id": "j011",
+   "category": "bill",
+   "question": "延岡市国民健康保険税条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2025-06-gian-18"
+  },
+  {
+   "id": "j012",
+   "category": "bill",
+   "question": "令和2年度延岡市介護保険特別会計歳入歳出決算の認定は可決した？",
+   "target": "bill-2021-09-gian-32"
+  },
+  {
+   "id": "j013",
+   "category": "bill",
+   "question": "令和8年度延岡市国民健康保険特別会計予算は可決した？",
+   "target": "bill-2026-03-gian-130"
+  },
+  {
+   "id": "j014",
+   "category": "bill",
+   "question": "延岡市手話の普及及び障がいの特性に応じたコミュニケーション手段の利用促進に関する条例の制定は可決した？",
+   "target": "bill-2020-06-gian-19"
+  },
+  {
+   "id": "j015",
+   "category": "bill",
+   "question": "令和元年度延岡市一般会計補正予算の議決結果",
+   "target": "bill-2019-12-gian-60"
+  },
+  {
+   "id": "j016",
+   "category": "bill",
+   "question": "市道の路線認定（2路線）は可決した？",
+   "target": "bill-2020-06-gian-22"
+  },
+  {
+   "id": "j017",
+   "category": "bill",
+   "question": "令和5年度延岡市一般会計補正予算（2次分）の議決結果",
+   "target": "bill-2023-09-gian-38"
+  },
+  {
+   "id": "j018",
+   "category": "bill",
+   "question": "議案第16号（2022年）延岡市立幼稚園条例の一部を改正する条例の制定",
+   "target": "bill-2022-06-gian-16"
+  },
+  {
+   "id": "j019",
+   "category": "bill",
+   "question": "延岡市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2023-03-gian-128"
+  },
+  {
+   "id": "j020",
+   "category": "bill",
+   "question": "延岡市個人情報保護条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2022-03-gian-122"
+  },
+  {
+   "id": "j021",
+   "category": "bill",
+   "question": "延岡市消防団条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2021-03-gian-122"
+  },
+  {
+   "id": "j022",
+   "category": "bill",
+   "question": "延岡市火災予防条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2023-09-gian-43"
+  },
+  {
+   "id": "j023",
+   "category": "bill",
+   "question": "農業委員会委員の選任（貫藍氏）は可決した？",
+   "target": "bill-2023-03-gian-158"
+  },
+  {
+   "id": "j024",
+   "category": "bill",
+   "question": "2020年の議案第151号",
+   "target": "bill-2020-03-gian-151"
+  },
+  {
+   "id": "j025",
+   "category": "bill",
+   "question": "指定管理者の指定（延岡市まちなか子育て交流広場「まちなかキッズホーム」）の議決結果",
+   "target": "bill-2021-12-gian-97"
+  },
+  {
+   "id": "j026",
+   "category": "bill",
+   "question": "議案第77号（2022年）延岡市職員の降給に関する条例の制定",
+   "target": "bill-2022-12-gian-77"
+  },
+  {
+   "id": "j027",
+   "category": "bill",
+   "question": "平成30年度延岡市下水道事業会計剰余金の処分及び決算の認定認定及びは可決した？",
+   "target": "bill-2019-09-gian-33"
+  },
+  {
+   "id": "j028",
+   "category": "bill",
+   "question": "議案第47号（2026年）工事請負契約の締結（延岡市旧清掃工場煙突解体工事）",
+   "target": "bill-2026-09-gian-47"
+  },
+  {
+   "id": "j029",
+   "category": "bill",
+   "question": "町の区域の変更（浦城町公有水面埋立地）は可決した？",
+   "target": "bill-2021-12-gian-89"
+  },
+  {
+   "id": "j030",
+   "category": "bill",
+   "question": "延岡市一般職職員給与条例等の一部を改正する条例の制定の議決結果",
+   "target": "bill-2023-12-gian-101"
+  },
+  {
+   "id": "j031",
+   "category": "bill",
+   "question": "議案第25号（2026年）令和7年度延岡市介護保険特別会計歳入歳出決算の認定",
+   "target": "bill-2026-09-gian-25"
+  },
+  {
+   "id": "j032",
+   "category": "bill",
+   "question": "2023年の議案第60号",
+   "target": "bill-2023-09-gian-60"
+  },
+  {
+   "id": "j033",
+   "category": "bill",
+   "question": "延岡市災害弔慰金の支給等に関する条例の一部を改正する条例の制定の議決結果",
+   "target": "bill-2025-09-gian-52"
+  },
+  {
+   "id": "j034",
+   "category": "bill",
+   "question": "指定管理者の指定（延岡市土々呂コミュニティセンター）の議決結果",
+   "target": "bill-2019-12-gian-79"
+  },
+  {
+   "id": "j035",
+   "category": "bill",
+   "question": "議案第25号（2021年）市道の路線認定（1路線）",
+   "target": "bill-2021-06-gian-25"
+  },
+  {
+   "id": "j036",
+   "category": "bill",
+   "question": "2021年の議案第141号",
+   "target": "bill-2021-03-gian-141"
+  },
+  {
+   "id": "j037",
+   "category": "bill",
+   "question": "議案第25号（2019年）固定資産評価審査委員会委員の選任（長谷川明氏）",
+   "target": "bill-2019-06-gian-25"
+  },
+  {
+   "id": "j038",
+   "category": "bill",
+   "question": "令和6年度延岡市一般会計補正予算（第1号）の議決結果",
+   "target": "bill-2024-03-gian-148"
+  },
+  {
+   "id": "j039",
+   "category": "bill",
+   "question": "議案第34号（2021年）令和2年度延岡市水道事業会計剰余金の処分及び決算の認定",
+   "target": "bill-2021-09-gian-34"
+  },
+  {
+   "id": "j040",
+   "category": "bill",
+   "question": "2021年の議案第6号",
+   "target": "bill-2021-06-gian-6"
+  },
+  {
+   "id": "j041",
+   "category": "bill",
+   "question": "令和4年度延岡市介護保険特別会計歳入歳出決算の認定は可決した？",
+   "target": "bill-2023-09-gian-33"
+  },
+  {
+   "id": "j042",
+   "category": "bill",
+   "question": "議案第44号（2023年）延岡市北方コミュニティセンター条例の一部を改正する条例の制定",
+   "target": "bill-2023-09-gian-44"
+  },
+  {
+   "id": "j043",
+   "category": "bill",
+   "question": "令和元年度延岡市下水道事業会計補正予算は可決した？",
+   "target": "bill-2019-12-gian-64"
+  },
+  {
+   "id": "j044",
+   "category": "bill",
+   "question": "専決処分の承認（令和7年度延岡市一般会計補正予算（1月補正））の議決結果",
+   "target": "bill-2026-03-gian-161"
+  },
+  {
+   "id": "j045",
+   "category": "bill",
+   "question": "令和6年度延岡市水道事業会計補正予算の議決結果",
+   "target": "bill-2025-01-extraordinary-gian-109"
+  },
+  {
+   "id": "j046",
+   "category": "bill",
+   "question": "決議第8号（2025年）中城あかね議員に対する議員辞職勧告決議（案）",
+   "target": "bill-2025-05-extraordinary-ketsugi-8"
+  },
+  {
+   "id": "j047",
+   "category": "bill",
+   "question": "指定管理者の指定（延岡市夜間急病センター）の議決結果",
+   "target": "bill-2023-12-gian-87"
+  },
+  {
+   "id": "j048",
+   "category": "bill",
+   "question": "新たに生じた土地の確認（浦城町公有水面埋立地）は可決した？",
+   "target": "bill-2021-12-gian-88"
+  },
+  {
+   "id": "j049",
+   "category": "bill",
+   "question": "2023年の議案第85号",
+   "target": "bill-2023-12-gian-85"
+  },
+  {
+   "id": "j050",
+   "category": "bill",
+   "question": "歌糸辺地に係る総合整備計画の策定は可決した？",
+   "target": "bill-2025-09-gian-59"
+  },
+  {
+   "id": "j051",
+   "category": "bill",
+   "question": "令和4年度延岡市水道事業会計補正予算（二次分）の議決結果",
+   "target": "bill-2022-12-gian-99"
+  },
+  {
+   "id": "j052",
+   "category": "bill",
+   "question": "延岡市道路の構造の技術的基準を定める条例の一部を改正する条例の制定の議決結果",
+   "target": "bill-2021-03-gian-124"
+  },
+  {
+   "id": "j053",
+   "category": "bill",
+   "question": "人権擁護委員候補者の推薦（小野久子氏）の議決結果",
+   "target": "bill-2024-03-gian-153"
+  },
+  {
+   "id": "j054",
+   "category": "bill",
+   "question": "令和3年度延岡市一般会計補正予算（4次分）の議決結果",
+   "target": "bill-2021-09-gian-57"
+  },
+  {
+   "id": "j055",
+   "category": "bill",
+   "question": "瀬口辺地に係る総合整備計画の策定は可決した？",
+   "target": "bill-2023-03-gian-132"
+  },
+  {
+   "id": "j056",
+   "category": "bill",
+   "question": "令和4年度延岡市一般会計補正予算は可決した？",
+   "target": "bill-2022-12-gian-67"
+  },
+  {
+   "id": "j057",
+   "category": "bill",
+   "question": "2024年の議案第24号",
+   "target": "bill-2024-06-gian-24"
+  },
+  {
+   "id": "j058",
+   "category": "bill",
+   "question": "カルチャープラザのべおか条例の一部を改正する条例の制定の議決結果",
+   "target": "bill-2020-06-gian-25"
+  },
+  {
+   "id": "j059",
+   "category": "bill",
+   "question": "議案第7号（2025年）地方自治法施行令第152条第1項第3号の法人を定める条例の制定",
+   "target": "bill-2025-06-gian-7"
+  },
+  {
+   "id": "j060",
+   "category": "bill",
+   "question": "議案第119号（2022年）令和4年度延岡市下水道事業会計予算",
+   "target": "bill-2022-03-gian-119"
+  },
+  {
+   "id": "j061",
+   "category": "bill",
+   "question": "令和5年度延岡市介護保険特別会計補正予算は可決した？",
+   "target": "bill-2023-12-gian-70"
+  },
+  {
+   "id": "j062",
+   "category": "bill",
+   "question": "議案第153号（2026年）延岡市重度心身障害者医療費助成に関する条例の一部を改正する条例の制定",
+   "target": "bill-2026-03-gian-153"
+  },
+  {
+   "id": "j063",
+   "category": "bill",
+   "question": "上三輪辺地に係る総合整備計画の変更は可決した？",
+   "target": "bill-2023-09-gian-52"
+  },
+  {
+   "id": "j064",
+   "category": "bill",
+   "question": "議案第65号（2020年）市道の路線認定（2路線）",
+   "target": "bill-2020-12-gian-65"
+  },
+  {
+   "id": "j065",
+   "category": "bill",
+   "question": "議案第117号（2024年）昭和天皇の崩御に伴う職員の懲戒免除及び職員の賠償責任に基づく債務の免除に関する条例を廃止する条例の制定",
+   "target": "bill-2024-03-gian-117"
+  },
+  {
+   "id": "j066",
+   "category": "bill",
+   "question": "議案第7号（2023年）令和5年度延岡市一般会計補正予算",
+   "target": "bill-2023-05-gian-7"
+  },
+  {
+   "id": "j067",
+   "category": "bill",
+   "question": "議案第45号（2020年）製造請負契約の締結（延岡市GIGAスクールネットワーク構築業務委託）",
+   "target": "bill-2020-09-gian-45"
+  },
+  {
+   "id": "j068",
+   "category": "bill",
+   "question": "2023年の議案第141号",
+   "target": "bill-2023-03-gian-141"
+  },
+  {
+   "id": "j069",
+   "category": "bill",
+   "question": "令和5年度延岡市水道事業会計剰余金の処分及び決算の認定は可決した？",
+   "target": "bill-2024-09-gian-33"
+  },
+  {
+   "id": "j070",
+   "category": "bill",
+   "question": "令和3年度延岡市一般会計補正予算は可決した？",
+   "target": "bill-2021-09-gian-36"
+  },
+  {
+   "id": "j071",
+   "category": "bill",
+   "question": "議案第136号（2026年）延岡市長の内部組織の設置及び分掌事務に関する条例の一部を改正する条例の制定",
+   "target": "bill-2026-03-gian-136"
+  },
+  {
+   "id": "j072",
+   "category": "bill",
+   "question": "農業委員会委員の選任（松田宗史氏）の議決結果",
+   "target": "bill-2020-03-gian-162"
+  },
+  {
+   "id": "j073",
+   "category": "bill",
+   "question": "令和3年度延岡市一般会計補正予算は可決した？",
+   "target": "bill-2021-12-gian-65"
+  },
+  {
+   "id": "j074",
+   "category": "bill",
+   "question": "2023年の議案第139号",
+   "target": "bill-2023-03-gian-139"
+  },
+  {
+   "id": "j075",
+   "category": "bill",
+   "question": "令和3年度延岡市一般会計補正予算（2次分）の議決結果",
+   "target": "bill-2021-12-gian-102"
+  },
+  {
+   "id": "j076",
+   "category": "bill",
+   "question": "議案第63号（2019年）令和元年度延岡市後期高齢者医療特別会計補正予算",
+   "target": "bill-2019-12-gian-63"
+  },
+  {
+   "id": "j077",
+   "category": "bill",
+   "question": "延岡市指定地域密着型サービスの事業の人員、設備及び運営に関する基準を定める条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2025-03-gian-128"
+  },
+  {
+   "id": "j078",
+   "category": "bill",
+   "question": "2026年の議案第9号",
+   "target": "bill-2026-06-gian-9"
+  },
+  {
+   "id": "j079",
+   "category": "bill",
+   "question": "延岡市水道事業及び下水道事業の設置等に関する条例の一部を改正する条例の制定は可決した？",
+   "target": "bill-2022-03-gian-131"
+  },
+  {
+   "id": "j080",
+   "category": "bill",
+   "question": "議案第66号（2021年）令和3年度延岡市国民健康保険特別会計補正予算",
+   "target": "bill-2021-12-gian-66"
+  },
+  {
+   "id": "j081",
+   "category": "promise",
+   "question": "市長の公約で家庭環境に関わらず、すべての子どもがはどうなった",
+   "target": "promise-1-1"
+  },
+  {
+   "id": "j082",
+   "category": "promise",
+   "question": "市長の公約で子どもひとりひとりの理解度に合わせたはどうなった",
+   "target": "promise-1-2"
+  },
+  {
+   "id": "j083",
+   "category": "promise",
+   "question": "公約 市役所に「こども未来部」を設置し子育て支",
+   "target": "promise-1-3"
+  },
+  {
+   "id": "j084",
+   "category": "promise",
+   "question": "市長の公約で地域商社を設立し、延岡の優れた農林水はどうなった",
+   "target": "promise-2-1"
+  },
+  {
+   "id": "j085",
+   "category": "promise",
+   "question": "市長の公約で愛宕山の魅力をさらに高めるカフェを誘はどうなった",
+   "target": "promise-2-2"
+  },
+  {
+   "id": "j086",
+   "category": "promise",
+   "question": "公約 アスリートタウン延岡アリーナや西階野球場",
+   "target": "promise-2-3"
+  },
+  {
+   "id": "j087",
+   "category": "promise",
+   "question": "市長の公約で診療所やクリニックの事業承継を支援しはどうなった",
+   "target": "promise-3-1"
+  },
+  {
+   "id": "j088",
+   "category": "promise",
+   "question": "津波対策と福祉避難体制を強化し、避難所環境の質を高の進捗",
+   "target": "promise-3-2"
+  },
+  {
+   "id": "j089",
+   "category": "promise",
+   "question": "豊富な経験を持つシニア世代が地域で力を発揮できる仕の進捗",
+   "target": "promise-3-3"
+  },
+  {
+   "id": "j090",
+   "category": "promise",
+   "question": "市長の公約で若手職員によるプロジェクトチームを発はどうなった",
+   "target": "promise-4-1"
+  },
+  {
+   "id": "j091",
+   "category": "promise",
+   "question": "市長の公約で民間人材と市職員がチームを組む仕組みはどうなった",
+   "target": "promise-4-2"
+  },
+  {
+   "id": "j092",
+   "category": "promise",
+   "question": "市民が身近な場所で気軽に悩みを相談できる体制を整えの進捗",
+   "target": "promise-4-3"
+  },
+  {
+   "id": "j093",
+   "category": "promise",
+   "question": "公約 北方・北浦・北川・島浦の支所に地域活性化",
+   "target": "promise-4-4"
+  },
+  {
+   "id": "j094",
+   "category": "promise",
+   "question": "公約 職員の多様な働き方を推進します。",
+   "target": "promise-4-5"
+  }
+ ]
+}

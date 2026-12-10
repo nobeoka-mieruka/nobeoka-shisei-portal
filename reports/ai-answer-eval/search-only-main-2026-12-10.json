@@ -1,12 +1,12 @@
 {
   "summary": {
-    "evaluatedAt": "2026-12-10T06:33:01.150Z",
+    "evaluatedAt": "2026-12-10T07:56:38.273Z",
     "set": "main",
     "questions": 500,
     "withTarget": 467,
     "foundRate": 94,
-    "top1Rate": 72.2,
-    "top8Rate": 82.9,
+    "top1Rate": 72.4,
+    "top8Rate": 83.5,
     "aiBoxShownRate": 79,
     "byCategory": {
       "mayor": {
@@ -53,8 +53,8 @@
       },
       "council-document": {
         "questions": 28,
-        "top1": 4,
-        "top8": 23,
+        "top1": 5,
+        "top8": 26,
         "found": 26,
         "aiBoxShown": 28
       },
@@ -316,12 +316,6 @@
       "shown": true
     },
     {
-      "id": "q152",
-      "category": "council-document",
-      "rank": 23,
-      "shown": true
-    },
-    {
       "id": "q162",
       "category": "theme",
       "rank": 34,
@@ -409,12 +403,6 @@
       "id": "q229",
       "category": "update",
       "rank": 0,
-      "shown": true
-    },
-    {
-      "id": "q236",
-      "category": "council-document",
-      "rank": 71,
       "shown": true
     },
     {
@@ -511,12 +499,6 @@
       "id": "q329",
       "category": "update",
       "rank": 404,
-      "shown": true
-    },
-    {
-      "id": "q335",
-      "category": "council-document",
-      "rank": 20,
       "shown": true
     },
     {

@@ -1,13 +1,13 @@
 {
   "summary": {
-    "evaluatedAt": "2026-12-10T06:33:29.287Z",
+    "evaluatedAt": "2026-12-10T07:56:49.928Z",
     "set": "holdout2",
     "questions": 300,
     "withTarget": 288,
-    "foundRate": 92,
-    "top1Rate": 78.1,
-    "top8Rate": 87.8,
-    "aiBoxShownRate": 43.8,
+    "foundRate": 95.1,
+    "top1Rate": 81.3,
+    "top8Rate": 91,
+    "aiBoxShownRate": 52.4,
     "byCategory": {
       "member": {
         "questions": 23,
@@ -28,7 +28,7 @@
         "top1": 10,
         "top8": 12,
         "found": 13,
-        "aiBoxShown": 2
+        "aiBoxShown": 13
       },
       "committee": {
         "questions": 5,
@@ -102,10 +102,10 @@
       },
       "promise": {
         "questions": 14,
-        "top1": 5,
-        "top8": 5,
-        "found": 5,
-        "aiBoxShown": 0
+        "top1": 14,
+        "top8": 14,
+        "found": 14,
+        "aiBoxShown": 14
       },
       "question": {
         "questions": 20,
@@ -125,12 +125,6 @@
       "shown": true
     },
     {
-      "id": "k030",
-      "category": "promise",
-      "rank": 0,
-      "shown": false
-    },
-    {
       "id": "k033",
       "category": "bill",
       "rank": 0,
@@ -140,18 +134,6 @@
       "id": "k035",
       "category": "political-fund",
       "rank": 25,
-      "shown": false
-    },
-    {
-      "id": "k045",
-      "category": "promise",
-      "rank": 0,
-      "shown": false
-    },
-    {
-      "id": "k060",
-      "category": "promise",
-      "rank": 0,
       "shown": false
     },
     {
@@ -165,12 +147,6 @@
       "category": "session",
       "rank": 40,
       "shown": true
-    },
-    {
-      "id": "k075",
-      "category": "promise",
-      "rank": 0,
-      "shown": false
     },
     {
       "id": "k078",
@@ -203,21 +179,9 @@
       "shown": false
     },
     {
-      "id": "k103",
-      "category": "promise",
-      "rank": 0,
-      "shown": false
-    },
-    {
       "id": "k107",
       "category": "political-fund",
       "rank": 24,
-      "shown": false
-    },
-    {
-      "id": "k117",
-      "category": "promise",
-      "rank": 0,
       "shown": false
     },
     {
@@ -227,20 +191,8 @@
       "shown": false
     },
     {
-      "id": "k159",
-      "category": "promise",
-      "rank": 0,
-      "shown": false
-    },
-    {
       "id": "k166",
       "category": "audit",
-      "rank": 0,
-      "shown": false
-    },
-    {
-      "id": "k173",
-      "category": "promise",
       "rank": 0,
       "shown": false
     },
@@ -254,12 +206,6 @@
       "id": "k190",
       "category": "political-fund",
       "rank": 22,
-      "shown": false
-    },
-    {
-      "id": "k200",
-      "category": "promise",
-      "rank": 0,
       "shown": false
     },
     {
@@ -283,7 +229,7 @@
     {
       "id": "k222",
       "category": "session",
-      "rank": 25,
+      "rank": 27,
       "shown": true
     },
     {
@@ -308,7 +254,7 @@
       "id": "k258",
       "category": "bill",
       "rank": 11,
-      "shown": false
+      "shown": true
     },
     {
       "id": "k268",
