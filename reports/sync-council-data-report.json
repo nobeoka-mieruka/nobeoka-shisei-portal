@@ -1,10 +1,10 @@
 {
-  "runAt": "2026-12-04T06:58:11.898Z",
+  "runAt": "2026-12-10T07:44:16.154Z",
   "dryRun": false,
-  "forced": true,
-  "lastSuccessfulRunAt": "2026-12-03T00:17:16.124Z",
-  "hoursSinceLast": 30.682159444444444,
-  "gateReason": "force",
+  "forced": false,
+  "lastSuccessfulRunAt": "2026-12-04T07:00:18.736Z",
+  "hoursSinceLast": 144.7326161111111,
+  "gateReason": "interval-elapsed",
   "ran": true,
   "allowedHosts": [
     "www.city.nobeoka.miyazaki.jp",
@@ -19,11 +19,11 @@
       "pageUrl": "https://www.city.nobeoka.miyazaki.jp/site/gikai/6758.html",
       "status": "ok",
       "detected": 2,
-      "new": 2,
+      "new": 0,
       "updated": 0,
-      "unchanged": 0,
-      "removedSuspected": 0,
-      "urlChangeSuspected": 2,
+      "unchanged": 2,
+      "removedSuspected": 2,
+      "urlChangeSuspected": 0,
       "errors": 0
     },
     {
