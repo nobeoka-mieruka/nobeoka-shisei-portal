@@ -616,7 +616,7 @@
    "winner": "(有)甲斐庭樹園土木",
    "bidDate": "2026-12-09",
    "openDate": "2026-12-09",
-   "bidderCount": 9,
+   "bidderCount": 11,
    "bidders": [
     {
      "name": "(有)甲斐庭樹園土木",
@@ -660,6 +660,16 @@
     },
     {
      "name": "(有)森産業",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(株)祐貴建設",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "大和設備(株)",
      "amountExclTax": null,
      "note": "辞退"
     }
@@ -748,7 +758,7 @@
    "winner": "可愛工業(株)",
    "bidDate": "2026-12-02",
    "openDate": "2026-12-02",
-   "bidderCount": 9,
+   "bidderCount": 25,
    "bidders": [
     {
      "name": "可愛工業(株)",
@@ -794,12 +804,93 @@
      "name": "北方建設(有)",
      "amountExclTax": 20845000,
      "note": "失格"
+    },
+    {
+     "name": "(有)木宮工務店",
+     "amountExclTax": 20837000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)くろいわ開発",
+     "amountExclTax": 20847000,
+     "note": "失格"
+    },
+    {
+     "name": "西部開発(株)",
+     "amountExclTax": 20840000,
+     "note": "失格"
+    },
+    {
+     "name": "大伸建設(有)",
+     "amountExclTax": 20843000,
+     "note": "失格"
+    },
+    {
+     "name": "太陽技建(株)",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "東栄建設(株)",
+     "amountExclTax": 20845000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)富山産業",
+     "amountExclTax": 20840000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)奈須組",
+     "amountExclTax": 20846000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)南風建設",
+     "amountExclTax": 20846000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)日章緑地建設",
+     "amountExclTax": 20846000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)野脇建設",
+     "amountExclTax": 20844000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)ひむか建設",
+     "amountExclTax": 20838000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)フジエンタープライズ",
+     "amountExclTax": 20843000,
+     "note": "失格"
+    },
+    {
+     "name": "三井工業(株)",
+     "amountExclTax": 20846000,
+     "note": "失格"
+    },
+    {
+     "name": "湯川建設(株)",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "(株)大晃産業",
+     "amountExclTax": 20840000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/30046.pdf",
     "pages": [
-     1
+     1,
+     2
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/53457.html",
     "label": "入札結果 令和8年12月2日(水曜日) [PDFファイル/156KB]"
@@ -997,7 +1088,7 @@
    "winner": "増富建設",
    "bidDate": "2026-11-27",
    "openDate": "2026-11-27",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "増富建設",
@@ -1041,6 +1132,11 @@
     },
     {
      "name": "(有)柳田住宅",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "エイゼン",
      "amountExclTax": null,
      "note": "辞退(不着)"
     }
@@ -1367,7 +1463,7 @@
    "winner": "(有)木宮工務店",
    "bidDate": "2026-11-25",
    "openDate": "2026-11-25",
-   "bidderCount": 9,
+   "bidderCount": 21,
    "bidders": [
     {
      "name": "(株)麻生・高須組",
@@ -1413,12 +1509,73 @@
      "name": "(株)FBT",
      "amountExclTax": 21500000,
      "note": null
+    },
+    {
+     "name": "(株)アウル技建",
+     "amountExclTax": 20351000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)太河建設",
+     "amountExclTax": 20353000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)草野組",
+     "amountExclTax": 20346000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)児玉建設",
+     "amountExclTax": 20354000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)後藤緑建開発",
+     "amountExclTax": 20355000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)大徳建設",
+     "amountExclTax": 20349000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)大和開発",
+     "amountExclTax": 20352000,
+     "note": "失格"
+    },
+    {
+     "name": "(資)高橋建設",
+     "amountExclTax": 20352000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)橋本工業",
+     "amountExclTax": null,
+     "note": "不着"
+    },
+    {
+     "name": "(株)フジエンタープライズ",
+     "amountExclTax": 20355000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)ミナミ設備",
+     "amountExclTax": 20356000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)大晃産業",
+     "amountExclTax": 20354000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29950.pdf",
     "pages": [
-     1
+     1,
+     2
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52972.html",
     "label": "・入札結果 令和8年11月25日(水曜日) [PDFファイル/344KB]"
@@ -1443,7 +1600,7 @@
    "winner": "(株)児玉建設",
    "bidDate": "2026-11-25",
    "openDate": "2026-11-25",
-   "bidderCount": 9,
+   "bidderCount": 15,
    "bidders": [
     {
      "name": "(株)児玉建設",
@@ -1489,6 +1646,36 @@
      "name": "(株)加行建設",
      "amountExclTax": 16957000,
      "note": "失格"
+    },
+    {
+     "name": "(有)木宮工務店",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
+    },
+    {
+     "name": "(有)草野組",
+     "amountExclTax": 16954000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)大徳建設",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(資)高橋建設",
+     "amountExclTax": 16956000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)ミナミ設備",
+     "amountExclTax": 16953000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)大晃産業",
+     "amountExclTax": 16952000,
+     "note": "失格"
     }
    ],
    "source": {
@@ -1519,7 +1706,7 @@
    "winner": "(有)くろいわ開発",
    "bidDate": "2026-11-25",
    "openDate": "2026-11-25",
-   "bidderCount": 9,
+   "bidderCount": 18,
    "bidders": [
     {
      "name": "(有)くろいわ開発",
@@ -1565,12 +1752,58 @@
      "name": "(有)木宮工務店",
      "amountExclTax": null,
      "note": "取消(重複制限)"
+    },
+    {
+     "name": "(有)草野組",
+     "amountExclTax": 16425000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)児玉建設",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
+    },
+    {
+     "name": "(有)後藤緑建開発",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(有)大和開発",
+     "amountExclTax": 16422000,
+     "note": "失格"
+    },
+    {
+     "name": "(資)高橋建設",
+     "amountExclTax": 16423000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)橋本工業",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "(株)フジエンタープライズ",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "(株)ミナミ設備",
+     "amountExclTax": 16421000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)大晃産業",
+     "amountExclTax": 16418000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29950.pdf",
     "pages": [
-     4
+     4,
+     5
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52972.html",
     "label": "・入札結果 令和8年11月25日(水曜日) [PDFファイル/344KB]"
@@ -1595,7 +1828,7 @@
    "winner": "(有)エウラ重機",
    "bidDate": "2026-11-25",
    "openDate": "2026-11-25",
-   "bidderCount": 9,
+   "bidderCount": 23,
    "bidders": [
     {
      "name": "(有)エウラ重機",
@@ -1641,12 +1874,83 @@
      "name": "(株)太河建設",
      "amountExclTax": 15990000,
      "note": "失格"
+    },
+    {
+     "name": "(株)小田工業",
+     "amountExclTax": 15989000,
+     "note": "失格"
+    },
+    {
+     "name": "川口建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(有)木宮工務店",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
+    },
+    {
+     "name": "(有)草野組",
+     "amountExclTax": 15987000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)くろいわ開発",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
+    },
+    {
+     "name": "(株)児玉建設",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
+    },
+    {
+     "name": "(有)後藤緑建開発",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "大伸建設(有)",
+     "amountExclTax": 15991000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)大和開発",
+     "amountExclTax": 15990000,
+     "note": "失格"
+    },
+    {
+     "name": "(資)高橋建設",
+     "amountExclTax": 15990000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)橋本工業",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "(株)フジエンタープライズ",
+     "amountExclTax": 15992000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)ミナミ設備",
+     "amountExclTax": 15988000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)大晃産業",
+     "amountExclTax": 15985000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29950.pdf",
     "pages": [
-     6
+     6,
+     7
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52972.html",
     "label": "・入札結果 令和8年11月25日(水曜日) [PDFファイル/344KB]"
@@ -2103,7 +2407,7 @@
    "winner": "(株)小田工業",
    "bidDate": "2026-11-13",
    "openDate": "2026-11-13",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "(株)小田工業",
@@ -2148,6 +2452,11 @@
     {
      "name": "(株)恒水",
      "amountExclTax": 15000000,
+     "note": null
+    },
+    {
+     "name": "(有)矢野配管",
+     "amountExclTax": 15340000,
      "note": null
     }
    ],
@@ -2895,7 +3204,7 @@
    "winner": "八作建設(株)",
    "bidDate": "2026-11-06",
    "openDate": "2026-11-06",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "八作建設(株)",
@@ -2941,6 +3250,11 @@
      "name": "(株)山崎産業",
      "amountExclTax": null,
      "note": "辞退"
+    },
+    {
+     "name": "湯川建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
     }
    ],
    "source": {
@@ -2971,7 +3285,7 @@
    "winner": null,
    "bidDate": "2026-11-06",
    "openDate": "2026-11-06",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "岡田工業(株)",
@@ -3015,6 +3329,11 @@
     },
     {
      "name": "(株)山崎産業",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "湯川建設(株)",
      "amountExclTax": null,
      "note": "辞退"
     }
@@ -3184,7 +3503,7 @@
    "winner": "(有)幸永産業",
    "bidDate": "2026-10-30",
    "openDate": "2026-10-30",
-   "bidderCount": 9,
+   "bidderCount": 22,
    "bidders": [
     {
      "name": "(株)伊東建設",
@@ -3230,12 +3549,78 @@
      "name": "(株)岸田",
      "amountExclTax": 74538000,
      "note": null
+    },
+    {
+     "name": "木村産業(株)",
+     "amountExclTax": 74538000,
+     "note": null
+    },
+    {
+     "name": "(有)九蔵商会",
+     "amountExclTax": 74543000,
+     "note": null
+    },
+    {
+     "name": "(株)吉田興業",
+     "amountExclTax": 74544000,
+     "note": null
+    },
+    {
+     "name": "北方建設(有)",
+     "amountExclTax": 74555000,
+     "note": null
+    },
+    {
+     "name": "(株)小田工業",
+     "amountExclTax": 74559000,
+     "note": null
+    },
+    {
+     "name": "(有)上杉エンジニアリング",
+     "amountExclTax": 74514000,
+     "note": "失格"
+    },
+    {
+     "name": "東栄建設(株)",
+     "amountExclTax": 74496000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)平尾組",
+     "amountExclTax": 74516000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)フジエンタープライズ",
+     "amountExclTax": 74501000,
+     "note": "失格"
+    },
+    {
+     "name": "豊松建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(株)盛武組",
+     "amountExclTax": 74512000,
+     "note": "失格"
+    },
+    {
+     "name": "矢野建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "八作建設(株)",
+     "amountExclTax": 74518000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29595.pdf",
     "pages": [
-     1
+     1,
+     2
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52367.html",
     "label": "・入札結果 令和8年10月30日(金曜日) [PDFファイル/159KB]"
@@ -3387,7 +3772,7 @@
    "winner": "(有)南風建設",
    "bidDate": "2026-10-28",
    "openDate": "2026-10-28",
-   "bidderCount": 9,
+   "bidderCount": 13,
    "bidders": [
     {
      "name": "(有)南風建設",
@@ -3433,6 +3818,26 @@
      "name": "東栄建設(株)",
      "amountExclTax": 78064000,
      "note": "失格"
+    },
+    {
+     "name": "(株)富山産業",
+     "amountExclTax": 78067000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)奈須組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(株)平尾組",
+     "amountExclTax": 78065000,
+     "note": "失格"
+    },
+    {
+     "name": "矢野建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
     }
    ],
    "source": {
@@ -3463,7 +3868,7 @@
    "winner": null,
    "bidDate": "2026-10-28",
    "openDate": "2026-10-28",
-   "bidderCount": 9,
+   "bidderCount": 18,
    "bidders": [
     {
      "name": "(株)綾建設",
@@ -3509,41 +3914,57 @@
      "name": "(株)富山産業",
      "amountExclTax": 65947000,
      "note": "失格"
+    },
+    {
+     "name": "(株)奈須組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(有)南風建設",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
+    },
+    {
+     "name": "(有)野脇建設",
+     "amountExclTax": 65947000,
+     "note": "失格"
+    },
+    {
+     "name": "(有)ひむか建設",
+     "amountExclTax": 65940000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)平尾組",
+     "amountExclTax": 65945000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)盛武組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "矢野建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "八作建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "湯川建設(株)",
+     "amountExclTax": 65932000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29559.pdf",
     "pages": [
-     2
-    ],
-    "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52367.html",
-    "label": "・入札結果 令和8年10月28日(水曜日) [PDFファイル/258KB]"
-   }
-  },
-  {
-   "id": "bid-2026-29559-3",
-   "fiscalYear": 2026,
-   "procurementCategory": "建設工事",
-   "department": "都市建設部 土木課",
-   "caseNumber": "212",
-   "businessType": "土木一式工事",
-   "title": "令和8年度小野第3地区急傾斜地崩壊対策工事",
-   "method": "条件付一般競争入札",
-   "result": "不調",
-   "bidAmountExclTax": null,
-   "awardAmountInclTax": null,
-   "comparisonPrice": 72113000,
-   "minimumPrice": null,
-   "plannedPrice": 79324300,
-   "awardRatePercent": null,
-   "winner": null,
-   "bidDate": "2026-10-28",
-   "openDate": "2026-10-28",
-   "bidderCount": 0,
-   "bidders": [],
-   "source": {
-    "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29559.pdf",
-    "pages": [
+     2,
      3
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52367.html",
@@ -3569,7 +3990,7 @@
    "winner": "東栄建設(株)",
    "bidDate": "2026-10-28",
    "openDate": "2026-10-28",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "東栄建設(株)",
@@ -3613,6 +4034,11 @@
     },
     {
      "name": "(株)山崎産業",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "湯川建設(株)",
      "amountExclTax": null,
      "note": "辞退"
     }
@@ -3929,7 +4355,7 @@
    "winner": "(有)木宮工務店",
    "bidDate": "2026-10-23",
    "openDate": "2026-10-23",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "(有)木宮工務店",
@@ -3975,6 +4401,11 @@
      "name": "(有)量栄建設",
      "amountExclTax": 14500000,
      "note": null
+    },
+    {
+     "name": "(株)大晃産業",
+     "amountExclTax": null,
+     "note": "辞退"
     }
    ],
    "source": {
@@ -4132,7 +4563,7 @@
    "winner": "(株)小田工業",
    "bidDate": "2026-10-23",
    "openDate": "2026-10-23",
-   "bidderCount": 9,
+   "bidderCount": 12,
    "bidders": [
     {
      "name": "(株)小田工業",
@@ -4178,6 +4609,21 @@
      "name": "(株)奈須組",
      "amountExclTax": 34000000,
      "note": null
+    },
+    {
+     "name": "浄水工業(有)",
+     "amountExclTax": 34500000,
+     "note": null
+    },
+    {
+     "name": "小西工業(株)",
+     "amountExclTax": 34788000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)恒水",
+     "amountExclTax": 31608000,
+     "note": "失格"
     }
    ],
    "source": {
@@ -4350,7 +4796,7 @@
    "winner": "向陽化工(株)",
    "bidDate": "2026-10-21",
    "openDate": "2026-10-21",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "向陽化工(株)",
@@ -4396,6 +4842,11 @@
      "name": "(株)赤松商店",
      "amountExclTax": 13719000,
      "note": null
+    },
+    {
+     "name": "矢野防水(株)",
+     "amountExclTax": null,
+     "note": "取消(重複制限)"
     }
    ],
    "source": {
@@ -4990,7 +5441,7 @@
    "winner": "矢野防水(株)",
    "bidDate": "2026-10-14",
    "openDate": "2026-10-14",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "矢野防水(株)",
@@ -5036,6 +5487,11 @@
      "name": "(株)赤松商店",
      "amountExclTax": 15900000,
      "note": null
+    },
+    {
+     "name": "(株)南九州技研",
+     "amountExclTax": null,
+     "note": "無効"
     }
    ],
    "source": {
@@ -5416,7 +5872,7 @@
    "winner": "(株)和藤塗装",
    "bidDate": "2026-10-09",
    "openDate": "2026-10-09",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "(株)和藤塗装",
@@ -5460,6 +5916,11 @@
     },
     {
      "name": "(株)ミヤビ・リーテック",
+     "amountExclTax": 61964000,
+     "note": "失格"
+    },
+    {
+     "name": "(株)大晃産業",
      "amountExclTax": 61964000,
      "note": "失格"
     }
@@ -5959,7 +6420,7 @@
    "winner": "(有)ひむか建設",
    "bidDate": "2026-10-02",
    "openDate": "2026-10-02",
-   "bidderCount": 9,
+   "bidderCount": 16,
    "bidders": [
     {
      "name": "(有)ひむか建設",
@@ -6005,12 +6466,48 @@
      "name": "(株)奈須組",
      "amountExclTax": 104828000,
      "note": null
+    },
+    {
+     "name": "太陽技建(株)",
+     "amountExclTax": 104840000,
+     "note": null
+    },
+    {
+     "name": "東栄建設(株)",
+     "amountExclTax": 108849000,
+     "note": null
+    },
+    {
+     "name": "可愛工業(株)",
+     "amountExclTax": 112000000,
+     "note": null
+    },
+    {
+     "name": "(株)伊東組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(株)伊東建設",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "木村産業(株)",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "(株)盛武組",
+     "amountExclTax": null,
+     "note": "辞退"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29560.pdf",
     "pages": [
-     1
+     1,
+     2
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/52367.html",
     "label": "・入札結果 令和8年10月2日(金曜日) [PDFファイル/106KB]"
@@ -6035,7 +6532,7 @@
    "winner": "(株)ニシハラセイフティクリーン",
    "bidDate": "2026-10-02",
    "openDate": "2026-10-02",
-   "bidderCount": 9,
+   "bidderCount": 10,
    "bidders": [
     {
      "name": "(株)ニシハラセイフティクリーン",
@@ -6081,6 +6578,11 @@
      "name": "大同建設(株)",
      "amountExclTax": 64085000,
      "note": "失格"
+    },
+    {
+     "name": "(株)花菱塗装技研工業",
+     "amountExclTax": null,
+     "note": "辞退"
     }
    ],
    "source": {
@@ -6111,7 +6613,7 @@
    "winner": "(有)ひむか建設",
    "bidDate": "2026-09-30",
    "openDate": "2026-09-30",
-   "bidderCount": 9,
+   "bidderCount": 19,
    "bidders": [
     {
      "name": "(有)南風建設",
@@ -6157,12 +6659,63 @@
      "name": "(株)坂本組",
      "amountExclTax": 26974000,
      "note": null
+    },
+    {
+     "name": "(有)野脇建設",
+     "amountExclTax": 29400000,
+     "note": null
+    },
+    {
+     "name": "(株)綾建設",
+     "amountExclTax": 29450000,
+     "note": null
+    },
+    {
+     "name": "太陽技建(株)",
+     "amountExclTax": 29480000,
+     "note": null
+    },
+    {
+     "name": "(株)伊東組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(株)甲斐組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "北方建設(有)",
+     "amountExclTax": null,
+     "note": "辞退(不着)"
+    },
+    {
+     "name": "(株)奈須組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "(株)盛武組",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "八作建設(株)",
+     "amountExclTax": null,
+     "note": "辞退"
+    },
+    {
+     "name": "湯川建設(株)",
+     "amountExclTax": 30000000,
+     "note": "失格"
     }
    ],
    "source": {
     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/29198.pdf",
     "pages": [
-     1
+     1,
+     2
     ],
     "listPageUrl": "https://www.city.nobeoka.miyazaki.jp/soshiki/12/51829.html",
     "label": "入札結果 令和8年9月30日 [PDFファイル/107KB]"
