@@ -138,6 +138,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
           { role: "system", content: ANSWER_SYSTEM_PROMPT },
           { role: "user", content: buildAnswerPrompt(question, verified) },
         ],
+        // 思考（reasoning）は既定で有効。応答時間と利用量（Neurons）を抑えるため無効にする（gemma-4・glm-4.7-flash の入力仕様）
+        chat_template_kwargs: { enable_thinking: false },
+        max_completion_tokens: 800,
         max_tokens: 800,
         temperature: 0.1,
       });
