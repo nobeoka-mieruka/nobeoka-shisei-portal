@@ -466,7 +466,8 @@ function billVoteSeo(id: string, options?: SeoOptions): SeoResult {
   return makeResult(
     {
       path: `/bills/votes/${id}`,
-      pageTitle: `${bill.billNumber}「${bill.billTitle}」｜採決結果・議員別賛否`,
+      // 同じ議案番号・件名が別の会期にもあるため、会期を付けてページのタイトルを一意にする（重複タイトル95組の解消）
+      pageTitle: `${bill.session} ${bill.billNumber}「${bill.billTitle}」｜採決結果・議員別賛否`,
       description,
       image: billOgImage(bill.id),
       ogType: "article",
