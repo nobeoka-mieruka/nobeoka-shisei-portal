@@ -94,6 +94,9 @@ https://cdn.sheetjs.com/ と https://git.sheetjs.com/sheetjs/sheetjs/src/branch/
 - 今回の変更は `src/` を変えていないため、画面のコードと初期ロード容量は main と同じ。
 - build：2,405 ページ、validate:content エラー 0、内部リンク切れ 0、公開画面のリンク切れ 0、CSP のハッシュ一致。
 - validate:data（errors 0）・typecheck・lint（エラー 0）・npm test すべて合格。収録データ・検索対象は一切減らしていない。
+- quality-audit（GitHub Actions run 48712287772、このブランチのプレビュー）：66 テンプレート×8 画面幅（375〜1280px を含む）で読み込みエラー 0・横はみ出し 0。
+  Lighthouse（モバイル・ラボ）のアクセシビリティ最小 94（前回 12-10 の 93）、Best Practices 96。SEO 69 はプレビュー環境に付く noindex によるもので前回と同じ。
+  性能スコアはページにより ±15 程度ばらついたが、転送量は前回と同等で `src/` は変更していないため、ランナーの計測誤差と判断した。
 
 ## 8. 評価（市政ポータル単体・固定の基準）
 
