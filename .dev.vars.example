@@ -6,3 +6,6 @@ CLOUDFLARE_SITE_TAG=
 # 任意。Web Analyticsの計測開始日（例: 2026-07-12）。未設定でも動作する。
 # 現在から180日より古い日付を指定した場合は自動的に180日前へ切り詰められる。
 CLOUDFLARE_ANALYTICS_START_DATE=
+# 任意（秘密情報ではない）。"1" のときだけ /api/site-stats の ?debug=1・?nocache を有効にする。
+# 本番（Cloudflare Pages の Production）には設定しない。ローカル（wrangler pages dev）や一時的な調査のときだけ使う。
+SITE_STATS_DEBUG=

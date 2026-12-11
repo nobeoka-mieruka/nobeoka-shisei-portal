@@ -73,7 +73,7 @@ jobs:
       open_pr: ${{ steps.prbody.outputs.open_pr }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # sitemap.xml/構造化データのlastmod（scripts/lib/lastmod.mjs）は、各ファイルの
           # 実際のGit最終コミット日を`git log -1 -- <path>`で調べて求めている。デフォルトの
@@ -86,7 +86,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: "npm"
@@ -281,7 +281,7 @@ jobs:
 
       - name: Upload PR payload for the opt-in PR job
         if: steps.prbody.outputs.open_pr == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: update-council-documents-pr-payload
           path: ${{ runner.temp }}/bot-pr/payload
@@ -301,7 +301,7 @@ jobs:
 
       - name: Upload bot PR history (no PR in this run)
         if: steps.nopr_history.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bot-pr-history-${{ github.run_id }}
           path: ${{ runner.temp }}/bot-pr/history-*.json
@@ -309,7 +309,7 @@ jobs:
 
       - name: Upload update reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: council-document-update-report
           path: |
@@ -335,12 +335,12 @@ jobs:
       actions: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: Download PR payload
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: update-council-documents-pr-payload
           path: ${{ runner.temp }}/payload
@@ -407,7 +407,7 @@ jobs:
 
       - name: Upload bot PR history
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bot-pr-history-${{ github.run_id }}
           path: ${{ runner.temp }}/bot-pr-history/history-*.json

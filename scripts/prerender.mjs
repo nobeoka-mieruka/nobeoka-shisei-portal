@@ -88,7 +88,9 @@ function buildHeadBlock(seo) {
   lines.push(`<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`);
   lines.push(`<meta name="twitter:image" content="${escapeHtml(seo.image)}" />`);
   for (const entry of seo.jsonLd ?? []) {
-    lines.push(`<script type="application/ld+json" id="${escapeHtml(entry.id)}">${JSON.stringify(entry.data)}</script>`);
+    // 2026-12-11（セキュリティ監査）："<" を \u003c にして、データ中の "</script>" や "<!--" で script 要素が
+    // 途中で閉じられないようにする（JSON としての意味は変わらない。CSP に加えた多重防御）。
+    lines.push(`<script type="application/ld+json" id="${escapeHtml(entry.id)}">${JSON.stringify(entry.data).replace(/</g, "\\u003c")}</script>`);
   }
   return lines.join("\n    ");
 }

@@ -84,10 +84,10 @@ jobs:
       substantive: ${{ steps.substance.outputs.substantive }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: "npm"
@@ -394,7 +394,7 @@ jobs:
       # 変数が未設定（既定）なら、このステップもopen-prジョブもスキップされる。
       - name: Upload PR body for the opt-in PR job
         if: steps.diff.outputs.changed == 'true' && steps.substance.outputs.substantive == 'true' && vars.BOT_PULL_REQUESTS_ENABLED == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: auto-update-dryrun-pr-meta
           path: |
@@ -404,7 +404,7 @@ jobs:
 
       - name: Upload dry-run reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: auto-update-dryrun-reports
           path: |
@@ -452,20 +452,20 @@ jobs:
       actions: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # apply-data-pr.sh が固定botブランチへ main を取り込む（git merge）ため、全履歴を取得する。
           fetch-depth: 0
 
       # レポートは apply-data-pr.sh の payload 形式（files/<リポジトリ内のパス>）で受け取る。
       - name: Download dry-run reports
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: auto-update-dryrun-reports
           path: ${{ runner.temp }}/payload/files/reports/auto-update
 
       - name: Download PR body
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: auto-update-dryrun-pr-meta
           path: ${{ runner.temp }}/pr-meta
