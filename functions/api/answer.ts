@@ -42,6 +42,11 @@ const DAILY_LIMIT_DEFAULT = 200;
 const PER_IP_PER_HOUR = 20;
 const TIMEOUT_MS = 20000;
 const CACHE_TTL_SECONDS = 86400;
+/**
+ * 要求の本文の上限（バイト）。画面が送るのは質問200字＋根拠8件（本文は各600字まで）で、通常は30KB未満。
+ * 2026-12-11（セキュリティ監査）：上限なしで JSON を解析していたため追加。
+ */
+const MAX_BODY_BYTES = 64 * 1024;
 
 // 根拠の指紋は、同じ実行環境（isolate）の中で使い回す（JSONの解析を毎回しない）
 let manifestMemo: { hashes: Record<string, string> } | null = null;
@@ -70,9 +75,18 @@ async function bump(cache: Cache, key: string, ttl: number): Promise<number> {
 export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   if (!env.AI) return json({ ok: false, status: "unavailable", message: "AIによる回答は現在準備中です。通常の検索結果をご覧ください。" });
 
+  // 2026-12-11（セキュリティ監査）：このサイトの画面以外（他サイトのページ）から、閲覧者のブラウザを使って
+  // 呼び出させない（1日の回答上限を他サイトに使わせない）。Origin を送らない要求（curl・評価スクリプト）は従来どおり受け付ける。
+  const origin = request.headers.get("origin");
+  if (origin && origin !== new URL(request.url).origin) return json({ ok: false, status: "invalid", message: "このサイトの画面からご利用ください。" });
+  // JSON 以外の形式（text/plain 等の「事前確認なしで他サイトから送れる形式」）は受け付けない
+  if (!/^application\/json\b/i.test(request.headers.get("content-type") ?? "")) return json({ ok: false, status: "invalid", message: "リクエストの形式が正しくありません。" });
   let body: { question?: unknown; evidence?: unknown };
   try {
-    body = await request.json();
+    const text = await request.text();
+    if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) return json({ ok: false, status: "invalid", message: "リクエストが大きすぎます。" });
+    body = JSON.parse(text);
+    if (!body || typeof body !== "object") throw new Error("not an object");
   } catch {
     return json({ ok: false, status: "invalid", message: "リクエストの形式が正しくありません。" });
   }
@@ -84,7 +98,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env, waitUnti
     if (!r || typeof r !== "object") continue;
     const o = r as Record<string, unknown>;
     const e = { id: String(o.id ?? ""), title: String(o.title ?? ""), description: String(o.description ?? ""), date: String(o.date ?? ""), body: String(o.body ?? ""), url: String(o.url ?? "") };
-    if (!/^\/[^\s]*$/.test(e.url)) continue;
+    // サイト内のパスだけ（"//example.com" のようなプロトコル相対URL・"/\" で始まるものは除く）
+    if (!/^\/(?![/\\])[^\s]*$/.test(e.url)) continue;
     evidence.push(e);
   }
   if (evidence.length === 0) return json({ ok: false, status: "insufficient", message: "登録資料からは確認できません。" });

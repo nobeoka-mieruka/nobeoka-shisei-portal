@@ -76,7 +76,7 @@ jobs:
       health_level: ${{ steps.health.outputs.level }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # scripts/lib/lastmod.mjsがgit log -1 -- <path>でページ更新日を求めるため、
           # 浅いclone（デフォルト）だと未変更ファイルの履歴を辿れずlastmodがビルド実行日に
@@ -86,7 +86,7 @@ jobs:
           persist-credentials: false
 
       - name: Restore sync state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: scripts/_sync-state.json
           key: sync-council-data-state-${{ github.run_id }}
@@ -94,7 +94,7 @@ jobs:
             sync-council-data-state-
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: "npm"
@@ -181,7 +181,7 @@ jobs:
 
       - name: Save sync state
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: scripts/_sync-state.json
           key: sync-council-data-state-${{ github.run_id }}
@@ -263,7 +263,7 @@ jobs:
 
       - name: Upload PR payload for the opt-in PR job
         if: steps.prbody.outputs.open_pr == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sync-council-data-pr-payload
           path: ${{ runner.temp }}/bot-pr/payload
@@ -283,7 +283,7 @@ jobs:
 
       - name: Upload bot PR history (no PR in this run)
         if: steps.nopr_history.outcome == 'success'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bot-pr-history-${{ github.run_id }}
           path: ${{ runner.temp }}/bot-pr/history-*.json
@@ -291,7 +291,7 @@ jobs:
 
       - name: Upload sync report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: sync-council-data-report
           path: |
@@ -318,12 +318,12 @@ jobs:
       pr_url: ${{ steps.pr.outputs.pr_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
       - name: Download PR payload
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: sync-council-data-pr-payload
           path: ${{ runner.temp }}/payload
@@ -488,7 +488,7 @@ jobs:
 
       - name: Upload bot PR history
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: bot-pr-history-${{ github.run_id }}
           path: ${{ runner.temp }}/bot-pr-history/history-*.json
