@@ -24,6 +24,7 @@ import {
   type SearchSortKey,
 } from "../lib/search";
 import { trackEvent } from "../lib/analytics";
+import { searchUnderstoodQuery } from "../lib/questionSearch";
 import type { PersonRef, UnderstoodQuery } from "../lib/queryUnderstanding";
 // 質問の読み取りと集計の欄は、質問文が入力されたときだけ読み込む（初回表示の共通チャンクを増やさない）
 const QuestionReadingPanel = lazy(() => import("../components/search/QuestionReadingPanel").then((m) => ({ default: m.QuestionReadingPanel })));
@@ -189,40 +190,30 @@ export function SearchPage() {
   const [understood, setUnderstood] = useState<UnderstoodQuery | null>(null);
   useEffect(() => {
     let cancelled = false;
-    // 空白を含む短い入力は質問文として扱わないため、読み取りの処理を読み込まない
-    if (literal || query.trim().length < 8 || /s/.test(query.trim())) {
+    // 4文字未満の入力は質問文として扱わないため、読み取りの処理を読み込まない。
+    // 質問として扱うかの判定は評価スクリプトと共通（isQuestionCandidate → understandQuery）
+    if (literal || query.trim().replace(/\s/g, "").length < 4) {
       setUnderstood(null);
       return;
     }
     import("../lib/queryUnderstanding").then((m) => {
-      if (!cancelled) setUnderstood(m.understandQuery(query, persons, new Date().getFullYear()));
+      if (!cancelled && m.isQuestionCandidate(query)) setUnderstood(m.understandQuery(query, persons, new Date().getFullYear()));
     });
     return () => {
       cancelled = true;
     };
   }, [literal, query, persons]);
-  const effectiveQuery = useMemo(() => {
-    if (!understood?.isQuestion) return query;
-    const parts = [understood.keywords, ...understood.persons.map((p) => p.name)].filter(Boolean);
-    if (understood.billNumber && !understood.keywords) parts.push(understood.billNumber);
-    return parts.join(" ") || query;
-  }, [understood, query]);
   const personName = useMemo(() => {
     const m = new Map(persons.map((p) => [p.id, { name: p.name.replace(/（[^）]*）/g, ""), url: p.url }]));
     return (id: string) => m.get(id) ?? null;
   }, [persons]);
 
-  const allResults: SearchResult[] = useMemo(() => {
-    const rs = searchEntries(searchIndex, effectiveQuery, { includeAi });
-    const u = understood;
-    if (!u?.isQuestion || (u.fromYear === null && u.toYear === null)) return rs;
-    // 読み取った年・期間で絞る（年の分からない記録は残す）
-    return rs.filter((r) => {
-      const y = r.entry.fiscalYear ?? (r.entry.date ? Number(r.entry.date.slice(0, 4)) : null);
-      if (y === null || y === undefined) return true;
-      return (u.fromYear === null || y >= u.fromYear) && (u.toYear === null || y <= u.toYear);
-    });
-  }, [searchIndex, effectiveQuery, includeAi, understood]);
+  // 質問文として読み取れたときは、読み取った条件で探す（1件もなければ条件をゆるめる。src/lib/questionSearch.ts）
+  const { allResults, relaxed } = useMemo((): { allResults: SearchResult[]; relaxed: boolean } => {
+    if (!understood?.isQuestion) return { allResults: searchEntries(searchIndex, query, { includeAi }), relaxed: false };
+    const r = searchUnderstoodQuery(searchIndex, understood, query, { includeAi });
+    return { allResults: r.results, relaxed: r.relaxed };
+  }, [searchIndex, query, includeAi, understood]);
 
   const countsByType = useMemo(() => {
     const counts = new Map<SearchEntryType, number>();
@@ -484,6 +475,7 @@ export function SearchPage() {
             personName={personName}
             formatJapaneseDate={formatJapaneseDate}
             bodiesLoaded={bodiesLoaded}
+            relaxed={relaxed}
             literalHref={`/search?q=${encodeURIComponent(query)}&literal=1`}
           />
           </Suspense>

@@ -74,7 +74,12 @@
 # 尊重してCSP側を許可する対応とした（script-src/connect-srcへ追加）。今後この計測を
 # 使わない方針にする場合は、Cloudflareダッシュボード側でも無効化したうえで、
 # 本CSP設定からも削除すること。
+#
+# 【2026-12-11（セキュリティ監査）】Cross-Origin-Opener-Policy: same-origin を追加。このサイトから別タブで開いた
+# 外部ページ・外部から開かれたこのサイトのページが、window.opener 経由で互いを操作できないようにする
+# （外部リンクは従来から rel="noreferrer" 付き。別ウィンドウとの連携を使う機能はない）。
 /*
+  Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin

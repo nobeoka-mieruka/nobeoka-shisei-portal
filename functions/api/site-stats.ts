@@ -14,6 +14,11 @@ interface Env {
   // 任意。Web Analyticsの計測開始日（例: "2026-07-12"）。
   // 未設定でも正常に動作する。MAX_LOOKBACK_DAYSより古い日付を指定した場合は自動的に切り詰める。
   CLOUDFLARE_ANALYTICS_START_DATE?: string;
+  // 任意（秘密情報ではない通常の変数）。"1" のときだけ ?debug=1・?nocache を有効にする。
+  // 2026-12-11（セキュリティ監査）：以前は誰でも ?debug=1 で同じ Cloudflare アカウントの他サイトの siteTag と
+  // 閲覧件数を見られ、?nocache で毎回 Cloudflare API を呼ばせることもできた。本番では設定しない
+  // （調査が必要なときだけ一時的に設定し、終わったら削除する）。
+  SITE_STATS_DEBUG?: string;
 }
 
 // ?debug=1 リクエスト時のみレスポンスへ付与する診断情報。APIトークン・Account ID・Site Tag・IPアドレスは含めない。
@@ -648,8 +653,10 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env, waitUntil
   const url = new URL(request.url);
   // ?debug=1 または ?nocache=<任意値> が付いている場合は、キャッシュ（live/fallbackとも）を完全に迂回し、
   // 毎回Cloudflare GraphQL APIへ実際に問い合わせる。診断用レスポンス自体もキャッシュへ書き込まない。
-  const debugRequested = url.searchParams.has("debug");
-  const bypassCache = debugRequested || url.searchParams.has("nocache");
+  // 環境変数 SITE_STATS_DEBUG が "1" のときだけ有効（未設定の本番では、どちらの指定も無視して通常の応答を返す）。
+  const debugAllowed = env.SITE_STATS_DEBUG === "1";
+  const debugRequested = debugAllowed && url.searchParams.has("debug");
+  const bypassCache = debugRequested || (debugAllowed && url.searchParams.has("nocache"));
   const cache = caches.default;
   // キャッシュキーにCODE_VERSIONを含めることで、集計ロジックを修正してCODE_VERSIONを上げるたびに
   // 古い（修正前のデータに基づく）キャッシュ済みレスポンスを自動的に無効化する

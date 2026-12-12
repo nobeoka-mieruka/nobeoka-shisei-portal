@@ -44,7 +44,7 @@ jobs:
       pull-requests: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # scripts/lib/lastmod.mjs が git log でページ更新日を求めるため全履歴を取得する。
           fetch-depth: 0
@@ -62,13 +62,30 @@ jobs:
         run: bash scripts/ci/verify-dispatch-sha.sh
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: "npm"
 
       - name: Install dependencies
         run: npm ci
+
+      # 2026-12-11（セキュリティ監査）：依存パッケージの脆弱性と配布元の署名をPRごとに確かめる。
+      # - 本番の依存（サイト・Functions に入るもの）に high 以上があれば失敗させる。
+      # - 開発用を含む全体は一覧を出して警告にする（データ更新のPRを、無関係な開発用の新しい脆弱性で止めないため）。
+      #   開発用の high は Dependabot アラートと定期の Check-Dependencies.ps1 でも検出し、別の作業ブランチで直す。
+      # - npm audit signatures：npm レジストリの署名・証明書を検証し、改ざんされた配布物を入れていないことを確かめる。
+      - name: Dependency audit (production dependencies, high or above fails)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Dependency audit (all dependencies, report only)
+        run: |
+          if ! npm audit --audit-level=high; then
+            echo "::warning title=npm audit::開発用を含む依存に high 以上の脆弱性があります（本番の依存には含まれません）。別の作業ブランチで更新してください。"
+          fi
+
+      - name: Verify registry signatures
+        run: npm audit signatures
 
       - name: Validate data
         run: npm run validate:data
@@ -100,6 +117,6 @@ jobs:
             echo ""
             echo "- 起動元イベント: $EVENT_NAME"
             echo "- 対象: $REF_NAME（$HEAD_SHA）"
-            echo "- 実行内容: validate:data → typecheck → lint → test → build（失敗した時点で以降は未実行）"
+            echo "- 実行内容: npm audit（本番の依存は high 以上で失敗・全体は警告）→ 署名の検証 → validate:data → typecheck → lint → test → build（失敗した時点で以降は未実行）"
             echo "- この結果に関わらず、自動マージ・自動承認は行いません。"
           } >> "$GITHUB_STEP_SUMMARY"

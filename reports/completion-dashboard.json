@@ -1,0 +1,410 @@
+{
+  "generatedAt": "2026-12-10T09:10:25.774Z",
+  "rubric": "docs/master-roadmap-2027-04.md「総合評価100点の採点基準」",
+  "note": "実測データとリポジトリの状態だけから集計。未測定の基準は0点。AIによる判定は人による確認ではない。",
+  "totalScore": 40.1,
+  "answerQuestionsEvaluated": 88,
+  "workstreams": [
+    {
+      "id": "W1",
+      "name": "UI・UX全面改善",
+      "max": 20,
+      "criteria": [
+        {
+          "id": "w1-static",
+          "label": "全公開URLの静的監査で title・h1・main・lang・alt の欠落0件",
+          "points": 4,
+          "status": "unmeasured",
+          "ratio": 0,
+          "value": null,
+          "target": "0件",
+          "evidence": null
+        },
+        {
+          "id": "w1-templates",
+          "label": "全テンプレートの実ブラウザ検査（8画面幅）",
+          "points": 3,
+          "status": "met",
+          "ratio": 1,
+          "value": "66テンプレート×8幅",
+          "target": "全テンプレート",
+          "evidence": "templates-before.json"
+        },
+        {
+          "id": "w1-overflow",
+          "label": "意図しない横スクロール0件",
+          "points": 4,
+          "status": "met",
+          "ratio": 1,
+          "value": 0,
+          "target": "0件",
+          "evidence": "templates-before.json"
+        },
+        {
+          "id": "w1-targets",
+          "label": "44px未満の操作要素（文中リンクを除く）がテンプレート平均5個以下",
+          "points": 3,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 62.8,
+          "target": "5以下",
+          "evidence": "templates-before.json"
+        },
+        {
+          "id": "w1-design-system",
+          "label": "デザイントークン・共通部品の統一",
+          "points": 3,
+          "status": "unmeasured",
+          "ratio": 0,
+          "value": null,
+          "target": "全ページに適用",
+          "evidence": null
+        },
+        {
+          "id": "w1-compare",
+          "label": "改善前後の比較資料",
+          "points": 3,
+          "status": "unmeasured",
+          "ratio": 0,
+          "value": null,
+          "target": "前後の比較",
+          "evidence": null
+        }
+      ],
+      "score": 7,
+      "achievedCriteria": 2,
+      "totalCriteria": 6,
+      "progressRate": 33.3,
+      "unmeasured": [
+        "全公開URLの静的監査で title・h1・main・lang・alt の欠落0件",
+        "デザイントークン・共通部品の統一",
+        "改善前後の比較資料"
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "AI総合検索の品質向上",
+      "max": 20,
+      "criteria": [
+        {
+          "id": "w2-found",
+          "label": "独立評価：正解資料の検索 98%以上",
+          "points": 3,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 95.1,
+          "target": "98以上",
+          "evidence": "search-only-holdout2-2026-12-10.json"
+        },
+        {
+          "id": "w2-top8",
+          "label": "独立評価：上位8件 95%以上",
+          "points": 4,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 91,
+          "target": "95以上",
+          "evidence": "search-only-holdout2-2026-12-10.json"
+        },
+        {
+          "id": "w2-top1",
+          "label": "独立評価：1位 85%以上",
+          "points": 3,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 81.3,
+          "target": "85以上",
+          "evidence": "search-only-holdout2-2026-12-10.json"
+        },
+        {
+          "id": "w2-citation",
+          "label": "出典一致 100%",
+          "points": 2,
+          "status": "met",
+          "ratio": 1,
+          "value": 100,
+          "target": "100%",
+          "evidence": "reports/ai-answer-eval/summary.json"
+        },
+        {
+          "id": "w2-number",
+          "label": "数値一致 100%",
+          "points": 2,
+          "status": "met",
+          "ratio": 1,
+          "value": 100,
+          "target": "100%",
+          "evidence": "reports/ai-answer-eval/summary.json"
+        },
+        {
+          "id": "w2-accuracy",
+          "label": "回答正確率 98%以上（複数AIの独立判定。人による確認ではない）",
+          "points": 4,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 95.8,
+          "target": "98以上",
+          "evidence": "ai-review-2026-12-10.json"
+        },
+        {
+          "id": "w2-serious",
+          "label": "重大な誤回答0件",
+          "points": 2,
+          "status": "met",
+          "ratio": 1,
+          "value": 0,
+          "target": "0件",
+          "evidence": "ai-review-2026-12-10.json"
+        }
+      ],
+      "score": 6,
+      "achievedCriteria": 3,
+      "totalCriteria": 7,
+      "progressRate": 42.9,
+      "unmeasured": []
+    },
+    {
+      "id": "W3",
+      "name": "データ収録の拡充",
+      "max": 20,
+      "criteria": [
+        {
+          "id": "w3-coverage",
+          "label": "検索対応 27/27分類",
+          "points": 5,
+          "status": "met",
+          "ratio": 1,
+          "value": "27/27",
+          "target": "全分類",
+          "evidence": "src/data/searchCoverage.json"
+        },
+        {
+          "id": "w3-source",
+          "label": "検索データの出典管理（出典の付いた件数の割合）",
+          "points": 3,
+          "status": "met",
+          "ratio": 1,
+          "value": "95.9%",
+          "target": "95%以上",
+          "evidence": "src/data/searchIndex.json"
+        },
+        {
+          "id": "w3-original-summary",
+          "label": "原本と要旨の区別（政治資金の sourceDocumentKind）",
+          "points": 3,
+          "status": "met",
+          "ratio": 1,
+          "value": "要旨を区別して登録",
+          "target": "区別",
+          "evidence": "src/data/politicalFundReports.json"
+        },
+        {
+          "id": "w3-uncovered",
+          "label": "未収録範囲の明示（収録状況の各分類に説明）",
+          "points": 2,
+          "status": "met",
+          "ratio": 1,
+          "value": "全分類に説明",
+          "target": "全分類",
+          "evidence": "src/data/searchCoverage.json"
+        },
+        {
+          "id": "w3-gaps",
+          "label": "既知の未収録・未確認項目の解消（項目ごとの解消率の平均）",
+          "points": 4,
+          "status": "unmet",
+          "ratio": 0,
+          "value": "0%（6項目）",
+          "target": "100%",
+          "evidence": "reports/data-gaps.json"
+        },
+        {
+          "id": "w3-auto",
+          "label": "検索インデックスの自動登録と鮮度検査（data:derive・CI）",
+          "points": 3,
+          "status": "met",
+          "ratio": 1,
+          "value": "data:derive と CI の鮮度検査",
+          "target": "あり",
+          "evidence": "package.json, .github/workflows/pr-checks.yml"
+        }
+      ],
+      "score": 16,
+      "achievedCriteria": 5,
+      "totalCriteria": 6,
+      "progressRate": 83.3,
+      "unmeasured": []
+    },
+    {
+      "id": "W4",
+      "name": "パフォーマンス",
+      "max": 15,
+      "criteria": [
+        {
+          "id": "w4-js",
+          "label": "重点ページの JavaScript が基準から削減（削減できたページの割合）",
+          "points": 5,
+          "status": "partial",
+          "ratio": 0.6666666666666666,
+          "value": "4/6ページ",
+          "target": "全ページ",
+          "evidence": "page-js-2026-12-10.json"
+        },
+        {
+          "id": "w4-lh-perf",
+          "label": "Lighthouse Performance 90以上（ラボ値）",
+          "points": 4,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 69,
+          "target": "90以上",
+          "evidence": "lighthouse-before.json"
+        },
+        {
+          "id": "w4-lh-seo",
+          "label": "Lighthouse SEO 95以上（ラボ値）",
+          "points": 2,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 69,
+          "target": "95以上",
+          "evidence": "lighthouse-before.json"
+        },
+        {
+          "id": "w4-cwv",
+          "label": "LCP 2.5秒・CLS 0.1・INP 200ms 以内（ラボ値）",
+          "points": 4,
+          "status": "unmet",
+          "ratio": 0,
+          "value": "目標外あり",
+          "target": "目標内",
+          "evidence": "lighthouse-before.json"
+        }
+      ],
+      "score": 3.3,
+      "achievedCriteria": 0,
+      "totalCriteria": 4,
+      "progressRate": 0,
+      "unmeasured": []
+    },
+    {
+      "id": "W5",
+      "name": "アクセシビリティ",
+      "max": 15,
+      "criteria": [
+        {
+          "id": "w5-axe",
+          "label": "axe-core の重大（critical・serious）違反0件",
+          "points": 6,
+          "status": "unmet",
+          "ratio": 0,
+          "value": 7217,
+          "target": "0件",
+          "evidence": "templates-before.json"
+        },
+        {
+          "id": "w5-text",
+          "label": "16px未満の文字の割合が10%以下（テンプレート平均）",
+          "points": 3,
+          "status": "unmet",
+          "ratio": 0,
+          "value": "96.8%",
+          "target": "10%以下",
+          "evidence": "templates-before.json"
+        },
+        {
+          "id": "w5-keyboard",
+          "label": "キーボード操作・フォーカスの検査",
+          "points": 3,
+          "status": "unmeasured",
+          "ratio": 0,
+          "value": null,
+          "target": "合格",
+          "evidence": null
+        },
+        {
+          "id": "w5-zoom",
+          "label": "200%拡大・reduced-motion の検査",
+          "points": 3,
+          "status": "unmeasured",
+          "ratio": 0,
+          "value": null,
+          "target": "合格",
+          "evidence": null
+        }
+      ],
+      "score": 0,
+      "achievedCriteria": 0,
+      "totalCriteria": 4,
+      "progressRate": 0,
+      "unmeasured": [
+        "キーボード操作・フォーカスの検査",
+        "200%拡大・reduced-motion の検査"
+      ]
+    },
+    {
+      "id": "W6",
+      "name": "自動更新・安定運用",
+      "max": 10,
+      "criteria": [
+        {
+          "id": "w6-schedule",
+          "label": "定期実行が直近7日間で失敗なし",
+          "points": 3,
+          "status": "partial",
+          "ratio": 0.9310344827586207,
+          "value": "29回中 失敗2回",
+          "target": "失敗0件",
+          "evidence": "gh run list"
+        },
+        {
+          "id": "w6-detect",
+          "label": "遅延・失敗の検知（定期実行の健全性チェック）",
+          "points": 2,
+          "status": "unmeasured",
+          "ratio": 0,
+          "value": null,
+          "target": "あり",
+          "evidence": null
+        },
+        {
+          "id": "w6-shrink",
+          "label": "データ消失防止（縮小ガードのテスト）",
+          "points": 2,
+          "status": "met",
+          "ratio": 1,
+          "value": "縮小ガードのテストが CI で実行",
+          "target": "あり",
+          "evidence": "scripts/test-shrink-guard.mjs"
+        },
+        {
+          "id": "w6-restore",
+          "label": "バックアップ復元試験",
+          "points": 2,
+          "status": "met",
+          "ratio": 1,
+          "value": "実施",
+          "target": "合格",
+          "evidence": "reports/operations/restore-test.json"
+        },
+        {
+          "id": "w6-runbook",
+          "label": "障害時の復旧手順",
+          "points": 1,
+          "status": "met",
+          "ratio": 1,
+          "value": "手順書あり",
+          "target": "あり",
+          "evidence": "docs/incident-runbook.md"
+        }
+      ],
+      "score": 7.8,
+      "achievedCriteria": 3,
+      "totalCriteria": 5,
+      "progressRate": 60,
+      "unmeasured": [
+        "遅延・失敗の検知（定期実行の健全性チェック）"
+      ]
+    }
+  ]
+}

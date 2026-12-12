@@ -127,7 +127,7 @@ export function CouncilSessionDetailPage() {
             href={session.officialSessionUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="延岡市議会公式サイトの定例会関連ページを新しいタブで開く"
+            aria-label="延岡市議会公式サイトで確認する（延岡市議会公式サイトの定例会関連ページを新しいタブで開く）"
             className={`mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-on-primary transition hover:opacity-90 ${linkClass}`}
           >
             <GlobeIcon className="h-4 w-4" aria-hidden="true" />

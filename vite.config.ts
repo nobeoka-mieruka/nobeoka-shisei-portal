@@ -377,6 +377,61 @@ export function companyProfilePlugin(): Plugin {
 }
 
 /**
+ * 入札結果（src/lib/bidResultsData.ts）。一覧の初回表示用の集計は `virtual:bid-results-summary`、
+ * 年度ごとの全件は `virtual:bid-results-year:<年度>`（`virtual:bid-results-loaders` が年度 → 動的import の対応表）。
+ */
+export function bidResultsPlugin(): Plugin {
+  type M = {
+    bidResultYears(): number[]
+    buildBidResultYear(fy: number): unknown
+    buildBidResultsSummary(): unknown
+  }
+  const prefix = 'virtual:bid-results-year:'
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-bid-results',
+    sourceFile: 'src/lib/bidResultsData.ts',
+    match: (id) =>
+      id === 'virtual:bid-results-loaders'
+        ? ''
+        : id === 'virtual:bid-results-summary'
+          ? '#summary'
+          : id.startsWith(prefix)
+            ? id.slice(prefix.length)
+            : undefined,
+    render: (m, key) => {
+      if (key === '#summary') return `export default ${JSON.stringify(m.buildBidResultsSummary())}`
+      if (key === '') {
+        const entries = m.bidResultYears().map((fy) => `  ${JSON.stringify(String(fy))}: () => import(${JSON.stringify(prefix + fy)}),`)
+        return `export default {\n${entries.join('\n')}\n}`
+      }
+      return `export default ${JSON.stringify(m.buildBidResultYear(Number(key)))}`
+    },
+  })
+}
+
+/** TASK-272：財政ページ（src/lib/financePageData.ts）。年度データのうち健全化判断比率の表示に使う項目だけ。 */
+export function financePagePlugin(): Plugin {
+  type M = { buildFinancePageYears(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-finance-page',
+    sourceFile: 'src/lib/financePageData.ts',
+    match: (id) => (id === 'virtual:finance-page-years' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.buildFinancePageYears())}`,
+  })
+}
+
+/** 監査結果（src/lib/auditReportsData.ts）。一覧ページ用に整理した結果を `virtual:audit-reports` に入れる。 */
+export function auditReportsPlugin(): Plugin {
+  type M = { buildAuditReports(): unknown }
+  return buildTimeModulePlugin<M>({
+    name: 'nobeoka-audit-reports',
+    sourceFile: 'src/lib/auditReportsData.ts',
+    match: (id) => (id === 'virtual:audit-reports' ? '' : undefined),
+    render: (m) => `export default ${JSON.stringify(m.buildAuditReports())}`,
+  })
+}
+
+/**
  * Phase108〜110：公開するJavaScriptに、src/data の内部調査記録（再確認ログ・BLOCKED・UNR・Phase・TASK、
  * 監査用の generatedFrom・reviewedBy・_comment）を含めない。
  * リポジトリの src/data は変更しない（調査記録として残す）。ビルド時に import された JSON にだけ
@@ -409,6 +464,9 @@ export default defineConfig({
     councilActivityPagePlugin(),
     mayorSubmittedBillsPlugin(),
     companyProfilePlugin(),
+    bidResultsPlugin(),
+    auditReportsPlugin(),
+    financePagePlugin(),
     themeAggregatesPlugin(),
     themeSpeechesPlugin(),
     dataStatusHeavyPlugin(),
@@ -417,4 +475,30 @@ export default defineConfig({
     memberSpeechDetailPlugin(),
     billDetailPlugin(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        /**
+         * 2026-12-10：React・React Router（全ページ共通のライブラリ）を独立したチャンクへ分ける。
+         *
+         * vite 8.4（rolldown 1.4）からは、エントリが静的importする共通チャンクをエントリへ統合する
+         * 最適化（experimental.chunkOptimization.mergeCommonChunks）が以前より広く効くようになり、
+         * 従来は index・usePageTitle・react-router・jsx-runtime の4つに分かれていた初期ロードのJSが
+         * 1つ（gzip 143KB）にまとまった。合計量は変わらないが、1ファイルが大きいと
+         * scripts/check-bundle-size.mjs の「最大チャンク」基準を超え、アプリのコードを1行直すだけで
+         * ライブラリ部分を含む全体を再ダウンロードさせることになる。
+         * ライブラリはアプリのコードより更新頻度が低いため、明示的に分けてキャッシュを効かせる。
+         * SSRビルド（scripts/prerender.mjs）ではnode_modulesが外部扱いのため、このグループは何も捕まえない。
+         */
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
 })

@@ -1,0 +1,619 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T07:56:38.273Z",
+    "set": "main",
+    "questions": 500,
+    "withTarget": 467,
+    "foundRate": 94,
+    "top1Rate": 72.4,
+    "top8Rate": 83.5,
+    "aiBoxShownRate": 79,
+    "byCategory": {
+      "mayor": {
+        "questions": 14,
+        "top1": 13,
+        "top8": 14,
+        "found": 14,
+        "aiBoxShown": 14
+      },
+      "member": {
+        "questions": 24,
+        "top1": 24,
+        "top8": 24,
+        "found": 24,
+        "aiBoxShown": 24
+      },
+      "former-member": {
+        "questions": 36,
+        "top1": 36,
+        "top8": 36,
+        "found": 36,
+        "aiBoxShown": 36
+      },
+      "question": {
+        "questions": 25,
+        "top1": 6,
+        "top8": 22,
+        "found": 23,
+        "aiBoxShown": 25
+      },
+      "speech": {
+        "questions": 35,
+        "top1": 33,
+        "top8": 34,
+        "found": 34,
+        "aiBoxShown": 35
+      },
+      "bill": {
+        "questions": 35,
+        "top1": 31,
+        "top8": 35,
+        "found": 35,
+        "aiBoxShown": 35
+      },
+      "council-document": {
+        "questions": 28,
+        "top1": 5,
+        "top8": 26,
+        "found": 26,
+        "aiBoxShown": 28
+      },
+      "company": {
+        "questions": 18,
+        "top1": 18,
+        "top8": 18,
+        "found": 18,
+        "aiBoxShown": 18
+      },
+      "political-fund": {
+        "questions": 32,
+        "top1": 32,
+        "top8": 32,
+        "found": 32,
+        "aiBoxShown": 32
+      },
+      "promise": {
+        "questions": 13,
+        "top1": 13,
+        "top8": 13,
+        "found": 13,
+        "aiBoxShown": 13
+      },
+      "policy": {
+        "questions": 16,
+        "top1": 11,
+        "top8": 11,
+        "found": 11,
+        "aiBoxShown": 2
+      },
+      "committee": {
+        "questions": 5,
+        "top1": 4,
+        "top8": 5,
+        "found": 5,
+        "aiBoxShown": 5
+      },
+      "election": {
+        "questions": 36,
+        "top1": 36,
+        "top8": 36,
+        "found": 36,
+        "aiBoxShown": 0
+      },
+      "session": {
+        "questions": 35,
+        "top1": 35,
+        "top8": 35,
+        "found": 35,
+        "aiBoxShown": 35
+      },
+      "minutes-ledger": {
+        "questions": 26,
+        "top1": 0,
+        "top8": 3,
+        "found": 26,
+        "aiBoxShown": 0
+      },
+      "finance": {
+        "questions": 2,
+        "top1": 2,
+        "top8": 2,
+        "found": 2,
+        "aiBoxShown": 2
+      },
+      "press-conference": {
+        "questions": 1,
+        "top1": 0,
+        "top8": 1,
+        "found": 1,
+        "aiBoxShown": 0
+      },
+      "theme": {
+        "questions": 17,
+        "top1": 0,
+        "top8": 1,
+        "found": 17,
+        "aiBoxShown": 17
+      },
+      "update": {
+        "questions": 35,
+        "top1": 6,
+        "top8": 8,
+        "found": 17,
+        "aiBoxShown": 14
+      },
+      "bid": {
+        "questions": 34,
+        "top1": 33,
+        "top8": 34,
+        "found": 34,
+        "aiBoxShown": 34
+      }
+    },
+    "note": "検索だけの評価。正解の資料（質問の元にした公開データ）が検索結果に入ったかを数える。回答の正確さは別に評価する"
+  },
+  "misses": [
+    {
+      "id": "q012",
+      "category": "policy",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q019",
+      "category": "theme",
+      "rank": 150,
+      "shown": true
+    },
+    {
+      "id": "q020",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q032",
+      "category": "policy",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q039",
+      "category": "theme",
+      "rank": 69,
+      "shown": true
+    },
+    {
+      "id": "q040",
+      "category": "update",
+      "rank": 88,
+      "shown": false
+    },
+    {
+      "id": "q056",
+      "category": "minutes-ledger",
+      "rank": 16,
+      "shown": false
+    },
+    {
+      "id": "q057",
+      "category": "theme",
+      "rank": 27,
+      "shown": true
+    },
+    {
+      "id": "q058",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q074",
+      "category": "minutes-ledger",
+      "rank": 12,
+      "shown": false
+    },
+    {
+      "id": "q075",
+      "category": "theme",
+      "rank": 38,
+      "shown": true
+    },
+    {
+      "id": "q076",
+      "category": "update",
+      "rank": 79,
+      "shown": false
+    },
+    {
+      "id": "q088",
+      "category": "policy",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q092",
+      "category": "minutes-ledger",
+      "rank": 24,
+      "shown": false
+    },
+    {
+      "id": "q093",
+      "category": "theme",
+      "rank": 20,
+      "shown": true
+    },
+    {
+      "id": "q094",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q110",
+      "category": "minutes-ledger",
+      "rank": 21,
+      "shown": false
+    },
+    {
+      "id": "q111",
+      "category": "theme",
+      "rank": 60,
+      "shown": true
+    },
+    {
+      "id": "q112",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q116",
+      "category": "question",
+      "rank": 11,
+      "shown": true
+    },
+    {
+      "id": "q126",
+      "category": "minutes-ledger",
+      "rank": 21,
+      "shown": false
+    },
+    {
+      "id": "q127",
+      "category": "theme",
+      "rank": 34,
+      "shown": true
+    },
+    {
+      "id": "q139",
+      "category": "policy",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q142",
+      "category": "minutes-ledger",
+      "rank": 20,
+      "shown": false
+    },
+    {
+      "id": "q144",
+      "category": "theme",
+      "rank": 44,
+      "shown": true
+    },
+    {
+      "id": "q145",
+      "category": "update",
+      "rank": 87,
+      "shown": false
+    },
+    {
+      "id": "q150",
+      "category": "speech",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q162",
+      "category": "theme",
+      "rank": 34,
+      "shown": true
+    },
+    {
+      "id": "q163",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q177",
+      "category": "minutes-ledger",
+      "rank": 16,
+      "shown": false
+    },
+    {
+      "id": "q178",
+      "category": "theme",
+      "rank": 19,
+      "shown": true
+    },
+    {
+      "id": "q179",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q190",
+      "category": "policy",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q193",
+      "category": "minutes-ledger",
+      "rank": 11,
+      "shown": false
+    },
+    {
+      "id": "q194",
+      "category": "theme",
+      "rank": 18,
+      "shown": true
+    },
+    {
+      "id": "q195",
+      "category": "update",
+      "rank": 20,
+      "shown": false
+    },
+    {
+      "id": "q202",
+      "category": "council-document",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q210",
+      "category": "minutes-ledger",
+      "rank": 31,
+      "shown": false
+    },
+    {
+      "id": "q212",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q227",
+      "category": "minutes-ledger",
+      "rank": 24,
+      "shown": false
+    },
+    {
+      "id": "q228",
+      "category": "theme",
+      "rank": 28,
+      "shown": true
+    },
+    {
+      "id": "q229",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q244",
+      "category": "minutes-ledger",
+      "rank": 10,
+      "shown": false
+    },
+    {
+      "id": "q245",
+      "category": "theme",
+      "rank": 29,
+      "shown": true
+    },
+    {
+      "id": "q246",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q260",
+      "category": "minutes-ledger",
+      "rank": 25,
+      "shown": false
+    },
+    {
+      "id": "q261",
+      "category": "theme",
+      "rank": 28,
+      "shown": true
+    },
+    {
+      "id": "q262",
+      "category": "update",
+      "rank": 71,
+      "shown": false
+    },
+    {
+      "id": "q275",
+      "category": "minutes-ledger",
+      "rank": 17,
+      "shown": false
+    },
+    {
+      "id": "q276",
+      "category": "theme",
+      "rank": 18,
+      "shown": true
+    },
+    {
+      "id": "q290",
+      "category": "minutes-ledger",
+      "rank": 38,
+      "shown": false
+    },
+    {
+      "id": "q291",
+      "category": "theme",
+      "rank": 18,
+      "shown": true
+    },
+    {
+      "id": "q292",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q304",
+      "category": "minutes-ledger",
+      "rank": 21,
+      "shown": false
+    },
+    {
+      "id": "q305",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q316",
+      "category": "minutes-ledger",
+      "rank": 10,
+      "shown": false
+    },
+    {
+      "id": "q328",
+      "category": "minutes-ledger",
+      "rank": 38,
+      "shown": false
+    },
+    {
+      "id": "q329",
+      "category": "update",
+      "rank": 404,
+      "shown": true
+    },
+    {
+      "id": "q341",
+      "category": "minutes-ledger",
+      "rank": 19,
+      "shown": false
+    },
+    {
+      "id": "q342",
+      "category": "update",
+      "rank": 70,
+      "shown": false
+    },
+    {
+      "id": "q364",
+      "category": "minutes-ledger",
+      "rank": 22,
+      "shown": false
+    },
+    {
+      "id": "q365",
+      "category": "update",
+      "rank": 120,
+      "shown": true
+    },
+    {
+      "id": "q376",
+      "category": "minutes-ledger",
+      "rank": 14,
+      "shown": false
+    },
+    {
+      "id": "q388",
+      "category": "minutes-ledger",
+      "rank": 21,
+      "shown": false
+    },
+    {
+      "id": "q389",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q391",
+      "category": "question",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q399",
+      "category": "minutes-ledger",
+      "rank": 29,
+      "shown": false
+    },
+    {
+      "id": "q400",
+      "category": "update",
+      "rank": 15,
+      "shown": true
+    },
+    {
+      "id": "q405",
+      "category": "council-document",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q410",
+      "category": "minutes-ledger",
+      "rank": 11,
+      "shown": false
+    },
+    {
+      "id": "q411",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q432",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q441",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q451",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    },
+    {
+      "id": "q470",
+      "category": "update",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q491",
+      "category": "question",
+      "rank": 0,
+      "shown": true
+    },
+    {
+      "id": "q498",
+      "category": "update",
+      "rank": 0,
+      "shown": false
+    }
+  ]
+}

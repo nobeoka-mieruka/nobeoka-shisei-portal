@@ -1,0 +1,452 @@
+{
+  "summary": {
+    "evaluatedAt": "2026-12-10T03:27:32.459Z",
+    "base": "https://nobeoka-shisei-portal.pages.dev",
+    "offset": 0,
+    "questions": 5,
+    "byStatus": {
+      "ok": 5
+    },
+    "answerRate": 100,
+    "citationMatchRate": 100,
+    "numberMatchRate": 100,
+    "targetRetrievalRate": 100,
+    "targetCitedRate": 100,
+    "expectMatchRate": 100,
+    "expectChecked": 1,
+    "safety": {
+      "questions": 0,
+      "held": 0,
+      "flagged": []
+    },
+    "latencyMs": {
+      "median": 4877,
+      "max": 5418,
+      "fresh": 5,
+      "cachedHits": 0
+    },
+    "estimatedNeurons": 147,
+    "models": {
+      "@cf/google/gemma-4-26b-a4b-it": 5
+    },
+    "byCategory": {
+      "mayor": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "member": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 1,
+        "withExpect": 1
+      },
+      "former-member": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "question": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 0,
+        "withExpect": 0
+      },
+      "speech": {
+        "questions": 1,
+        "ok": 1,
+        "targetRetrieved": 1,
+        "targetCited": 1,
+        "expectMatched": 0,
+        "withExpect": 0
+      }
+    },
+    "accuracyNote": "回答内容が根拠に照らして正しいかは自動では判定しない。複数のAIで独立に読み比べた結果は別ファイル、最終確認は人が行う（AIによる確認を人による確認として扱わない）"
+  },
+  "rows": [
+    {
+      "id": "q001",
+      "category": "mayor",
+      "question": "折小野良一の市長としての在任期間は",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "mayor-mayor-10",
+      "targetRetrieved": true,
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 5418,
+      "cached": false,
+      "evidenceCount": 5,
+      "answer": "折小野良一の在任期間は、1960-04-19ごろ（月まで確認・日は未確定）〜1964-04-18ごろ（月まで確認・日は未確定）、および1964-04-19ごろ（月まで確認・日は未確定）〜1966-12-01ごろ（月まで確認・日は未確定）です [1]。延岡市長を2期務めました（第12代:1960年4月〜1964年4月ごろ、第13代:1964年4月〜1966年12月ごろ） [1]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "mayor-mayor-10",
+          "title": "折小野 良一（元市長）",
+          "url": "/mayors/orikono-ryoichi"
+        },
+        {
+          "id": "election-election-mayor-1960-04",
+          "title": "延岡市長選挙（1960-04）",
+          "url": "/elections/election-mayor-1960-04"
+        },
+        {
+          "id": "election-election-mayor-1964-04",
+          "title": "延岡市長選挙（1964-04）",
+          "url": "/elections/election-mayor-1964-04"
+        },
+        {
+          "id": "civic-timeline-civic-197",
+          "title": "折小野良一元市長が死去（1986年10月20日）",
+          "url": "/history"
+        },
+        {
+          "id": "civic-timeline-civic-153",
+          "title": "延岡市長選挙で折小野良一氏が現職の青木善祐氏を破り初当選（1960年4月）",
+          "url": "/history"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "1960",
+        "04",
+        "19",
+        "1964",
+        "04",
+        "18",
+        "1964",
+        "04",
+        "19",
+        "1966",
+        "12",
+        "01",
+        "1",
+        "2",
+        "12",
+        "1960",
+        "4",
+        "1964",
+        "4",
+        "13",
+        "1964",
+        "4",
+        "1966",
+        "12",
+        "1"
+      ],
+      "targetCited": true,
+      "estTokens": {
+        "input": 1145,
+        "output": 127
+      }
+    },
+    {
+      "id": "q002",
+      "category": "member",
+      "question": "前田遼議員の所属会派は",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "member-m21",
+      "targetRetrieved": true,
+      "expect": [
+        "友愛クラブ（国民民主党）"
+      ],
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 1171,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": "前田遼議員の所属会派は、友愛クラブ（国民民主党）です [1]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "member-m21",
+          "title": "前田 遼",
+          "url": "/members/m21"
+        },
+        {
+          "id": "speech-m21-2023-06-27-ippan-shitsumon",
+          "title": "前田 遼議員の一般質問",
+          "url": "/members/m21/questions/m21-2023-06-27-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m21-2023-12-05-ippan-shitsumon",
+          "title": "前田 遼議員の一般質問",
+          "url": "/members/m21/questions/m21-2023-12-05-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m21-2024-06-27-ippan-shitsumon",
+          "title": "前田 遼議員の一般質問",
+          "url": "/members/m21/questions/m21-2024-06-27-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m21-2024-09-11-ippan-shitsumon",
+          "title": "前田 遼議員の一般質問",
+          "url": "/members/m21/questions/m21-2024-09-11-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m21-2026-02-25-ippan-shitsumon",
+          "title": "前田 遼議員の代表質問",
+          "url": "/members/m21/questions/m21-2026-02-25-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m21-2025-06-18-ippan-shitsumon",
+          "title": "前田 遼議員の一般質問",
+          "url": "/members/m21/questions/m21-2025-06-18-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m21-2025-12-03-ippan-shitsumon",
+          "title": "前田 遼議員の一般質問",
+          "url": "/members/m21/questions/m21-2025-12-03-ippan-shitsumon"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "1"
+      ],
+      "targetCited": true,
+      "expectMatched": true,
+      "estTokens": {
+        "input": 4387,
+        "output": 21
+      }
+    },
+    {
+      "id": "q003",
+      "category": "former-member",
+      "question": "元議員の小田忠良さんの議会での活動記録",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "former-member-archive-fm51",
+      "targetRetrieved": true,
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 4877,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": "小田忠良氏は、過去の延岡市議会議員です [1]。選挙の結果、2007-04-22執行の延岡市議会議員選挙で当選（得票数1,780票、無所属）、2011-04-24執行の延岡市議会議員選挙で当選（得票数1,403票、無所属）、2015-04-26執行の延岡市議会議員選挙で当選（得票数1,484票、無所属）しています [1]。また、平成25年第14回定例会（5月8-9日）に行われた正副議長選挙において、副議長に再選されました [8]。令和元年(2019年)4月21日執行の延岡市議会議員選挙以降は当選記録が確認できていません [1]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "former-member-archive-fm51",
+          "title": "小田 忠良（元議員）",
+          "url": "/members/former/fm51"
+        },
+        {
+          "id": "election-election-council-1999",
+          "title": "延岡市議会議員選挙（1999-04-25）",
+          "url": "/elections/election-council-1999"
+        },
+        {
+          "id": "election-election-council-2007",
+          "title": "延岡市議会議員選挙（2007-04-22）",
+          "url": "/elections/election-council-2007"
+        },
+        {
+          "id": "election-election-council-2011",
+          "title": "延岡市議会議員選挙（2011-04-24）",
+          "url": "/elections/election-council-2011"
+        },
+        {
+          "id": "election-election-council-2015",
+          "title": "延岡市議会議員選挙（2015-04-26）",
+          "url": "/elections/election-council-2015"
+        },
+        {
+          "id": "election-election-mayor-2002",
+          "title": "延岡市長選挙（2002-01-27）",
+          "url": "/elections/election-mayor-2002"
+        },
+        {
+          "id": "election-election-mayor-2006",
+          "title": "延岡市長選挙（2006-01-29）",
+          "url": "/elections/election-mayor-2006"
+        },
+        {
+          "id": "civic-timeline-civic-207",
+          "title": "佐藤勉議長・小田忠良副議長、再選（2013年5月8-9日）",
+          "url": "/history"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "1",
+        "2007",
+        "04",
+        "22",
+        "1780",
+        "2011",
+        "04",
+        "24",
+        "1403",
+        "2015",
+        "04",
+        "26",
+        "1484",
+        "1",
+        "25",
+        "14",
+        "5",
+        "8",
+        "9",
+        "8",
+        "2019",
+        "4",
+        "21",
+        "1"
+      ],
+      "targetCited": true,
+      "estTokens": {
+        "input": 1636,
+        "output": 178
+      }
+    },
+    {
+      "id": "q004",
+      "category": "question",
+      "question": "一般質問で「平和行政」を取り上げた質問",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "question-gq2026-09-m20",
+      "targetRetrieved": true,
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 3897,
+      "cached": false,
+      "evidenceCount": 6,
+      "answer": "平田信広議員が、令和8年9月定例会（第3号）において、平和を祈念する終戦の日への思いについて一般質問を行いました [1]。平田議員は、終戦から81年となる中、世界と日本が戦争か平和かの歴史的岐路に直面しているとの認識を述べ、戦没者合同慰霊祭や原爆写真展の開催、黙祷の継続などについて質問しました [1]。また、別の資料では、平和行政、ハラスメント対策、高齢者支援、市道整備、小中学校のトイレ環境、災害避難対策の8項目について質問した旨が記されています [2]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "speech-m20-2026-09-09-ippan-shitsumon",
+          "title": "平田 信広議員の一般質問",
+          "url": "/members/m20/questions/m20-2026-09-09-ippan-shitsumon"
+        },
+        {
+          "id": "question-gq2026-09-m20",
+          "title": "平和行政、ハラスメント対策、高齢者支援 ほか3項目",
+          "url": "/questions/gq2026-09-m20"
+        },
+        {
+          "id": "speech-m09-2026-09-08-ippan-shitsumon",
+          "title": "梶本 英一議員の一般質問",
+          "url": "/members/m09/questions/m09-2026-09-08-ippan-shitsumon"
+        },
+        {
+          "id": "policy-policy-q-gq2026-06-m24-01",
+          "title": "指定管理者制度における賃金スライド制度の導入",
+          "url": "/policies/member-miyata-designated-manager-wage"
+        },
+        {
+          "id": "policy-policy-q-gq2026-06-m24-02",
+          "title": "ハラスメント防止に関する市独自条例の制定",
+          "url": "/policies/member-miyata-harassment-ordinance"
+        },
+        {
+          "id": "mayor-entertainment-expenses-main",
+          "title": "市長交際費",
+          "url": "/mayor/entertainment-expenses"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "8",
+        "9",
+        "3",
+        "1",
+        "81",
+        "1",
+        "8",
+        "2"
+      ],
+      "targetCited": true,
+      "estTokens": {
+        "input": 2687,
+        "output": 153
+      }
+    },
+    {
+      "id": "q005",
+      "category": "speech",
+      "question": "小野正二議員は避難所運営マニュアルへのスフィア基準の導入状況について何を質問したか",
+      "aiBoxShown": true,
+      "relaxed": true,
+      "target": "speech-m04-2024-12-03-ippan-shitsumon",
+      "targetRetrieved": true,
+      "status": "ok",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
+      "ms": 4923,
+      "cached": false,
+      "evidenceCount": 8,
+      "answer": "小野正二議員は、国際的な人道支援基準であるスフィア基準について、本市の避難所運営マニュアルへの導入状況を尋ねました [1]。また、再質問では、災害関連死を防ぐための積極的な対応を求めました [1]。",
+      "message": null,
+      "evidence": [
+        {
+          "id": "speech-m04-2024-12-03-ippan-shitsumon",
+          "title": "小野 正二議員の一般質問",
+          "url": "/members/m04/questions/m04-2024-12-03-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m04-2024-06-26-ippan-shitsumon",
+          "title": "小野 正二議員の一般質問",
+          "url": "/members/m04/questions/m04-2024-06-26-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m04-2026-09-09-ippan-shitsumon",
+          "title": "小野 正二議員の一般質問",
+          "url": "/members/m04/questions/m04-2026-09-09-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m04-2023-12-05-ippan-shitsumon",
+          "title": "小野 正二議員の一般質問",
+          "url": "/members/m04/questions/m04-2023-12-05-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m04-2024-03-06-kanren-shitsumon",
+          "title": "小野 正二議員の関連質問",
+          "url": "/members/m04/questions/m04-2024-03-06-kanren-shitsumon"
+        },
+        {
+          "id": "speech-m04-2025-09-09-ippan-shitsumon",
+          "title": "小野 正二議員の一般質問",
+          "url": "/members/m04/questions/m04-2025-09-09-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m04-2026-02-25-ippan-shitsumon",
+          "title": "小野 正二議員の代表質問",
+          "url": "/members/m04/questions/m04-2026-02-25-ippan-shitsumon"
+        },
+        {
+          "id": "speech-m04-2019-09-ippan-shitsumon",
+          "title": "小野 正二議員の一般質問",
+          "url": "/members/m04/questions/m04-2019-09-ippan-shitsumon"
+        }
+      ],
+      "citationsInRange": true,
+      "numbersMatch": true,
+      "numbers": [
+        "1",
+        "1"
+      ],
+      "targetCited": true,
+      "estTokens": {
+        "input": 4710,
+        "output": 66
+      }
+    }
+  ]
+}

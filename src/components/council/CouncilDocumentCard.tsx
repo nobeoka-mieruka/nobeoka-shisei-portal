@@ -88,7 +88,7 @@ export function CouncilDocumentCard({ document: doc }: { document: CouncilDocume
             href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${doc.title}のPDFを新しいタブで開く`}
+            aria-label={`PDFを開く（${doc.title}のPDFを新しいタブで開く）`}
             className={`inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary-container px-4 py-2.5 text-sm font-medium text-on-primary-container shadow-e1 transition hover:opacity-90 ${buttonFocusClass}`}
           >
             <DocumentIcon className="h-4 w-4 shrink-0" aria-hidden="true" />

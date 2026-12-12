@@ -45,6 +45,11 @@ const PoliticalFundSearchPage = lazy(() =>
 const CouncilMinutesLedgerPage = lazy(() => import("./pages/CouncilMinutesLedgerPage").then((m) => ({ default: m.CouncilMinutesLedgerPage })));
 const CouncilMinutesSearchPage = lazy(() => import("./pages/CouncilMinutesSearchPage").then((m) => ({ default: m.CouncilMinutesSearchPage })));
 const MinutesSessionPage = lazy(() => import("./pages/MinutesSessionPage").then((m) => ({ default: m.MinutesSessionPage })));
+const DesignatedManagersPage = lazy(() => import("./pages/DesignatedManagersPage").then((m) => ({ default: m.DesignatedManagersPage })));
+const SubsidiesPage = lazy(() => import("./pages/SubsidiesPage").then((m) => ({ default: m.SubsidiesPage })));
+const AdministrativePlansPage = lazy(() => import("./pages/AdministrativePlansPage").then((m) => ({ default: m.AdministrativePlansPage })));
+const AuditReportsPage = lazy(() => import("./pages/AuditReportsPage").then((m) => ({ default: m.AuditReportsPage })));
+const BidResultsPage = lazy(() => import("./pages/BidResultsPage").then((m) => ({ default: m.BidResultsPage })));
 const CompaniesPage = lazy(() => import("./pages/CompaniesPage").then((m) => ({ default: m.CompaniesPage })));
 const CompanyDetailPage = lazy(() => import("./pages/CompanyDetailPage").then((m) => ({ default: m.CompanyDetailPage })));
 const PoliticalFundOrganizationDetailPage = lazy(() =>
@@ -278,6 +283,11 @@ function App() {
               <Route path="/political-funds/search" element={<PoliticalFundSearchPage />} />
               <Route path="/political-funds/:id" element={<PoliticalFundOrganizationDetailPage />} />
               <Route path="/companies" element={<CompaniesPage />} />
+              <Route path="/bids" element={<BidResultsPage />} />
+              <Route path="/audits" element={<AuditReportsPage />} />
+              <Route path="/subsidies" element={<SubsidiesPage />} />
+              <Route path="/plans" element={<AdministrativePlansPage />} />
+              <Route path="/designated-managers" element={<DesignatedManagersPage />} />
               <Route path="/companies/:id" element={<CompanyDetailPage />} />
               <Route path="/committees" element={<CommitteesPage />} />
               <Route path="/committees/leadership-history" element={<CouncilLeadershipHistoryPage />} />

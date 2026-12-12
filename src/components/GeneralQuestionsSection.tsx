@@ -38,7 +38,7 @@ export function GeneralQuestionsSection({ questions }: { questions: GeneralQuest
                   href={q.videoUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label={`${q.title}の質問動画を新しいタブで開く`}
+                  aria-label={`質問動画を見る（${q.title}の質問動画を新しいタブで開く）`}
                   className={`inline-flex min-h-11 items-center gap-1.5 rounded-full bg-tertiary-container px-3 py-1.5 text-xs font-medium text-on-tertiary-container transition hover:opacity-90 ${linkClass}`}
                 >
                   <PlayIcon className="h-4 w-4" />
@@ -50,7 +50,7 @@ export function GeneralQuestionsSection({ questions }: { questions: GeneralQuest
                   href={q.minutesUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  aria-label={`${q.title}の会議録を新しいタブで開く`}
+                  aria-label={`会議録を見る（${q.title}の会議録を新しいタブで開く）`}
                   className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline-variant px-3 py-1.5 text-xs font-medium text-on-surface-variant transition hover:bg-surface-container-high ${linkClass}`}
                 >
                   会議録を見る

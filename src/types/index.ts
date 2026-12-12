@@ -2781,6 +2781,11 @@ export type SearchEntryType =
   | "election"
   | "theme"
   | "session"
+  | "bid"
+  | "audit"
+  | "designated"
+  | "subsidy"
+  | "plan"
   | "page";
 
 /**

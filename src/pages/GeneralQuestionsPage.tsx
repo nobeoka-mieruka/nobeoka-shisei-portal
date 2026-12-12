@@ -581,7 +581,7 @@ export function GeneralQuestionsPage() {
         href="https://www.youtube.com/@%E5%BB%B6%E5%B2%A1%E5%B8%82%E8%AD%B0%E4%BC%9A"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="延岡市議会の公式YouTubeチャンネルを新しいタブで開く"
+        aria-label="延岡市議会の公式YouTubeチャンネルを見る（延岡市議会の公式YouTubeチャンネルを新しいタブで開く）"
         className={`mt-4 flex items-center justify-center gap-1.5 rounded-full bg-surface-container-low px-4 py-3 text-sm font-medium text-on-surface shadow-e1 transition hover:bg-surface-container-high ${linkClass}`}
       >
         <GlobeIcon className="h-4 w-4" />

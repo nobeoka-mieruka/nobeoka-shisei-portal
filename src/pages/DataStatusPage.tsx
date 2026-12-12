@@ -10,19 +10,16 @@ import archiveCouncilDocumentsData from "../data/archiveCouncilDocuments.json";
 import dataStatusHeavy from "virtual:data-status-heavy";
 import councilReportsData from "../data/councilReports.json";
 import archivePoliciesData from "../data/archivePolicies.json";
-import archiveFiscalYearsData from "../data/archiveFiscalYears.json";
 // Phase193：ここで使うのは登録件数だけのため、約2.9MBのsearchIndex.json本体ではなく、
 // 同時に生成される件数のみのメタデータを読み込む（件数はsearchIndex.jsonと常に一致する）。
 import searchIndexMetaData from "../data/searchIndexMeta.json";
 import committeesData from "../data/committees.json";
 import committeeActivityReportsData from "../data/committeeActivityReports.json";
 import politicalFundOrganizationsData from "../data/politicalFundOrganizations.json";
-import politicalFundReportsData from "../data/politicalFundReports.json";
 import kohoNobeokaIssuesData from "../data/kohoNobeokaIssues.json";
 import electionResultsData from "../data/electionResults.json";
 import mayorEntertainmentExpensesData from "../data/mayorEntertainmentExpenses.json";
 import mayorAssetDisclosuresData from "../data/mayorAssetDisclosures.json";
-import { kohoOcrSearchIndex } from "../lib/kohoSearch";
 import { civicTimelineEvents } from "../lib/civicTimeline";
 import { allFactions, sortedFactionOfficers } from "../lib/factions";
 import { similarMunicipalityFinance } from "../lib/similarMunicipalityFinance";
@@ -65,7 +62,6 @@ import type {
   ArchiveMayorTerm,
   ArchiveCouncilDocument,
   ArchivePolicy,
-  ArchiveFiscalYear,
   ArchiveCouncilLeadershipTerm,
 } from "../types/historicalArchive";
 import type { ArchiveMemberProfile } from "../types/historicalArchive";
@@ -77,6 +73,7 @@ import { JsonLd } from "../components/JsonLd";
 import { LastUpdated } from "../components/LastUpdated";
 import { SectionCard } from "../components/SectionCard";
 import { PoliticalFundCoveragePanel } from "../components/politicalFunds/PoliticalFundCoveragePanel";
+import { PoliticalFundMatrixPanel } from "../components/politicalFunds/PoliticalFundMatrixPanel";
 import { ChartBarIcon } from "../components/icons";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { getSeoForPath } from "../lib/seo";
@@ -100,26 +97,7 @@ import {
 import { summarizeMeasureIndicators } from "../lib/mayorPromiseIndicators";
 import { MEASURE_INDICATOR_KIND_LABEL } from "../lib/mayorPromiseMeasureStatus";
 import { cityOrganizationSectionByName, cityOrganizationSectionFullName } from "../lib/cityOrganization";
-import {
-  hasBudgetData,
-  hasPopulationData,
-  hasInitialBudgetAmount,
-  hasOrdinaryAccountBondBalance,
-  hasGeneralAccountBondBalance,
-  hasAnyFinanceRatio,
-  hasGeneralAccountSettlement,
-  hasFinalBudgetAmount,
-  hasSpecialAccountBudget,
-  hasBondBalanceIncludingEnterprise,
-  hasBondBalancePerCapita,
-  hasAnyRevenueBreakdown,
-  fiscalYearGapNote,
-  hasAnyBondBalance,
-  hasSoundnessRatio,
-  countFinanceConfirmations,
-  financeConfirmationLabel,
-  confirmedFiscalYearSpans,
-} from "../lib/archiveFinance";
+import { financeConfirmationLabel } from "../lib/archiveFinance";
 import {
   simpleCompleteness,
   formatCoverageRate,
@@ -149,7 +127,6 @@ const publicComments = publicCommentsData as PublicCommentDataset;
 const archiveCouncilDocuments = archiveCouncilDocumentsData as ArchiveCouncilDocument[];
 const councilReports = (councilReportsData as { reports: CouncilReportItem[] }).reports;
 const archivePolicies = archivePoliciesData as ArchivePolicy[];
-const archiveFiscalYears = archiveFiscalYearsData as ArchiveFiscalYear[];
 
 // Phase219：一般質問の収録範囲は固定文字列（「旧任期（令和元年6月〜令和5年3月）」）ではなく、
 // 実データ（councilSpeechSummaries.json × councilSessions.jsonの会期タイトル）から組み立てる。
@@ -166,7 +143,8 @@ function formatEraDate(iso: string): string {
 }
 const committeeActivityReports = committeeActivityReportsData as CommitteeActivityReport[];
 const politicalFundOrganizations = politicalFundOrganizationsData as PoliticalFundOrganization[];
-const politicalFundReports = politicalFundReportsData as PoliticalFundReport[];
+// TASK-272：収録状況の表に必要な項目だけをビルド時に取り出したもの（src/lib/dataStatusHeavy.ts）
+const politicalFundReports = dataStatusHeavy.politicalFundReportsSlim as unknown as PoliticalFundReport[];
 const kohoNobeokaIssues = kohoNobeokaIssuesData as KohoNobeokaIssue[];
 const electionResults = electionResultsData as ElectionResult[];
 const mayorEntertainmentExpenses = mayorEntertainmentExpensesData as MayorEntertainmentExpensesData;
@@ -473,8 +451,8 @@ export function DataStatusPage() {
   const oldestElectionYear = electionYears.length > 0 ? Math.min(...electionYears) : null;
   const newestElectionYear = electionYears.length > 0 ? Math.max(...electionYears) : null;
   const electionPartialCount = electionResults.filter((e) => e.dataCompleteness?.candidateListConfirmed === false).length;
-  const kohoSearchIndexCount = kohoOcrSearchIndex.length;
-  const kohoSearchVerifiedCount = kohoOcrSearchIndex.filter((e) => e.verificationStatus === "verified").length;
+  const kohoSearchIndexCount = dataStatusHeavy.koho.indexCount;
+  const kohoSearchVerifiedCount = dataStatusHeavy.koho.verifiedCount;
 
   // --- 議員活動バロメーター（Phase99）：レーダーチャート等の見た目だけでは伝わらない
   // 「どこまでデータが揃っているか」を機械集計する。市民が「全部揃っている」と誤解しないための表示。
@@ -564,37 +542,36 @@ export function DataStatusPage() {
   const membersWithoutConfirmedQuestion = members.filter((m) => !confirmedQuestionMemberIds.has(m.id));
 
   // --- 財政 ---
+  // TASK-272：年度データ（archiveFiscalYears.json）は読み込まず、ビルド時に集計した値を使う（src/lib/dataStatusHeavy.ts）
+  const fiscal = dataStatusHeavy.fiscal;
   // 以下は「サブオブジェクト自体が存在するか」（＝この軸で調査に着手済みか）の集計。
   // 年度の一部だけ確認できた場合でもtrueになるため、フィールド単位の完成度とは別軸として扱う
   // （Phase137：「年度は収録済みだが項目未確認」を区別するため、下のfiscalYearsWith*Field系を新設）。
-  const fiscalYearsWithBudget = archiveFiscalYears.filter(hasBudgetData).length;
-  const fiscalYearsWithPopulation = archiveFiscalYears.filter(hasPopulationData).length;
+  const fiscalYearsWithBudget = fiscal.counts.hasBudgetData;
+  const fiscalYearsWithPopulation = fiscal.counts.hasPopulationData;
   // Phase266：市民向けに件数を出す区分（当初予算・決算・基金・市債・健全化判断比率）は、
   // トップページと同じ判定（FINANCE_CONFIRMATION_METRICS）で数える。年度レコードの件数とは別物。
-  const financeConfirmed = countFinanceConfirmations(archiveFiscalYears);
+  const financeConfirmed = fiscal.financeConfirmed;
   // Phase137：フィールド単位の完成度（年度×項目）。具体的な数値フィールドが実際に埋まっている
   // 年度数を数える。歳入歳出総額はhasBudgetData（70/70、常にtrueで「予算に着手した年度」を
   // 意味するに過ぎない）とは別の指標として扱う。
-  const fiscalYearsWithTotalRevenue = archiveFiscalYears.filter((y) => y.budget?.totalRevenueYen != null).length;
-  const fiscalYearsWithBondBalance = archiveFiscalYears.filter(hasOrdinaryAccountBondBalance).length;
-  const fiscalYearsWithFinanceRatioField = archiveFiscalYears.filter(hasAnyFinanceRatio).length;
+  const fiscalYearsWithTotalRevenue = fiscal.counts.totalRevenue;
+  const fiscalYearsWithBondBalance = fiscal.counts.hasOrdinaryAccountBondBalance;
+  const fiscalYearsWithFinanceRatioField = fiscal.counts.hasAnyFinanceRatio;
   // Phase168：Phase165で新規確認したgeneralAccountBondBalanceYen（市債残高・一般会計区分）・
   // generalAccountSettlementYen（一般会計決算額）は、個別ページ（FinanceDebtPage・
   // FinanceBudgetPage等）には表示済みだったが、この完全性ダッシュボードの指標行には
   // 反映されていなかったため追加した。
-  const fiscalYearsWithGeneralAccountBondBalance = archiveFiscalYears.filter(hasGeneralAccountBondBalance).length;
+  const fiscalYearsWithGeneralAccountBondBalance = fiscal.counts.hasGeneralAccountBondBalance;
   // Phase177：Phase165で新規確認した37件のフィールドのうち、Phase168（上記2指標）で
   // まだ反映されていなかった残り5項目を追加する。個別ページには表示済みだが、この
   // 完全性ダッシュボードには未反映だった（データ実値は変更しない、表示・集計ロジックのみ追加）。
-  const fiscalYearsWithFinalBudget = archiveFiscalYears.filter(hasFinalBudgetAmount).length;
-  const fiscalYearsWithSpecialAccountBudget = archiveFiscalYears.filter(hasSpecialAccountBudget).length;
-  const fiscalYearsWithBondBalanceIncludingEnterprise = archiveFiscalYears.filter(hasBondBalanceIncludingEnterprise).length;
-  const fiscalYearsWithBondBalancePerCapita = archiveFiscalYears.filter(hasBondBalancePerCapita).length;
-  const fiscalYearsWithRevenueBreakdown = archiveFiscalYears.filter(hasAnyRevenueBreakdown).length;
-  const fiscalYearRange =
-    archiveFiscalYears.length > 0
-      ? `${Math.min(...archiveFiscalYears.map((f) => f.fiscalYear))}年度〜${Math.max(...archiveFiscalYears.map((f) => f.fiscalYear))}年度`
-      : "未登録";
+  const fiscalYearsWithFinalBudget = fiscal.counts.hasFinalBudgetAmount;
+  const fiscalYearsWithSpecialAccountBudget = fiscal.counts.hasSpecialAccountBudget;
+  const fiscalYearsWithBondBalanceIncludingEnterprise = fiscal.counts.hasBondBalanceIncludingEnterprise;
+  const fiscalYearsWithBondBalancePerCapita = fiscal.counts.hasBondBalancePerCapita;
+  const fiscalYearsWithRevenueBreakdown = fiscal.counts.hasAnyRevenueBreakdown;
+  const fiscalYearRange = fiscal.range;
 
   const people: DataDomain[] = [
     {
@@ -1002,10 +979,10 @@ export function DataStatusPage() {
   const finance: DataDomain[] = [
     {
       label: "財政・人口・基金・市債（年度データ）",
-      count: archiveFiscalYears.length,
+      count: fiscal.length,
       unit: "年度分",
       scope: fiscalYearRange,
-      detail: `年度レコード（年度ごとの記録）は${archiveFiscalYears.length}年度分ありますが、これは記録があるという意味で、すべての数値を確認済みという意味ではありません。数値を確認できた年度数：一般会計当初予算${financeConfirmed.initialBudget}年度／一般会計決算額${financeConfirmed.settlement}年度／基金残高${financeConfirmed.fund}年度／市債残高${financeConfirmed.bond}年度／財政健全化判断比率${financeConfirmed.soundness}年度／人口${fiscalYearsWithPopulation}年度。総務省「決算カード」オンライン公開の最古年度は平成13年度＝FY2001（2026-08-17確認）ですが、昭和63年度（1988年度）〜平成12年度（2000年度）分は総務省「地方財政状況調査」（e-Stat）から歳入総額・歳出総額のみ別途確認済みです（この期間の市債・基金・財政健全化判断比率・当初予算等は未確認、CD-ROM等の物理媒体調査は未実施）。それ以前の年度は、延岡市史・宮崎県統計年鑑等の一次資料で確認できた単年度のみ個別に登録しています（未収録の年度は0ではなく「未確認」です）。${fiscalYearGapNote(archiveFiscalYears) ?? ""}`,
+      detail: `年度レコード（年度ごとの記録）は${fiscal.length}年度分ありますが、これは記録があるという意味で、すべての数値を確認済みという意味ではありません。数値を確認できた年度数：一般会計当初予算${financeConfirmed.initialBudget}年度／一般会計決算額${financeConfirmed.settlement}年度／基金残高${financeConfirmed.fund}年度／市債残高${financeConfirmed.bond}年度／財政健全化判断比率${financeConfirmed.soundness}年度／人口${fiscalYearsWithPopulation}年度。総務省「決算カード」オンライン公開の最古年度は平成13年度＝FY2001（2026-08-17確認）ですが、昭和63年度（1988年度）〜平成12年度（2000年度）分は総務省「地方財政状況調査」（e-Stat）から歳入総額・歳出総額のみ別途確認済みです（この期間の市債・基金・財政健全化判断比率・当初予算等は未確認、CD-ROM等の物理媒体調査は未実施）。それ以前の年度は、延岡市史・宮崎県統計年鑑等の一次資料で確認できた単年度のみ個別に登録しています（未収録の年度は0ではなく「未確認」です）。${fiscal.gapNote ?? ""}`,
       linkTo: "/finance",
       linkLabel: "財政ページを見る",
     },
@@ -1085,81 +1062,81 @@ export function DataStatusPage() {
     },
     {
       label: "財政：年度レコード（年度ごとの記録）の登録",
-      metric: simpleCompleteness(fiscalYearsWithBudget, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithBudget, fiscal.length),
       note: "この行は「その年度の記録があるか」だけを示し、数値を確認済みという意味ではありません。以下の項目別の行が、実際に数値を確認できた年度数です。",
     },
     {
       label: "財政：歳入総額（決算ベース）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithTotalRevenue, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithTotalRevenue, fiscal.length),
     },
     {
       label: financeConfirmationLabel("initialBudget"),
-      metric: simpleCompleteness(financeConfirmed.initialBudget, archiveFiscalYears.length),
-      note: `確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasInitialBudgetAmount)}（2007年度以降は延岡市「当初予算の概要」の年度別推移表による）。`,
+      metric: simpleCompleteness(financeConfirmed.initialBudget, fiscal.length),
+      note: `確認済み：${fiscal.spans.hasInitialBudgetAmount}（2007年度以降は延岡市「当初予算の概要」の年度別推移表による）。`,
     },
     {
       label: financeConfirmationLabel("bond"),
-      metric: simpleCompleteness(financeConfirmed.bond, archiveFiscalYears.length),
-      note: `一般会計・普通会計・特別会計含む・企業会計含むのいずれかの区分で年度末残高を確認できた年度数です（確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasAnyBondBalance)}）。市債の発行予定額だけを登録した年度は含みません。`,
+      metric: simpleCompleteness(financeConfirmed.bond, fiscal.length),
+      note: `一般会計・普通会計・特別会計含む・企業会計含むのいずれかの区分で年度末残高を確認できた年度数です（確認済み：${fiscal.spans.hasAnyBondBalance}）。市債の発行予定額だけを登録した年度は含みません。`,
     },
     {
       label: "財政：市債残高（普通会計）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithBondBalance, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithBondBalance, fiscal.length),
       note: "市債残高は資料により「一般会計」「普通会計」等、基準が異なります。ここでは登録年度数が最も多い普通会計ベースを集計しています（他の基準の残高は個別ページでご確認ください）。",
     },
     {
       label: "財政：市債残高（一般会計）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithGeneralAccountBondBalance, archiveFiscalYears.length),
-      note: `上記の普通会計ベースとは定義が異なる別集計です（確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasGeneralAccountBondBalance)}。財政の市債ページでご確認いただけます）。`,
+      metric: simpleCompleteness(fiscalYearsWithGeneralAccountBondBalance, fiscal.length),
+      note: `上記の普通会計ベースとは定義が異なる別集計です（確認済み：${fiscal.spans.hasGeneralAccountBondBalance}。財政の市債ページでご確認いただけます）。`,
     },
     {
       label: financeConfirmationLabel("fund"),
-      metric: simpleCompleteness(financeConfirmed.fund, archiveFiscalYears.length),
+      metric: simpleCompleteness(financeConfirmed.fund, fiscal.length),
       note: "財源調整用・財政調整基金・減債基金・その他特定目的基金のいずれかの残高を確認できた年度数です。",
     },
     {
       label: financeConfirmationLabel("settlement"),
-      metric: simpleCompleteness(financeConfirmed.settlement, archiveFiscalYears.length),
-      note: `予算額（当初・補正後）とは別の、決算が確定した金額（歳出決算ベース）です（確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasGeneralAccountSettlement)}。財政の予算ページでご確認いただけます）。`,
+      metric: simpleCompleteness(financeConfirmed.settlement, fiscal.length),
+      note: `予算額（当初・補正後）とは別の、決算が確定した金額（歳出決算ベース）です（確認済み：${fiscal.spans.hasGeneralAccountSettlement}。財政の予算ページでご確認いただけます）。`,
     },
     {
       label: "財政：一般会計補正後（最終）予算額の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithFinalBudget, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithFinalBudget, fiscal.length),
       note: "当初予算・決算額とは別の集計です（財政の予算ページでご確認いただけます）。",
     },
     {
       label: "財政：特別会計予算額の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithSpecialAccountBudget, archiveFiscalYears.length),
-      note: `一般会計とは別会計の予算額です（確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasSpecialAccountBudget)}）。`,
+      metric: simpleCompleteness(fiscalYearsWithSpecialAccountBudget, fiscal.length),
+      note: `一般会計とは別会計の予算額です（確認済み：${fiscal.spans.hasSpecialAccountBudget}）。`,
     },
     {
       label: "財政：市債残高（企業会計を含む全会計）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithBondBalanceIncludingEnterprise, archiveFiscalYears.length),
-      note: `一般会計・普通会計ベースとは定義が異なる別集計です（水道・下水道等の企業債残高を合算。確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasBondBalanceIncludingEnterprise)}）。`,
+      metric: simpleCompleteness(fiscalYearsWithBondBalanceIncludingEnterprise, fiscal.length),
+      note: `一般会計・普通会計ベースとは定義が異なる別集計です（水道・下水道等の企業債残高を合算。確認済み：${fiscal.spans.hasBondBalanceIncludingEnterprise}）。`,
     },
     {
       label: "財政：市債残高（市民1人当たり）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithBondBalancePerCapita, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithBondBalancePerCapita, fiscal.length),
       note: "財政の市債ページの年度別一覧には既に表示されている項目です。",
     },
     {
       label: "財政：歳入内訳（地方税・地方交付税・国庫支出金・県支出金のいずれか）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithRevenueBreakdown, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithRevenueBreakdown, fiscal.length),
       note: "歳入総額（決算ベース）の内訳項目です。4項目すべてが揃っているとは限りません。",
     },
     {
       label: financeConfirmationLabel("soundness"),
-      metric: simpleCompleteness(financeConfirmed.soundness, archiveFiscalYears.length),
-      note: `財政健全化法の4指標（実質赤字比率・連結実質赤字比率・実質公債費比率・将来負担比率）のいずれかを確認できた年度数です（「赤字なし」等の公表区分を含む。確認済み：${confirmedFiscalYearSpans(archiveFiscalYears, hasSoundnessRatio)}）。経常収支比率・財政力指数は健全化判断比率ではないため、次の行で別に数えています。`,
+      metric: simpleCompleteness(financeConfirmed.soundness, fiscal.length),
+      note: `財政健全化法の4指標（実質赤字比率・連結実質赤字比率・実質公債費比率・将来負担比率）のいずれかを確認できた年度数です（「赤字なし」等の公表区分を含む。確認済み：${fiscal.spans.hasSoundnessRatio}）。経常収支比率・財政力指数は健全化判断比率ではないため、次の行で別に数えています。`,
     },
     {
       label: "財政：財政指標（実質公債費比率・将来負担比率・経常収支比率・財政力指数のいずれか）の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithFinanceRatioField, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithFinanceRatioField, fiscal.length),
       note: "4指標のうち、いずれか1つでも確認できた年度数です。4指標すべてが揃っているとは限りません。",
     },
     {
       label: "財政：人口の年度確認",
-      metric: simpleCompleteness(fiscalYearsWithPopulation, archiveFiscalYears.length),
+      metric: simpleCompleteness(fiscalYearsWithPopulation, fiscal.length),
     },
     {
       label: "歴代市長：任期の日単位での確認",
@@ -1559,6 +1536,10 @@ export function DataStatusPage() {
         <Link to="/political-funds/search" className={`mt-2 inline-flex min-h-11 items-center text-xs font-medium text-primary underline ${linkClass}`}>
           政治資金の明細検索を見る →
         </Link>
+      </SectionCard>
+
+      <SectionCard title="政治資金の人物×政治団体×年分の収録マトリクス" id="political-fund-matrix">
+        <PoliticalFundMatrixPanel matrix={dataStatusHeavy.politicalFundMatrix} />
       </SectionCard>
 
       <SectionCard title="公開資料検索（本文検索）の収録状況" id="document-search-coverage-link">

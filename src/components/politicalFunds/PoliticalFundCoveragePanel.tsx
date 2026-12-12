@@ -167,14 +167,13 @@ export function PoliticalFundCoveragePanel({
 
   return (
     <div className="space-y-3 text-sm">
+      {/* dl の子の div には dt・dd だけを入れる（定義リストの構造。補足も dd として扱う） */}
       <dl className="divide-y divide-outline-variant">
         {rows.map((r) => (
-          <div key={r.label} className="py-1.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-              <dt className="text-on-surface-variant">{r.label}</dt>
-              <dd className="font-semibold text-on-surface">{r.value}</dd>
-            </div>
-            {r.note && <p className="text-xs leading-relaxed text-on-surface-variant">{r.note}</p>}
+          <div key={r.label} className="flex flex-wrap items-baseline justify-between gap-x-2 py-1.5">
+            <dt className="text-on-surface-variant">{r.label}</dt>
+            <dd className="font-semibold text-on-surface">{r.value}</dd>
+            {r.note && <dd className="basis-full text-xs leading-relaxed text-on-surface-variant">{r.note}</dd>}
           </div>
         ))}
       </dl>

@@ -1,0 +1,2062 @@
+{
+ "schemaVersion": 1,
+ "description": "延岡市議会で議決された「指定管理者の指定」の議案を施設ごとに整理したもの。指定管理者の団体名は、会議録の市長の提案理由説明に明記されたものだけを収録（議案書は市のサイトで公開されていない）。指定期間・指定管理料は公開資料で確認できないため未収録。議決日は指定の開始日ではない。",
+ "checkedAt": "2026-12-10",
+ "totals": {
+  "bills": 95,
+  "withDesignee": 32,
+  "facilities": 66,
+  "auditCrossChecked": 8
+ },
+ "facilities": [
+  {
+   "id": "dm-2020-12-gian-83",
+   "facility": "旭児童館",
+   "latestDesignation": "2025-12-gian-106",
+   "designations": [
+    {
+     "billId": "2025-12-gian-106",
+     "billNumber": "議案第106号",
+     "session": "令和7年12月定例会",
+     "facility": "旭児童館",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-83",
+     "billNumber": "議案第83号",
+     "session": "令和2年12月定例会",
+     "facility": "旭児童館",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-86",
+   "facility": "延岡ライトハウス盲人ホーム、延岡ライトハウス点字図書館",
+   "latestDesignation": "2025-12-gian-111",
+   "designations": [
+    {
+     "billId": "2025-12-gian-111",
+     "billNumber": "議案第111号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡ライトハウス盲人ホーム、延岡ライトハウス点字図書館",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-86",
+     "billNumber": "議案第86号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡ライトハウス盲人ホーム、延岡ライトハウス点字図書館",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-69",
+   "facility": "延岡市ＥＴＯランド速日の峰",
+   "latestDesignation": "2025-12-gian-90",
+   "designations": [
+    {
+     "billId": "2025-12-gian-90",
+     "billNumber": "議案第90号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市ＥＴＯランド速日の峰",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-69",
+     "billNumber": "議案第69号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市ＥＴＯランド速日の峰",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2023-03-gian-135",
+   "facility": "延岡市かわまち広場",
+   "latestDesignation": "2023-03-gian-135",
+   "designations": [
+    {
+     "billId": "2023-03-gian-135",
+     "billNumber": "議案第135号",
+     "session": "令和5年3月定例会",
+     "facility": "延岡市かわまち広場",
+     "votingDate": "2023-03-24",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "一般社団法人延岡観光協会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-02-24",
+       "2023-03-24"
+      ],
+      "url": null
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/13307.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-12-gian-92",
+   "facility": "延岡市ホタルの里休暇村ホタルの館川舟の館",
+   "latestDesignation": "2024-12-gian-92",
+   "designations": [
+    {
+     "billId": "2024-12-gian-92",
+     "billNumber": "議案第92号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市ホタルの里休暇村ホタルの館川舟の館",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-97",
+   "facility": "延岡市まちなか子育て交流広場「まちなかキッズホーム」",
+   "latestDesignation": "2022-12-gian-91",
+   "designations": [
+    {
+     "billId": "2022-12-gian-91",
+     "billNumber": "議案第91号",
+     "session": "令和4年12月定例会",
+     "facility": "延岡市まちなか子育て交流広場「まちなかキッズホーム」",
+     "votingDate": "2022-12-16",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12479.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2021-12-gian-97",
+     "billNumber": "議案第97号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市まちなか子育て交流広場「まちなかキッズホーム」",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "社会福祉法人すこやか福祉会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2021-12-17"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R031130A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "延岡市まちなか子育て交流広場「まちなかキッズホーム」",
+     "organization": "社会福祉法人 すこやか福祉会",
+     "result": "概ね適正",
+     "auditDocumentId": "audit-26236",
+     "auditTitle": "令和7年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26236.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2021-12-gian-100",
+   "facility": "延岡市一ケ岡コミュニティセンター",
+   "latestDesignation": "2021-12-gian-100",
+   "designations": [
+    {
+     "billId": "2021-12-gian-100",
+     "billNumber": "議案第100号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市一ケ岡コミュニティセンター",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "延岡市一ケ岡コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2021-12-17"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R031130A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2023-12-gian-86",
+   "facility": "延岡市営住宅、延岡市特定公共賃貸住宅、延岡市ニュータウン北方住宅及び延岡市若者定住促進住宅",
+   "latestDesignation": "2023-12-gian-86",
+   "designations": [
+    {
+     "billId": "2023-12-gian-86",
+     "billNumber": "議案第86号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市営住宅、延岡市特定公共賃貸住宅、延岡市ニュータウン北方住宅及び延岡市若者定住促進住宅",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2022-12-gian-89",
+   "facility": "延岡市駅前複合施設",
+   "latestDesignation": "2022-12-gian-89",
+   "designations": [
+    {
+     "billId": "2022-12-gian-89",
+     "billNumber": "議案第89号",
+     "session": "令和4年12月定例会",
+     "facility": "延岡市駅前複合施設",
+     "votingDate": "2022-12-16",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "カルチュア・コンビニエンス・クラブ株式会社",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2022-12-16"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R041125A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12479.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2019-12-gian-78",
+   "facility": "延岡市岡富コミュニティセンター",
+   "latestDesignation": "2024-12-gian-89",
+   "designations": [
+    {
+     "billId": "2024-12-gian-89",
+     "billNumber": "議案第89号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市岡富コミュニティセンター",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市岡富コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-11-22",
+       "2024-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R061122A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2019-12-gian-78",
+     "billNumber": "議案第78号",
+     "session": "令和元年12月定例会",
+     "facility": "延岡市岡富コミュニティセンター",
+     "votingDate": "2019-12-13",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市岡富コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2019-11-26",
+       "2019-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R011126A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1555.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-80",
+   "facility": "延岡市岡富デイサービスセンター",
+   "latestDesignation": "2025-12-gian-98",
+   "designations": [
+    {
+     "billId": "2025-12-gian-98",
+     "billNumber": "議案第98号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市岡富デイサービスセンター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-80",
+     "billNumber": "議案第80号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市岡富デイサービスセンター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-73",
+   "facility": "延岡市家畜排せつ物処理センター",
+   "latestDesignation": "2025-12-gian-91",
+   "designations": [
+    {
+     "billId": "2025-12-gian-91",
+     "billNumber": "議案第91号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市家畜排せつ物処理センター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-73",
+     "billNumber": "議案第73号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市家畜排せつ物処理センター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-74",
+   "facility": "延岡市共同作業場",
+   "latestDesignation": "2025-12-gian-92",
+   "designations": [
+    {
+     "billId": "2025-12-gian-92",
+     "billNumber": "議案第92号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市共同作業場",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-74",
+     "billNumber": "議案第74号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市共同作業場",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-03-gian-138",
+   "facility": "延岡市恒富地区高齢者コミュニティセンター",
+   "latestDesignation": "2024-03-gian-138",
+   "designations": [
+    {
+     "billId": "2024-03-gian-138",
+     "billNumber": "議案第138号",
+     "session": "令和6年3月定例会",
+     "facility": "延岡市恒富地区高齢者コミュニティセンター",
+     "votingDate": "2024-03-22",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "株式会社ジェイレック",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-02-22",
+       "2024-03-22"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R060222A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/17382.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "延岡市恒富地区高齢者コミュニティセンター",
+     "organization": "株式会社 ジェイレック",
+     "result": "概ね適正",
+     "auditDocumentId": "audit-26236",
+     "auditTitle": "令和7年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26236.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2022-12-gian-87",
+   "facility": "延岡市恒富南コミュニティセンター",
+   "latestDesignation": "2022-12-gian-87",
+   "designations": [
+    {
+     "billId": "2022-12-gian-87",
+     "billNumber": "議案第87号",
+     "session": "令和4年12月定例会",
+     "facility": "延岡市恒富南コミュニティセンター",
+     "votingDate": "2022-12-16",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市恒富南コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2022-11-25"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R041125A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12479.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-72",
+   "facility": "延岡市黒仁田地区営農飲雑用水供給施設",
+   "latestDesignation": "2020-12-gian-72",
+   "designations": [
+    {
+     "billId": "2020-12-gian-72",
+     "billNumber": "議案第72号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市黒仁田地区営農飲雑用水供給施設",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-06-gian-23",
+   "facility": "延岡市子育て支援総合拠点施設",
+   "latestDesignation": "2024-12-gian-96",
+   "designations": [
+    {
+     "billId": "2024-12-gian-96",
+     "billNumber": "議案第96号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市子育て支援総合拠点施設",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "株式会社明日葉",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-11-22",
+       "2024-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R061122A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-06-gian-23",
+     "billNumber": "議案第23号",
+     "session": "令和2年6月定例会",
+     "facility": "延岡市子育て支援総合拠点施設",
+     "votingDate": "2020-06-25",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "社会福祉法人すこやか福祉会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2020-06-09",
+       "2020-06-25"
+      ],
+      "url": null
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1558.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "延岡市子育て支援総合拠点施設「えんキッズ」",
+     "organization": "社会福祉法人すこやか福祉会",
+     "result": "指摘あり",
+     "auditDocumentId": "audit-17260",
+     "auditTitle": "令和5年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/17260.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2020-12-gian-70",
+   "facility": "延岡市祝子川温泉美人の湯",
+   "latestDesignation": "2023-12-gian-83",
+   "designations": [
+    {
+     "billId": "2023-12-gian-83",
+     "billNumber": "議案第83号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市祝子川温泉美人の湯",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "有限会社祝子川温泉美人の湯",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24",
+       "2023-12-15"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-70",
+     "billNumber": "議案第70号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市祝子川温泉美人の湯",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-12-gian-91",
+   "facility": "延岡市祝子川温泉美人の湯、延岡市祝子川森林レクリエーション施設",
+   "latestDesignation": "2024-12-gian-91",
+   "designations": [
+    {
+     "billId": "2024-12-gian-91",
+     "billNumber": "議案第91号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市祝子川温泉美人の湯、延岡市祝子川森林レクリエーション施設",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-71",
+   "facility": "延岡市祝子川森林レクリエーション施設",
+   "latestDesignation": "2023-12-gian-84",
+   "designations": [
+    {
+     "billId": "2023-12-gian-84",
+     "billNumber": "議案第84号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市祝子川森林レクリエーション施設",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "有限会社祝子川温泉美人の湯",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24",
+       "2023-12-15"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2021-12-gian-93",
+     "billNumber": "議案第93号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市祝子川森林レクリエーション施設",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-71",
+     "billNumber": "議案第71号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市祝子川森林レクリエーション施設",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-12-gian-94",
+   "facility": "延岡市職業訓練支援センター",
+   "latestDesignation": "2024-12-gian-94",
+   "designations": [
+    {
+     "billId": "2024-12-gian-94",
+     "billNumber": "議案第94号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市職業訓練支援センター",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "株式会社グッドスタッフ",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-11-22",
+       "2024-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R061122A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-68",
+   "facility": "延岡市森林総合利用促進施設鹿川キャンプ場",
+   "latestDesignation": "2025-12-gian-89",
+   "designations": [
+    {
+     "billId": "2025-12-gian-89",
+     "billNumber": "議案第89号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市森林総合利用促進施設鹿川キャンプ場",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-68",
+     "billNumber": "議案第68号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市森林総合利用促進施設鹿川キャンプ場",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-95",
+   "facility": "延岡市須美江家族旅行村",
+   "latestDesignation": "2021-12-gian-95",
+   "designations": [
+    {
+     "billId": "2021-12-gian-95",
+     "billNumber": "議案第95号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市須美江家族旅行村",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "須美江家族旅行村管理協会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2021-12-17"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R031130A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-12-gian-97",
+   "facility": "延岡市西階公園陸上競技場ほか20施設",
+   "latestDesignation": "2024-12-gian-97",
+   "designations": [
+    {
+     "billId": "2024-12-gian-97",
+     "billNumber": "議案第97号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市西階公園陸上競技場ほか20施設",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-92",
+   "facility": "延岡市川中コミュニティセンター",
+   "latestDesignation": "2021-12-gian-92",
+   "designations": [
+    {
+     "billId": "2021-12-gian-92",
+     "billNumber": "議案第92号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市川中コミュニティセンター",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2022-12-gian-88",
+   "facility": "延岡市中小企業振興センター",
+   "latestDesignation": "2022-12-gian-88",
+   "designations": [
+    {
+     "billId": "2022-12-gian-88",
+     "billNumber": "議案第88号",
+     "session": "令和4年12月定例会",
+     "facility": "延岡市中小企業振興センター",
+     "votingDate": "2022-12-16",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "株式会社延岡商工会館",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2022-11-25",
+       "2022-12-16"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R041125A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12479.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-96",
+   "facility": "延岡市長井健康増進センター",
+   "latestDesignation": "2021-12-gian-96",
+   "designations": [
+    {
+     "billId": "2021-12-gian-96",
+     "billNumber": "議案第96号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市長井健康増進センター",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "本村自治公民館",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2021-12-17"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R031130A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2019-12-gian-79",
+   "facility": "延岡市土々呂コミュニティセンター",
+   "latestDesignation": "2024-12-gian-90",
+   "designations": [
+    {
+     "billId": "2024-12-gian-90",
+     "billNumber": "議案第90号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市土々呂コミュニティセンター",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市土々呂コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-11-22",
+       "2024-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R061122A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2019-12-gian-79",
+     "billNumber": "議案第79号",
+     "session": "令和元年12月定例会",
+     "facility": "延岡市土々呂コミュニティセンター",
+     "votingDate": "2019-12-13",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市土々呂コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2019-11-26",
+       "2019-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R011126A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1555.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-81",
+   "facility": "延岡市島浦デイサービスセンター",
+   "latestDesignation": "2026-03-gian-159",
+   "designations": [
+    {
+     "billId": "2026-03-gian-159",
+     "billNumber": "議案第159号",
+     "session": "令和8年3月定例会",
+     "facility": "延岡市島浦デイサービスセンター",
+     "votingDate": "2026-03-19",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "社会福祉法人千寿会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2026-02-16",
+       "2026-03-19"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R080216A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26395.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-81",
+     "billNumber": "議案第81号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市島浦デイサービスセンター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-67",
+   "facility": "延岡市島野浦島開発総合センター",
+   "latestDesignation": "2025-12-gian-87",
+   "designations": [
+    {
+     "billId": "2025-12-gian-87",
+     "billNumber": "議案第87号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市島野浦島開発総合センター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-67",
+     "billNumber": "議案第67号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市島野浦島開発総合センター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2023-12-gian-85",
+   "facility": "延岡市東海コミュニティセンター",
+   "latestDesignation": "2023-12-gian-85",
+   "designations": [
+    {
+     "billId": "2023-12-gian-85",
+     "billNumber": "議案第85号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市東海コミュニティセンター",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "延岡市東海コミュニティセンター管理運営協議会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24",
+       "2023-12-15"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "延岡市東海コミュニティセンター",
+     "organization": "延岡市東海コミュニティセンター管理運営協議会",
+     "result": "指摘あり",
+     "auditDocumentId": "audit-17260",
+     "auditTitle": "令和5年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/17260.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2020-12-gian-79",
+   "facility": "延岡市東海デイサービスセンター",
+   "latestDesignation": "2025-12-gian-97",
+   "designations": [
+    {
+     "billId": "2025-12-gian-97",
+     "billNumber": "議案第97号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市東海デイサービスセンター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-79",
+     "billNumber": "議案第79号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市東海デイサービスセンター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-12-gian-93",
+   "facility": "延岡市道の駅北方よっちみろ屋、延岡市浜木綿村、延岡市道の駅北川はゆま及びホタルの宿",
+   "latestDesignation": "2024-12-gian-93",
+   "designations": [
+    {
+     "billId": "2024-12-gian-93",
+     "billNumber": "議案第93号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市道の駅北方よっちみろ屋、延岡市浜木綿村、延岡市道の駅北川はゆま及びホタルの宿",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2019-12-gian-80",
+   "facility": "延岡市道の駅北方よっちみろ屋、延岡市浜木綿村、延岡市道の駅北川はゆま及び延岡市ホタルの里休暇村",
+   "latestDesignation": "2019-12-gian-80",
+   "designations": [
+    {
+     "billId": "2019-12-gian-80",
+     "billNumber": "議案第80号",
+     "session": "令和元年12月定例会",
+     "facility": "延岡市道の駅北方よっちみろ屋、延岡市浜木綿村、延岡市道の駅北川はゆま及び延岡市ホタルの里休暇村",
+     "votingDate": "2019-12-13",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1555.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2023-12-gian-81",
+   "facility": "延岡市南方東コミュニティセンター",
+   "latestDesignation": "2023-12-gian-81",
+   "designations": [
+    {
+     "billId": "2023-12-gian-81",
+     "billNumber": "議案第81号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市南方東コミュニティセンター",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市南方東コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24",
+       "2023-12-15"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2024-12-gian-98",
+   "facility": "延岡市浜川公園遊泳場",
+   "latestDesignation": "2024-12-gian-98",
+   "designations": [
+    {
+     "billId": "2024-12-gian-98",
+     "billNumber": "議案第98号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡市浜川公園遊泳場",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "株式会社文化コーポレーション",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-11-22",
+       "2024-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R061122A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "西階公園遊泳場、浜川公園遊泳場",
+     "organization": "株式会社 文化コーポレーション",
+     "result": "適正",
+     "auditDocumentId": "audit-21762",
+     "auditTitle": "令和6年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21762.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2019-06-gian-19",
+   "facility": "延岡市富美山地区コミュニティセンター",
+   "latestDesignation": "2023-12-gian-82",
+   "designations": [
+    {
+     "billId": "2023-12-gian-82",
+     "billNumber": "議案第82号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市富美山地区コミュニティセンター",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市富美山地区コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24",
+       "2023-12-15"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2019-06-gian-19",
+     "billNumber": "議案第19号",
+     "session": "令和元年6月定例会",
+     "facility": "延岡市富美山地区コミュニティセンター",
+     "votingDate": "2019-07-05",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": "延岡市富美山地区コミュニティセンター管理運営委員会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2019-06-17",
+       "2019-07-05"
+      ],
+      "url": null
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1597.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-94",
+   "facility": "延岡市舞野地区多目的研修センター",
+   "latestDesignation": "2021-12-gian-94",
+   "designations": [
+    {
+     "billId": "2021-12-gian-94",
+     "billNumber": "議案第94号",
+     "session": "令和3年12月定例会",
+     "facility": "延岡市舞野地区多目的研修センター",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "舞野地区多目的研修センター運営協議会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2021-12-17"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R031130A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-92",
+   "facility": "延岡市北浦デイサービスセンター",
+   "latestDesignation": "2025-12-gian-101",
+   "designations": [
+    {
+     "billId": "2025-12-gian-101",
+     "billNumber": "議案第101号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市北浦デイサービスセンター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-92",
+     "billNumber": "議案第92号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市北浦デイサービスセンター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2022-12-gian-90",
+   "facility": "延岡市北川老人福祉館",
+   "latestDesignation": "2022-12-gian-90",
+   "designations": [
+    {
+     "billId": "2022-12-gian-90",
+     "billNumber": "議案第90号",
+     "session": "令和4年12月定例会",
+     "facility": "延岡市北川老人福祉館",
+     "votingDate": "2022-12-16",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "社会福祉法人延岡市社会福祉協議会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2022-11-25",
+       "2022-12-16"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R041125A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/12479.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "延岡市北川老人福祉館",
+     "organization": "社会福祉法人 延岡市社会福祉協議会",
+     "result": "概ね適正",
+     "auditDocumentId": "audit-26236",
+     "auditTitle": "令和7年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/26236.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2020-12-gian-91",
+   "facility": "延岡市北方デイサービスセンター",
+   "latestDesignation": "2025-12-gian-100",
+   "designations": [
+    {
+     "billId": "2025-12-gian-100",
+     "billNumber": "議案第100号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市北方デイサービスセンター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-91",
+     "billNumber": "議案第91号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市北方デイサービスセンター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-90",
+   "facility": "延岡市北方健康福祉センター",
+   "latestDesignation": "2025-12-gian-99",
+   "designations": [
+    {
+     "billId": "2025-12-gian-99",
+     "billNumber": "議案第99号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市北方健康福祉センター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-90",
+     "billNumber": "議案第90号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市北方健康福祉センター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-89",
+   "facility": "延岡市北方南部地区体育館",
+   "latestDesignation": "2025-12-gian-113",
+   "designations": [
+    {
+     "billId": "2025-12-gian-113",
+     "billNumber": "議案第113号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市北方南部地区体育館",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-89",
+     "billNumber": "議案第89号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市北方南部地区体育館",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-66",
+   "facility": "延岡市民協働まちづくりセンター",
+   "latestDesignation": "2025-12-gian-88",
+   "designations": [
+    {
+     "billId": "2025-12-gian-88",
+     "billNumber": "議案第88号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市民協働まちづくりセンター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-66",
+     "billNumber": "議案第66号",
+     "session": "令和2年12月定例会",
+     "facility": "延岡市民協働まちづくりセンター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "総務政策委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2023-12-gian-87",
+   "facility": "延岡市夜間急病センター",
+   "latestDesignation": "2023-12-gian-87",
+   "designations": [
+    {
+     "billId": "2023-12-gian-87",
+     "billNumber": "議案第87号",
+     "session": "令和5年12月定例会",
+     "facility": "延岡市夜間急病センター",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "一般社団法人延岡市医師会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-103",
+   "facility": "延岡市立長井保育所",
+   "latestDesignation": "2025-12-gian-103",
+   "designations": [
+    {
+     "billId": "2025-12-gian-103",
+     "billNumber": "議案第103号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市立長井保育所",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "社会福祉法人鏡山会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2025-11-21"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R071121A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-112",
+   "facility": "延岡市立島浦診療所",
+   "latestDesignation": "2025-12-gian-112",
+   "designations": [
+    {
+     "billId": "2025-12-gian-112",
+     "billNumber": "議案第112号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市立島浦診療所",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-104",
+   "facility": "延岡市立島浦保育所",
+   "latestDesignation": "2025-12-gian-104",
+   "designations": [
+    {
+     "billId": "2025-12-gian-104",
+     "billNumber": "議案第104号",
+     "session": "令和7年12月定例会",
+     "facility": "延岡市立島浦保育所",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2022-03-gian-134",
+   "facility": "延岡城・内藤記念博物館",
+   "latestDesignation": "2024-12-gian-95",
+   "designations": [
+    {
+     "billId": "2024-12-gian-95",
+     "billNumber": "議案第95号",
+     "session": "令和6年12月定例会",
+     "facility": "延岡城・内藤記念博物館",
+     "votingDate": "2024-12-13",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": "のべおか歴史文化推進事業体",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2024-11-22",
+       "2024-12-13"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R061122A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/20692.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2022-03-gian-134",
+     "billNumber": "議案第134号",
+     "session": "令和4年3月定例会",
+     "facility": "延岡城・内藤記念博物館",
+     "votingDate": "2022-03-25",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "グッドスタッフ・Ｋ・Ｐクリエイションズ共同事業体",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2022-03-01",
+       "2022-03-25"
+      ],
+      "url": null
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/8530.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "延岡城・内藤記念博物館",
+     "organization": "グッドスタッフ・K・Pクリエイションズ共同事業体",
+     "result": "指摘あり",
+     "auditDocumentId": "audit-21762",
+     "auditTitle": "令和6年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21762.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2025-12-gian-109",
+   "facility": "岡富小児童クラブ",
+   "latestDesignation": "2025-12-gian-109",
+   "designations": [
+    {
+     "billId": "2025-12-gian-109",
+     "billNumber": "議案第109号",
+     "session": "令和7年12月定例会",
+     "facility": "岡富小児童クラブ",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-76",
+   "facility": "下鹿川林業者健康増進用建物",
+   "latestDesignation": "2025-12-gian-95",
+   "designations": [
+    {
+     "billId": "2025-12-gian-95",
+     "billNumber": "議案第95号",
+     "session": "令和7年12月定例会",
+     "facility": "下鹿川林業者健康増進用建物",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-76",
+     "billNumber": "議案第76号",
+     "session": "令和2年12月定例会",
+     "facility": "下鹿川林業者健康増進用建物",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-110",
+   "facility": "恒富小児童クラブ",
+   "latestDesignation": "2025-12-gian-110",
+   "designations": [
+    {
+     "billId": "2025-12-gian-110",
+     "billNumber": "議案第110号",
+     "session": "令和7年12月定例会",
+     "facility": "恒富小児童クラブ",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-77",
+   "facility": "高齢者活動促進施設",
+   "latestDesignation": "2020-12-gian-77",
+   "designations": [
+    {
+     "billId": "2020-12-gian-77",
+     "billNumber": "議案第77号",
+     "session": "令和2年12月定例会",
+     "facility": "高齢者活動促進施設",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2023-12-gian-88",
+   "facility": "西階公園多目的屋内アリーナ",
+   "latestDesignation": "2023-12-gian-88",
+   "designations": [
+    {
+     "billId": "2023-12-gian-88",
+     "billNumber": "議案第88号",
+     "session": "令和5年12月定例会",
+     "facility": "西階公園多目的屋内アリーナ",
+     "votingDate": "2023-12-15",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "ＪＢグループ延岡",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2023-11-24"
+      ],
+      "url": "https://www.kensakusystem.jp/nobeoka/cgi-bin3/ResultFrame.exe?Code=48o046ot0cia1xvtw7&fileName=R051124A&startPos=0"
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/16472.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-98",
+   "facility": "西階公園野球場外18施設",
+   "latestDesignation": "2021-12-gian-98",
+   "designations": [
+    {
+     "billId": "2021-12-gian-98",
+     "billNumber": "議案第98号",
+     "session": "令和3年12月定例会",
+     "facility": "西階公園野球場外18施設",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2021-12-gian-99",
+   "facility": "西階公園遊泳場、浜川公園遊泳場",
+   "latestDesignation": "2021-12-gian-99",
+   "designations": [
+    {
+     "billId": "2021-12-gian-99",
+     "billNumber": "議案第99号",
+     "session": "令和3年12月定例会",
+     "facility": "西階公園遊泳場、浜川公園遊泳場",
+     "votingDate": "2021-12-17",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/7290.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": [
+    {
+     "facility": "西階公園遊泳場、浜川公園遊泳場",
+     "organization": "株式会社 文化コーポレーション",
+     "result": "適正",
+     "auditDocumentId": "audit-21762",
+     "auditTitle": "令和6年度　財政援助団体等監査報告書",
+     "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/21762.pdf"
+    }
+   ]
+  },
+  {
+   "id": "dm-2020-12-gian-84",
+   "facility": "長井保育所",
+   "latestDesignation": "2020-12-gian-84",
+   "designations": [
+    {
+     "billId": "2020-12-gian-84",
+     "billNumber": "議案第84号",
+     "session": "令和2年12月定例会",
+     "facility": "長井保育所",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": "社会福祉法人鏡山会",
+     "designeeSource": {
+      "kind": "会議録（市長の提案理由説明）",
+      "meetingDates": [
+       "2020-11-30",
+       "2020-12-18"
+      ],
+      "url": null
+     },
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-88",
+   "facility": "田園都市中核施設延岡総合文化センター、延岡市公会堂「野口記念館」",
+   "latestDesignation": "2020-12-gian-88",
+   "designations": [
+    {
+     "billId": "2020-12-gian-88",
+     "billNumber": "議案第88号",
+     "session": "令和2年12月定例会",
+     "facility": "田園都市中核施設延岡総合文化センター、延岡市公会堂「野口記念館」",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-93",
+   "facility": "田園都市中核施設延岡総合文化センター、野口遵記念館",
+   "latestDesignation": "2025-12-gian-93",
+   "designations": [
+    {
+     "billId": "2025-12-gian-93",
+     "billNumber": "議案第93号",
+     "session": "令和7年12月定例会",
+     "facility": "田園都市中核施設延岡総合文化センター、野口遵記念館",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-85",
+   "facility": "島浦保育所",
+   "latestDesignation": "2020-12-gian-85",
+   "designations": [
+    {
+     "billId": "2020-12-gian-85",
+     "billNumber": "議案第85号",
+     "session": "令和2年12月定例会",
+     "facility": "島浦保育所",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-107",
+   "facility": "東海小児童クラブ",
+   "latestDesignation": "2025-12-gian-107",
+   "designations": [
+    {
+     "billId": "2025-12-gian-107",
+     "billNumber": "議案第107号",
+     "session": "令和7年12月定例会",
+     "facility": "東海小児童クラブ",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2025-12-gian-108",
+   "facility": "東小児童クラブ",
+   "latestDesignation": "2025-12-gian-108",
+   "designations": [
+    {
+     "billId": "2025-12-gian-108",
+     "billNumber": "議案第108号",
+     "session": "令和7年12月定例会",
+     "facility": "東小児童クラブ",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-75",
+   "facility": "農林産物集出荷貯蔵施設",
+   "latestDesignation": "2025-12-gian-94",
+   "designations": [
+    {
+     "billId": "2025-12-gian-94",
+     "billNumber": "議案第94号",
+     "session": "令和7年12月定例会",
+     "facility": "農林産物集出荷貯蔵施設",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-75",
+     "billNumber": "議案第75号",
+     "session": "令和2年12月定例会",
+     "facility": "農林産物集出荷貯蔵施設",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "産業建設委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-78",
+   "facility": "北老人福祉センター、南老人福祉センター",
+   "latestDesignation": "2025-12-gian-96",
+   "designations": [
+    {
+     "billId": "2025-12-gian-96",
+     "billNumber": "議案第96号",
+     "session": "令和7年12月定例会",
+     "facility": "北老人福祉センター、南老人福祉センター",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-78",
+     "billNumber": "議案第78号",
+     "session": "令和2年12月定例会",
+     "facility": "北老人福祉センター、南老人福祉センター",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-87",
+   "facility": "余熱利用健康施設ヘルストピア延岡",
+   "latestDesignation": "2025-12-gian-102",
+   "designations": [
+    {
+     "billId": "2025-12-gian-102",
+     "billNumber": "議案第102号",
+     "session": "令和7年12月定例会",
+     "facility": "余熱利用健康施設ヘルストピア延岡",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-87",
+     "billNumber": "議案第87号",
+     "session": "令和2年12月定例会",
+     "facility": "余熱利用健康施設ヘルストピア延岡",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  },
+  {
+   "id": "dm-2020-12-gian-82",
+   "facility": "緑ケ丘児童館",
+   "latestDesignation": "2025-12-gian-105",
+   "designations": [
+    {
+     "billId": "2025-12-gian-105",
+     "billNumber": "議案第105号",
+     "session": "令和7年12月定例会",
+     "facility": "緑ケ丘児童館",
+     "votingDate": "2025-12-12",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25189.pdf",
+     "designationPeriod": null
+    },
+    {
+     "billId": "2020-12-gian-82",
+     "billNumber": "議案第82号",
+     "session": "令和2年12月定例会",
+     "facility": "緑ケ丘児童館",
+     "votingDate": "2020-12-18",
+     "result": "原案可決",
+     "committee": "厚生教育委員会",
+     "designee": null,
+     "designeeSource": null,
+     "resultDocumentUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/1561.pdf",
+     "designationPeriod": null
+    }
+   ],
+   "auditMentions": []
+  }
+ ]
+}

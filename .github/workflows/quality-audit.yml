@@ -1,0 +1,96 @@
+name: Quality audit (UI / accessibility / Lighthouse)
+
+# 2026-12-10：UI・UX監査（テンプレートごと・8画面幅・axe-core）と Lighthouse のラボ測定を、
+# 手元のPCのメモリを使わずに GitHub Actions で実行する（手動起動のみ）。
+# 結果は成果物（artifact）として保存し、手元で reports/ に取り込んで進捗ダッシュボードの根拠にする。
+#
+# 安全上の方針：
+# - 起動は workflow_dispatch のみ。pull_request_target は使わない。
+# - 権限は読み取りのみ。Secrets は使わない。push・PR操作・デプロイはしない。
+# - 検査対象は公開済みのページ（本番またはプレビューのURL）だけ。
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "検査するサイトのURL（本番またはCloudflareのプレビュー）"
+        required: true
+        default: "https://nobeoka-shisei-portal.pages.dev"
+        type: string
+      label:
+        description: "結果のラベル（before / after など）"
+        required: true
+        default: "before"
+        type: string
+      lighthouse:
+        description: "Lighthouse も測定する"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          # sitemap の lastmod を git の履歴から求めるため
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Chromium and axe-core (not saved to package.json)
+        run: |
+          npx -y playwright@1.62.1 install --with-deps chromium
+          npm i --no-save axe-core@4
+
+      - name: Build and static audit of all prerendered pages
+        env:
+          LABEL: ${{ inputs.label }}
+        run: |
+          npm run build
+          node scripts/audit-ui-static.mjs --label="$LABEL"
+
+      - name: UI and accessibility audit (templates x 8 widths)
+        env:
+          BASE: ${{ inputs.base }}
+          LABEL: ${{ inputs.label }}
+        run: node scripts/audit-ui-templates.mjs --base="$BASE" --label="$LABEL" --browser=chromium --shots=reports/ui-audit/shots-"$LABEL"
+
+      - name: Lighthouse (lab, mobile)
+        if: ${{ inputs.lighthouse }}
+        env:
+          BASE: ${{ inputs.base }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          CHROME_PATH="$(node -e "console.log(require('playwright-core').chromium.executablePath())")"
+          export CHROME_PATH
+          node scripts/measure-lighthouse.mjs --base="$BASE" --label="$LABEL"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: quality-audit-${{ inputs.label }}
+          path: |
+            reports/ui-audit/
+            reports/performance/lighthouse-*.json
+          retention-days: 30

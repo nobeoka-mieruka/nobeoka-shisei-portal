@@ -1,0 +1,6378 @@
+{
+ "schemaVersion": 1,
+ "description": "延岡市「令和8年度予算編成概要」（令和8年2月9日）の「負担金、補助金、交付金明細」を、PDFに書かれた事項名と金額（当初予算、単位：千円）のとおりに整理したもの。会計ごとの合計と明細の合計が一致することを機械的に確認した。交付先・交付額の実績ではない（予算額）。",
+ "fiscalYear": 2026,
+ "budgetType": "当初予算",
+ "unit": "千円",
+ "source": {
+  "title": "令和8年度予算編成概要（9. 負担金、補助金、交付金明細）",
+  "pdfUrl": "https://www.city.nobeoka.miyazaki.jp/uploaded/attachment/25836.pdf",
+  "pages": "103〜109ページ",
+  "publishedDate": "2026-02-09"
+ },
+ "checkedAt": "2026-12-10",
+ "accountTotals": [
+  {
+   "account": "一般会計",
+   "amountThousandYen": 7459290,
+   "itemsSumMatches": true
+  },
+  {
+   "account": "特別会計（国民健康保険）",
+   "amountThousandYen": 49455,
+   "itemsSumMatches": true
+  },
+  {
+   "account": "特別会計（介護保険）",
+   "amountThousandYen": 240373,
+   "itemsSumMatches": true
+  },
+  {
+   "account": "特別会計（後期高齢者医療）",
+   "amountThousandYen": 2193124,
+   "itemsSumMatches": true
+  }
+ ],
+ "items": [
+  {
+   "id": "sub-2026-001",
+   "account": "一般会計",
+   "kan": "議会費",
+   "moku": "議会費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 383,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-002",
+   "account": "一般会計",
+   "kan": "議会費",
+   "moku": "議会費",
+   "name": "全国市議会議長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 588,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-003",
+   "account": "一般会計",
+   "kan": "議会費",
+   "moku": "議会費",
+   "name": "九州市議会議長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 59,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-004",
+   "account": "一般会計",
+   "kan": "議会費",
+   "moku": "議会費",
+   "name": "県市議会議長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 308,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-005",
+   "account": "一般会計",
+   "kan": "議会費",
+   "moku": "議会費",
+   "name": "九州中央自動車道建設促進沿線議会期成会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 318,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-006",
+   "account": "一般会計",
+   "kan": "議会費",
+   "moku": "議会費",
+   "name": "全国高速自動車道市議会協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-007",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 490,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-008",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "研修機関等負担金",
+   "kind": "負担金",
+   "amountThousandYen": 65,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-009",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "地方財務協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 40,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-010",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "全国市長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 573,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-011",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "九州市長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 125,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-012",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "県市長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1260,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-013",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "教育再生首長会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-014",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "平和首長会議メンバーシップ負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-015",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "職員研修負担金",
+   "kind": "負担金",
+   "amountThousandYen": 6385,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-016",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "延岡市姉妹都市親善協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-017",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "県人権擁護委員連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 322,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-018",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "県人権啓発推進事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 185,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-019",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "職員厚生事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5500,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-020",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "姉妹都市・兄弟都市訪問補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1362,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-021",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "教育資金緊急融資利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 10576,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-022",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "戦没者合同慰霊祭交付金",
+   "kind": "交付金",
+   "amountThousandYen": 500,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-023",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "広報費",
+   "name": "日本広報協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 42,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-024",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "広報費",
+   "name": "広報みやざき配布交付金",
+   "kind": "交付金",
+   "amountThousandYen": 1466,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-025",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "会計管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 12,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-026",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "財産管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 131,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-027",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "財産管理費",
+   "name": "下水道事業受益者負担金",
+   "kind": "負担金",
+   "amountThousandYen": 83,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-028",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "財産管理費",
+   "name": "延岡電信電話ユーザー協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-029",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "財産管理費",
+   "name": "延岡地区安全運転管理者等協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 141,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-030",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "財産管理費",
+   "name": "土地改良区賦課金負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-031",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 11,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-032",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "延岡地区暴力団等追放事業所等協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 8,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-033",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "みやざき被害者支援センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 219,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-034",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "県暴力追放センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 259,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-035",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "県防犯協会連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 88,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-036",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "防犯灯設置及び維持管理補助金",
+   "kind": "補助金",
+   "amountThousandYen": 13920,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-037",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "延岡地区防犯協会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3350,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-038",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "市交通指導員会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-039",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "タクシー利用支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1850,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-040",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "市民生活対策費",
+   "name": "市交通安全対策本部交付金",
+   "kind": "交付金",
+   "amountThousandYen": 753,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-041",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "公平委員会費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-042",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "公平委員会費",
+   "name": "全国公平委員会連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 38,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-043",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "公平委員会費",
+   "name": "県公平委員会連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-044",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 32,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-045",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "防災行政無線電波利用負担金",
+   "kind": "負担金",
+   "amountThousandYen": 517,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-046",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "県市町村防災行政無線運営協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 575,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-047",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "県水難救済会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-048",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "県防災ヘリ負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5207,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-049",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "自衛隊協力会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-050",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "協働・共汗津波避難路整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3900,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-051",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "防災士養成助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 296,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-052",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "地域主体の災害対応力強化補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2500,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-053",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "災害対策費",
+   "name": "延岡市災害ボランティアセンター活動始動円滑化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-054",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 162,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-055",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "地域活性化センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 140,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-056",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "（株）旭リサーチセンター会員負担金",
+   "kind": "負担金",
+   "amountThousandYen": 132,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-057",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "（公財）九州経済調査協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 120,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-058",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "番号創国推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-059",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "九央道沿線地域活性化事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-060",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "ユネスコエコパーク推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1000,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-061",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "ふるさと回帰支援センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 50,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-062",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "県鉄道整備促進期成同盟会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 26,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-063",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "宮崎空港振興協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 673,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-064",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "県電源地域連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 11,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-065",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "ダム・発電関係市町村全国協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 8,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-066",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "全国離島振興協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 64,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-067",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "日本離島センター評議員会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 12,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-068",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "全国山村振興連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 40,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-069",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "全国過疎地域連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 161,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-070",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "大分宮崎県境地域開発促進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 200,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-071",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "東九州軸推進機構負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-072",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "県北地方拠点都市地域整備推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 57,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-073",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "九州中央地域連携推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-074",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "電子入札システム負担金",
+   "kind": "負担金",
+   "amountThousandYen": 9044,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-075",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "県北部広域行政事務組合負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1113,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-076",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "バス利用促進事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1800,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-077",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "区長連絡協議会運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2680,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-078",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "離島航路補助金",
+   "kind": "補助金",
+   "amountThousandYen": 42980,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-079",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "移住支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6200,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-080",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "ひなた暮らし実現応援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 28700,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-081",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "地方就職学生支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1700,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-082",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "若者ＵＩＪターン促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3000,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-083",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "離島・過疎地域等高校生修学支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4367,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-084",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "婚活支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-085",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "結婚相談所入会登録補助金",
+   "kind": "補助金",
+   "amountThousandYen": 75,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-086",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "移住子育て賃貸住宅家賃補助金",
+   "kind": "補助金",
+   "amountThousandYen": 645,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-087",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "お試し滞在支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 450,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-088",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "延岡こども未来創造機構運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 20199,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-089",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "「島業」創出支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 256,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-090",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "ワーカーズコレクティブ支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-091",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "特定地域づくり事業協同組合運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6551,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-092",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "海上タクシー事業者支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 82,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-093",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "地方バス路線維持補助金",
+   "kind": "補助金",
+   "amountThousandYen": 84567,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-094",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "まちなか循環バス運行補助金",
+   "kind": "補助金",
+   "amountThousandYen": 20933,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-095",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "地域住民連携型有償運送補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9200,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-096",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "南延岡駅バリアフリー化整備促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-097",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "持続可能な地域公共交通支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1330,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-098",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "市民まちづくり活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 12162,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-099",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "元気のいい三北地域づくり支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6900,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-100",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "定住自立圏民間等広域連携支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1200,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-101",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "企画費",
+   "name": "市政連絡交付金",
+   "kind": "交付金",
+   "amountThousandYen": 56550,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-102",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "大学推進費",
+   "name": "大学おうえん協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1000,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-103",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "大学推進費",
+   "name": "学術学会誘致推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-104",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "大学推進費",
+   "name": "大学入学支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9000,
+   "pdfPage": 103
+  },
+  {
+   "id": "sub-2026-105",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-106",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "ケーブル添架電柱移設工事負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-107",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "地方公共団体情報システム機構負担金",
+   "kind": "負担金",
+   "amountThousandYen": 180,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-108",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "九州自治体情報システム協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-109",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "県市町村ＩＴ推進連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4472,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-110",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "自治体情報セキュリティクラウド負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2342,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-111",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "外部人材受入負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5900,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-112",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "ガバメントクラウド接続回線負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5412,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-113",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "情報通信基盤管理事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 13200,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-114",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "電算管理費",
+   "name": "特定個人情報等関連事務交付金",
+   "kind": "交付金",
+   "amountThousandYen": 3965,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-115",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国スポ・障スポ推進費",
+   "name": "国民スポーツ大会実行委員会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 312596,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-116",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国スポ・障スポ推進費",
+   "name": "宿泊受入力強化支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 20000,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-117",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国スポ・障スポ推進費",
+   "name": "救助員養成支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-118",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国スポ・障スポ推進費",
+   "name": "のべおかスポーツ応援協議会支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1000,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-119",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "ﾊﾛｰﾜｰﾙﾄﾞ",
+   "name": "日台共栄首長連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-120",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "ﾊﾛｰﾜｰﾙﾄﾞ",
+   "name": "外国青年招致事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 769,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-121",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国際交流費",
+   "name": "磯貝杯大会参加負担金",
+   "kind": "負担金",
+   "amountThousandYen": 8,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-122",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国際交流費",
+   "name": "国際交流推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-123",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "国際交流費",
+   "name": "延岡西日本マラソン大会優勝者海外陸上競技大会出場事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-124",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "税務総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 406,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-125",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "税務総務費",
+   "name": "延岡地区市町村税協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 186,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-126",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "税務総務費",
+   "name": "資産評価システム研究センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 90,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-127",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "税務総務費",
+   "name": "県租税教育推進中央協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 40,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-128",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "税務総務費",
+   "name": "地方税共同機構負担金",
+   "kind": "負担金",
+   "amountThousandYen": 11916,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-129",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "税務総務費",
+   "name": "地方税共通納税システム共同収納手数料負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2101,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-130",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "戸籍住民",
+   "name": "県戸籍住民基本台帳事務協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-131",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "基本台帳費",
+   "name": "コンビニ交付運営負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2728,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-132",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "選挙管理",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 88,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-133",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "選挙管理",
+   "name": "全国市区選管連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 39,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-134",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "委員会費",
+   "name": "九州都市選管連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 7,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-135",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "委員会費",
+   "name": "県市町村選管連合会東臼杵支会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 19,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-136",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "監査委員費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 52,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-137",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "監査委員費",
+   "name": "全国都市監査委員会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 42,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-138",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "監査委員費",
+   "name": "九州各市監査委員会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 21,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-139",
+   "account": "一般会計",
+   "kan": "総務費",
+   "moku": "監査委員費",
+   "name": "西日本都市監査事務研修会都市負担金",
+   "kind": "負担金",
+   "amountThousandYen": 3,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-140",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "県社会福祉協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 154,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-141",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "市社会福祉協議会運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 96123,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-142",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "市社会福祉センター運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 11428,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-143",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "金婚者を寿ぐ会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1450,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-144",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "社会福祉事業基金運用益事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3000,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-145",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "被災住宅等復旧支援利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 172,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-146",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "民生委員活動交付金",
+   "kind": "交付金",
+   "amountThousandYen": 39379,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-147",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "社会福祉総務費",
+   "name": "民生委員協議会交付金",
+   "kind": "交付金",
+   "amountThousandYen": 6666,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-148",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 24,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-149",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "延岡地域精神保健福祉協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-150",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "全国手話言語市区長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-151",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "宮崎市総合発達支援センター運営費負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4441,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-152",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "市区町村長ネットワーク負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-153",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "障がい者雇用奨励補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3300,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-154",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "介護職員初任者研修補助金",
+   "kind": "補助金",
+   "amountThousandYen": 100,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-155",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "相談支援専門員研修補助金",
+   "kind": "補助金",
+   "amountThousandYen": 390,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-156",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "専門職研修補助金",
+   "kind": "補助金",
+   "amountThousandYen": 425,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-157",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "医療的ケア児等短期入所拡大促進補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1784,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-158",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者福祉費",
+   "name": "医療的ケア児緊急支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 149,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-159",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "障がい者",
+   "name": "地域活動支援センターⅢ型事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9936,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-160",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "自立支援費",
+   "name": "自動車運転免許取得助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 100,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-161",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "自立支援費",
+   "name": "自動車改造助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 800,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-162",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "高齢者福祉費",
+   "name": "高齢者クラブ運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 7252,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-163",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "高齢者福祉費",
+   "name": "介護人材確保支援強化補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4700,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-164",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "高齢者福祉費",
+   "name": "三北地区訪問介護サービス提供体制確保支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4008,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-165",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "地域福祉費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-166",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "地域福祉費",
+   "name": "シニアボランティアポイント転換交付金",
+   "kind": "交付金",
+   "amountThousandYen": 83,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-167",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "国民年金",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-168",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "介護保険特別",
+   "name": "介護保険特別対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 501,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-169",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "後期高齢者",
+   "name": "後期高齢者医療広域連合共通経費負担金",
+   "kind": "負担金",
+   "amountThousandYen": 104721,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-170",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "医療費",
+   "name": "後期高齢者医療広域連合療養給付費負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1557562,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-171",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "こども保育",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-172",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "こども保育",
+   "name": "民間児童館運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 40115,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-173",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "総務費",
+   "name": "就業支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4500,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-174",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "総務費",
+   "name": "保育所等における性被害防止対策補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1275,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-175",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "総務費",
+   "name": "就学前教育・保育施設防犯対策強化整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 618,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-176",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "おやこ福祉",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 6,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-177",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 80,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-178",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "日本スポーツ振興センター共済掛金負担金",
+   "kind": "負担金",
+   "amountThousandYen": 64,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-179",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "県保育連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 60,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-180",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "県社会福祉協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 6,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-181",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "保育所等業務効率化推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 862,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-182",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "乳幼児すこやか健康管理事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 560,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-183",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "認可外保育施設衛生・安全対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 354,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-184",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "わいわいワンパーク運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 270,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-185",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "家庭支援推進保育事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3859,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-186",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "家庭支援推進保育研修事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 156,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-187",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "保育所費",
+   "name": "障がい児保育事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4702,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-188",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "実費徴収補足給付事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 261,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-189",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "延長保育事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 11101,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-190",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "一時預かり事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 77971,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-191",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "病児保育利用促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3052,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-192",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "病児保育施設整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 68836,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-193",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "保育士等養成校支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1440,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-194",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "保育補助者雇上強化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 14400,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-195",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "子育て支援費",
+   "name": "地域で見守るこどもの居場所づくり事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5698,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-196",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "おやこ福祉",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 25,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-197",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "支援費",
+   "name": "地域こどもの生活支援強化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6465,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-198",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "母子福祉費",
+   "name": "ひとり親家庭自立支援給付金事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 24220,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-199",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "生活保護総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 80,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-200",
+   "account": "一般会計",
+   "kan": "民生費",
+   "moku": "生活保護総務費",
+   "name": "医療扶助オンライン資格確認運営負担金",
+   "kind": "負担金",
+   "amountThousandYen": 273,
+   "pdfPage": 104
+  },
+  {
+   "id": "sub-2026-201",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健衛生総務費",
+   "name": "県医師確保対策推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 300,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-202",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健衛生総務費",
+   "name": "全国自治体病院協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-203",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健衛生総務費",
+   "name": "県ドクターヘリ負担金",
+   "kind": "負担金",
+   "amountThousandYen": 612,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-204",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健衛生総務費",
+   "name": "公衆浴場経営安定化補助金",
+   "kind": "補助金",
+   "amountThousandYen": 130,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-205",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健衛生総務費",
+   "name": "食品衛生協会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 150,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-206",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健衛生総務費",
+   "name": "延岡看護専門学校運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2500,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-207",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健予防費",
+   "name": "地域医療体制整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 49735,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-208",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健予防費",
+   "name": "地域医療市民団体活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1300,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-209",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健予防費",
+   "name": "就業支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 8040,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-210",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健予防費",
+   "name": "夜間急病センター診療交付金",
+   "kind": "交付金",
+   "amountThousandYen": 185318,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-211",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "保健予防費",
+   "name": "島浦診療所診療交付金",
+   "kind": "交付金",
+   "amountThousandYen": 26989,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-212",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "おやこ保健",
+   "name": "一般不妊治療費助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5304,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-213",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "予防費",
+   "name": "妊娠・出産包括支援緊急整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-214",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "予防費",
+   "name": "妊婦のための支援給付金",
+   "kind": "その他",
+   "amountThousandYen": 75950,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-215",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "健康推進費",
+   "name": "骨髄移植ドナー支援事業奨励補助金",
+   "kind": "補助金",
+   "amountThousandYen": 420,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-216",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "健康推進費",
+   "name": "健康長寿推進市民会議活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9000,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-217",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "健康推進費",
+   "name": "健康長寿ポイント特典制度補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1116,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-218",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "健康推進費",
+   "name": "健康長寿のまちづくり支援団体運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1350,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-219",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "健康推進費",
+   "name": "のべおか健康マイレージ運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 16842,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-220",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "環境衛生費",
+   "name": "ゼロカーボンシティ推進モデル事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 899475,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-221",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "公害対策費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-222",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "公害対策費",
+   "name": "県浄化槽普及促進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 37,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-223",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "公害対策費",
+   "name": "北川ダム湖環境整備推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 150,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-224",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "公害対策費",
+   "name": "浄化槽設置整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6520,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-225",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "公害対策費",
+   "name": "川を美しくする運動実行委員会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 185,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-226",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "公害対策費",
+   "name": "延岡アースデイ実行委員会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 100,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-227",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 23,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-228",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃総務費",
+   "name": "宮崎労働基準協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 16,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-229",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃総務費",
+   "name": "延岡地区安全運転管理者等協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 16,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-230",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃総務費",
+   "name": "資源再利用奨励補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1290,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-231",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃総務費",
+   "name": "クリーンリサイクルタウン事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 23884,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-232",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃工場管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 656,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-233",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃工場管理費",
+   "name": "汚染負荷量賦課金負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1875,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-234",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "清掃工場管理費",
+   "name": "火力原子力発電技術協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 33,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-235",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "衛生センター",
+   "name": "衛生センター維持管理負担金",
+   "kind": "負担金",
+   "amountThousandYen": 21297,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-236",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "管理費",
+   "name": "し尿２次処理及び汚泥処理負担金",
+   "kind": "負担金",
+   "amountThousandYen": 32548,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-237",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "ごみ処理施設整備費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 17,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-238",
+   "account": "一般会計",
+   "kan": "衛生費",
+   "moku": "上水道施設費",
+   "name": "水道事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9901,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-239",
+   "account": "一般会計",
+   "kan": "労働費",
+   "moku": "高年齢者労働",
+   "name": "シルバー人材センター運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 11500,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-240",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業委員会費",
+   "name": "県農業会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 352,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-241",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "宮崎ブラジル親善協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 17,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-242",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "門川高校農林業地域担い手育成協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 19,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-243",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "県バイオテクノロジー種苗増殖センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 92,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-244",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "みやざきブランド推進東臼杵地域本部負担金",
+   "kind": "負担金",
+   "amountThousandYen": 13,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-245",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "経営体強化機械導入助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9100,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-246",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "新規就農者研修助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 360,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-247",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "新規就農者確保・育成支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 8360,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-248",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "地域農業担い手支援農業機械購入助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1200,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-249",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "経営所得安定対策等推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 14213,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-250",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "特産野菜等生産推進強化対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 150,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-251",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "生き生きふるさと推進補助金",
+   "kind": "補助金",
+   "amountThousandYen": 100,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-252",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "産地生産基盤パワーアップ事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 11421,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-253",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "鳥獣被害防止総合対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 56930,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-254",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "農業用廃プラスチック適正処理対策推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 25,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-255",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "鳥獣被害防止緊急捕獲活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 55180,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-256",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "農福連携推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 738,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-257",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "水稲乾燥調製施設機能強化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 104953,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-258",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "新規就農者育成総合対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 21000,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-259",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "水稲共同利用施設機能強化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 8500,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-260",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "食育・地産地消推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 350,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-261",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "地産地消料理教室運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 100,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-262",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "農地中間管理事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 8120,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-263",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "園芸用ハウス整備加速化支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4500,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-264",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "みどりの食料システム戦略推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 850,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-265",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "貨客混載型新交通ネットワーク運営事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 150,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-266",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "農業労働力支援推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 520,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-267",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "市民農園運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 200,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-268",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "新商品開発・付加価値向上支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2100,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-269",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "畜産特別資金利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 16,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-270",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "みやざき農業振興資金利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 4017,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-271",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "中山間地域等直接支払交付金",
+   "kind": "交付金",
+   "amountThousandYen": 38530,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-272",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "多面的機能支払交付金",
+   "kind": "交付金",
+   "amountThousandYen": 42649,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-273",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農業振興費",
+   "name": "環境保全型農業直接支払交付金",
+   "kind": "交付金",
+   "amountThousandYen": 500,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-274",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "県畜産共進会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 14,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-275",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "より良き宮崎牛づくり対策協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 12,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-276",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "東臼杵郡市畜産技術員連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 24,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-277",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "東臼杵郡市肉用牛改良協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 262,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-278",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "肉用牛増頭・更新対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1380,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-279",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "高能力繁殖雌牛群改良整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 960,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-280",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "市肉用牛各種品評会運営協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1194,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-281",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "畜産部会等生産活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 653,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-282",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "酪農振興対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-283",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "地域内一貫肉用牛振興事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5400,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-284",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "繁殖牛増頭環境整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4849,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-285",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "のべおか家畜防疫強化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3384,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-286",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "畜産生産基盤強化支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 11600,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-287",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "畜産業費",
+   "name": "家畜増殖資金利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 72,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-288",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "農業用用排水路清掃負担金",
+   "kind": "負担金",
+   "amountThousandYen": 13516,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-289",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "県土地改良事業団体連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 988,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-290",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "県営農業用河川工作物応急対策事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 28080,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-291",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "中山間地域農業農村総合整備事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1760,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-292",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "農業用ため池整備事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 7000,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-293",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "沖田地区ほ場整備調査計画事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 49000,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-294",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "延岡地区土地改良区協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 180,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-295",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "水利施設管理強化事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 628,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-296",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "農業水路等長寿命化・防災減災事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 7330,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-297",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "農業用ため池整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4829,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-298",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "県単土地改良事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1314,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-299",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "市単土地改良事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2575,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-300",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "農地費",
+   "name": "農村環境整備事業元利補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 250,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-301",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-302",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業総務費",
+   "name": "県治山林道協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 400,
+   "pdfPage": 105
+  },
+  {
+   "id": "sub-2026-303",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "林業構造改善協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-304",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "県木材需要拡大推進会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 22,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-305",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "県入会林野整備推進会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 550,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-306",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "（社）宮崎県緑化推進機構負担金",
+   "kind": "負担金",
+   "amountThousandYen": 44,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-307",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "県生産森林組合連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 156,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-308",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "林研グループ連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 54,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-309",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "みなと森と水ネットワーク会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 50,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-310",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "川崎市木材利用促進フォーラム負担金",
+   "kind": "負担金",
+   "amountThousandYen": 203,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-311",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "特用林産物生産振興総合対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3566,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-312",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "鳥獣保護区等周辺被害防止事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1711,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-313",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "有害鳥獣捕獲班活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2195,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-314",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "野生猿特別捕獲班活動支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2816,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-315",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "シカ捕獲特別対策事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 900,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-316",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "林研グループ活動促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 224,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-317",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "循環型林業促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 87697,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-318",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "狩猟免許取得助成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 319,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-319",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "林業担い手育成推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 24139,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-320",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "高性能林業機械等整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 21950,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-321",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "連携型みらい林業創出モデル事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6300,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-322",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "のべおか産材サプライチェーン構築事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2400,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-323",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "コミュニティ林業推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2265,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-324",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "林業振興費",
+   "name": "森林由来Ｊ－クレジット活用推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-325",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "海上保安協会日向支部負担金",
+   "kind": "負担金",
+   "amountThousandYen": 65,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-326",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "（財）宮崎県水産振興協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1255,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-327",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "県北河川増殖協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 840,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-328",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "（一社）全国海水養魚協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 50,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-329",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "「海業」ビジネス創出事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 400,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-330",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産多面的機能発揮対策事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1159,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-331",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業新展開・誘致促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-332",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "漁業共同利用施設更新事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 19045,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-333",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "稚魚貝放流事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1022,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-334",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "延岡湾漁場環境改善事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3636,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-335",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業活性化推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-336",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "「のべおかの魚」発信事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9700,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-337",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業人材投資事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-338",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業販路拡大等支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1600,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-339",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業新技術・設備導入支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-340",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業災害対策貸付金保証料補助金",
+   "kind": "補助金",
+   "amountThousandYen": 387,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-341",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "水産業振興費",
+   "name": "水産業災害対策貸付金利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 742,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-342",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "漁港建設費",
+   "name": "県漁港漁場協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2076,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-343",
+   "account": "一般会計",
+   "kan": "農林水産",
+   "moku": "漁港建設費",
+   "name": "漁港修築事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 98200,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-344",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 144,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-345",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-346",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "（社）県物産貿易振興センター負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-347",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "県中小企業団体中央会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 37,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-348",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "無線電波利用負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-349",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "東九州バスク化構想延岡推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10424,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-350",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "延岡地区たばこ販売対策協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 720,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-351",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "中小企業等特別融資保証料補助金",
+   "kind": "補助金",
+   "amountThousandYen": 30916,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-352",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "商業環境整備資金保証料補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1042,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-353",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "災害対策貸付保証料補助金",
+   "kind": "補助金",
+   "amountThousandYen": 40,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-354",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "商店会連合会運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1100,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-355",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "商店街照明設備電気料補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-356",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "商店街再生支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-357",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "商店街賑わいづくり支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-358",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "中小企業相談所運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 7830,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-359",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "延岡商工会議所運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-360",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "省力化・事業拡大・新分野進出支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 10000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-361",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "延岡市三北商工会運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 8437,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-362",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "中心市街地イベント補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-363",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "のべおか七夕まつり補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-364",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "創業支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 10000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-365",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "法人登記支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 75,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-366",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "まちなか空き店舗対策補助金",
+   "kind": "補助金",
+   "amountThousandYen": 12000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-367",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "のぼりざる物産展補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-368",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "のぼりざるフェスタ補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3200,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-369",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "干支の町フェスティバル補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4400,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-370",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "海鮮！山鮮！きたうら市！補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1200,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-371",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "北川町産業文化祭補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1200,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-372",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "地場産品創出等支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 30000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-373",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "災害対策貸付利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 138,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-374",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "商業環境整備資金融資利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 890,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-375",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "感染症緊急対策貸付利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 31561,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-376",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "原油・原材料高対策特別貸付利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 7520,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-377",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "みやざき再生支援特別貸付利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 12278,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-378",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "商工振興費",
+   "name": "創業支援融資利子補給金",
+   "kind": "利子補給金",
+   "amountThousandYen": 6747,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-379",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 290,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-380",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "県発明協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 25,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-381",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "（公財）県産業振興機構負担金",
+   "kind": "負担金",
+   "amountThousandYen": 66,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-382",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "（社）宮崎県工業会賛助会員負担金",
+   "kind": "負担金",
+   "amountThousandYen": 150,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-383",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "宮崎貿易情報センター運営負担金",
+   "kind": "負担金",
+   "amountThousandYen": 487,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-384",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "延岡地区企業立地促進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-385",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "細島港振興協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 12,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-386",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "ＴＥＡＭＭＩＹＡＺＡＫＩ負担金",
+   "kind": "負担金",
+   "amountThousandYen": 579,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-387",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "九州半導体・デジタルイノベーション協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 60,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-388",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "宮崎県北部メディカル産業推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5239,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-389",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "延岡少年少女発明クラブ補助金",
+   "kind": "補助金",
+   "amountThousandYen": 170,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-390",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "中小企業大学校派遣事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-391",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "工業振興ビジョン具現化促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 970,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-392",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "販路開拓支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2100,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-393",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "ものづくり人材育成支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 700,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-394",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "延岡の元気な中小企業応援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 14000,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-395",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "地域産業海外展開推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1275,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-396",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "ＤＸ推進支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-397",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "副業・兼業人材マッチング支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 550,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-398",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "認定職業訓練補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2926,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-399",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域開発推進費",
+   "name": "企業立地奨励補助金",
+   "kind": "補助金",
+   "amountThousandYen": 97922,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-400",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 80,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-401",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "日本観光振興協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 180,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-402",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "九州・沖縄「道の駅」連絡会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 150,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-403",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "宮崎県観光協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 569,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-404",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "全国道の駅連絡会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 60,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-405",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "観光振興企業人受入負担金",
+   "kind": "負担金",
+   "amountThousandYen": 6400,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-406",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "東九州伊勢えび海道事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 720,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-407",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "国際観光振興機構賛助団体負担金",
+   "kind": "負担金",
+   "amountThousandYen": 300,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-408",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "九州文学観光ルート協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 200,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-409",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "日豊海岸岩ガキまつり負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-410",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "九州観光機構負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 106
+  },
+  {
+   "id": "sub-2026-411",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "夜景観光コンベンション・ビューロー負担金",
+   "kind": "負担金",
+   "amountThousandYen": 110,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-412",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "自転車を活用したまちづくり推進全国市区町村会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-413",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "日豊海岸サイクルツーリズム推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 37,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-414",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "アニメツーリズム協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 150,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-415",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "今村トイレ水道受益者負担金",
+   "kind": "負担金",
+   "amountThousandYen": 12,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-416",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "スピリチュアルひむか観光協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 616,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-417",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "延岡駅前観光案内所管理運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1339,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-418",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "観光宣伝事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1770,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-419",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "ホームページ維持管理補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2099,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-420",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "観光パンフレット発行補助金",
+   "kind": "補助金",
+   "amountThousandYen": 812,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-421",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "観光メディアＰＲ補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3782,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-422",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "延岡観光協会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 43990,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-423",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "まつり等補助金",
+   "kind": "補助金",
+   "amountThousandYen": 12236,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-424",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "伝統鮎やな保存観光事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 24000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-425",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "延岡花物語補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-426",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "観光推進実行委員会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1200,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-427",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "えんぱく補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1100,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-428",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "自然体験型観光機能強化補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-429",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "旅行造成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 23000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-430",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "北川地域伝統観光イベント支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 200,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-431",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "民泊推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1160,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-432",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "観光費",
+   "name": "観光客誘致事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-433",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域雇用推進費",
+   "name": "事業引継ぎ応援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2400,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-434",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域雇用推進費",
+   "name": "引継ぎ事業スタートアップ支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1600,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-435",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域雇用推進費",
+   "name": "キャリア教育支援センター運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-436",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域雇用推進費",
+   "name": "中小企業人材確保支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-437",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域雇用推進費",
+   "name": "延岡市奨学金返還支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5680,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-438",
+   "account": "一般会計",
+   "kan": "商工費",
+   "moku": "地域雇用推進費",
+   "name": "台南交流・次世代人材育成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-439",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "土木総務費",
+   "name": "県国土調査推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 158,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-440",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "土木総務費",
+   "name": "土砂災害宅地等復旧補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-441",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "土木総務費",
+   "name": "土砂災害宅地等復旧資機材補助金",
+   "kind": "補助金",
+   "amountThousandYen": 200,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-442",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 125,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-443",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "全国建築審査会協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 48,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-444",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "県建築連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 50,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-445",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "日本建築行政会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-446",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "建築主事講習負担金",
+   "kind": "負担金",
+   "amountThousandYen": 400,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-447",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "木造住宅耐震診断補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5200,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-448",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "木造住宅耐震総合支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 35570,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-449",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "ブロック塀等地震対策補助金",
+   "kind": "補助金",
+   "amountThousandYen": 7110,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-450",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "不良空家等除去費補助金",
+   "kind": "補助金",
+   "amountThousandYen": 28000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-451",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "住まい取得・定住促進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 28200,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-452",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "空き家バンク流通促進補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2800,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-453",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建築指導費",
+   "name": "住宅再生リフォーム商品券事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 18000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-454",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "日本道路協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 60,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-455",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "九州国道協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 60,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-456",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "国道２１８号整備促進期成同盟会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-457",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "県道路利用者協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 87,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-458",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "県道路整備促進期成同盟会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 113,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-459",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "県道２１５号板上曽木線整備促進期成同盟会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-460",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路橋梁総務費",
+   "name": "南部地区期成会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 25,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-461",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "道路新設改良費",
+   "name": "延岡市私道整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1500,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-462",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "河川総務費",
+   "name": "五ヶ瀬川水系・国道１０号整備促進期成会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 788,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-463",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "河川総務費",
+   "name": "県河川防災協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 172,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-464",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "砂防費",
+   "name": "県急傾斜地崩壊対策事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 32500,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-465",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "砂防費",
+   "name": "県砂防協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 894,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-466",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "港湾総務費",
+   "name": "県港湾協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 738,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-467",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "港湾総務費",
+   "name": "県北部地区「海の日」協賛会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 31,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-468",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "港湾建設費",
+   "name": "延岡港改修負担金",
+   "kind": "負担金",
+   "amountThousandYen": 45600,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-469",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "都市計画",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 25,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-470",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "下水道費",
+   "name": "下水道事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 280263,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-471",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "下水道費",
+   "name": "下水道事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 748930,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-472",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "公園費",
+   "name": "愛宕山笠沙の御碕公園活性化補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2000,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-473",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "緑化推進費",
+   "name": "美しい宮崎づくり活動団体補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-474",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "緑化推進費",
+   "name": "保存樹木緊急保全事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 900,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-475",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "高速道路",
+   "name": "東九州自動車道建設促進宮崎県央北部期成会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 85,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-476",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "高速道路",
+   "name": "九州中央自動車道建設促進期成会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 217,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-477",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建設推進費",
+   "name": "高速自動車国道建設促進宮崎県期成同盟会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 18,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-478",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建設推進費",
+   "name": "東九州軸地方都市圏連携推進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 60,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-479",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建設推進費",
+   "name": "県高速道路利用促進協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 66,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-480",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建設推進費",
+   "name": "道づくりを考える女性の会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 650,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-481",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "建設推進費",
+   "name": "九州中央自動車道建設促進延岡期成会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 900,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-482",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "住宅管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 118,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-483",
+   "account": "一般会計",
+   "kan": "土木費",
+   "moku": "住宅管理費",
+   "name": "（社）日本住宅協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 18,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-484",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1039,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-485",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "県市町村防災行政無線運営協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 575,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-486",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "宮崎県労働基準協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-487",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "全国消防協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 76,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-488",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "全国消防長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 306,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-489",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "県消防長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 112,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-490",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "防火防災訓練災害補償等負担金",
+   "kind": "負担金",
+   "amountThousandYen": 118,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-491",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "延岡地区安全運転管理者等協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-492",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "消防無線電波利用負担金",
+   "kind": "負担金",
+   "amountThousandYen": 115,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-493",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "常備消防費",
+   "name": "市少年消防クラブ育成補助金",
+   "kind": "補助金",
+   "amountThousandYen": 135,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-494",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "救急業務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 3,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-495",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "救急業務費",
+   "name": "県救急医学会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-496",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "救急業務費",
+   "name": "救急救命士研修負担金",
+   "kind": "負担金",
+   "amountThousandYen": 3410,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-497",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "救急業務費",
+   "name": "海上タクシー事業者安全対策事業支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-498",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 246,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-499",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "公務災害補償等負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4595,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-500",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "退職報償負担金",
+   "kind": "負担金",
+   "amountThousandYen": 38400,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-501",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "日本消防協会福祉共済負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5400,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-502",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "県消防協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 554,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-503",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "全国消防操法大会出場負担金",
+   "kind": "負担金",
+   "amountThousandYen": 40,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-504",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "県消防協会延岡支部補助金",
+   "kind": "補助金",
+   "amountThousandYen": 570,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-505",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "非常備消防費",
+   "name": "消防団施設整備補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3955,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-506",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "消防施設費",
+   "name": "消火栓維持補修工事負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1694,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-507",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "消防施設費",
+   "name": "水道賠償責任保険消火栓関連分保険料負担金",
+   "kind": "負担金",
+   "amountThousandYen": 252,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-508",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "消防施設費",
+   "name": "消火栓新設工事負担金",
+   "kind": "負担金",
+   "amountThousandYen": 45544,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-509",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "災害対策費",
+   "name": "自主防災組織連絡協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 350,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-510",
+   "account": "一般会計",
+   "kan": "消防費",
+   "moku": "災害対策費",
+   "name": "自主防災組織資機材整備事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 2275,
+   "pdfPage": 107
+  },
+  {
+   "id": "sub-2026-511",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 315,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-512",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "全国都市教育長協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 24,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-513",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "九州都市教育長協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-514",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "県都市教育長協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 15,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-515",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "県市町村教育委員会連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 69,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-516",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "東臼杵地方教育委員会連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 7,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-517",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "県へき地・小規模校教育連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 81,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-518",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "外国青年招致事業負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1562,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-519",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "県統合型校務支援システム負担金",
+   "kind": "負担金",
+   "amountThousandYen": 16795,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-520",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "学びの多様化学校全国研究協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-521",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "県中学校体育連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 68,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-522",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "新しい学びプロジェクト研究協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-523",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "進路指導協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 62,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-524",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "校長会研修補助金",
+   "kind": "補助金",
+   "amountThousandYen": 180,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-525",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "延岡地区同和教育研究協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 140,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-526",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "九州地区聾学校体育・文化連盟大会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-527",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "英語検定受験料補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6291,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-528",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "コミュニティ・スクール推進補助金",
+   "kind": "補助金",
+   "amountThousandYen": 5297,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-529",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "県中学校体育大会出場補助金",
+   "kind": "補助金",
+   "amountThousandYen": 4500,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-530",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "市小学校体育連盟補助金",
+   "kind": "補助金",
+   "amountThousandYen": 900,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-531",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "市中学校体育連盟補助金",
+   "kind": "補助金",
+   "amountThousandYen": 139,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-532",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育委員会費",
+   "name": "小中学校文化部活動支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 500,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-533",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育研修所費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 7,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-534",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育研修所費",
+   "name": "九州地区教育研究所連盟負担金",
+   "kind": "負担金",
+   "amountThousandYen": 4,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-535",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育研修所費",
+   "name": "教育研究所各部研修活動補助金",
+   "kind": "補助金",
+   "amountThousandYen": 400,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-536",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育振興費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-537",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育振興費",
+   "name": "県立延岡青朋高等学校教育振興会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 57,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-538",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育振興費",
+   "name": "全国公立学校難聴言語障害教育研究協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 3,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-539",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "学校管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-540",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育振興費",
+   "name": "遠距離通学費補助金",
+   "kind": "補助金",
+   "amountThousandYen": 703,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-541",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "教育振興費",
+   "name": "遠距離通学費補助金",
+   "kind": "補助金",
+   "amountThousandYen": 102,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-542",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "幼稚園費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 41,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-543",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "幼稚園費",
+   "name": "全国国公立幼稚園長会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-544",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "幼稚園費",
+   "name": "全国公立学校難聴言語障害教育研究協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 3,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-545",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "幼稚園費",
+   "name": "九州国公立幼稚園会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-546",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "幼稚園費",
+   "name": "県国公立幼稚園協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 23,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-547",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "幼稚園費",
+   "name": "県造形教育研究会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-548",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 114,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-549",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "県社会教育委員連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 15,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-550",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "北部社会教育委員連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 30,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-551",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "県子どもの安全を守る連絡会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-552",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "県青少年育成県民会議負担金",
+   "kind": "負担金",
+   "amountThousandYen": 50,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-553",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "県青少年補導センター連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-554",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "延岡地区保護司会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 117,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-555",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "県更生保護協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 55,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-556",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "ＰＴＡ連絡協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 700,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-557",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "ボーイスカウト協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 71,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-558",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "ガールスカウト協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 71,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-559",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "子ども会育成連絡協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 450,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-560",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "地域婦人連絡協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 888,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-561",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "市公民館連絡協議会運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 990,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-562",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "自治公民館建設補助金",
+   "kind": "補助金",
+   "amountThousandYen": 854,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-563",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "地域寺子屋事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-564",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "延岡地区人権・同和教育研究大会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 450,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-565",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "人権のまち地域交流事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 420,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-566",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "青少年健全育成連絡協議会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1050,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-567",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "自治公民館長活動交付金",
+   "kind": "交付金",
+   "amountThousandYen": 5203,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-568",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "社会教育総務費",
+   "name": "自治公民館運営交付金",
+   "kind": "交付金",
+   "amountThousandYen": 4721,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-569",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "公民館費",
+   "name": "県公民館連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 46,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-570",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "図書館費",
+   "name": "日本図書館協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 37,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-571",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "図書館費",
+   "name": "県公共図書館連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 26,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-572",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "文化財保護費",
+   "name": "城山かぐらまつり補助金",
+   "kind": "補助金",
+   "amountThousandYen": 600,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-573",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "文化財保護費",
+   "name": "文化財保存整備費補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1500,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-574",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "市史編さん費",
+   "name": "全国歴史資料保存利用機関連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 35,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-575",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "文化振興費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 15,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-576",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "文化振興費",
+   "name": "若山牧水賞運営負担金",
+   "kind": "負担金",
+   "amountThousandYen": 500,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-577",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "文化振興費",
+   "name": "文化連盟補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1820,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-578",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "文化振興費",
+   "name": "地域文化振興補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1500,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-579",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "博物館費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 52,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-580",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "博物館費",
+   "name": "日本博物館協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 25,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-581",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "博物館費",
+   "name": "九州博物館協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-582",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "博物館費",
+   "name": "県博物館等協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 5,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-583",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "博物館費",
+   "name": "天下一能面まちづくり補助金",
+   "kind": "補助金",
+   "amountThousandYen": 6000,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-584",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-585",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "県スポーツ協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 80,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-586",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "県スポーツ施設協会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 2,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-587",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "県スポーツ推進委員協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 833,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-588",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "日本スポーツ振興センター共済掛金負担金",
+   "kind": "負担金",
+   "amountThousandYen": 7781,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-589",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "県学校保健会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 23,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-590",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "総合型地域スポーツクラブ運営補助金",
+   "kind": "補助金",
+   "amountThousandYen": 300,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-591",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "延岡市民水泳大会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 90,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-592",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "延岡市スポーツ協会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 13389,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-593",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "さくらマラソン補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1170,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-594",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "ゴールデンゲームズｉｎのべおか補助金",
+   "kind": "補助金",
+   "amountThousandYen": 7200,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-595",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "「延岡西日本マラソン大会」支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 10139,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-596",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "アスリートタウン延岡推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 9724,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-597",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "「アスリートタウンのべおか」推進事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 900,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-598",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "「アスリートタウン延岡」競技スポーツ振興事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 320,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-599",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "のべおか中学駅伝競走大会支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 900,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-600",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "レガシー形成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 350,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-601",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "市学校保健会補助金",
+   "kind": "補助金",
+   "amountThousandYen": 200,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-602",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "保健体育総務費",
+   "name": "歯みがき運動育成事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 150,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-603",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "体育施設費",
+   "name": "大会・合宿誘致負担金",
+   "kind": "負担金",
+   "amountThousandYen": 100,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-604",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "体育施設費",
+   "name": "地域間交流事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 250,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-605",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "体育館費",
+   "name": "県体育館管理運営負担金",
+   "kind": "負担金",
+   "amountThousandYen": 24000,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-606",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "学校給食費",
+   "name": "県学校給食共同調理場連絡協議会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 19,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-607",
+   "account": "一般会計",
+   "kan": "教育費",
+   "moku": "学校給食費",
+   "name": "学校給食費負担軽減交付金",
+   "kind": "交付金",
+   "amountThousandYen": 305162,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-608",
+   "account": "一般会計",
+   "kan": "災害復旧費",
+   "moku": "農地災害",
+   "name": "農地埋没災補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1450,
+   "pdfPage": 108
+  },
+  {
+   "id": "sub-2026-609",
+   "account": "特別会計（国民健康保険）",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 15,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-610",
+   "account": "特別会計（国民健康保険）",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "電算業務負担金",
+   "kind": "負担金",
+   "amountThousandYen": 25081,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-611",
+   "account": "特別会計（国民健康保険）",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "オンライン資格確認等運営負担金",
+   "kind": "負担金",
+   "amountThousandYen": 1147,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-612",
+   "account": "特別会計（国民健康保険）",
+   "kan": "総務費",
+   "moku": "国民健康保険団体",
+   "name": "国民健康保険団体連合会負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10261,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-613",
+   "account": "特別会計（国民健康保険）",
+   "kan": "総務費",
+   "moku": "賦課徴収費",
+   "name": "地方税共通納税システム共同収納手数料負担金",
+   "kind": "負担金",
+   "amountThousandYen": 509,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-614",
+   "account": "特別会計（国民健康保険）",
+   "kan": "保健事業費",
+   "moku": "しん灸費",
+   "name": "はり・きゅう等施術補助金",
+   "kind": "補助金",
+   "amountThousandYen": 10944,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-615",
+   "account": "特別会計（国民健康保険）",
+   "kan": "保健事業費",
+   "moku": "特定健康",
+   "name": "電算業務負担金",
+   "kind": "負担金",
+   "amountThousandYen": 748,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-616",
+   "account": "特別会計（国民健康保険）",
+   "kan": "保健事業費",
+   "moku": "診査等事業費",
+   "name": "人間ドック等助成金",
+   "kind": "補助金",
+   "amountThousandYen": 750,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-617",
+   "account": "特別会計（介護保険）",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 40,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-618",
+   "account": "特別会計（介護保険）",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "電算業務負担金",
+   "kind": "負担金",
+   "amountThousandYen": 22919,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-619",
+   "account": "特別会計（介護保険）",
+   "kan": "総務費",
+   "moku": "賦課徴収費",
+   "name": "年金特別徴収負担金",
+   "kind": "負担金",
+   "amountThousandYen": 134,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-620",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "サービス・活動",
+   "name": "訪問介護相当サービス負担金",
+   "kind": "負担金",
+   "amountThousandYen": 37281,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-621",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "サービス・活動",
+   "name": "通所介護相当サービス負担金",
+   "kind": "負担金",
+   "amountThousandYen": 142600,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-622",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "事業費",
+   "name": "高額介護予防相当サービス負担金",
+   "kind": "負担金",
+   "amountThousandYen": 462,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-623",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "事業費",
+   "name": "高額医療合算介護予防相当サービス負担金",
+   "kind": "負担金",
+   "amountThousandYen": 323,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-624",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "事業費",
+   "name": "介護予防ケアマネジメント負担金",
+   "kind": "負担金",
+   "amountThousandYen": 20178,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-625",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "事業費",
+   "name": "共助型生活支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1150,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-626",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "任意事業費",
+   "name": "地域福祉推進チーム支援補助金",
+   "kind": "補助金",
+   "amountThousandYen": 10881,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-627",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "包括的支援",
+   "name": "諸会議出席負担金",
+   "kind": "負担金",
+   "amountThousandYen": 10,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-628",
+   "account": "特別会計（介護保険）",
+   "kan": "地域支援",
+   "moku": "事業費",
+   "name": "認知症カフェ支援事業補助金",
+   "kind": "補助金",
+   "amountThousandYen": 3000,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-629",
+   "account": "特別会計（介護保険）",
+   "kan": "保健福祉",
+   "moku": "保健福祉事業費",
+   "name": "介護予防福祉用具購入補助金",
+   "kind": "補助金",
+   "amountThousandYen": 1290,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-630",
+   "account": "特別会計（介護保険）",
+   "kan": "保健福祉",
+   "moku": "保健福祉事業費",
+   "name": "介護予防福祉用具メンテナンス補助金",
+   "kind": "補助金",
+   "amountThousandYen": 105,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-631",
+   "account": "特別会計（後期高齢者医療）",
+   "kan": "総務費",
+   "moku": "一般管理費",
+   "name": "電算業務負担金",
+   "kind": "負担金",
+   "amountThousandYen": 8603,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-632",
+   "account": "特別会計（後期高齢者医療）",
+   "kan": "後期高齢者",
+   "moku": "後期高齢者",
+   "name": "後期高齢者医療保険料納付金",
+   "kind": "負担金",
+   "amountThousandYen": 1594870,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-633",
+   "account": "特別会計（後期高齢者医療）",
+   "kan": "後期高齢者",
+   "moku": "医療広域",
+   "name": "後期高齢者医療保険料延滞金納付金",
+   "kind": "負担金",
+   "amountThousandYen": 164,
+   "pdfPage": 109
+  },
+  {
+   "id": "sub-2026-634",
+   "account": "特別会計（後期高齢者医療）",
+   "kan": "後期高齢者",
+   "moku": "連合納付金",
+   "name": "後期高齢者医療保険基盤安定負担金",
+   "kind": "負担金",
+   "amountThousandYen": 589487,
+   "pdfPage": 109
+  }
+ ]
+}
